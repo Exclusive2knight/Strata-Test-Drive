@@ -147,9 +147,12 @@ function tmDecide(c,d,grid){const now=TM.t,t=d.tr,W=d.want;if(!W)return;d.trip+=
 /* in a dense queue people pull away gently (they see the next brake lights coming): the source of stop-and-go waves, with reaction time */
 function tmAccel(d,gap,v){const dense=gap<45&&v<22;return dense?Math.max(0.4,d.want.accel*(0.22+0.004*gap)):d.want.accel}
 /* the decision -> control interface: only these fields */
-function tmApply(c,d){const W=d.want;if(!W)return;const p=c.pers||(c.pers={k:"normal",v:1,T:1.3,lc:1,a:1.6,b:2.8});
+/* v41 weights: what the car carries (driver, passengers, a bag or two, in kg) and how hard it can pull: a heavier car accelerates less, 6,400 N per tonne of
+   its own weight is about what a mid-size car's engine gives at city speeds (a 1,600 kg car about 4 m/s2, a 2,900 kg truck about 2.2) */
+function tmMass(c,d){if(c.loadKg==null)c.loadKg=77*(1+((d&&d.pax&&d.pax.length)||0))+((d&&d.R?d.R():Math.random())*35);return mdlMass(c)}
+function tmApply(c,d){const W=d.want;if(!W)return;if(c.semi&&c.semi.kg)return;   /* a semi keeps the pull and brakes of its gross weight (htAssign) */const p=c.pers||(c.pers={k:"normal",v:1,T:1.3,lc:1,a:1.6,b:2.8});
   const ez=(o,v)=>p[o]==null||!isFinite(p[o])?v:p[o]+(v-p[o])*0.35;   /* eased: a mood swing or a change of detail tier never makes the car jump */
-  p.k=d.rage>=2||W.accel>2.6?"aggr":d.tr.caution>.7?"calm":"normal";p.v=ez("v",W.speed);p.T=ez("T",W.headway);p.a=ez("a",tmAccel(d,c.lg??1e9,c.v||0));p.b=ez("b",W.brake);p.lc=tmC(1.6-1.3*W.eager,0.25,2);p.polite=W.polite;p.gap=W.gap;p.reck=d.tr.risk>.85&&d.rage>=3;
+  p.k=d.rage>=2||W.accel>2.6?"aggr":d.tr.caution>.7?"calm":"normal";p.v=ez("v",W.speed);p.T=ez("T",W.headway);p.a=ez("a",Math.min(tmAccel(d,c.lg??1e9,c.v||0),tmC(6400/tmMass(c,d),1,3.6)));p.b=ez("b",W.brake);p.lc=tmC(1.6-1.3*W.eager,0.25,2);p.polite=W.polite;p.gap=W.gap;p.reck=d.tr.risk>.85&&d.rage>=3;
   c.fear=Math.max(d.spike.fear,d.fearT>TM.t?.4:0);c.rageT=d.rage>=2?1:0;
   c.wob=Math.sin(TM.t*(0.25+0.1*d.tr.attentiveness)+d.phase)*Math.min(0.55,W.drift*0.45)+d.bias;   /* lane position: some hug the line, tired ones wander */
   if(c.v<0.2&&c.goDl===undefined)c.goDl=W.react+(d.distractT>TM.t?1.5:0);
