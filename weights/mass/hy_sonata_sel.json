@@ -3,21 +3,21 @@
  "trim": "2025 Hyundai Sonata SEL AWD",
  "class": "car",
  "curb_weight_lb": {
-  "value": 3470,
-  "tag": "estimated for this class",
-  "source": "game data (model-level mass)",
-  "url": "",
-  "note": "not yet researched for this trim"
+  "value": 3466,
+  "tag": "from third-party source",
+  "source": "KBB",
+  "url": "https://www.kbb.com/hyundai/sonata/2025/specs/",
+  "note": "2025 Sonata SEL AWD"
  },
  "front_curb_lb": {
-  "value": 2082,
+  "value": 2080,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
   "note": "front share 60% for this class / layout"
  },
  "rear_curb_lb": {
-  "value": 1388,
+  "value": 1386,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -74,10 +74,10 @@
  },
  "tank_gal": {
   "value": 15.9,
-  "tag": "estimated for this class",
-  "source": "game data",
-  "url": "",
-  "note": ""
+  "tag": "from third-party source",
+  "source": "KBB",
+  "url": "https://www.kbb.com/hyundai/sonata/2025/specs/",
+  "note": "2025 Sonata SEL AWD"
  },
  "battery_lb": {
   "value": 0,
@@ -87,7 +87,7 @@
   "note": "about 13 lb per kWh for a pack (pack-level energy density ~170 Wh/kg); hybrid packs ~70-110 lb"
  },
  "cg_height_in": {
-  "value": 21.3,
+  "value": 21.2,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -102,7 +102,7 @@
  },
  "breakdown": {
   "body_and_frame_lb": {
-   "value": 1861,
+   "value": 1858,
    "tag": "typical",
    "note": "body and frame = curb weight minus every other part"
   },
@@ -127,7 +127,7 @@
    "note": "typical for the class and powertrain"
   },
   "interior_lb": {
-   "value": 434,
+   "value": 433,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
@@ -158,22 +158,22 @@
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "sprung_lb": {
-  "value": 3120,
+  "value": 3116,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "inertia_yaw_lb_ft2": {
-  "value": 88978,
+  "value": 88875,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_pitch_lb_ft2": {
-  "value": 75572,
+  "value": 75485,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_roll_lb_ft2": {
-  "value": 14106,
+  "value": 14089,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },

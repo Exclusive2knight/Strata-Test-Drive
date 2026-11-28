@@ -3,21 +3,21 @@
  "trim": "2026 Hyundai Palisade Calligraphy",
  "class": "suv",
  "curb_weight_lb": {
-  "value": 4780,
-  "tag": "estimated for this class",
-  "source": "game data (model-level mass)",
-  "url": "",
-  "note": "not yet researched for this trim"
+  "value": 4872,
+  "tag": "from third-party source",
+  "source": "KBB",
+  "url": "https://www.kbb.com/hyundai/palisade/2026/specs",
+  "note": "2026 Palisade AWD"
  },
  "front_curb_lb": {
-  "value": 2677,
+  "value": 2729,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
   "note": "front share 56% for this class / layout"
  },
  "rear_curb_lb": {
-  "value": 2103,
+  "value": 2143,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -52,11 +52,11 @@
   "note": "typical suv payload"
  },
  "tow_lb": {
-  "value": 3500,
-  "tag": "typical",
-  "source": "",
-  "url": "",
-  "note": "typical suv tow rating"
+  "value": 5000,
+  "tag": "from third-party source",
+  "source": "KBB",
+  "url": "https://www.kbb.com/hyundai/palisade/2026/specs",
+  "note": "2026 Palisade AWD"
  },
  "gcwr_lb": {
   "value": 9480,
@@ -73,11 +73,11 @@
   "note": "10% of the tow rating (typical tongue limit)"
  },
  "tank_gal": {
-  "value": 18.8,
-  "tag": "estimated for this class",
-  "source": "game data",
-  "url": "",
-  "note": ""
+  "value": 19,
+  "tag": "from third-party source",
+  "source": "KBB",
+  "url": "https://www.kbb.com/hyundai/palisade/2026/specs",
+  "note": "2026 Palisade AWD"
  },
  "battery_lb": {
   "value": 0,
@@ -87,7 +87,7 @@
   "note": "about 13 lb per kWh for a pack (pack-level energy density ~170 Wh/kg); hybrid packs ~70-110 lb"
  },
  "cg_height_in": {
-  "value": 25.4,
+  "value": 25.5,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -102,7 +102,7 @@
  },
  "breakdown": {
   "body_and_frame_lb": {
-   "value": 2791,
+   "value": 2865,
    "tag": "typical",
    "note": "body and frame = curb weight minus every other part"
   },
@@ -122,12 +122,12 @@
    "note": "typical for the class and powertrain"
   },
   "fuel_and_fluids_lb": {
-   "value": 147,
+   "value": 148,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
   "interior_lb": {
-   "value": 598,
+   "value": 609,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
@@ -142,13 +142,13 @@
    "note": "typical for the class and powertrain"
   },
   "suspension_and_steering_lb": {
-   "value": 335,
+   "value": 341,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   }
  },
  "unsprung_front_corner_lb": {
-  "value": 111,
+  "value": 112,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
@@ -158,22 +158,22 @@
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "sprung_lb": {
-  "value": 4342,
+  "value": 4432,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "inertia_yaw_lb_ft2": {
-  "value": 130862,
+  "value": 133381,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_pitch_lb_ft2": {
-  "value": 114951,
+  "value": 117163,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_roll_lb_ft2": {
-  "value": 22929,
+  "value": 23371,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },

@@ -3,21 +3,21 @@
  "trim": "2027 Genesis GV70 2.5T Advanced AWD",
  "class": "suv",
  "curb_weight_lb": {
-  "value": 4350,
+  "value": 4325,
   "tag": "estimated for this class",
-  "source": "game data (model-level mass)",
-  "url": "",
-  "note": "not yet researched for this trim"
+  "source": "sibling: 2026 GV70 2.5T AWD (KBB 4,325 lb, all 2.5T trims)",
+  "url": "https://www.kbb.com/genesis/gv70/2026/specs",
+  "note": "2027 not published"
  },
  "front_curb_lb": {
-  "value": 2436,
+  "value": 2422,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
   "note": "front share 56% for this class / layout"
  },
  "rear_curb_lb": {
-  "value": 1914,
+  "value": 1903,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -75,9 +75,9 @@
  "tank_gal": {
   "value": 17.4,
   "tag": "estimated for this class",
-  "source": "game data",
-  "url": "",
-  "note": ""
+  "source": "sibling: 2026 GV70 2.5T AWD (KBB 4,325 lb, all 2.5T trims)",
+  "url": "https://www.kbb.com/genesis/gv70/2026/specs",
+  "note": "2027 not published"
  },
  "battery_lb": {
   "value": 0,
@@ -102,7 +102,7 @@
  },
  "breakdown": {
   "body_and_frame_lb": {
-   "value": 2454,
+   "value": 2434,
    "tag": "typical",
    "note": "body and frame = curb weight minus every other part"
   },
@@ -127,7 +127,7 @@
    "note": "typical for the class and powertrain"
   },
   "interior_lb": {
-   "value": 544,
+   "value": 541,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
@@ -142,7 +142,7 @@
    "note": "typical for the class and powertrain"
   },
   "suspension_and_steering_lb": {
-   "value": 305,
+   "value": 303,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   }
@@ -158,22 +158,22 @@
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "sprung_lb": {
-  "value": 3924,
+  "value": 3899,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "inertia_yaw_lb_ft2": {
-  "value": 104582,
+  "value": 103981,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_pitch_lb_ft2": {
-  "value": 90442,
+  "value": 89922,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_roll_lb_ft2": {
-  "value": 17939,
+  "value": 17836,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },

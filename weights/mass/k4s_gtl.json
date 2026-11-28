@@ -3,21 +3,21 @@
  "trim": "2026 Kia K4 GT-Line",
  "class": "car",
  "curb_weight_lb": {
-  "value": 2940,
-  "tag": "estimated for this class",
-  "source": "game data (model-level mass)",
-  "url": "",
-  "note": "not yet researched for this trim"
+  "value": 3080,
+  "tag": "from third-party source",
+  "source": "KBB",
+  "url": "https://www.kbb.com/kia/k4/2026/specs",
+  "note": "2026 K4 GT-Line"
  },
  "front_curb_lb": {
-  "value": 1793,
+  "value": 1878,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
   "note": "front share 61% for this class / layout"
  },
  "rear_curb_lb": {
-  "value": 1147,
+  "value": 1202,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -74,10 +74,10 @@
  },
  "tank_gal": {
   "value": 12.4,
-  "tag": "estimated for this class",
-  "source": "game data",
-  "url": "",
-  "note": ""
+  "tag": "from third-party source",
+  "source": "KBB",
+  "url": "https://www.kbb.com/kia/k4/2026/specs",
+  "note": "2026 K4 GT-Line"
  },
  "battery_lb": {
   "value": 0,
@@ -87,7 +87,7 @@
   "note": "about 13 lb per kWh for a pack (pack-level energy density ~170 Wh/kg); hybrid packs ~70-110 lb"
  },
  "cg_height_in": {
-  "value": 20.9,
+  "value": 21.0,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -102,7 +102,7 @@
  },
  "breakdown": {
   "body_and_frame_lb": {
-   "value": 1455,
+   "value": 1568,
    "tag": "typical",
    "note": "body and frame = curb weight minus every other part"
   },
@@ -127,7 +127,7 @@
    "note": "typical for the class and powertrain"
   },
   "interior_lb": {
-   "value": 368,
+   "value": 385,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
@@ -142,7 +142,7 @@
    "note": "typical for the class and powertrain"
   },
   "suspension_and_steering_lb": {
-   "value": 206,
+   "value": 216,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   }
@@ -153,27 +153,27 @@
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "unsprung_rear_corner_lb": {
-  "value": 83,
+  "value": 84,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "sprung_lb": {
-  "value": 2602,
+  "value": 2740,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "inertia_yaw_lb_ft2": {
-  "value": 70319,
+  "value": 73668,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_pitch_lb_ft2": {
-  "value": 60418,
+  "value": 63295,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_roll_lb_ft2": {
-  "value": 10631,
+  "value": 11137,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },

@@ -3,21 +3,21 @@
  "trim": "2025 Hyundai Kona Electric Limited",
  "class": "suv",
  "curb_weight_lb": {
-  "value": 3900,
-  "tag": "estimated for this class",
-  "source": "game data (model-level mass)",
-  "url": "",
-  "note": "not yet researched for this trim"
+  "value": 3891,
+  "tag": "from third-party source",
+  "source": "KBB",
+  "url": "https://www.kbb.com/hyundai/kona-electric/2025/specs",
+  "note": "2025 Kona Electric Limited"
  },
  "front_curb_lb": {
-  "value": 2028,
+  "value": 2023,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
   "note": "front share 52% for this class / layout"
  },
  "rear_curb_lb": {
-  "value": 1872,
+  "value": 1868,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -81,10 +81,10 @@
  },
  "battery_lb": {
   "value": 842,
-  "tag": "typical",
-  "source": "",
-  "url": "",
-  "note": "about 13 lb per kWh for a pack (pack-level energy density ~170 Wh/kg); hybrid packs ~70-110 lb"
+  "tag": "estimated for this class",
+  "source": "KBB",
+  "url": "https://www.kbb.com/hyundai/kona-electric/2025/specs",
+  "note": "64.8 kWh pack x ~13 lb/kWh (pack-level ~170 Wh/kg, typical)"
  },
  "cg_height_in": {
   "value": 22.0,
@@ -100,9 +100,16 @@
   "url": "",
   "note": ""
  },
+ "battery_kwh": {
+  "value": 64.8,
+  "tag": "from third-party source",
+  "source": "KBB",
+  "url": "https://www.kbb.com/hyundai/kona-electric/2025/specs",
+  "note": "2025 Kona Electric Limited"
+ },
  "breakdown": {
   "body_and_frame_lb": {
-   "value": 1818,
+   "value": 1812,
    "tag": "typical",
    "note": "body and frame = curb weight minus every other part"
   },
@@ -127,7 +134,7 @@
    "note": "typical for the class and powertrain"
   },
   "interior_lb": {
-   "value": 488,
+   "value": 486,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
@@ -142,13 +149,13 @@
    "note": "typical for the class and powertrain"
   },
   "suspension_and_steering_lb": {
-   "value": 273,
+   "value": 272,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   }
  },
  "unsprung_front_corner_lb": {
-  "value": 106,
+  "value": 105,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
@@ -158,22 +165,22 @@
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "sprung_lb": {
-  "value": 3482,
+  "value": 3475,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "inertia_yaw_lb_ft2": {
-  "value": 83102,
+  "value": 82911,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_pitch_lb_ft2": {
-  "value": 72170,
+  "value": 72003,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_roll_lb_ft2": {
-  "value": 15411,
+  "value": 15376,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },

@@ -3,21 +3,21 @@
  "trim": "2026 Hyundai Kona N Line AWD",
  "class": "suv",
  "curb_weight_lb": {
-  "value": 3310,
+  "value": 3480,
   "tag": "estimated for this class",
-  "source": "game data (model-level mass)",
-  "url": "",
-  "note": "not yet researched for this trim"
+  "source": "sibling: 2026 Kona Limited AWD (iSeeCars 3,461 lb, 1.6T) plus ~20 lb N Line trim",
+  "url": "https://www.iseecars.com/car/2026-hyundai-kona-specs",
+  "note": "not found for the N Line"
  },
  "front_curb_lb": {
-  "value": 1854,
+  "value": 1949,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
   "note": "front share 56% for this class / layout"
  },
  "rear_curb_lb": {
-  "value": 1456,
+  "value": 1531,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -73,11 +73,11 @@
   "note": "10% of the tow rating (typical tongue limit)"
  },
  "tank_gal": {
-  "value": 12.4,
+  "value": 13.2,
   "tag": "estimated for this class",
-  "source": "game data",
-  "url": "",
-  "note": ""
+  "source": "sibling: 2026 Kona Limited AWD (iSeeCars 3,461 lb, 1.6T) plus ~20 lb N Line trim",
+  "url": "https://www.iseecars.com/car/2026-hyundai-kona-specs",
+  "note": "not found for the N Line"
  },
  "battery_lb": {
   "value": 0,
@@ -87,7 +87,7 @@
   "note": "about 13 lb per kWh for a pack (pack-level energy density ~170 Wh/kg); hybrid packs ~70-110 lb"
  },
  "cg_height_in": {
-  "value": 24.4,
+  "value": 24.5,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -102,7 +102,7 @@
  },
  "breakdown": {
   "body_and_frame_lb": {
-   "value": 1647,
+   "value": 1779,
    "tag": "typical",
    "note": "body and frame = curb weight minus every other part"
   },
@@ -122,12 +122,12 @@
    "note": "typical for the class and powertrain"
   },
   "fuel_and_fluids_lb": {
-   "value": 108,
+   "value": 113,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
   "interior_lb": {
-   "value": 414,
+   "value": 435,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
@@ -142,38 +142,38 @@
    "note": "typical for the class and powertrain"
   },
   "suspension_and_steering_lb": {
-   "value": 232,
+   "value": 244,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   }
  },
  "unsprung_front_corner_lb": {
-  "value": 102,
+  "value": 103,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "unsprung_rear_corner_lb": {
-  "value": 100,
+  "value": 101,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "sprung_lb": {
-  "value": 2906,
+  "value": 3072,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "inertia_yaw_lb_ft2": {
-  "value": 70530,
+  "value": 74153,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_pitch_lb_ft2": {
-  "value": 61252,
+  "value": 64398,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_roll_lb_ft2": {
-  "value": 13080,
+  "value": 13752,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },

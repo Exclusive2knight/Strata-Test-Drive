@@ -3,21 +3,21 @@
  "trim": "2026 Kia K5 EX",
  "class": "car",
  "curb_weight_lb": {
-  "value": 3400,
-  "tag": "estimated for this class",
-  "source": "game data (model-level mass)",
-  "url": "",
-  "note": "not yet researched for this trim"
+  "value": 3395,
+  "tag": "from third-party source",
+  "source": "KBB",
+  "url": "https://www.kbb.com/kia/k5/2026/specs",
+  "note": "2026 K5 EX"
  },
  "front_curb_lb": {
-  "value": 2040,
+  "value": 2037,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
   "note": "front share 60% for this class / layout"
  },
  "rear_curb_lb": {
-  "value": 1360,
+  "value": 1358,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -73,11 +73,11 @@
   "note": "10% of the tow rating (typical tongue limit)"
  },
  "tank_gal": {
-  "value": 15.9,
-  "tag": "estimated for this class",
-  "source": "game data",
-  "url": "",
-  "note": ""
+  "value": 15.8,
+  "tag": "from third-party source",
+  "source": "KBB",
+  "url": "https://www.kbb.com/kia/k5/2026/specs",
+  "note": "2026 K5 EX"
  },
  "battery_lb": {
   "value": 0,
@@ -102,7 +102,7 @@
  },
  "breakdown": {
   "body_and_frame_lb": {
-   "value": 1805,
+   "value": 1802,
    "tag": "typical",
    "note": "body and frame = curb weight minus every other part"
   },
@@ -122,12 +122,12 @@
    "note": "typical for the class and powertrain"
   },
   "fuel_and_fluids_lb": {
-   "value": 129,
+   "value": 128,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
   "interior_lb": {
-   "value": 425,
+   "value": 424,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
@@ -158,22 +158,22 @@
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "sprung_lb": {
-  "value": 3052,
+  "value": 3047,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "inertia_yaw_lb_ft2": {
-  "value": 87343,
+  "value": 87214,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_pitch_lb_ft2": {
-  "value": 75425,
+  "value": 75315,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_roll_lb_ft2": {
-  "value": 12523,
+  "value": 12505,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },

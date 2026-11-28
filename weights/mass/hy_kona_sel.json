@@ -3,21 +3,21 @@
  "trim": "2026 Hyundai Kona SEL",
  "class": "suv",
  "curb_weight_lb": {
-  "value": 3060,
-  "tag": "estimated for this class",
-  "source": "game data (model-level mass)",
-  "url": "",
-  "note": "not yet researched for this trim"
+  "value": 3053,
+  "tag": "from third-party source",
+  "source": "iSeeCars",
+  "url": "https://www.iseecars.com/car/2026-hyundai-kona-specs",
+  "note": "2026 Kona SEL Sport FWD"
  },
  "front_curb_lb": {
-  "value": 1714,
+  "value": 1710,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
   "note": "front share 56% for this class / layout"
  },
  "rear_curb_lb": {
-  "value": 1346,
+  "value": 1343,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -73,11 +73,11 @@
   "note": "10% of the tow rating (typical tongue limit)"
  },
  "tank_gal": {
-  "value": 13.2,
-  "tag": "estimated for this class",
-  "source": "game data",
-  "url": "",
-  "note": ""
+  "value": 12.4,
+  "tag": "from third-party source",
+  "source": "iSeeCars",
+  "url": "https://www.iseecars.com/car/2026-hyundai-kona-specs",
+  "note": "2026 Kona SEL Sport FWD"
  },
  "battery_lb": {
   "value": 0,
@@ -102,7 +102,7 @@
  },
  "breakdown": {
   "body_and_frame_lb": {
-   "value": 1442,
+   "value": 1440,
    "tag": "typical",
    "note": "body and frame = curb weight minus every other part"
   },
@@ -122,7 +122,7 @@
    "note": "typical for the class and powertrain"
   },
   "fuel_and_fluids_lb": {
-   "value": 113,
+   "value": 108,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
@@ -158,22 +158,22 @@
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "sprung_lb": {
-  "value": 2664,
+  "value": 2657,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "inertia_yaw_lb_ft2": {
-  "value": 65203,
+  "value": 65054,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_pitch_lb_ft2": {
-  "value": 56626,
+  "value": 56496,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_roll_lb_ft2": {
-  "value": 12092,
+  "value": 12064,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },

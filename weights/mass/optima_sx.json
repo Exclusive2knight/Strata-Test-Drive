@@ -3,25 +3,25 @@
  "trim": "2019 Kia Optima SX",
  "class": "car",
  "curb_weight_lb": {
-  "value": 3510,
-  "tag": "estimated for this class",
-  "source": "game data (model-level mass)",
-  "url": "",
-  "note": "not yet researched for this trim"
+  "value": 3558,
+  "tag": "from manufacturer",
+  "source": "Kia Media (Kia America press site)",
+  "url": "https://www.kiamedia.com/us/es/models/optima/2019/specifications",
+  "note": "2019 Optima SX 2.0T"
  },
  "front_curb_lb": {
-  "value": 2176,
-  "tag": "estimated for this class",
-  "source": "",
-  "url": "",
-  "note": "front share 62% for this class / layout"
+  "value": 2170,
+  "tag": "from manufacturer",
+  "source": "Kia Media (Kia America press site)",
+  "url": "https://www.kiamedia.com/us/es/models/optima/2019/specifications",
+  "note": "61% front"
  },
  "rear_curb_lb": {
-  "value": 1334,
-  "tag": "estimated for this class",
-  "source": "",
-  "url": "",
-  "note": ""
+  "value": 1388,
+  "tag": "from manufacturer",
+  "source": "Kia Media (Kia America press site)",
+  "url": "https://www.kiamedia.com/us/es/models/optima/2019/specifications",
+  "note": "39% rear"
  },
  "gvwr_lb": {
   "value": 4460,
@@ -74,10 +74,10 @@
  },
  "tank_gal": {
   "value": 18.5,
-  "tag": "estimated for this class",
-  "source": "game data",
-  "url": "",
-  "note": ""
+  "tag": "from manufacturer",
+  "source": "Kia Media (Kia America press site)",
+  "url": "https://www.kiamedia.com/us/es/models/optima/2019/specifications",
+  "note": "2019 Optima SX 2.0T"
  },
  "battery_lb": {
   "value": 0,
@@ -87,7 +87,7 @@
   "note": "about 13 lb per kWh for a pack (pack-level energy density ~170 Wh/kg); hybrid packs ~70-110 lb"
  },
  "cg_height_in": {
-  "value": 21.2,
+  "value": 21.3,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -102,7 +102,7 @@
  },
  "breakdown": {
   "body_and_frame_lb": {
-   "value": 1877,
+   "value": 1916,
    "tag": "typical",
    "note": "body and frame = curb weight minus every other part"
   },
@@ -127,7 +127,7 @@
    "note": "typical for the class and powertrain"
   },
   "interior_lb": {
-   "value": 439,
+   "value": 445,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
@@ -142,7 +142,7 @@
    "note": "typical for the class and powertrain"
   },
   "suspension_and_steering_lb": {
-   "value": 246,
+   "value": 249,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   }
@@ -158,22 +158,22 @@
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "sprung_lb": {
-  "value": 3158,
+  "value": 3206,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "inertia_yaw_lb_ft2": {
-  "value": 88662,
+  "value": 89874,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_pitch_lb_ft2": {
-  "value": 76528,
+  "value": 77575,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_roll_lb_ft2": {
-  "value": 13082,
+  "value": 13261,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
