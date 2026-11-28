@@ -87,11 +87,11 @@
   "note": "about 13 lb per kWh for a pack (pack-level energy density ~170 Wh/kg); hybrid packs ~70-110 lb"
  },
  "cg_height_in": {
-  "value": 25.0,
-  "tag": "typical",
+  "value": 25.3,
+  "tag": "estimated for this class",
   "source": "",
   "url": "",
-  "note": "typical suv"
+  "note": "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
  },
  "fuel_type": {
   "value": "gasoline",
@@ -99,5 +99,97 @@
   "source": "",
   "url": "",
   "note": ""
+ },
+ "breakdown": {
+  "body_and_frame_lb": {
+   "value": 2443,
+   "tag": "typical",
+   "note": "body and frame = curb weight minus every other part"
+  },
+  "engine_lb": {
+   "value": 340,
+   "tag": "typical",
+   "note": "typical for the class and powertrain"
+  },
+  "transmission_or_motors_lb": {
+   "value": 210,
+   "tag": "typical",
+   "note": "typical for the class and powertrain"
+  },
+  "battery_lb": {
+   "value": 35,
+   "tag": "typical",
+   "note": "typical for the class and powertrain"
+  },
+  "fuel_and_fluids_lb": {
+   "value": 142,
+   "tag": "typical",
+   "note": "typical for the class and powertrain"
+  },
+  "interior_lb": {
+   "value": 542,
+   "tag": "typical",
+   "note": "typical for the class and powertrain"
+  },
+  "wheels_and_tires_lb": {
+   "value": 232,
+   "tag": "typical",
+   "note": "typical for the class and powertrain"
+  },
+  "brakes_lb": {
+   "value": 92,
+   "tag": "typical",
+   "note": "typical for the class and powertrain"
+  },
+  "suspension_and_steering_lb": {
+   "value": 304,
+   "tag": "typical",
+   "note": "typical for the class and powertrain"
+  }
+ },
+ "unsprung_front_corner_lb": {
+  "value": 108,
+  "tag": "estimated for this class",
+  "note": "typical wheel, tire, brake and suspension share per corner"
+ },
+ "unsprung_rear_corner_lb": {
+  "value": 105,
+  "tag": "estimated for this class",
+  "note": "typical wheel, tire, brake and suspension share per corner"
+ },
+ "sprung_lb": {
+  "value": 3914,
+  "tag": "estimated for this class",
+  "note": "typical wheel, tire, brake and suspension share per corner"
+ },
+ "inertia_yaw_lb_ft2": {
+  "value": 124635,
+  "tag": "estimated for this class",
+  "note": "uniform box over the body's length/width/height"
+ },
+ "inertia_pitch_lb_ft2": {
+  "value": 106509,
+  "tag": "estimated for this class",
+  "note": "uniform box over the body's length/width/height"
+ },
+ "inertia_roll_lb_ft2": {
+  "value": 24148,
+  "tag": "estimated for this class",
+  "note": "uniform box over the body's length/width/height"
+ },
+ "length_in": {
+  "value": 207.5,
+  "tag": "from third-party source",
+  "note": "from the game's 3D model of this car"
+ },
+ "track_in": {
+  "value": 77.4,
+  "tag": "from third-party source",
+  "note": "from the game's 3D model of this car"
+ },
+ "wheelbase_in": {
+  "value": 119.1,
+  "tag": "from third-party source",
+  "note": "from the game's 3D model of this car"
  }
 }
