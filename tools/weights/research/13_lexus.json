@@ -1,0 +1,544 @@
+[
+{
+"match": "^rx350$",
+"fields": {
+"curb_weight_lb": [
+4310,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/lexus/rx/2026/specs/",
+"2026 RX 350 AWD"
+],
+"tank_gal": [
+17.8,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/lexus/rx/2026/specs/",
+"2026 RX 350 AWD"
+]
+}
+},
+{
+"match": "^rx350h$",
+"fields": {
+"curb_weight_lb": [
+4480,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/lexus/rx/2026/specs/",
+"2026 RX 350h AWD"
+],
+"tank_gal": [
+17.2,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/lexus/rx/2026/specs/",
+"2026 RX 350h AWD"
+]
+}
+},
+{
+"match": "^rx450h$",
+"fields": {
+"curb_weight_lb": [
+4750,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/lexus/rx/2026/specs/",
+"2026 RX 450h+ Premium (battery: the NX 450h+'s 18.1 kWh pack, KBB)"
+],
+"tank_gal": [
+14.5,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/lexus/rx/2026/specs/",
+"2026 RX 450h+ Premium (battery: the NX 450h+'s 18.1 kWh pack, KBB)"
+],
+"battery_kwh": [
+18.1,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/lexus/rx/2026/specs/",
+"2026 RX 450h+ Premium (battery: the NX 450h+'s 18.1 kWh pack, KBB)"
+]
+}
+},
+{
+"match": "^rx500h$",
+"fields": {
+"curb_weight_lb": [
+4750,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/lexus/rx/2026/specs/",
+"2026 RX 500h F SPORT Performance"
+],
+"tank_gal": [
+17.2,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/lexus/rx/2026/specs/",
+"2026 RX 500h F SPORT Performance"
+]
+}
+},
+{
+"match": "^lex_gx_(prem|op|lux)$",
+"fields": {
+"curb_weight_lb": [
+5467,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/lexus/gx/2026/specs",
+"2026 GX 550 (Premium, Overtrail and Luxury all list 5,467 lb)"
+],
+"tank_gal": [
+21.1,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/lexus/gx/2026/specs",
+"2026 GX 550 (Premium, Overtrail and Luxury all list 5,467 lb)"
+]
+}
+},
+{
+"match": "^lex_lx_prem$",
+"fields": {
+"curb_weight_lb": [
+5875,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/lexus/lx/2026/specs",
+"2026 LX 600 Premium"
+],
+"tank_gal": [
+21.1,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/lexus/lx/2026/specs",
+"2026 LX 600 Premium"
+],
+"tow_lb": [
+8000,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/lexus/lx/2026/specs",
+"2026 LX 600 Premium"
+]
+}
+},
+{
+"match": "^lex_lx_700h$",
+"fields": {
+"curb_weight_lb": [
+6261,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/lexus/lx/2026/specs",
+"2026 LX 700h F SPORT Handling"
+],
+"tank_gal": [
+17.9,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/lexus/lx/2026/specs",
+"2026 LX 700h F SPORT Handling"
+],
+"tow_lb": [
+8000,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/lexus/lx/2026/specs",
+"2026 LX 700h F SPORT Handling"
+]
+}
+},
+{
+"match": "^lex_nx_350$",
+"fields": {
+"curb_weight_lb": [
+4035,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/lexus/nx/2026/specs",
+"2026 NX 350 AWD"
+],
+"tank_gal": [
+14.5,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/lexus/nx/2026/specs",
+"2026 NX 350 AWD"
+]
+}
+},
+{
+"match": "^lex_nx_350h$",
+"fields": {
+"curb_weight_lb": [
+4080,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/lexus/nx/2026/specs",
+"2026 NX 350h Premium"
+],
+"tank_gal": [
+14.5,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/lexus/nx/2026/specs",
+"2026 NX 350h Premium"
+]
+}
+},
+{
+"match": "^lex_nx_450h$",
+"fields": {
+"curb_weight_lb": [
+4475,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/lexus/nx/2026/specs",
+"2026 NX 450h+ Luxury"
+],
+"tank_gal": [
+14.5,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/lexus/nx/2026/specs",
+"2026 NX 450h+ Luxury"
+],
+"battery_kwh": [
+18.1,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/lexus/nx/2026/specs",
+"2026 NX 450h+ Luxury"
+]
+}
+},
+{
+"match": "^lex_tx_350$",
+"fields": {
+"curb_weight_lb": [
+4575,
+"from third-party source",
+"Cars.com",
+"https://www.cars.com/research/lexus-tx_350-2026/specs/481283/",
+"2026 TX 350 AWD"
+],
+"tank_gal": [
+18,
+"from third-party source",
+"Cars.com",
+"https://www.cars.com/research/lexus-tx_350-2026/specs/481283/",
+"2026 TX 350 AWD"
+],
+"tow_lb": [
+5000,
+"from third-party source",
+"Cars.com",
+"https://www.cars.com/research/lexus-tx_350-2026/specs/481283/",
+"2026 TX 350 AWD"
+],
+"tongue_lb": [
+500,
+"from third-party source",
+"Cars.com",
+"https://www.cars.com/research/lexus-tx_350-2026/specs/481283/",
+"2026 TX 350 AWD"
+]
+}
+},
+{
+"match": "^lex_tx_500h$",
+"fields": {
+"curb_weight_lb": [
+4970,
+"from third-party source",
+"Cars.com",
+"https://www.cars.com/research/lexus-tx_500h-2026/specs/481278",
+"2026 TX 500h F SPORT Performance"
+],
+"tank_gal": [
+17,
+"from third-party source",
+"Cars.com",
+"https://www.cars.com/research/lexus-tx_500h-2026/specs/481278",
+"2026 TX 500h F SPORT Performance"
+],
+"tow_lb": [
+5000,
+"from third-party source",
+"Cars.com",
+"https://www.cars.com/research/lexus-tx_500h-2026/specs/481278",
+"2026 TX 500h F SPORT Performance"
+],
+"tongue_lb": [
+500,
+"from third-party source",
+"Cars.com",
+"https://www.cars.com/research/lexus-tx_500h-2026/specs/481278",
+"2026 TX 500h F SPORT Performance"
+]
+}
+},
+{
+"match": "^lex_tx_550h$",
+"fields": {
+"curb_weight_lb": [
+5400,
+"from third-party source",
+"Cars.com",
+"https://www.cars.com/research/lexus-tx_550h_plus-2026/specs",
+"2026 TX 550h+ Luxury"
+],
+"tank_gal": [
+15,
+"from third-party source",
+"Cars.com",
+"https://www.cars.com/research/lexus-tx_550h_plus-2026/specs",
+"2026 TX 550h+ Luxury"
+],
+"tow_lb": [
+5000,
+"from third-party source",
+"Cars.com",
+"https://www.cars.com/research/lexus-tx_550h_plus-2026/specs",
+"2026 TX 550h+ Luxury"
+],
+"tongue_lb": [
+500,
+"from third-party source",
+"Cars.com",
+"https://www.cars.com/research/lexus-tx_550h_plus-2026/specs",
+"2026 TX 550h+ Luxury"
+]
+}
+},
+{
+"match": "^lex_ux_(base|prem|fsh)$",
+"fields": {
+"curb_weight_lb": [
+3575,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/lexus/ux/2026/specs",
+"2026 UX 300h AWD (all trims 3,575 lb)"
+],
+"tank_gal": [
+10.6,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/lexus/ux/2026/specs",
+"2026 UX 300h AWD (all trims 3,575 lb)"
+]
+}
+},
+{
+"match": "^lex_rz_350e$",
+"fields": {
+"curb_weight_lb": [
+4320,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/lexus/rz/2026/specs",
+"2026 RZ 350e FWD"
+],
+"battery_kwh": [
+72.8,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/lexus/rz/2026/specs",
+"2026 RZ 350e FWD"
+]
+}
+},
+{
+"match": "^lex_rz_450e$",
+"fields": {
+"curb_weight_lb": [
+4519,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/lexus/rz/2026/specs",
+"2026 RZ 450e Premium AWD"
+],
+"battery_kwh": [
+71.4,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/lexus/rz/2026/specs",
+"2026 RZ 450e Premium AWD"
+]
+}
+},
+{
+"match": "^lex_rz_550e$",
+"fields": {
+"curb_weight_lb": [
+4663,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/lexus/rz/2026/specs",
+"2026 RZ 550e F SPORT AWD"
+],
+"battery_kwh": [
+71.4,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/lexus/rz/2026/specs",
+"2026 RZ 550e F SPORT AWD"
+]
+}
+},
+{
+"match": "^lex_tz_(prem|lux)$",
+"fields": {
+"curb_weight_lb": [
+5798,
+"from third-party source",
+"EVKX (curb weight); Lexus press release (battery, towing)",
+"https://evkx.net/models/lexus/tz/tz_450e/specifications/",
+"2027 TZ 450e; Lexus has not published US curb weights; battery 76.96 kWh and 3,500 lb towing from the Lexus release https://pressroom.lexus.com/?p=75902"
+],
+"tow_lb": [
+3500,
+"from third-party source",
+"EVKX (curb weight); Lexus press release (battery, towing)",
+"https://evkx.net/models/lexus/tz/tz_450e/specifications/",
+"2027 TZ 450e; Lexus has not published US curb weights; battery 76.96 kWh and 3,500 lb towing from the Lexus release https://pressroom.lexus.com/?p=75902"
+],
+"battery_kwh": [
+76.96,
+"from third-party source",
+"EVKX (curb weight); Lexus press release (battery, towing)",
+"https://evkx.net/models/lexus/tz/tz_450e/specifications/",
+"2027 TZ 450e; Lexus has not published US curb weights; battery 76.96 kWh and 3,500 lb towing from the Lexus release https://pressroom.lexus.com/?p=75902"
+]
+}
+},
+{
+"match": "^lex_gx460$",
+"fields": {
+"curb_weight_lb": [
+5130,
+"from third-party source",
+"Cars.com",
+"https://www.cars.com/research/lexus-gx_460-2022/specs/425956/",
+"2022 GX 460 4WD"
+],
+"tank_gal": [
+23,
+"from third-party source",
+"Cars.com",
+"https://www.cars.com/research/lexus-gx_460-2022/specs/425956/",
+"2022 GX 460 4WD"
+],
+"gvwr_lb": [
+6600,
+"from third-party source",
+"Cars.com",
+"https://www.cars.com/research/lexus-gx_460-2022/specs/425956/",
+"2022 GX 460 4WD"
+],
+"tow_lb": [
+6500,
+"from third-party source",
+"Cars.com",
+"https://www.cars.com/research/lexus-gx_460-2022/specs/425956/",
+"2022 GX 460 4WD"
+],
+"tongue_lb": [
+650,
+"from third-party source",
+"Cars.com",
+"https://www.cars.com/research/lexus-gx_460-2022/specs/425956/",
+"2022 GX 460 4WD"
+]
+}
+},
+{
+"match": "^lex_lx570$",
+"fields": {
+"curb_weight_lb": [
+6000,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/lexus/lx/2020/specs",
+"2020 LX 570"
+],
+"tank_gal": [
+24.6,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/lexus/lx/2020/specs",
+"2020 LX 570"
+],
+"tow_lb": [
+7000,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/lexus/lx/2020/specs",
+"2020 LX 570"
+]
+}
+},
+{
+"match": "^lex_nx300h$",
+"fields": {
+"curb_weight_lb": [
+4180,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/lexus/nx/2020/specs/",
+"2020 NX 300h AWD"
+],
+"tank_gal": [
+14.8,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/lexus/nx/2020/specs/",
+"2020 NX 300h AWD"
+]
+}
+},
+{
+"match": "^lex_nx300$",
+"fields": {
+"curb_weight_lb": [
+4055,
+"estimated for this class",
+"sibling: 2020 NX 300 FWD (KBB 3,940 lb) plus ~115 lb for AWD",
+"https://www.kbb.com/lexus/nx/2020/specs/",
+"not found: KBB lists the NX 300 as FWD only"
+],
+"tank_gal": [
+15.9,
+"estimated for this class",
+"sibling: 2020 NX 300 FWD (KBB 3,940 lb) plus ~115 lb for AWD",
+"https://www.kbb.com/lexus/nx/2020/specs/",
+"not found: KBB lists the NX 300 as FWD only"
+]
+}
+},
+{
+"match": "^lex_rx350_21$",
+"fields": {
+"curb_weight_lb": [
+4387,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/lexus/rx/2021/specs/",
+"2021 RX 350 AWD"
+],
+"tank_gal": [
+19.2,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/lexus/rx/2021/specs/",
+"2021 RX 350 AWD"
+]
+}
+}
+]

@@ -3,21 +3,21 @@
  "trim": "2021 Lexus RX 350 AWD",
  "class": "suv",
  "curb_weight_lb": {
-  "value": 4370,
-  "tag": "estimated for this class",
-  "source": "game data (model-level mass)",
-  "url": "",
-  "note": "not yet researched for this trim"
+  "value": 4387,
+  "tag": "from third-party source",
+  "source": "KBB",
+  "url": "https://www.kbb.com/lexus/rx/2021/specs/",
+  "note": "2021 RX 350 AWD"
  },
  "front_curb_lb": {
-  "value": 2491,
+  "value": 2501,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
   "note": "front share 57% for this class / layout"
  },
  "rear_curb_lb": {
-  "value": 1879,
+  "value": 1886,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -73,11 +73,11 @@
   "note": "10% of the tow rating (typical tongue limit)"
  },
  "tank_gal": {
-  "value": 19.0,
-  "tag": "estimated for this class",
-  "source": "game data",
-  "url": "",
-  "note": ""
+  "value": 19.2,
+  "tag": "from third-party source",
+  "source": "KBB",
+  "url": "https://www.kbb.com/lexus/rx/2021/specs/",
+  "note": "2021 RX 350 AWD"
  },
  "battery_lb": {
   "value": 0,
@@ -102,7 +102,7 @@
  },
  "breakdown": {
   "body_and_frame_lb": {
-   "value": 2461,
+   "value": 2474,
    "tag": "typical",
    "note": "body and frame = curb weight minus every other part"
   },
@@ -122,12 +122,12 @@
    "note": "typical for the class and powertrain"
   },
   "fuel_and_fluids_lb": {
-   "value": 148,
+   "value": 149,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
   "interior_lb": {
-   "value": 546,
+   "value": 548,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
@@ -142,7 +142,7 @@
    "note": "typical for the class and powertrain"
   },
   "suspension_and_steering_lb": {
-   "value": 306,
+   "value": 307,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   }
@@ -153,27 +153,27 @@
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "unsprung_rear_corner_lb": {
-  "value": 105,
+  "value": 106,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "sprung_lb": {
-  "value": 3942,
+  "value": 3957,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "inertia_yaw_lb_ft2": {
-  "value": 115121,
+  "value": 115569,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_pitch_lb_ft2": {
-  "value": 99540,
+  "value": 99928,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_roll_lb_ft2": {
-  "value": 20663,
+  "value": 20744,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },

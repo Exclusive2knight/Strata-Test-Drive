@@ -316,6 +316,16 @@
 "not found for FWD"
 ],
 [
+"lex_nx300",
+"curb_weight_lb",
+"not found: KBB lists the NX 300 as FWD only"
+],
+[
+"lex_nx300",
+"tank_gal",
+"not found: KBB lists the NX 300 as FWD only"
+],
+[
 "honda_crv19_lx",
 "curb_weight_lb",
 "not found: KBB lists AWD only"
@@ -1535,20 +1545,14 @@
 ],
 [
 "rx350",
-"curb_weight_lb",
-4390,
-"not yet researched for this trim"
-],
-[
-"rx350",
 "front_curb_lb",
-2502,
+2456,
 "front share 57% for this class / layout"
 ],
 [
 "rx350",
 "rear_curb_lb",
-1888,
+1854,
 ""
 ],
 [
@@ -1577,32 +1581,20 @@
 ],
 [
 "rx350",
-"tank_gal",
-18.0,
-""
-],
-[
-"rx350",
 "cg_height_in",
 25.2,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "rx350h",
-"curb_weight_lb",
-4520,
-"not yet researched for this trim"
-],
-[
-"rx350h",
 "front_curb_lb",
-2576,
+2553,
 "front share 57% for this class / layout"
 ],
 [
 "rx350h",
 "rear_curb_lb",
-1944,
+1927,
 ""
 ],
 [
@@ -1631,32 +1623,20 @@
 ],
 [
 "rx350h",
-"tank_gal",
-17.2,
-""
-],
-[
-"rx350h",
 "cg_height_in",
 25.0,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "rx450h",
-"curb_weight_lb",
-4870,
-"not yet researched for this trim"
-],
-[
-"rx450h",
 "front_curb_lb",
-2776,
+2708,
 "front share 57% for this class / layout"
 ],
 [
 "rx450h",
 "rear_curb_lb",
-2094,
+2042,
 ""
 ],
 [
@@ -1685,32 +1665,26 @@
 ],
 [
 "rx450h",
-"tank_gal",
-14.5,
-""
+"battery_lb",
+235,
+"18.1 kWh pack x ~13 lb/kWh (pack-level ~170 Wh/kg, typical)"
 ],
 [
 "rx450h",
 "cg_height_in",
-25.3,
+24.9,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "rx500h",
-"curb_weight_lb",
-4940,
-"not yet researched for this trim"
-],
-[
-"rx500h",
 "front_curb_lb",
-2816,
+2708,
 "front share 57% for this class / layout"
 ],
 [
 "rx500h",
 "rear_curb_lb",
-2124,
+2042,
 ""
 ],
 [
@@ -1739,14 +1713,8 @@
 ],
 [
 "rx500h",
-"tank_gal",
-17.2,
-""
-],
-[
-"rx500h",
 "cg_height_in",
-25.2,
+25.1,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
@@ -38129,20 +38097,14 @@
 ],
 [
 "lex_gx_prem",
-"curb_weight_lb",
-5640,
-"not yet researched for this trim"
-],
-[
-"lex_gx_prem",
 "front_curb_lb",
-3158,
+3061,
 "front share 56% for this class / layout"
 ],
 [
 "lex_gx_prem",
 "rear_curb_lb",
-2482,
+2406,
 ""
 ],
 [
@@ -38171,32 +38133,20 @@
 ],
 [
 "lex_gx_prem",
-"tank_gal",
-18.0,
-""
-],
-[
-"lex_gx_prem",
 "cg_height_in",
-25.8,
+25.7,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "lex_gx_op",
-"curb_weight_lb",
-5640,
-"not yet researched for this trim"
-],
-[
-"lex_gx_op",
 "front_curb_lb",
-3158,
+3061,
 "front share 56% for this class / layout"
 ],
 [
 "lex_gx_op",
 "rear_curb_lb",
-2482,
+2406,
 ""
 ],
 [
@@ -38225,32 +38175,20 @@
 ],
 [
 "lex_gx_op",
-"tank_gal",
-18.0,
-""
-],
-[
-"lex_gx_op",
 "cg_height_in",
-25.8,
+25.7,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "lex_gx_lux",
-"curb_weight_lb",
-5640,
-"not yet researched for this trim"
-],
-[
-"lex_gx_lux",
 "front_curb_lb",
-3158,
+3061,
 "front share 56% for this class / layout"
 ],
 [
 "lex_gx_lux",
 "rear_curb_lb",
-2482,
+2406,
 ""
 ],
 [
@@ -38279,32 +38217,20 @@
 ],
 [
 "lex_gx_lux",
-"tank_gal",
-18.0,
-""
-],
-[
-"lex_gx_lux",
 "cg_height_in",
-25.8,
+25.7,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "lex_lx_prem",
-"curb_weight_lb",
-6000,
-"not yet researched for this trim"
-],
-[
-"lex_lx_prem",
 "front_curb_lb",
-3360,
+3290,
 "front share 56% for this class / layout"
 ],
 [
 "lex_lx_prem",
 "rear_curb_lb",
-2640,
+2585,
 ""
 ],
 [
@@ -38330,12 +38256,6 @@
 "gcwr_lb",
 15700,
 "GVWR + tow rating (typical relation)"
-],
-[
-"lex_lx_prem",
-"tank_gal",
-21.1,
-""
 ],
 [
 "lex_lx_prem",
@@ -38345,20 +38265,14 @@
 ],
 [
 "lex_lx_700h",
-"curb_weight_lb",
-6000,
-"not yet researched for this trim"
-],
-[
-"lex_lx_700h",
 "front_curb_lb",
-3360,
+3506,
 "front share 56% for this class / layout"
 ],
 [
 "lex_lx_700h",
 "rear_curb_lb",
-2640,
+2755,
 ""
 ],
 [
@@ -38387,32 +38301,20 @@
 ],
 [
 "lex_lx_700h",
-"tank_gal",
-21.1,
-""
-],
-[
-"lex_lx_700h",
 "cg_height_in",
-27.6,
+27.7,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "lex_nx_350",
-"curb_weight_lb",
-4140,
-"not yet researched for this trim"
-],
-[
-"lex_nx_350",
 "front_curb_lb",
-2318,
+2259,
 "front share 56% for this class / layout"
 ],
 [
 "lex_nx_350",
 "rear_curb_lb",
-1822,
+1776,
 ""
 ],
 [
@@ -38438,12 +38340,6 @@
 "gcwr_lb",
 8840,
 "GVWR + tow rating (typical relation)"
-],
-[
-"lex_nx_350",
-"tank_gal",
-14.5,
-""
 ],
 [
 "lex_nx_350",
@@ -38453,20 +38349,14 @@
 ],
 [
 "lex_nx_350h",
-"curb_weight_lb",
-4140,
-"not yet researched for this trim"
-],
-[
-"lex_nx_350h",
 "front_curb_lb",
-2318,
+2284,
 "front share 56% for this class / layout"
 ],
 [
 "lex_nx_350h",
 "rear_curb_lb",
-1822,
+1796,
 ""
 ],
 [
@@ -38492,12 +38382,6 @@
 "gcwr_lb",
 8840,
 "GVWR + tow rating (typical relation)"
-],
-[
-"lex_nx_350h",
-"tank_gal",
-14.5,
-""
 ],
 [
 "lex_nx_350h",
@@ -38507,20 +38391,14 @@
 ],
 [
 "lex_nx_450h",
-"curb_weight_lb",
-4140,
-"not yet researched for this trim"
-],
-[
-"lex_nx_450h",
 "front_curb_lb",
-2318,
+2506,
 "front share 56% for this class / layout"
 ],
 [
 "lex_nx_450h",
 "rear_curb_lb",
-1822,
+1969,
 ""
 ],
 [
@@ -38549,32 +38427,26 @@
 ],
 [
 "lex_nx_450h",
-"tank_gal",
-14.5,
-""
+"battery_lb",
+235,
+"18.1 kWh pack x ~13 lb/kWh (pack-level ~170 Wh/kg, typical)"
 ],
 [
 "lex_nx_450h",
 "cg_height_in",
-24.4,
+24.6,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "lex_rz_350e",
-"curb_weight_lb",
-4560,
-"not yet researched for this trim"
-],
-[
-"lex_rz_350e",
 "front_curb_lb",
-2371,
+2246,
 "front share 52% for this class / layout"
 ],
 [
 "lex_rz_350e",
 "rear_curb_lb",
-2189,
+2074,
 ""
 ],
 [
@@ -38609,134 +38481,134 @@
 ],
 [
 "lex_rz_350e",
-"cg_height_in",
-22.5,
-"computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
+"battery_lb",
+946,
+"72.8 kWh pack x ~13 lb/kWh (pack-level ~170 Wh/kg, typical)"
 ],
 [
-"lex_rz_450e",
-"curb_weight_lb",
-4560,
-"not yet researched for this trim"
-],
-[
-"lex_rz_450e",
-"front_curb_lb",
-2371,
-"front share 52% for this class / layout"
-],
-[
-"lex_rz_450e",
-"rear_curb_lb",
-2189,
-""
-],
-[
-"lex_rz_450e",
-"gvwr_lb",
-5760,
-"curb + 1200 lb typical suv payload"
-],
-[
-"lex_rz_450e",
-"front_gawr_lb",
-3230,
-"front share of GVWR + 8% margin (typical)"
-],
-[
-"lex_rz_450e",
-"rear_gawr_lb",
-3480,
-"rear share of GVWR + 8% margin, load sits rearward (typical)"
-],
-[
-"lex_rz_450e",
-"gcwr_lb",
-9260,
-"GVWR + tow rating (typical relation)"
-],
-[
-"lex_rz_450e",
-"tank_gal",
-0,
-""
-],
-[
-"lex_rz_450e",
-"cg_height_in",
-22.5,
-"computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
-],
-[
-"lex_rz_550e",
-"curb_weight_lb",
-4560,
-"not yet researched for this trim"
-],
-[
-"lex_rz_550e",
-"front_curb_lb",
-2371,
-"front share 52% for this class / layout"
-],
-[
-"lex_rz_550e",
-"rear_curb_lb",
-2189,
-""
-],
-[
-"lex_rz_550e",
-"gvwr_lb",
-5760,
-"curb + 1200 lb typical suv payload"
-],
-[
-"lex_rz_550e",
-"front_gawr_lb",
-3230,
-"front share of GVWR + 8% margin (typical)"
-],
-[
-"lex_rz_550e",
-"rear_gawr_lb",
-3480,
-"rear share of GVWR + 8% margin, load sits rearward (typical)"
-],
-[
-"lex_rz_550e",
-"gcwr_lb",
-9260,
-"GVWR + tow rating (typical relation)"
-],
-[
-"lex_rz_550e",
-"tank_gal",
-0,
-""
-],
-[
-"lex_rz_550e",
+"lex_rz_350e",
 "cg_height_in",
 22.3,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
-"lex_tx_350",
-"curb_weight_lb",
-4760,
-"not yet researched for this trim"
+"lex_rz_450e",
+"front_curb_lb",
+2350,
+"front share 52% for this class / layout"
+],
+[
+"lex_rz_450e",
+"rear_curb_lb",
+2169,
+""
+],
+[
+"lex_rz_450e",
+"gvwr_lb",
+5760,
+"curb + 1200 lb typical suv payload"
+],
+[
+"lex_rz_450e",
+"front_gawr_lb",
+3230,
+"front share of GVWR + 8% margin (typical)"
+],
+[
+"lex_rz_450e",
+"rear_gawr_lb",
+3480,
+"rear share of GVWR + 8% margin, load sits rearward (typical)"
+],
+[
+"lex_rz_450e",
+"gcwr_lb",
+9260,
+"GVWR + tow rating (typical relation)"
+],
+[
+"lex_rz_450e",
+"tank_gal",
+0,
+""
+],
+[
+"lex_rz_450e",
+"battery_lb",
+928,
+"71.4 kWh pack x ~13 lb/kWh (pack-level ~170 Wh/kg, typical)"
+],
+[
+"lex_rz_450e",
+"cg_height_in",
+22.6,
+"computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
+],
+[
+"lex_rz_550e",
+"front_curb_lb",
+2425,
+"front share 52% for this class / layout"
+],
+[
+"lex_rz_550e",
+"rear_curb_lb",
+2238,
+""
+],
+[
+"lex_rz_550e",
+"gvwr_lb",
+5760,
+"curb + 1200 lb typical suv payload"
+],
+[
+"lex_rz_550e",
+"front_gawr_lb",
+3230,
+"front share of GVWR + 8% margin (typical)"
+],
+[
+"lex_rz_550e",
+"rear_gawr_lb",
+3480,
+"rear share of GVWR + 8% margin, load sits rearward (typical)"
+],
+[
+"lex_rz_550e",
+"gcwr_lb",
+9260,
+"GVWR + tow rating (typical relation)"
+],
+[
+"lex_rz_550e",
+"tank_gal",
+0,
+""
+],
+[
+"lex_rz_550e",
+"battery_lb",
+928,
+"71.4 kWh pack x ~13 lb/kWh (pack-level ~170 Wh/kg, typical)"
+],
+[
+"lex_rz_550e",
+"cg_height_in",
+22.6,
+"computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "lex_tx_350",
 "front_curb_lb",
-2666,
+2562,
 "front share 56% for this class / layout"
 ],
 [
 "lex_tx_350",
 "rear_curb_lb",
-2094,
+2013,
 ""
 ],
 [
@@ -38762,35 +38634,23 @@
 "gcwr_lb",
 9460,
 "GVWR + tow rating (typical relation)"
-],
-[
-"lex_tx_350",
-"tank_gal",
-18.0,
-""
 ],
 [
 "lex_tx_350",
 "cg_height_in",
-25.4,
+25.3,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "lex_tx_500h",
-"curb_weight_lb",
-4760,
-"not yet researched for this trim"
-],
-[
-"lex_tx_500h",
 "front_curb_lb",
-2666,
+2784,
 "front share 56% for this class / layout"
 ],
 [
 "lex_tx_500h",
 "rear_curb_lb",
-2094,
+2186,
 ""
 ],
 [
@@ -38819,86 +38679,62 @@
 ],
 [
 "lex_tx_500h",
-"tank_gal",
-18.0,
+"cg_height_in",
+25.2,
+"computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
+],
+[
+"lex_tx_550h",
+"front_curb_lb",
+3024,
+"front share 56% for this class / layout"
+],
+[
+"lex_tx_550h",
+"rear_curb_lb",
+2376,
 ""
 ],
 [
-"lex_tx_500h",
+"lex_tx_550h",
+"gvwr_lb",
+5960,
+"curb + 1200 lb typical suv payload"
+],
+[
+"lex_tx_550h",
+"front_gawr_lb",
+3600,
+"front share of GVWR + 8% margin (typical)"
+],
+[
+"lex_tx_550h",
+"rear_gawr_lb",
+3350,
+"rear share of GVWR + 8% margin, load sits rearward (typical)"
+],
+[
+"lex_tx_550h",
+"gcwr_lb",
+9460,
+"GVWR + tow rating (typical relation)"
+],
+[
+"lex_tx_550h",
 "cg_height_in",
 25.1,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
-"lex_tx_550h",
-"curb_weight_lb",
-4760,
-"not yet researched for this trim"
-],
-[
-"lex_tx_550h",
-"front_curb_lb",
-2666,
-"front share 56% for this class / layout"
-],
-[
-"lex_tx_550h",
-"rear_curb_lb",
-2094,
-""
-],
-[
-"lex_tx_550h",
-"gvwr_lb",
-5960,
-"curb + 1200 lb typical suv payload"
-],
-[
-"lex_tx_550h",
-"front_gawr_lb",
-3600,
-"front share of GVWR + 8% margin (typical)"
-],
-[
-"lex_tx_550h",
-"rear_gawr_lb",
-3350,
-"rear share of GVWR + 8% margin, load sits rearward (typical)"
-],
-[
-"lex_tx_550h",
-"gcwr_lb",
-9460,
-"GVWR + tow rating (typical relation)"
-],
-[
-"lex_tx_550h",
-"tank_gal",
-18.0,
-""
-],
-[
-"lex_tx_550h",
-"cg_height_in",
-24.8,
-"computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
-],
-[
-"lex_ux_base",
-"curb_weight_lb",
-3510,
-"not yet researched for this trim"
-],
-[
 "lex_ux_base",
 "front_curb_lb",
-1966,
+2002,
 "front share 56% for this class / layout"
 ],
 [
 "lex_ux_base",
 "rear_curb_lb",
-1544,
+1573,
 ""
 ],
 [
@@ -38924,12 +38760,6 @@
 "gcwr_lb",
 8210,
 "GVWR + tow rating (typical relation)"
-],
-[
-"lex_ux_base",
-"tank_gal",
-10.8,
-""
 ],
 [
 "lex_ux_base",
@@ -38939,20 +38769,14 @@
 ],
 [
 "lex_ux_prem",
-"curb_weight_lb",
-3510,
-"not yet researched for this trim"
-],
-[
-"lex_ux_prem",
 "front_curb_lb",
-1966,
+2002,
 "front share 56% for this class / layout"
 ],
 [
 "lex_ux_prem",
 "rear_curb_lb",
-1544,
+1573,
 ""
 ],
 [
@@ -38978,12 +38802,6 @@
 "gcwr_lb",
 8210,
 "GVWR + tow rating (typical relation)"
-],
-[
-"lex_ux_prem",
-"tank_gal",
-10.8,
-""
 ],
 [
 "lex_ux_prem",
@@ -38993,20 +38811,14 @@
 ],
 [
 "lex_ux_fsh",
-"curb_weight_lb",
-3510,
-"not yet researched for this trim"
-],
-[
-"lex_ux_fsh",
 "front_curb_lb",
-1966,
+2002,
 "front share 56% for this class / layout"
 ],
 [
 "lex_ux_fsh",
 "rear_curb_lb",
-1544,
+1573,
 ""
 ],
 [
@@ -39032,12 +38844,6 @@
 "gcwr_lb",
 8210,
 "GVWR + tow rating (typical relation)"
-],
-[
-"lex_ux_fsh",
-"tank_gal",
-10.8,
-""
 ],
 [
 "lex_ux_fsh",
@@ -39047,20 +38853,14 @@
 ],
 [
 "lex_tz_prem",
-"curb_weight_lb",
-5620,
-"not yet researched for this trim"
-],
-[
-"lex_tz_prem",
 "front_curb_lb",
-2922,
+3015,
 "front share 52% for this class / layout"
 ],
 [
 "lex_tz_prem",
 "rear_curb_lb",
-2698,
+2783,
 ""
 ],
 [
@@ -39095,26 +38895,26 @@
 ],
 [
 "lex_tz_prem",
+"battery_lb",
+1000,
+"76.96 kWh pack x ~13 lb/kWh (pack-level ~170 Wh/kg, typical)"
+],
+[
+"lex_tz_prem",
 "cg_height_in",
-23.4,
+23.5,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "lex_tz_lux",
-"curb_weight_lb",
-5620,
-"not yet researched for this trim"
-],
-[
-"lex_tz_lux",
 "front_curb_lb",
-2922,
+3015,
 "front share 52% for this class / layout"
 ],
 [
 "lex_tz_lux",
 "rear_curb_lb",
-2698,
+2783,
 ""
 ],
 [
@@ -39149,8 +38949,14 @@
 ],
 [
 "lex_tz_lux",
+"battery_lb",
+1000,
+"76.96 kWh pack x ~13 lb/kWh (pack-level ~170 Wh/kg, typical)"
+],
+[
+"lex_tz_lux",
 "cg_height_in",
-22.7,
+23.5,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
@@ -49481,12 +49287,6 @@
 ],
 [
 "lex_gx460",
-"curb_weight_lb",
-5130,
-"not yet researched for this trim"
-],
-[
-"lex_gx460",
 "front_curb_lb",
 2873,
 "front share 56% for this class / layout"
@@ -49496,12 +49296,6 @@
 "rear_curb_lb",
 2257,
 ""
-],
-[
-"lex_gx460",
-"gvwr_lb",
-6330,
-"curb + 1200 lb typical suv payload"
 ],
 [
 "lex_gx460",
@@ -49517,15 +49311,15 @@
 ],
 [
 "lex_gx460",
-"gcwr_lb",
-9830,
-"GVWR + tow rating (typical relation)"
+"payload_lb",
+1470,
+"GVWR - curb"
 ],
 [
 "lex_gx460",
-"tank_gal",
-23.0,
-""
+"gcwr_lb",
+9830,
+"GVWR + tow rating (typical relation)"
 ],
 [
 "lex_gx460",
@@ -49535,20 +49329,14 @@
 ],
 [
 "lex_lx570",
-"curb_weight_lb",
-5990,
-"not yet researched for this trim"
-],
-[
-"lex_lx570",
 "front_curb_lb",
-3354,
+3360,
 "front share 56% for this class / layout"
 ],
 [
 "lex_lx570",
 "rear_curb_lb",
-2636,
+2640,
 ""
 ],
 [
@@ -49577,12 +49365,6 @@
 ],
 [
 "lex_lx570",
-"tank_gal",
-24.6,
-""
-],
-[
-"lex_lx570",
 "cg_height_in",
 27.8,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
@@ -49590,19 +49372,19 @@
 [
 "lex_nx300",
 "curb_weight_lb",
-4050,
-"not yet researched for this trim"
+4055,
+"not found: KBB lists the NX 300 as FWD only"
 ],
 [
 "lex_nx300",
 "front_curb_lb",
-2268,
+2271,
 "front share 56% for this class / layout"
 ],
 [
 "lex_nx300",
 "rear_curb_lb",
-1782,
+1784,
 ""
 ],
 [
@@ -49633,7 +49415,7 @@
 "lex_nx300",
 "tank_gal",
 15.9,
-""
+"not found: KBB lists the NX 300 as FWD only"
 ],
 [
 "lex_nx300",
@@ -49643,20 +49425,14 @@
 ],
 [
 "lex_nx300h",
-"curb_weight_lb",
-4170,
-"not yet researched for this trim"
-],
-[
-"lex_nx300h",
 "front_curb_lb",
-2335,
+2341,
 "front share 56% for this class / layout"
 ],
 [
 "lex_nx300h",
 "rear_curb_lb",
-1835,
+1839,
 ""
 ],
 [
@@ -49685,32 +49461,20 @@
 ],
 [
 "lex_nx300h",
-"tank_gal",
-14.8,
-""
-],
-[
-"lex_nx300h",
 "cg_height_in",
 24.7,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "lex_rx350_21",
-"curb_weight_lb",
-4370,
-"not yet researched for this trim"
-],
-[
-"lex_rx350_21",
 "front_curb_lb",
-2491,
+2501,
 "front share 57% for this class / layout"
 ],
 [
 "lex_rx350_21",
 "rear_curb_lb",
-1879,
+1886,
 ""
 ],
 [
@@ -49736,12 +49500,6 @@
 "gcwr_lb",
 9070,
 "GVWR + tow rating (typical relation)"
-],
-[
-"lex_rx350_21",
-"tank_gal",
-19.0,
-""
 ],
 [
 "lex_rx350_21",
