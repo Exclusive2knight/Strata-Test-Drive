@@ -3,21 +3,21 @@
  "trim": "2025 Dodge Charger Daytona R/T 4-Door",
  "class": "sports",
  "curb_weight_lb": {
-  "value": 5750,
+  "value": 5900,
   "tag": "estimated for this class",
-  "source": "game data (model-level mass)",
-  "url": "",
-  "note": "not yet researched for this trim"
+  "source": "sibling: 2025 Charger Daytona 2-door (iSeeCars 5,838 lb) plus ~60 lb for the 4-door body",
+  "url": "https://www.iseecars.com/car/2025-dodge-charger-specs",
+  "note": "not found for the 4-door"
  },
  "front_curb_lb": {
-  "value": 2875,
+  "value": 2950,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
   "note": "front share 50% for this class / layout"
  },
  "rear_curb_lb": {
-  "value": 2875,
+  "value": 2950,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -87,7 +87,7 @@
   "note": "about 13 lb per kWh for a pack (pack-level energy density ~170 Wh/kg); hybrid packs ~70-110 lb"
  },
  "cg_height_in": {
-  "value": 17.8,
+  "value": 17.9,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -102,7 +102,7 @@
  },
  "breakdown": {
   "body_and_frame_lb": {
-   "value": 2897,
+   "value": 3018,
    "tag": "typical",
    "note": "body and frame = curb weight minus every other part"
   },
@@ -127,7 +127,7 @@
    "note": "typical for the class and powertrain"
   },
   "interior_lb": {
-   "value": 719,
+   "value": 738,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
@@ -142,38 +142,38 @@
    "note": "typical for the class and powertrain"
   },
   "suspension_and_steering_lb": {
-   "value": 403,
+   "value": 413,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   }
  },
  "unsprung_front_corner_lb": {
-  "value": 112,
+  "value": 113,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "unsprung_rear_corner_lb": {
-  "value": 108,
+  "value": 109,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "sprung_lb": {
-  "value": 5310,
+  "value": 5456,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "inertia_yaw_lb_ft2": {
-  "value": 171315,
+  "value": 175784,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_pitch_lb_ft2": {
-  "value": 147108,
+  "value": 150946,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_roll_lb_ft2": {
-  "value": 24454,
+  "value": 25092,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },

@@ -3,21 +3,21 @@
  "trim": "2024 Jeep Grand Cherokee Laredo 4x4",
  "class": "suv",
  "curb_weight_lb": {
-  "value": 4520,
-  "tag": "estimated for this class",
-  "source": "game data (model-level mass)",
-  "url": "",
-  "note": "not yet researched for this trim"
+  "value": 4365,
+  "tag": "from third-party source",
+  "source": "KBB",
+  "url": "https://www.kbb.com/jeep/grand-cherokee/2024/specs",
+  "note": "2024 Grand Cherokee Laredo X 4x4"
  },
  "front_curb_lb": {
-  "value": 2396,
+  "value": 2314,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
   "note": "front share 53% for this class / layout"
  },
  "rear_curb_lb": {
-  "value": 2124,
+  "value": 2051,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -52,11 +52,11 @@
   "note": "typical suv payload"
  },
  "tow_lb": {
-  "value": 3500,
-  "tag": "typical",
-  "source": "",
-  "url": "",
-  "note": "typical suv tow rating"
+  "value": 6200,
+  "tag": "from third-party source",
+  "source": "KBB",
+  "url": "https://www.kbb.com/jeep/grand-cherokee/2024/specs",
+  "note": "2024 Grand Cherokee Laredo X 4x4"
  },
  "gcwr_lb": {
   "value": 9220,
@@ -73,11 +73,11 @@
   "note": "10% of the tow rating (typical tongue limit)"
  },
  "tank_gal": {
-  "value": 23.0,
-  "tag": "estimated for this class",
-  "source": "game data",
-  "url": "",
-  "note": ""
+  "value": 23,
+  "tag": "from third-party source",
+  "source": "KBB",
+  "url": "https://www.kbb.com/jeep/grand-cherokee/2024/specs",
+  "note": "2024 Grand Cherokee Laredo X 4x4"
  },
  "battery_lb": {
   "value": 0,
@@ -87,7 +87,7 @@
   "note": "about 13 lb per kWh for a pack (pack-level energy density ~170 Wh/kg); hybrid packs ~70-110 lb"
  },
  "cg_height_in": {
-  "value": 25.2,
+  "value": 25.1,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -102,7 +102,7 @@
  },
  "breakdown": {
   "body_and_frame_lb": {
-   "value": 2558,
+   "value": 2432,
    "tag": "typical",
    "note": "body and frame = curb weight minus every other part"
   },
@@ -127,7 +127,7 @@
    "note": "typical for the class and powertrain"
   },
   "interior_lb": {
-   "value": 565,
+   "value": 546,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
@@ -142,7 +142,7 @@
    "note": "typical for the class and powertrain"
   },
   "suspension_and_steering_lb": {
-   "value": 316,
+   "value": 306,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   }
@@ -153,27 +153,27 @@
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "unsprung_rear_corner_lb": {
-  "value": 106,
+  "value": 105,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "sprung_lb": {
-  "value": 4090,
+  "value": 3937,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "inertia_yaw_lb_ft2": {
-  "value": 117989,
+  "value": 113943,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_pitch_lb_ft2": {
-  "value": 102984,
+  "value": 99452,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_roll_lb_ft2": {
-  "value": 20813,
+  "value": 20099,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },

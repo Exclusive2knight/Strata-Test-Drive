@@ -3,21 +3,21 @@
  "trim": "2026 Ram 4500 Chassis Cab Tradesman",
  "class": "chassis",
  "curb_weight_lb": {
-  "value": 8600,
+  "value": 7300,
   "tag": "estimated for this class",
-  "source": "game data (model-level mass)",
-  "url": "",
-  "note": "not yet researched for this trim"
+  "source": "between Ram's ~6,000 lb (3500) and over 8,000 lb (5500) chassis-cab figures, closer to the 5500 (same Cummins and frame)",
+  "url": "https://www.ramtrucks.com/ram-chassis-cab/faq.html",
+  "note": "not found for the 4500"
  },
  "front_curb_lb": {
-  "value": 4816,
+  "value": 4088,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
   "note": "front share 56% for this class / layout"
  },
  "rear_curb_lb": {
-  "value": 3784,
+  "value": 3212,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -87,7 +87,7 @@
   "note": "about 13 lb per kWh for a pack (pack-level energy density ~170 Wh/kg); hybrid packs ~70-110 lb"
  },
  "cg_height_in": {
-  "value": 33.5,
+  "value": 33.0,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -102,7 +102,7 @@
  },
  "breakdown": {
   "body_and_frame_lb": {
-   "value": 4829,
+   "value": 3756,
    "tag": "typical",
    "note": "body and frame = curb weight minus every other part"
   },
@@ -127,7 +127,7 @@
    "note": "typical for the class and powertrain"
   },
   "interior_lb": {
-   "value": 860,
+   "value": 730,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
@@ -142,13 +142,13 @@
    "note": "typical for the class and powertrain"
   },
   "suspension_and_steering_lb": {
-   "value": 645,
+   "value": 548,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   }
  },
  "unsprung_front_corner_lb": {
-  "value": 209,
+  "value": 200,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
@@ -158,22 +158,22 @@
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "sprung_lb": {
-  "value": 7670,
+  "value": 6388,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "inertia_yaw_lb_ft2": {
-  "value": 567925,
+  "value": 482076,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_pitch_lb_ft2": {
-  "value": 493672,
+  "value": 419048,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_roll_lb_ft2": {
-  "value": 71072,
+  "value": 60329,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },

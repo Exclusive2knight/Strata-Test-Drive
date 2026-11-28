@@ -3,21 +3,21 @@
  "trim": "2026 Ram 5500 Chassis Cab Tradesman",
  "class": "chassis",
  "curb_weight_lb": {
-  "value": 9260,
-  "tag": "estimated for this class",
-  "source": "game data (model-level mass)",
-  "url": "",
-  "note": "not yet researched for this trim"
+  "value": 8100,
+  "tag": "from manufacturer",
+  "source": "Ram Trucks chassis cab FAQ",
+  "url": "https://www.ramtrucks.com/ram-chassis-cab/faq.html",
+  "note": "Ram says over 8,000 lb for heavier 5500 configurations; 34,540 lb towing with the 6.7L Cummins"
  },
  "front_curb_lb": {
-  "value": 5186,
+  "value": 4536,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
   "note": "front share 56% for this class / layout"
  },
  "rear_curb_lb": {
-  "value": 4074,
+  "value": 3564,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -52,11 +52,11 @@
   "note": "typical chassis payload"
  },
  "tow_lb": {
-  "value": 20000,
-  "tag": "typical",
-  "source": "",
-  "url": "",
-  "note": "typical chassis tow rating"
+  "value": 34540,
+  "tag": "from manufacturer",
+  "source": "Ram Trucks chassis cab FAQ",
+  "url": "https://www.ramtrucks.com/ram-chassis-cab/faq.html",
+  "note": "Ram says over 8,000 lb for heavier 5500 configurations; 34,540 lb towing with the 6.7L Cummins"
  },
  "gcwr_lb": {
   "value": 36760,
@@ -87,7 +87,7 @@
   "note": "about 13 lb per kWh for a pack (pack-level energy density ~170 Wh/kg); hybrid packs ~70-110 lb"
  },
  "cg_height_in": {
-  "value": 33.8,
+  "value": 33.4,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -102,7 +102,7 @@
  },
  "breakdown": {
   "body_and_frame_lb": {
-   "value": 5374,
+   "value": 4416,
    "tag": "typical",
    "note": "body and frame = curb weight minus every other part"
   },
@@ -127,7 +127,7 @@
    "note": "typical for the class and powertrain"
   },
   "interior_lb": {
-   "value": 926,
+   "value": 810,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
@@ -142,13 +142,13 @@
    "note": "typical for the class and powertrain"
   },
   "suspension_and_steering_lb": {
-   "value": 694,
+   "value": 608,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   }
  },
  "unsprung_front_corner_lb": {
-  "value": 213,
+  "value": 206,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
@@ -158,22 +158,22 @@
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "sprung_lb": {
-  "value": 8322,
+  "value": 7176,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "inertia_yaw_lb_ft2": {
-  "value": 634865,
+  "value": 555335,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_pitch_lb_ft2": {
-  "value": 553788,
+  "value": 484415,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_roll_lb_ft2": {
-  "value": 77334,
+  "value": 67646,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },

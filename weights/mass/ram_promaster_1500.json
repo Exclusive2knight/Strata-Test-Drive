@@ -3,32 +3,32 @@
  "trim": "2026 Ram ProMaster 1500 Standard Roof",
  "class": "van",
  "curb_weight_lb": {
-  "value": 5290,
-  "tag": "estimated for this class",
-  "source": "game data (model-level mass)",
-  "url": "",
-  "note": "not yet researched for this trim"
+  "value": 4679,
+  "tag": "from third-party source",
+  "source": "Cars.com",
+  "url": "https://www.cars.com/research/ram-promaster_1500-2026/specs/478371/",
+  "note": "2026 ProMaster 1500 Tradesman 136 in (base curb; the page shows a high-roof spec)"
  },
  "front_curb_lb": {
-  "value": 3174,
+  "value": 2807,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
   "note": "front share 60% for this class / layout"
  },
  "rear_curb_lb": {
-  "value": 2116,
+  "value": 1872,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
   "note": ""
  },
  "gvwr_lb": {
-  "value": 8790,
-  "tag": "estimated for this class",
-  "source": "",
-  "url": "",
-  "note": "curb + 3500 lb typical van payload"
+  "value": 8550,
+  "tag": "from third-party source",
+  "source": "Cars.com",
+  "url": "https://www.cars.com/research/ram-promaster_1500-2026/specs/478371/",
+  "note": "2026 ProMaster 1500 Tradesman 136 in (base curb; the page shows a high-roof spec)"
  },
  "front_gawr_lb": {
   "value": 5700,
@@ -45,11 +45,11 @@
   "note": "rear share of GVWR + 8% margin, load sits rearward (typical)"
  },
  "payload_lb": {
-  "value": 3500,
-  "tag": "typical",
-  "source": "",
-  "url": "",
-  "note": "typical van payload"
+  "value": 3803,
+  "tag": "from third-party source",
+  "source": "Cars.com",
+  "url": "https://www.cars.com/research/ram-promaster_1500-2026/specs/478371/",
+  "note": "2026 ProMaster 1500 Tradesman 136 in (base curb; the page shows a high-roof spec)"
  },
  "tow_lb": {
   "value": 6000,
@@ -87,7 +87,7 @@
   "note": "about 13 lb per kWh for a pack (pack-level energy density ~170 Wh/kg); hybrid packs ~70-110 lb"
  },
  "cg_height_in": {
-  "value": 28.2,
+  "value": 27.9,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -102,7 +102,7 @@
  },
  "breakdown": {
   "body_and_frame_lb": {
-   "value": 2953,
+   "value": 2449,
    "tag": "typical",
    "note": "body and frame = curb weight minus every other part"
   },
@@ -127,7 +127,7 @@
    "note": "typical for the class and powertrain"
   },
   "interior_lb": {
-   "value": 529,
+   "value": 468,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
@@ -142,38 +142,38 @@
    "note": "typical for the class and powertrain"
   },
   "suspension_and_steering_lb": {
-   "value": 397,
+   "value": 351,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   }
  },
  "unsprung_front_corner_lb": {
-  "value": 136,
-  "tag": "estimated for this class",
-  "note": "typical wheel, tire, brake and suspension share per corner"
- },
- "unsprung_rear_corner_lb": {
   "value": 132,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
+ "unsprung_rear_corner_lb": {
+  "value": 128,
+  "tag": "estimated for this class",
+  "note": "typical wheel, tire, brake and suspension share per corner"
+ },
  "sprung_lb": {
-  "value": 4754,
+  "value": 4159,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "inertia_yaw_lb_ft2": {
-  "value": 198694,
+  "value": 175745,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_pitch_lb_ft2": {
-  "value": 185884,
+  "value": 164414,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_roll_lb_ft2": {
-  "value": 37315,
+  "value": 33005,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },

@@ -3,32 +3,32 @@
  "trim": "2026 Ram 1500 Tungsten",
  "class": "pickup",
  "curb_weight_lb": {
-  "value": 5620,
-  "tag": "estimated for this class",
-  "source": "game data (model-level mass)",
-  "url": "",
-  "note": "not yet researched for this trim"
+  "value": 5708,
+  "tag": "from third-party source",
+  "source": "Cars.com",
+  "url": "https://www.cars.com/research/ram-1500-2026/specs/473214",
+  "note": "2026 Ram 1500 Limited 4x4 Crew Cab 6'4\" High Output I6"
  },
  "front_curb_lb": {
-  "value": 3147,
-  "tag": "estimated for this class",
-  "source": "",
-  "url": "",
-  "note": "front share 56% for this class / layout"
+  "value": 3338,
+  "tag": "from third-party source",
+  "source": "Cars.com",
+  "url": "https://www.cars.com/research/ram-1500-2026/specs/473214",
+  "note": "2026 Ram 1500 Limited 4x4 Crew Cab 6'4\" High Output I6"
  },
  "rear_curb_lb": {
-  "value": 2473,
-  "tag": "estimated for this class",
-  "source": "",
-  "url": "",
-  "note": ""
+  "value": 2370,
+  "tag": "from third-party source",
+  "source": "Cars.com",
+  "url": "https://www.cars.com/research/ram-1500-2026/specs/473214",
+  "note": "2026 Ram 1500 Limited 4x4 Crew Cab 6'4\" High Output I6"
  },
  "gvwr_lb": {
-  "value": 7320,
-  "tag": "estimated for this class",
-  "source": "",
-  "url": "",
-  "note": "curb + 1700 lb typical pickup payload"
+  "value": 7100,
+  "tag": "from third-party source",
+  "source": "Cars.com",
+  "url": "https://www.cars.com/research/ram-1500-2026/specs/473214",
+  "note": "2026 Ram 1500 Limited 4x4 Crew Cab 6'4\" High Output I6"
  },
  "front_gawr_lb": {
   "value": 4430,
@@ -45,25 +45,25 @@
   "note": "rear share of GVWR + 8% margin, load sits rearward (typical)"
  },
  "payload_lb": {
-  "value": 1700,
-  "tag": "typical",
-  "source": "",
-  "url": "",
-  "note": "typical pickup payload"
+  "value": 1392,
+  "tag": "from third-party source",
+  "source": "Cars.com",
+  "url": "https://www.cars.com/research/ram-1500-2026/specs/473214",
+  "note": "2026 Ram 1500 Limited 4x4 Crew Cab 6'4\" High Output I6"
  },
  "tow_lb": {
-  "value": 11000,
-  "tag": "typical",
-  "source": "",
-  "url": "",
-  "note": "typical pickup tow rating"
+  "value": 10000,
+  "tag": "from third-party source",
+  "source": "Cars.com",
+  "url": "https://www.cars.com/research/ram-1500-2026/specs/473214",
+  "note": "2026 Ram 1500 Limited 4x4 Crew Cab 6'4\" High Output I6"
  },
  "gcwr_lb": {
-  "value": 18320,
-  "tag": "estimated for this class",
-  "source": "",
-  "url": "",
-  "note": "GVWR + tow rating (typical relation)"
+  "value": 16216,
+  "tag": "from third-party source",
+  "source": "Cars.com",
+  "url": "https://www.cars.com/research/ram-1500-2026/specs/473214",
+  "note": "2026 Ram 1500 Limited 4x4 Crew Cab 6'4\" High Output I6"
  },
  "tongue_lb": {
   "value": 1100,
@@ -73,11 +73,11 @@
   "note": "10% of the tow rating (typical tongue limit)"
  },
  "tank_gal": {
-  "value": 25.9,
-  "tag": "estimated for this class",
-  "source": "game data",
-  "url": "",
-  "note": ""
+  "value": 33,
+  "tag": "from third-party source",
+  "source": "Cars.com",
+  "url": "https://www.cars.com/research/ram-1500-2026/specs/473214",
+  "note": "2026 Ram 1500 Limited 4x4 Crew Cab 6'4\" High Output I6"
  },
  "battery_lb": {
   "value": 0,
@@ -102,7 +102,7 @@
  },
  "breakdown": {
   "body_and_frame_lb": {
-   "value": 3101,
+   "value": 3131,
    "tag": "typical",
    "note": "body and frame = curb weight minus every other part"
   },
@@ -122,12 +122,12 @@
    "note": "typical for the class and powertrain"
   },
   "fuel_and_fluids_lb": {
-   "value": 213,
+   "value": 256,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
   "interior_lb": {
-   "value": 562,
+   "value": 571,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
@@ -142,13 +142,13 @@
    "note": "typical for the class and powertrain"
   },
   "suspension_and_steering_lb": {
-   "value": 422,
+   "value": 428,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   }
  },
  "unsprung_front_corner_lb": {
-  "value": 146,
+  "value": 147,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
@@ -158,22 +158,22 @@
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "sprung_lb": {
-  "value": 4972,
+  "value": 5058,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "inertia_yaw_lb_ft2": {
-  "value": 218648,
+  "value": 222072,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_pitch_lb_ft2": {
-  "value": 187686,
+  "value": 190624,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_roll_lb_ft2": {
-  "value": 36431,
+  "value": 37001,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },

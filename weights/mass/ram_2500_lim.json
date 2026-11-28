@@ -3,21 +3,21 @@
  "trim": "2026 Ram 2500 Limited Cummins",
  "class": "hd_pickup",
  "curb_weight_lb": {
-  "value": 7500,
+  "value": 7300,
   "tag": "estimated for this class",
-  "source": "game data (model-level mass)",
-  "url": "",
-  "note": "not yet researched for this trim"
+  "source": "sibling: 2026 Ram 3500 Crew Cab (KBB 6,920 lb) plus ~380 lb for the Cummins less ~0 for 2500 springs",
+  "url": "https://www.kbb.com/ram/3500-crew-cab/2026/specs",
+  "note": "not found"
  },
  "front_curb_lb": {
-  "value": 4200,
+  "value": 4088,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
   "note": "front share 56% for this class / layout"
  },
  "rear_curb_lb": {
-  "value": 3300,
+  "value": 3212,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -73,11 +73,11 @@
   "note": "10% of the tow rating (typical tongue limit)"
  },
  "tank_gal": {
-  "value": 30.9,
+  "value": 32,
   "tag": "estimated for this class",
-  "source": "game data",
-  "url": "",
-  "note": ""
+  "source": "sibling: 2026 Ram 3500 Crew Cab (KBB 6,920 lb) plus ~380 lb for the Cummins less ~0 for 2500 springs",
+  "url": "https://www.kbb.com/ram/3500-crew-cab/2026/specs",
+  "note": "not found"
  },
  "battery_lb": {
   "value": 0,
@@ -87,7 +87,7 @@
   "note": "about 13 lb per kWh for a pack (pack-level energy density ~170 Wh/kg); hybrid packs ~70-110 lb"
  },
  "cg_height_in": {
-  "value": 32.4,
+  "value": 32.3,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -102,7 +102,7 @@
  },
  "breakdown": {
   "body_and_frame_lb": {
-   "value": 4164,
+   "value": 3990,
    "tag": "typical",
    "note": "body and frame = curb weight minus every other part"
   },
@@ -122,12 +122,12 @@
    "note": "typical for the class and powertrain"
   },
   "fuel_and_fluids_lb": {
-   "value": 274,
+   "value": 282,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
   "interior_lb": {
-   "value": 750,
+   "value": 730,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
@@ -142,13 +142,13 @@
    "note": "typical for the class and powertrain"
   },
   "suspension_and_steering_lb": {
-   "value": 562,
+   "value": 548,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   }
  },
  "unsprung_front_corner_lb": {
-  "value": 191,
+  "value": 189,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
@@ -158,22 +158,22 @@
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "sprung_lb": {
-  "value": 6628,
+  "value": 6432,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "inertia_yaw_lb_ft2": {
-  "value": 327115,
+  "value": 318392,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_pitch_lb_ft2": {
-  "value": 284573,
+  "value": 276984,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_roll_lb_ft2": {
-  "value": 48682,
+  "value": 47384,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },

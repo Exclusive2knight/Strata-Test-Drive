@@ -3,21 +3,21 @@
  "trim": "2026 Tesla Model Y Long Range RWD",
  "class": "suv",
  "curb_weight_lb": {
-  "value": 4250,
-  "tag": "estimated for this class",
-  "source": "game data (model-level mass)",
-  "url": "",
-  "note": "not yet researched for this trim"
+  "value": 4264,
+  "tag": "from third-party source",
+  "source": "KBB",
+  "url": "https://www.kbb.com/tesla/model-y/2026/specs",
+  "note": "2026 Model Y Premium (KBB lists AWD; the game's LR RWD uses this figure)"
  },
  "front_curb_lb": {
-  "value": 2040,
+  "value": 2047,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
   "note": "front share 48% for this class / layout"
  },
  "rear_curb_lb": {
-  "value": 2210,
+  "value": 2217,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -102,7 +102,7 @@
  },
  "breakdown": {
   "body_and_frame_lb": {
-   "value": 1878,
+   "value": 1890,
    "tag": "typical",
    "note": "body and frame = curb weight minus every other part"
   },
@@ -127,7 +127,7 @@
    "note": "typical for the class and powertrain"
   },
   "interior_lb": {
-   "value": 531,
+   "value": 533,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
@@ -158,22 +158,22 @@
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "sprung_lb": {
-  "value": 3824,
+  "value": 3838,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "inertia_yaw_lb_ft2": {
-  "value": 107349,
+  "value": 107703,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_pitch_lb_ft2": {
-  "value": 91040,
+  "value": 91340,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_roll_lb_ft2": {
-  "value": 19621,
+  "value": 19686,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },

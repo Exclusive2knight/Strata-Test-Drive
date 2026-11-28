@@ -3,21 +3,21 @@
  "trim": "2026 Ram 1500 RHO",
  "class": "pickup",
  "curb_weight_lb": {
-  "value": 5950,
+  "value": 5900,
   "tag": "estimated for this class",
-  "source": "game data (model-level mass)",
-  "url": "",
-  "note": "not yet researched for this trim"
+  "source": "sibling: 2026 Ram 1500 Limited 4x4 (Cars.com 5,708 lb) plus ~190 lb RHO suspension, tires and skid plates",
+  "url": "https://www.cars.com/research/ram-1500-2026/specs/473214",
+  "note": "not found"
  },
  "front_curb_lb": {
-  "value": 3332,
+  "value": 3304,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
   "note": "front share 56% for this class / layout"
  },
  "rear_curb_lb": {
-  "value": 2618,
+  "value": 2596,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -73,11 +73,11 @@
   "note": "10% of the tow rating (typical tongue limit)"
  },
  "tank_gal": {
-  "value": 33.0,
+  "value": 33,
   "tag": "estimated for this class",
-  "source": "game data",
-  "url": "",
-  "note": ""
+  "source": "sibling: 2026 Ram 1500 Limited 4x4 (Cars.com 5,708 lb) plus ~190 lb RHO suspension, tires and skid plates",
+  "url": "https://www.cars.com/research/ram-1500-2026/specs/473214",
+  "note": "not found"
  },
  "battery_lb": {
   "value": 0,
@@ -87,7 +87,7 @@
   "note": "about 13 lb per kWh for a pack (pack-level energy density ~170 Wh/kg); hybrid packs ~70-110 lb"
  },
  "cg_height_in": {
-  "value": 30.0,
+  "value": 29.9,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -102,7 +102,7 @@
  },
  "breakdown": {
   "body_and_frame_lb": {
-   "value": 3331,
+   "value": 3290,
    "tag": "typical",
    "note": "body and frame = curb weight minus every other part"
   },
@@ -127,7 +127,7 @@
    "note": "typical for the class and powertrain"
   },
   "interior_lb": {
-   "value": 595,
+   "value": 590,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
@@ -142,7 +142,7 @@
    "note": "typical for the class and powertrain"
   },
   "suspension_and_steering_lb": {
-   "value": 446,
+   "value": 442,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   }
@@ -158,22 +158,22 @@
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "sprung_lb": {
-  "value": 5298,
+  "value": 5248,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "inertia_yaw_lb_ft2": {
-  "value": 232388,
+  "value": 230435,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_pitch_lb_ft2": {
-  "value": 199590,
+  "value": 197913,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_roll_lb_ft2": {
-  "value": 40432,
+  "value": 40092,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },

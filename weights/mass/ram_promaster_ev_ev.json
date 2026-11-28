@@ -3,32 +3,32 @@
  "trim": "2025 Ram ProMaster 3500 High Roof",
  "class": "van",
  "curb_weight_lb": {
-  "value": 6500,
+  "value": 6200,
   "tag": "estimated for this class",
-  "source": "game data (model-level mass)",
-  "url": "",
-  "note": "not yet researched for this trim"
+  "source": "sibling: 2026 ProMaster 3500 High Roof (Cars.com 5,092 lb) less the diesel/gas drivetrain plus the 110 kWh pack (~1,100 lb net)",
+  "url": "https://www.cars.com/research/ram-promaster_3500-2026/specs/478404",
+  "note": "not found for the ProMaster EV"
  },
  "front_curb_lb": {
-  "value": 3900,
+  "value": 3720,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
   "note": "front share 60% for this class / layout"
  },
  "rear_curb_lb": {
-  "value": 2600,
+  "value": 2480,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
   "note": ""
  },
  "gvwr_lb": {
-  "value": 10000,
+  "value": 9350,
   "tag": "estimated for this class",
-  "source": "",
-  "url": "",
-  "note": "curb + 3500 lb typical van payload"
+  "source": "sibling: 2026 ProMaster 3500 High Roof (Cars.com 5,092 lb) less the diesel/gas drivetrain plus the 110 kWh pack (~1,100 lb net)",
+  "url": "https://www.cars.com/research/ram-promaster_3500-2026/specs/478404",
+  "note": "not found for the ProMaster EV"
  },
  "front_gawr_lb": {
   "value": 6480,
@@ -87,7 +87,7 @@
   "note": "about 13 lb per kWh for a pack (pack-level energy density ~170 Wh/kg); hybrid packs ~70-110 lb"
  },
  "cg_height_in": {
-  "value": 25.6,
+  "value": 25.3,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -102,7 +102,7 @@
  },
  "breakdown": {
   "body_and_frame_lb": {
-   "value": 3377,
+   "value": 3130,
    "tag": "typical",
    "note": "body and frame = curb weight minus every other part"
   },
@@ -127,7 +127,7 @@
    "note": "typical for the class and powertrain"
   },
   "interior_lb": {
-   "value": 650,
+   "value": 620,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
@@ -142,38 +142,38 @@
    "note": "typical for the class and powertrain"
   },
   "suspension_and_steering_lb": {
-   "value": 488,
+   "value": 465,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   }
  },
  "unsprung_front_corner_lb": {
-  "value": 144,
+  "value": 142,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "unsprung_rear_corner_lb": {
-  "value": 139,
+  "value": 137,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "sprung_lb": {
-  "value": 5934,
+  "value": 5642,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "inertia_yaw_lb_ft2": {
-  "value": 244142,
+  "value": 232874,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_pitch_lb_ft2": {
-  "value": 228402,
+  "value": 217860,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_roll_lb_ft2": {
-  "value": 45850,
+  "value": 43734,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },

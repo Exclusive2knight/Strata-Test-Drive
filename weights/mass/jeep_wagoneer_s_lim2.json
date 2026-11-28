@@ -3,21 +3,21 @@
  "trim": "2026 Jeep Wagoneer S Limited RWD",
  "class": "suv",
  "curb_weight_lb": {
-  "value": 5470,
+  "value": 5420,
   "tag": "estimated for this class",
-  "source": "game data (model-level mass)",
-  "url": "",
-  "note": "not yet researched for this trim"
+  "source": "sibling: 2026 Wagoneer S Limited 4WD (KBB 5,667 lb) less ~250 lb for the front motor",
+  "url": "https://www.kbb.com/jeep/wagoneer-s/2026/specs",
+  "note": "not found for RWD"
  },
  "front_curb_lb": {
-  "value": 2626,
+  "value": 2602,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
   "note": "front share 48% for this class / layout"
  },
  "rear_curb_lb": {
-  "value": 2844,
+  "value": 2818,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -80,11 +80,11 @@
   "note": ""
  },
  "battery_lb": {
-  "value": 1300,
-  "tag": "typical",
-  "source": "",
-  "url": "",
-  "note": "about 13 lb per kWh for a pack (pack-level energy density ~170 Wh/kg); hybrid packs ~70-110 lb"
+  "value": 1306,
+  "tag": "estimated for this class",
+  "source": "sibling: 2026 Wagoneer S Limited 4WD (KBB 5,667 lb) less ~250 lb for the front motor",
+  "url": "https://www.kbb.com/jeep/wagoneer-s/2026/specs",
+  "note": "100.5 kWh pack x ~13 lb/kWh (pack-level ~170 Wh/kg, typical)"
  },
  "cg_height_in": {
   "value": 22.3,
@@ -100,9 +100,16 @@
   "url": "",
   "note": ""
  },
+ "battery_kwh": {
+  "value": 100.5,
+  "tag": "estimated for this class",
+  "source": "sibling: 2026 Wagoneer S Limited 4WD (KBB 5,667 lb) less ~250 lb for the front motor",
+  "url": "https://www.kbb.com/jeep/wagoneer-s/2026/specs",
+  "note": "not found for RWD"
+ },
  "breakdown": {
   "body_and_frame_lb": {
-   "value": 2624,
+   "value": 2578,
    "tag": "typical",
    "note": "body and frame = curb weight minus every other part"
   },
@@ -117,7 +124,7 @@
    "note": "typical for the class and powertrain"
   },
   "battery_lb": {
-   "value": 1335,
+   "value": 1341,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
@@ -127,7 +134,7 @@
    "note": "typical for the class and powertrain"
   },
   "interior_lb": {
-   "value": 684,
+   "value": 678,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
@@ -142,7 +149,7 @@
    "note": "typical for the class and powertrain"
   },
   "suspension_and_steering_lb": {
-   "value": 383,
+   "value": 379,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   }
@@ -153,27 +160,27 @@
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "unsprung_rear_corner_lb": {
-  "value": 112,
+  "value": 111,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "sprung_lb": {
-  "value": 5016,
+  "value": 4968,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "inertia_yaw_lb_ft2": {
-  "value": 140968,
+  "value": 139679,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_pitch_lb_ft2": {
-  "value": 122733,
+  "value": 121611,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_roll_lb_ft2": {
-  "value": 22501,
+  "value": 22296,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },

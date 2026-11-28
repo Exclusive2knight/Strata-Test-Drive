@@ -3,21 +3,21 @@
  "trim": "2026 Jeep Grand Cherokee L Limited 4x4",
  "class": "suv",
  "curb_weight_lb": {
-  "value": 4830,
-  "tag": "estimated for this class",
-  "source": "game data (model-level mass)",
-  "url": "",
-  "note": "not yet researched for this trim"
+  "value": 4692,
+  "tag": "from third-party source",
+  "source": "KBB",
+  "url": "https://www.kbb.com/jeep/grand-cherokee-l/2026/specs/",
+  "note": "2026 Grand Cherokee L Limited 4WD"
  },
  "front_curb_lb": {
-  "value": 2560,
+  "value": 2487,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
   "note": "front share 53% for this class / layout"
  },
  "rear_curb_lb": {
-  "value": 2270,
+  "value": 2205,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -73,11 +73,11 @@
   "note": "10% of the tow rating (typical tongue limit)"
  },
  "tank_gal": {
-  "value": 23.0,
-  "tag": "estimated for this class",
-  "source": "game data",
-  "url": "",
-  "note": ""
+  "value": 23,
+  "tag": "from third-party source",
+  "source": "KBB",
+  "url": "https://www.kbb.com/jeep/grand-cherokee-l/2026/specs/",
+  "note": "2026 Grand Cherokee L Limited 4WD"
  },
  "battery_lb": {
   "value": 0,
@@ -102,7 +102,7 @@
  },
  "breakdown": {
   "body_and_frame_lb": {
-   "value": 2807,
+   "value": 2697,
    "tag": "typical",
    "note": "body and frame = curb weight minus every other part"
   },
@@ -127,7 +127,7 @@
    "note": "typical for the class and powertrain"
   },
   "interior_lb": {
-   "value": 604,
+   "value": 586,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
@@ -142,7 +142,7 @@
    "note": "typical for the class and powertrain"
   },
   "suspension_and_steering_lb": {
-   "value": 338,
+   "value": 328,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   }
@@ -153,27 +153,27 @@
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "unsprung_rear_corner_lb": {
-  "value": 108,
+  "value": 107,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "sprung_lb": {
-  "value": 4392,
+  "value": 4256,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "inertia_yaw_lb_ft2": {
-  "value": 139207,
+  "value": 135229,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_pitch_lb_ft2": {
-  "value": 122261,
+  "value": 118767,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_roll_lb_ft2": {
-  "value": 22390,
+  "value": 21750,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },

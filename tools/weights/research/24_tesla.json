@@ -1,0 +1,815 @@
+[
+{
+"match": "^ty_std$",
+"fields": {
+"curb_weight_lb": [
+4061,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/tesla/model-y/2026/specs",
+"2026 Model Y Standard"
+]
+}
+},
+{
+"match": "^ty_lrrwd$",
+"fields": {
+"curb_weight_lb": [
+4264,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/tesla/model-y/2026/specs",
+"2026 Model Y Premium (KBB lists AWD; the game's LR RWD uses this figure)"
+]
+}
+},
+{
+"match": "^ty_lrawd$",
+"fields": {
+"curb_weight_lb": [
+4396,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/tesla/model-y/2026/specs",
+"2026 Model Y Long Range AWD"
+],
+"battery_kwh": [
+81,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/tesla/model-y/2026/specs",
+"2026 Model Y Long Range AWD"
+]
+}
+},
+{
+"match": "^ty_perf$",
+"fields": {
+"curb_weight_lb": [
+4264,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/tesla/model-y/2026/specs",
+"2026 Model Y Performance (KBB figure)"
+]
+}
+},
+{
+"match": "^ty_l$",
+"fields": {
+"curb_weight_lb": [
+4580,
+"estimated for this class",
+"sibling: 2026 Model Y Long Range AWD (KBB 4,396 lb) plus ~185 lb for the longer three-row Model Y L body",
+"https://www.kbb.com/tesla/model-y/2026/specs",
+"not found: the Model Y L isn't sold in the US"
+]
+}
+},
+{
+"match": "^m3_std$",
+"fields": {
+"curb_weight_lb": [
+3800,
+"estimated for this class",
+"sibling: 2026 Model 3 Premium AWD (KBB 4,034 lb) less ~150 lb front motor and ~85 lb smaller pack",
+"https://www.kbb.com/tesla/model-3/2026/specs/",
+"not found: KBB has no Standard weight"
+]
+}
+},
+{
+"match": "^m3_lrrwd$",
+"fields": {
+"curb_weight_lb": [
+3880,
+"estimated for this class",
+"sibling: 2026 Model 3 Premium AWD (KBB 4,034 lb) less ~150 lb for the front motor",
+"https://www.kbb.com/tesla/model-3/2026/specs/",
+"not found for RWD"
+]
+}
+},
+{
+"match": "^m3_lrawd$",
+"fields": {
+"curb_weight_lb": [
+4034,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/tesla/model-3/2026/specs/",
+"2026 Model 3 Premium AWD"
+],
+"battery_kwh": [
+75,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/tesla/model-3/2026/specs/",
+"2026 Model 3 Premium AWD"
+]
+}
+},
+{
+"match": "^m3_perf$",
+"fields": {
+"curb_weight_lb": [
+4054,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/tesla/model-3/2026/specs/",
+"2026 Model 3 Performance"
+],
+"battery_kwh": [
+75,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/tesla/model-3/2026/specs/",
+"2026 Model 3 Performance"
+]
+}
+},
+{
+"match": "^ms_awd$",
+"fields": {
+"curb_weight_lb": [
+4560,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/tesla/model-s/2026/specs",
+"2026 Model S AWD"
+],
+"battery_kwh": [
+100,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/tesla/model-s/2026/specs",
+"2026 Model S AWD"
+]
+}
+},
+{
+"match": "^ms_plaid$",
+"fields": {
+"curb_weight_lb": [
+4776,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/tesla/model-s/2026/specs",
+"2026 Model S Plaid"
+],
+"battery_kwh": [
+100,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/tesla/model-s/2026/specs",
+"2026 Model S Plaid"
+]
+}
+},
+{
+"match": "^mx_awd$",
+"fields": {
+"curb_weight_lb": [
+5152,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/tesla/model-x/2026/specs",
+"2026 Model X AWD"
+],
+"tow_lb": [
+5000,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/tesla/model-x/2026/specs",
+"2026 Model X AWD"
+],
+"battery_kwh": [
+100,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/tesla/model-x/2026/specs",
+"2026 Model X AWD"
+]
+}
+},
+{
+"match": "^mx_plaid$",
+"fields": {
+"curb_weight_lb": [
+5434,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/tesla/model-x/2026/specs",
+"2026 Model X Plaid"
+],
+"tow_lb": [
+5000,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/tesla/model-x/2026/specs",
+"2026 Model X Plaid"
+],
+"battery_kwh": [
+100,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/tesla/model-x/2026/specs",
+"2026 Model X Plaid"
+]
+}
+},
+{
+"match": "^ct_awd$",
+"fields": {
+"curb_weight_lb": [
+6634,
+"from manufacturer",
+"Tesla Cybertruck owner's manual (tesla.com)",
+"https://www.tesla.com/OWNERSMANUAL/cybertruck/en_us/GUID-12A976DD-EB60-431B-AFF1-5A37E95006DB.html",
+"Cybertruck AWD, all-season tires"
+],
+"front_curb_lb": [
+3287,
+"from manufacturer",
+"Tesla Cybertruck owner's manual (tesla.com)",
+"https://www.tesla.com/OWNERSMANUAL/cybertruck/en_us/GUID-12A976DD-EB60-431B-AFF1-5A37E95006DB.html",
+"Cybertruck AWD, all-season tires"
+],
+"rear_curb_lb": [
+3347,
+"from manufacturer",
+"Tesla Cybertruck owner's manual (tesla.com)",
+"https://www.tesla.com/OWNERSMANUAL/cybertruck/en_us/GUID-12A976DD-EB60-431B-AFF1-5A37E95006DB.html",
+"Cybertruck AWD, all-season tires"
+],
+"gvwr_lb": [
+8834,
+"from manufacturer",
+"Tesla Cybertruck owner's manual (tesla.com)",
+"https://www.tesla.com/OWNERSMANUAL/cybertruck/en_us/GUID-12A976DD-EB60-431B-AFF1-5A37E95006DB.html",
+"Cybertruck AWD, all-season tires"
+],
+"payload_lb": [
+2200,
+"from manufacturer",
+"Tesla Cybertruck owner's manual (tesla.com)",
+"https://www.tesla.com/OWNERSMANUAL/cybertruck/en_us/GUID-12A976DD-EB60-431B-AFF1-5A37E95006DB.html",
+"Cybertruck AWD, all-season tires"
+],
+"tow_lb": [
+11000,
+"from manufacturer",
+"Tesla Cybertruck owner's manual (tesla.com)",
+"https://www.tesla.com/OWNERSMANUAL/cybertruck/en_us/GUID-12A976DD-EB60-431B-AFF1-5A37E95006DB.html",
+"Cybertruck AWD, all-season tires"
+],
+"front_gawr_lb": [
+4255,
+"from manufacturer",
+"Tesla Cybertruck owner's manual (tesla.com)",
+"https://www.tesla.com/OWNERSMANUAL/cybertruck/en_us/GUID-12A976DD-EB60-431B-AFF1-5A37E95006DB.html",
+"Cybertruck AWD, all-season tires"
+],
+"rear_gawr_lb": [
+5009,
+"from manufacturer",
+"Tesla Cybertruck owner's manual (tesla.com)",
+"https://www.tesla.com/OWNERSMANUAL/cybertruck/en_us/GUID-12A976DD-EB60-431B-AFF1-5A37E95006DB.html",
+"Cybertruck AWD, all-season tires"
+]
+}
+},
+{
+"match": "^ct_beast$",
+"fields": {
+"curb_weight_lb": [
+6863,
+"from manufacturer",
+"Tesla Cybertruck owner's manual (tesla.com)",
+"https://www.tesla.com/OWNERSMANUAL/cybertruck/en_us/GUID-12A976DD-EB60-431B-AFF1-5A37E95006DB.html",
+"Cyberbeast, all-season tires"
+],
+"front_curb_lb": [
+3336,
+"from manufacturer",
+"Tesla Cybertruck owner's manual (tesla.com)",
+"https://www.tesla.com/OWNERSMANUAL/cybertruck/en_us/GUID-12A976DD-EB60-431B-AFF1-5A37E95006DB.html",
+"Cyberbeast, all-season tires"
+],
+"rear_curb_lb": [
+3527,
+"from manufacturer",
+"Tesla Cybertruck owner's manual (tesla.com)",
+"https://www.tesla.com/OWNERSMANUAL/cybertruck/en_us/GUID-12A976DD-EB60-431B-AFF1-5A37E95006DB.html",
+"Cyberbeast, all-season tires"
+],
+"gvwr_lb": [
+8863,
+"from manufacturer",
+"Tesla Cybertruck owner's manual (tesla.com)",
+"https://www.tesla.com/OWNERSMANUAL/cybertruck/en_us/GUID-12A976DD-EB60-431B-AFF1-5A37E95006DB.html",
+"Cyberbeast, all-season tires"
+],
+"payload_lb": [
+2000,
+"from manufacturer",
+"Tesla Cybertruck owner's manual (tesla.com)",
+"https://www.tesla.com/OWNERSMANUAL/cybertruck/en_us/GUID-12A976DD-EB60-431B-AFF1-5A37E95006DB.html",
+"Cyberbeast, all-season tires"
+],
+"tow_lb": [
+11000,
+"from manufacturer",
+"Tesla Cybertruck owner's manual (tesla.com)",
+"https://www.tesla.com/OWNERSMANUAL/cybertruck/en_us/GUID-12A976DD-EB60-431B-AFF1-5A37E95006DB.html",
+"Cyberbeast, all-season tires"
+],
+"front_gawr_lb": [
+4255,
+"from manufacturer",
+"Tesla Cybertruck owner's manual (tesla.com)",
+"https://www.tesla.com/OWNERSMANUAL/cybertruck/en_us/GUID-12A976DD-EB60-431B-AFF1-5A37E95006DB.html",
+"Cyberbeast, all-season tires"
+],
+"rear_gawr_lb": [
+5009,
+"from manufacturer",
+"Tesla Cybertruck owner's manual (tesla.com)",
+"https://www.tesla.com/OWNERSMANUAL/cybertruck/en_us/GUID-12A976DD-EB60-431B-AFF1-5A37E95006DB.html",
+"Cyberbeast, all-season tires"
+]
+}
+},
+{
+"match": "^ms20_lr$",
+"fields": {
+"curb_weight_lb": [
+4883,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/tesla/model-s/2020/specs/",
+"2020 Model S Long Range Plus"
+]
+}
+},
+{
+"match": "^ms20_perf$",
+"fields": {
+"curb_weight_lb": [
+4941,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/tesla/model-s/2020/specs/",
+"2020 Model S Performance"
+]
+}
+},
+{
+"match": "^mx20_lr$",
+"fields": {
+"curb_weight_lb": [
+5421,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/tesla/model-x/2020/specs",
+"2020 Model X Long Range Plus"
+],
+"tow_lb": [
+5000,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/tesla/model-x/2020/specs",
+"2020 Model X Long Range Plus"
+]
+}
+},
+{
+"match": "^mx20_perf$",
+"fields": {
+"curb_weight_lb": [
+5480,
+"estimated for this class",
+"sibling: 2020 Model X Long Range Plus (KBB 5,421 lb) plus ~60 lb (Model S Performance-to-LR+ gap)",
+"https://www.kbb.com/tesla/model-x/2020/specs",
+"not found for the Performance"
+],
+"tow_lb": [
+5000,
+"estimated for this class",
+"sibling: 2020 Model X Long Range Plus (KBB 5,421 lb) plus ~60 lb (Model S Performance-to-LR+ gap)",
+"https://www.kbb.com/tesla/model-x/2020/specs",
+"not found for the Performance"
+]
+}
+},
+{
+"match": "^m3l_srp$",
+"fields": {
+"curb_weight_lb": [
+3582,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/tesla/model-3/2021/specs/",
+"2021 Model 3 Standard Range Plus"
+]
+}
+},
+{
+"match": "^m3l_(lr|perf)$",
+"fields": {
+"curb_weight_lb": [
+4065,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/tesla/model-3/2021/specs/",
+"2021 Model 3 Long Range / Performance"
+]
+}
+},
+{
+"match": "^myl_std$",
+"fields": {
+"curb_weight_lb": [
+4220,
+"estimated for this class",
+"sibling: 2023 Model Y (KBB 4,416 lb, listed AWD) less ~200 lb for the front motor",
+"https://www.kbb.com/tesla/model-y/2023/specs",
+"not found for RWD"
+]
+}
+},
+{
+"match": "^myl_(lr|perf)$",
+"fields": {
+"curb_weight_lb": [
+4416,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/tesla/model-y/2023/specs",
+"2023 Model Y Long Range / Performance"
+]
+}
+},
+{
+"match": "^r1t_prem$",
+"fields": {
+"curb_weight_lb": [
+6920,
+"estimated for this class",
+"sibling: 2026 R1T Dual Motor Standard Pack (Cars.com 6,772 lb) plus ~150 lb for the Large pack",
+"https://www.cars.com/research/rivian-r1t-2026/specs/479105",
+"2027 not published"
+],
+"gvwr_lb": [
+8532,
+"estimated for this class",
+"sibling: 2026 R1T Dual Motor Standard Pack (Cars.com 6,772 lb) plus ~150 lb for the Large pack",
+"https://www.cars.com/research/rivian-r1t-2026/specs/479105",
+"2027 not published"
+],
+"tow_lb": [
+11000,
+"estimated for this class",
+"sibling: 2026 R1T Dual Motor Standard Pack (Cars.com 6,772 lb) plus ~150 lb for the Large pack",
+"https://www.cars.com/research/rivian-r1t-2026/specs/479105",
+"2027 not published"
+],
+"tongue_lb": [
+1100,
+"estimated for this class",
+"sibling: 2026 R1T Dual Motor Standard Pack (Cars.com 6,772 lb) plus ~150 lb for the Large pack",
+"https://www.cars.com/research/rivian-r1t-2026/specs/479105",
+"2027 not published"
+]
+}
+},
+{
+"match": "^r1t_perf$",
+"fields": {
+"curb_weight_lb": [
+7070,
+"estimated for this class",
+"sibling: 2026 R1T Dual Motor Standard Pack (Cars.com 6,772 lb) plus ~300 lb for the Max pack",
+"https://www.cars.com/research/rivian-r1t-2026/specs/479105",
+"2027 not published"
+],
+"tow_lb": [
+11000,
+"estimated for this class",
+"sibling: 2026 R1T Dual Motor Standard Pack (Cars.com 6,772 lb) plus ~300 lb for the Max pack",
+"https://www.cars.com/research/rivian-r1t-2026/specs/479105",
+"2027 not published"
+],
+"tongue_lb": [
+1100,
+"estimated for this class",
+"sibling: 2026 R1T Dual Motor Standard Pack (Cars.com 6,772 lb) plus ~300 lb for the Max pack",
+"https://www.cars.com/research/rivian-r1t-2026/specs/479105",
+"2027 not published"
+]
+}
+},
+{
+"match": "^r1t_quad$",
+"fields": {
+"curb_weight_lb": [
+7350,
+"estimated for this class",
+"sibling: 2026 R1T Dual Motor Standard Pack (Cars.com 6,772 lb) plus Max pack (~300 lb) and two more motors (~280 lb)",
+"https://www.cars.com/research/rivian-r1t-2026/specs/479105",
+"2027 not published"
+],
+"tow_lb": [
+11000,
+"estimated for this class",
+"sibling: 2026 R1T Dual Motor Standard Pack (Cars.com 6,772 lb) plus Max pack (~300 lb) and two more motors (~280 lb)",
+"https://www.cars.com/research/rivian-r1t-2026/specs/479105",
+"2027 not published"
+],
+"tongue_lb": [
+1100,
+"estimated for this class",
+"sibling: 2026 R1T Dual Motor Standard Pack (Cars.com 6,772 lb) plus Max pack (~300 lb) and two more motors (~280 lb)",
+"https://www.cars.com/research/rivian-r1t-2026/specs/479105",
+"2027 not published"
+]
+}
+},
+{
+"match": "^r1s_prem$",
+"fields": {
+"curb_weight_lb": [
+6820,
+"estimated for this class",
+"sibling: 2026 R1S Dual Motor Standard Pack (Cars.com 6,671 lb) plus ~150 lb for the Large pack",
+"https://www.cars.com/research/rivian-r1s-2026/specs/479097/",
+"2027 not published"
+],
+"gvwr_lb": [
+8532,
+"estimated for this class",
+"sibling: 2026 R1S Dual Motor Standard Pack (Cars.com 6,671 lb) plus ~150 lb for the Large pack",
+"https://www.cars.com/research/rivian-r1s-2026/specs/479097/",
+"2027 not published"
+],
+"tow_lb": [
+7700,
+"estimated for this class",
+"sibling: 2026 R1S Dual Motor Standard Pack (Cars.com 6,671 lb) plus ~150 lb for the Large pack",
+"https://www.cars.com/research/rivian-r1s-2026/specs/479097/",
+"2027 not published"
+],
+"tongue_lb": [
+770,
+"estimated for this class",
+"sibling: 2026 R1S Dual Motor Standard Pack (Cars.com 6,671 lb) plus ~150 lb for the Large pack",
+"https://www.cars.com/research/rivian-r1s-2026/specs/479097/",
+"2027 not published"
+]
+}
+},
+{
+"match": "^r1s_perf$",
+"fields": {
+"curb_weight_lb": [
+6970,
+"estimated for this class",
+"sibling: 2026 R1S Dual Motor Standard Pack (Cars.com 6,671 lb) plus ~300 lb for the Max pack",
+"https://www.cars.com/research/rivian-r1s-2026/specs/479097/",
+"2027 not published"
+],
+"tow_lb": [
+7700,
+"estimated for this class",
+"sibling: 2026 R1S Dual Motor Standard Pack (Cars.com 6,671 lb) plus ~300 lb for the Max pack",
+"https://www.cars.com/research/rivian-r1s-2026/specs/479097/",
+"2027 not published"
+],
+"tongue_lb": [
+770,
+"estimated for this class",
+"sibling: 2026 R1S Dual Motor Standard Pack (Cars.com 6,671 lb) plus ~300 lb for the Max pack",
+"https://www.cars.com/research/rivian-r1s-2026/specs/479097/",
+"2027 not published"
+]
+}
+},
+{
+"match": "^r1s_quad$",
+"fields": {
+"curb_weight_lb": [
+7250,
+"estimated for this class",
+"sibling: 2026 R1S Dual Motor Standard Pack (Cars.com 6,671 lb) plus Max pack and two more motors",
+"https://www.cars.com/research/rivian-r1s-2026/specs/479097/",
+"2027 not published"
+],
+"tow_lb": [
+7700,
+"estimated for this class",
+"sibling: 2026 R1S Dual Motor Standard Pack (Cars.com 6,671 lb) plus Max pack and two more motors",
+"https://www.cars.com/research/rivian-r1s-2026/specs/479097/",
+"2027 not published"
+],
+"tongue_lb": [
+770,
+"estimated for this class",
+"sibling: 2026 R1S Dual Motor Standard Pack (Cars.com 6,671 lb) plus Max pack and two more motors",
+"https://www.cars.com/research/rivian-r1s-2026/specs/479097/",
+"2027 not published"
+]
+}
+},
+{
+"match": "^r2_perf$",
+"fields": {
+"curb_weight_lb": [
+5250,
+"from third-party source",
+"Cars.com",
+"https://www.cars.com/research/rivian-r2-2027/specs/484480/",
+"2027 R2 Performance AWD"
+],
+"tow_lb": [
+4400,
+"from third-party source",
+"Cars.com",
+"https://www.cars.com/research/rivian-r2-2027/specs/484480/",
+"2027 R2 Performance AWD"
+],
+"tongue_lb": [
+440,
+"from third-party source",
+"Cars.com",
+"https://www.cars.com/research/rivian-r2-2027/specs/484480/",
+"2027 R2 Performance AWD"
+]
+}
+},
+{
+"match": "^r2_prem$",
+"fields": {
+"curb_weight_lb": [
+5180,
+"estimated for this class",
+"sibling: 2027 R2 Performance AWD (Cars.com 5,250 lb) less ~70 lb",
+"https://www.cars.com/research/rivian-r2-2027/specs/484480/",
+"not found"
+],
+"tow_lb": [
+4400,
+"estimated for this class",
+"sibling: 2027 R2 Performance AWD (Cars.com 5,250 lb) less ~70 lb",
+"https://www.cars.com/research/rivian-r2-2027/specs/484480/",
+"not found"
+]
+}
+},
+{
+"match": "^r2_std$",
+"fields": {
+"curb_weight_lb": [
+4900,
+"estimated for this class",
+"sibling: 2027 R2 Performance AWD (Cars.com 5,250 lb) less the front motor and a smaller pack (~350 lb)",
+"https://www.cars.com/research/rivian-r2-2027/specs/484480/",
+"not found"
+],
+"tow_lb": [
+3500,
+"estimated for this class",
+"sibling: 2027 R2 Performance AWD (Cars.com 5,250 lb) less the front motor and a smaller pack (~350 lb)",
+"https://www.cars.com/research/rivian-r2-2027/specs/484480/",
+"not found"
+]
+}
+},
+{
+"match": "^lucid_air_pure$",
+"fields": {
+"curb_weight_lb": [
+4564,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/lucid/air/2026/specs",
+"2026 Air Pure"
+],
+"battery_kwh": [
+88,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/lucid/air/2026/specs",
+"2026 Air Pure"
+]
+}
+},
+{
+"match": "^lucid_air_tour$",
+"fields": {
+"curb_weight_lb": [
+5009,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/lucid/air/2026/specs",
+"2026 Air Touring"
+],
+"battery_kwh": [
+92,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/lucid/air/2026/specs",
+"2026 Air Touring"
+]
+}
+},
+{
+"match": "^lucid_air_gt$",
+"fields": {
+"curb_weight_lb": [
+5204,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/lucid/air/2026/specs",
+"2026 Air Grand Touring"
+],
+"battery_kwh": [
+118,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/lucid/air/2026/specs",
+"2026 Air Grand Touring"
+]
+}
+},
+{
+"match": "^lucid_air_saph$",
+"fields": {
+"curb_weight_lb": [
+5336,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/lucid/air/2026/specs",
+"2026 Air Sapphire"
+],
+"battery_kwh": [
+118,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/lucid/air/2026/specs",
+"2026 Air Sapphire"
+]
+}
+},
+{
+"match": "^lucid_grav_tour$",
+"fields": {
+"curb_weight_lb": [
+5560,
+"from third-party source",
+"Cars.com",
+"https://www.cars.com/research/lucid-gravity-2026/specs",
+"2026 Gravity Touring"
+],
+"tow_lb": [
+3500,
+"from third-party source",
+"Cars.com",
+"https://www.cars.com/research/lucid-gravity-2026/specs",
+"2026 Gravity Touring"
+],
+"tongue_lb": [
+350,
+"from third-party source",
+"Cars.com",
+"https://www.cars.com/research/lucid-gravity-2026/specs",
+"2026 Gravity Touring"
+]
+}
+},
+{
+"match": "^lucid_grav_gt$",
+"fields": {
+"curb_weight_lb": [
+5900,
+"estimated for this class",
+"sibling: 2026 Gravity Touring (Cars.com 5,560 lb) plus the larger 123 kWh pack (KBB) and motors (~340 lb)",
+"https://www.kbb.com/lucid/gravity/2026/specs",
+"not found"
+],
+"tow_lb": [
+6000,
+"estimated for this class",
+"sibling: 2026 Gravity Touring (Cars.com 5,560 lb) plus the larger 123 kWh pack (KBB) and motors (~340 lb)",
+"https://www.kbb.com/lucid/gravity/2026/specs",
+"not found"
+],
+"battery_kwh": [
+123,
+"estimated for this class",
+"sibling: 2026 Gravity Touring (Cars.com 5,560 lb) plus the larger 123 kWh pack (KBB) and motors (~340 lb)",
+"https://www.kbb.com/lucid/gravity/2026/specs",
+"not found"
+]
+}
+}
+]
