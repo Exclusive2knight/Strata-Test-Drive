@@ -17,11 +17,11 @@ rav4g_adv,2019 Toyota RAV4 Adventure AWD,3640,2111,1529,4840,3030,2610,1200,3500
 expl_active,2026 Ford Explorer Active RWD,4540,2406,2134,5740,3290,3410,1200,3500,9240,350,18.0,0,game data; game data (model-level mass),,low,not yet researched for this trim
 expl_stline,2026 Ford Explorer ST-Line 4WD,4650,2464,2186,5850,3350,3470,1200,3500,9350,350,18.0,0,game data; game data (model-level mass),,low,not yet researched for this trim
 expl_tremor,2026 Ford Explorer Tremor 4WD,4830,2560,2270,6030,3450,3580,1200,3500,9530,350,18.0,0,game data; game data (model-level mass),,low,not yet researched for this trim
-acc_lx,2022 Honda Accord LX 1.5T,3220,1964,1256,4170,2750,2250,950,1000,5170,100,14.8,0,game data; game data (model-level mass),,low,not yet researched for this trim
-acc_exl,2022 Honda Accord EX-L 1.5T,3260,1989,1271,4210,2770,2270,950,1000,5210,100,14.8,0,game data; game data (model-level mass),,low,not yet researched for this trim
-acc_sport20,2022 Honda Accord Sport 2.0T,3370,2056,1314,4320,2850,2330,950,1000,5320,100,14.8,0,game data; game data (model-level mass),,low,not yet researched for this trim
-acc_touring20,2022 Honda Accord Touring 2.0T,3440,2098,1342,4390,2890,2370,950,1000,5390,100,14.8,0,game data; game data (model-level mass),,low,not yet researched for this trim
-acc_hyb,2022 Honda Accord Hybrid EX-L,3420,2086,1334,4370,2880,2360,950,1000,5370,100,12.7,95,game data; game data (model-level mass),,low,not yet researched for this trim
+acc_lx,2022 Honda Accord LX 1.5T,3150,1921,1229,4170,2750,2250,950,1000,5170,100,14.8,0,KBB,https://www.kbb.com/honda/accord/2022/specs,medium,2022 Accord LX 1.5T
+acc_exl,2022 Honda Accord EX-L 1.5T,3221,1965,1256,4210,2770,2270,950,1000,5210,100,14.8,0,KBB,https://www.kbb.com/honda/accord/2022/specs,medium,2022 Accord EX-L 1.5T
+acc_sport20,2022 Honda Accord Sport 2.0T,3370,2056,1314,4320,2850,2330,950,1000,5320,100,14.8,0,"sibling: 2022 Accord Touring 2.0T (KBB 3,430 lb) less Touring equipment (~60 lb, the EX-L-to-Touring gap on the 1.5T)",https://www.kbb.com/honda/accord/2022/specs,low,not found: KBB lists no Sport 2.0T
+acc_touring20,2022 Honda Accord Touring 2.0T,3430,2092,1338,4390,2890,2370,950,1000,5390,100,14.8,0,KBB,https://www.kbb.com/honda/accord/2022/specs,medium,2022 Accord Touring 2.0T
+acc_hyb,2022 Honda Accord Hybrid EX-L,3388,2066,1322,4370,2880,2360,950,1000,5370,100,12.8,95,KBB,https://www.kbb.com/honda/accord-hybrid/2022/specs/,medium,2022 Accord Hybrid EX-L
 aureon_quad,Aureon HX Quad,6720,3494,3226,7920,4450,4790,1200,3500,11420,350,0,0,game data; game data (model-level mass),,low,not yet researched for this trim
 aureon_dual,Aureon HX Dual,6390,3323,3067,7590,4260,4590,1200,3500,11090,350,0,0,game data; game data (model-level mass),,low,not yet researched for this trim
 rx350,2026 Lexus RX 350 AWD,4390,2502,1888,5590,3440,3080,1200,3500,9090,350,18.0,0,game data; game data (model-level mass),,low,not yet researched for this trim
@@ -201,64 +201,64 @@ ram_promaster_1500,2026 Ram ProMaster 1500 Standard Roof,5290,3174,2116,8790,570
 ram_promaster_2500,2026 Ram ProMaster 2500 High Roof,5290,3174,2116,8790,5700,4750,3500,6000,14790,600,24.0,0,game data; game data (model-level mass),,low,not yet researched for this trim
 ram_promaster_3500,2026 Ram ProMaster 3500 High Roof Extended,5290,3174,2116,8790,5700,4750,3500,6000,14790,600,24.0,0,game data; game data (model-level mass),,low,not yet researched for this trim
 ram_promaster_ev_ev,2025 Ram ProMaster 3500 High Roof,6500,3900,2600,10000,6480,5400,3500,6000,16000,600,0,1430,game data; game data (model-level mass),,low,not yet researched for this trim
-acura_adx_base,2026 Acura ADX ADX,3420,2052,1368,4620,2990,2490,1200,3500,8120,350,14.3,0,game data; game data (model-level mass),,low,not yet researched for this trim
-acura_adx_tech,2026 Acura ADX Technology,3420,2052,1368,4620,2990,2490,1200,3500,8120,350,14.3,0,game data; game data (model-level mass),,low,not yet researched for this trim
-acura_adx_as,2026 Acura ADX A-Spec SH-AWD,3420,1915,1505,4620,2790,2590,1200,3500,8120,350,14.3,0,game data; game data (model-level mass),,low,not yet researched for this trim
-acura_adx_asa,2026 Acura ADX A-Spec Advance SH-AWD,3420,1915,1505,4620,2790,2590,1200,3500,8120,350,14.3,0,game data; game data (model-level mass),,low,not yet researched for this trim
-acura_integra_base,2026 Acura Integra Integra,3090,1854,1236,4040,2620,2180,950,1000,5040,100,12.4,0,game data; game data (model-level mass),,low,not yet researched for this trim
-acura_integra_as,2026 Acura Integra A-Spec Technology,3090,1854,1236,4040,2620,2180,950,1000,5040,100,12.4,0,game data; game data (model-level mass),,low,not yet researched for this trim
-acura_integra_tys,2026 Acura Integra Type S,3090,1854,1236,4040,2620,2180,950,1000,5040,100,12.4,0,game data; game data (model-level mass),,low,not yet researched for this trim
-acura_mdx_base,2026 Acura MDX MDX SH-AWD,4410,2470,1940,5610,3390,3150,1200,3500,9110,350,18.5,0,game data; game data (model-level mass),,low,not yet researched for this trim
-acura_mdx_tech,2026 Acura MDX Technology,4410,2470,1940,5610,3390,3150,1200,3500,9110,350,18.5,0,game data; game data (model-level mass),,low,not yet researched for this trim
-acura_mdx_as,2026 Acura MDX A-Spec,4410,2470,1940,5610,3390,3150,1200,3500,9110,350,18.5,0,game data; game data (model-level mass),,low,not yet researched for this trim
-acura_mdx_adv,2026 Acura MDX Advance,4410,2470,1940,5610,3390,3150,1200,3500,9110,350,18.5,0,game data; game data (model-level mass),,low,not yet researched for this trim
-acura_mdx_tys,2026 Acura MDX Type S Advance,4410,2470,1940,5610,3390,3150,1200,3500,9110,350,18.5,0,game data; game data (model-level mass),,low,not yet researched for this trim
-acura_rdx_base,2026 Acura RDX RDX SH-AWD,4030,2257,1773,5230,3160,2940,1200,3500,8730,350,17.2,0,game data; game data (model-level mass),,low,not yet researched for this trim
-acura_rdx_tech,2026 Acura RDX Technology,4030,2257,1773,5230,3160,2940,1200,3500,8730,350,17.2,0,game data; game data (model-level mass),,low,not yet researched for this trim
-acura_rdx_as,2026 Acura RDX A-Spec,4030,2257,1773,5230,3160,2940,1200,3500,8730,350,17.2,0,game data; game data (model-level mass),,low,not yet researched for this trim
-acura_rdx_asa,2026 Acura RDX A-Spec Advance,4030,2257,1773,5230,3160,2940,1200,3500,8730,350,17.2,0,game data; game data (model-level mass),,low,not yet researched for this trim
-honda_cr_v_lx,2027 Honda CR-V LX,3570,2142,1428,5270,3410,2850,1700,8000,13270,800,14.0,0,game data; game data (model-level mass),,low,not yet researched for this trim
-honda_cr_v_ex,2027 Honda CR-V EX AWD,3570,1999,1571,4770,2880,2680,1200,3500,8270,350,14.0,0,game data; game data (model-level mass),,low,not yet researched for this trim
-honda_cr_v_tsl,2027 Honda CR-V TrailSport (2.0 hybrid AWD),3570,1999,1571,4770,2880,2680,1200,3500,8270,350,14.0,95,game data; game data (model-level mass),,low,not yet researched for this trim
-honda_cr_v_hybrid_sp,2027 Honda CR-V Sport Hybrid FWD,3810,2286,1524,5010,3250,2710,1200,3500,8510,350,14.0,95,game data; game data (model-level mass),,low,not yet researched for this trim
-honda_cr_v_hybrid_spa,2027 Honda CR-V Sport Hybrid AWD,3810,2134,1676,5010,3030,2810,1200,3500,8510,350,14.0,95,game data; game data (model-level mass),,low,not yet researched for this trim
-honda_cr_v_hybrid_spl,2027 Honda CR-V Sport-L Hybrid,3810,2134,1676,5010,3030,2810,1200,3500,8510,350,14.0,95,game data; game data (model-level mass),,low,not yet researched for this trim
-honda_cr_v_hybrid_st,2027 Honda CR-V Sport Touring Hybrid,3810,2134,1676,5010,3030,2810,1200,3500,8510,350,14.0,95,game data; game data (model-level mass),,low,not yet researched for this trim
-honda_cr_v_efcev_fc,2026 Honda CR-V e:FCEV,4430,2304,2126,5630,3160,3410,1200,3500,9130,350,0,910,game data; game data (model-level mass),,low,not yet researched for this trim
-honda_civic_hatchback_lx,2026 Honda Civic LX,2950,1770,1180,3900,2530,2110,950,1000,4900,100,12.4,0,game data; game data (model-level mass),,low,not yet researched for this trim
-honda_civic_hatchback_sp,2026 Honda Civic Sport,2950,1770,1180,3900,2530,2110,950,1000,4900,100,12.4,0,game data; game data (model-level mass),,low,not yet researched for this trim
-honda_civic_hatchback_hybrid_sp,2026 Honda Civic Sport Hybrid,3200,1920,1280,4150,2690,2240,950,1000,5150,100,10.6,95,game data; game data (model-level mass),,low,not yet researched for this trim
-honda_civic_hatchback_hybrid_st,2026 Honda Civic Sport Touring Hybrid,3200,1920,1280,4150,2690,2240,950,1000,5150,100,10.6,95,game data; game data (model-level mass),,low,not yet researched for this trim
-honda_civic_sedan_lx,2026 Honda Civic LX,2910,1746,1164,3860,2500,2080,950,1000,4860,100,12.4,0,game data; game data (model-level mass),,low,not yet researched for this trim
-honda_civic_sedan_sp,2026 Honda Civic Sport,2910,1746,1164,3860,2500,2080,950,1000,4860,100,12.4,0,game data; game data (model-level mass),,low,not yet researched for this trim
-honda_civic_sedan_hybrid_sp,2026 Honda Civic Sport Hybrid,3150,1890,1260,4100,2660,2210,950,1000,5100,100,10.6,95,game data; game data (model-level mass),,low,not yet researched for this trim
-honda_civic_sedan_hybrid_st,2026 Honda Civic Sport Touring Hybrid,3150,1890,1260,4100,2660,2210,950,1000,5100,100,10.6,95,game data; game data (model-level mass),,low,not yet researched for this trim
-honda_civic_si_sedan_si,2026 Honda Civic Si,2950,1770,1180,3900,2530,2110,950,1000,4900,100,12.4,0,game data; game data (model-level mass),,low,not yet researched for this trim
+acura_adx_base,2026 Acura ADX ADX,3514,2108,1406,4620,2990,2490,1200,3500,8120,350,14,0,KBB,https://www.kbb.com/acura/adx/2026/specs/,medium,2026 ADX (KBB lists it as AWD)
+acura_adx_tech,2026 Acura ADX Technology,3545,2127,1418,4620,2990,2490,1200,3500,8120,350,14,0,"siblings: 2026 ADX 3,514 lb and A-Spec 3,578 lb (KBB)",https://www.kbb.com/acura/adx/2026/specs/,low,not found: no Technology trim on KBB
+acura_adx_as,2026 Acura ADX A-Spec SH-AWD,3578,2003,1575,4620,2790,2590,1200,3500,8120,350,14,0,KBB,https://www.kbb.com/acura/adx/2026/specs/,medium,2026 ADX A-Spec AWD
+acura_adx_asa,2026 Acura ADX A-Spec Advance SH-AWD,3611,2022,1589,4620,2790,2590,1200,3500,8120,350,14,0,KBB,https://www.kbb.com/acura/adx/2026/specs/,medium,2026 ADX A-Spec Advance AWD
+acura_integra_base,2026 Acura Integra Integra,3084,1850,1234,4040,2620,2180,950,1000,5040,100,12.4,0,KBB,https://www.kbb.com/acura/integra/2026/specs/,medium,2026 Integra 1.5T
+acura_integra_as,2026 Acura Integra A-Spec Technology,3073,1844,1229,4040,2620,2180,950,1000,5040,100,12.4,0,KBB,https://www.kbb.com/acura/integra/2026/specs/,medium,2026 Integra 1.5T A-Spec Tech
+acura_integra_tys,2026 Acura Integra Type S,3219,1931,1288,4040,2620,2180,950,1000,5040,100,12.4,0,KBB,https://www.kbb.com/acura/integra/2026/specs/,medium,2026 Integra Type S
+acura_mdx_base,2026 Acura MDX MDX SH-AWD,4510,2526,1984,5610,3390,3150,1200,5000,9110,350,18.5,0,KBB,https://www.kbb.com/acura/mdx/2026/specs,medium,2026 MDX SH-AWD
+acura_mdx_tech,2026 Acura MDX Technology,4544,2545,1999,5610,3390,3150,1200,5000,9110,350,18.5,0,KBB,https://www.kbb.com/acura/mdx/2026/specs,medium,"2026 MDX SH-AWD with Technology / A-Spec / Advance (all 4,544 lb)"
+acura_mdx_as,2026 Acura MDX A-Spec,4544,2545,1999,5610,3390,3150,1200,5000,9110,350,18.5,0,KBB,https://www.kbb.com/acura/mdx/2026/specs,medium,"2026 MDX SH-AWD with Technology / A-Spec / Advance (all 4,544 lb)"
+acura_mdx_adv,2026 Acura MDX Advance,4544,2545,1999,5610,3390,3150,1200,5000,9110,350,18.5,0,KBB,https://www.kbb.com/acura/mdx/2026/specs,medium,"2026 MDX SH-AWD with Technology / A-Spec / Advance (all 4,544 lb)"
+acura_mdx_tys,2026 Acura MDX Type S Advance,4776,2675,2101,5610,3390,3150,1200,5000,9110,350,18.5,0,KBB,https://www.kbb.com/acura/mdx/2026/specs,medium,2026 MDX Type S with Advance
+acura_rdx_base,2026 Acura RDX RDX SH-AWD,4014,2288,1726,5230,3160,2940,1200,1500,8730,350,17.1,0,Acura 2026 RDX fact sheet,https://www.acura.com/-/media/Files/Vehicles/RDX/2026/Acura_2026_RDX_Fact-Sheet.pdf,high,SH-AWD
+acura_rdx_tech,2026 Acura RDX Technology,4040,2303,1737,5230,3160,2940,1200,1500,8730,350,17.1,0,Acura 2026 RDX fact sheet,https://www.acura.com/-/media/Files/Vehicles/RDX/2026/Acura_2026_RDX_Fact-Sheet.pdf,high,SH-AWD with Technology Package
+acura_rdx_as,2026 Acura RDX A-Spec,4024,2334,1690,5230,3160,2940,1200,1500,8730,350,17.1,0,Acura 2026 RDX fact sheet,https://www.acura.com/-/media/Files/Vehicles/RDX/2026/Acura_2026_RDX_Fact-Sheet.pdf,high,SH-AWD with A-Spec Package
+acura_rdx_asa,2026 Acura RDX A-Spec Advance,4058,2354,1704,5230,3160,2940,1200,1500,8730,350,17.1,0,Acura 2026 RDX fact sheet,https://www.acura.com/-/media/Files/Vehicles/RDX/2026/Acura_2026_RDX_Fact-Sheet.pdf,high,SH-AWD with A-Spec Advance Package
+honda_cr_v_lx,2027 Honda CR-V LX,3472,2048,1424,5270,3410,2850,1700,1500,13270,800,14.0,0,"sibling: 2026 CR-V LX 2WD (Honda: 3,472 lb)",https://automobiles.honda.com/2026/cr-v/specs-features-trim-comparison,low,2027 not published; same generation as 2026
+honda_cr_v_ex,2027 Honda CR-V EX AWD,3616,2097,1519,4770,2880,2680,1200,1500,8270,350,14.0,0,"sibling: 2026 CR-V EX AWD (Honda: 3,616 lb)",https://automobiles.honda.com/2026/cr-v/specs-features-trim-comparison,low,2027 not published; same generation as 2026
+honda_cr_v_tsl,2027 Honda CR-V TrailSport (2.0 hybrid AWD),3900,2301,1599,4770,2880,2680,1200,1000,8270,350,14.0,95,"sibling: 2026 CR-V TrailSport Hybrid AWD (Honda: 3,900 lb)",https://automobiles.honda.com/2026/cr-v/specs-features-trim-comparison,low,2027 not published; same generation as 2026
+honda_cr_v_hybrid_sp,2027 Honda CR-V Sport Hybrid FWD,3752,2251,1501,5010,3250,2710,1200,1000,8510,350,14.0,95,"sibling: 2026 CR-V Sport Hybrid 2WD (Honda: 3,752 lb)",https://automobiles.honda.com/2026/cr-v/specs-features-trim-comparison,low,2027 not published
+honda_cr_v_hybrid_spa,2027 Honda CR-V Sport Hybrid AWD,3869,2283,1586,5010,3030,2810,1200,1000,8510,350,14.0,95,"sibling: 2026 CR-V Sport Hybrid AWD (Honda: 3,869 lb)",https://automobiles.honda.com/2026/cr-v/specs-features-trim-comparison,low,2027 not published
+honda_cr_v_hybrid_spl,2027 Honda CR-V Sport-L Hybrid,3893,2297,1596,5010,3030,2810,1200,1000,8510,350,14.0,95,"sibling: 2026 CR-V Sport-L Hybrid AWD (Honda: 3,893 lb)",https://automobiles.honda.com/2026/cr-v/specs-features-trim-comparison,low,2027 not published
+honda_cr_v_hybrid_st,2027 Honda CR-V Sport Touring Hybrid,3926,2277,1649,5010,3030,2810,1200,1000,8510,350,14.0,95,"sibling: 2026 CR-V Sport Touring Hybrid AWD (Honda: 3,926 lb)",https://automobiles.honda.com/2026/cr-v/specs-features-trim-comparison,low,2027 not published
+honda_cr_v_efcev_fc,2026 Honda CR-V e:FCEV,4460,2320,2140,5630,3160,3410,1200,0,9130,350,0,230,KBB; game data,https://www.kbb.com/honda/cr-v-efcev/2026/specs,medium,2026 CR-V e:FCEV; 17.7 kWh plug-in battery is typical-known Honda figure (not on this page)
+honda_civic_hatchback_lx,2026 Honda Civic LX,2925,1755,1170,3900,2530,2110,950,1000,4900,100,12.4,0,"sibling: 2026 Civic Hatchback Sport (2,976 lb) less the sedan LX-to-Sport gap (51 lb)",https://www.hondainfocenter.com/2026/Civic-Hatchback/Feature-Guide/Civic-Hatchback-Specifications/,low,not found: Honda lists no 2026 Hatchback LX
+honda_civic_hatchback_sp,2026 Honda Civic Sport,2976,1786,1190,3900,2530,2110,950,1000,4900,100,12.4,0,Honda Information Center (American Honda),https://www.hondainfocenter.com/2026/Civic-Hatchback/Feature-Guide/Civic-Hatchback-Specifications/,high,2026 Civic Hatchback Sport
+honda_civic_hatchback_hybrid_sp,2026 Honda Civic Sport Hybrid,3252,2016,1236,4150,2690,2240,950,1000,5150,100,10.6,95,Honda Information Center (American Honda),https://www.hondainfocenter.com/2026/Civic-Hatchback/Feature-Guide/Civic-Hatchback-Specifications/,high,2026 Civic Hatchback Sport Hybrid
+honda_civic_hatchback_hybrid_st,2026 Honda Civic Sport Touring Hybrid,3289,2039,1250,4150,2690,2240,950,1000,5150,100,10.6,95,Honda Information Center (American Honda),https://www.hondainfocenter.com/2026/Civic-Hatchback/Feature-Guide/Civic-Hatchback-Specifications/,high,2026 Civic Hatchback Sport Touring Hybrid
+honda_civic_sedan_lx,2026 Honda Civic LX,2875,1754,1121,3860,2500,2080,950,1000,4860,100,12.4,0,Honda Information Center (American Honda),https://www.hondainfocenter.com/2026/Civic-Sedan/Feature-Guide/Civic-Sedan-Specifications/,high,2026 Civic Sedan LX
+honda_civic_sedan_sp,2026 Honda Civic Sport,2926,1785,1141,3860,2500,2080,950,1000,4860,100,12.4,0,Honda Information Center (American Honda),https://www.hondainfocenter.com/2026/Civic-Sedan/Feature-Guide/Civic-Sedan-Specifications/,high,2026 Civic Sedan Sport
+honda_civic_sedan_hybrid_sp,2026 Honda Civic Sport Hybrid,3208,2053,1155,4100,2660,2210,950,1000,5100,100,10.6,95,Honda Information Center (American Honda),https://www.hondainfocenter.com/2026/Civic-Sedan/Feature-Guide/Civic-Sedan-Specifications/,high,2026 Civic Sedan Sport Hybrid
+honda_civic_sedan_hybrid_st,2026 Honda Civic Sport Touring Hybrid,3252,2081,1171,4100,2660,2210,950,1000,5100,100,10.6,95,Honda Information Center (American Honda),https://www.hondainfocenter.com/2026/Civic-Sedan/Feature-Guide/Civic-Sedan-Specifications/,high,2026 Civic Sedan Sport Touring Hybrid
+honda_civic_si_sedan_si,2026 Honda Civic Si,2952,1771,1181,3900,2530,2110,950,1000,4900,100,12.4,0,Honda Information Center (American Honda),https://www.hondainfocenter.com/2026/Civic-Si/Feature-Guide/Civic-Si-Specifications/,high,2026 Civic Si
 honda_civic_type_r_tr,2026 Honda Civic Type R,3188,1977,1211,3850,2490,2080,700,0,0,0,12.4,0,Honda Information Center (American Honda),https://www.hondainfocenter.com/2026/Civic-Type-R/Feature-Guide/Civic-Type-R-Specifications/,high,"2026 Civic Type R, 6MT, only trim"
-honda_hr_v_lx,2027 Honda HR-V LX,3350,2010,1340,5050,3270,2730,1700,8000,13050,800,13.2,0,game data; game data (model-level mass),,low,not yet researched for this trim
-honda_hr_v_sp,2027 Honda HR-V Sport,3350,2010,1340,4550,2950,2460,1200,3500,8050,350,13.2,0,game data; game data (model-level mass),,low,not yet researched for this trim
-honda_hr_v_exl,2027 Honda HR-V EX-L AWD,3350,1876,1474,4550,2750,2560,1200,3500,8050,350,13.2,0,game data; game data (model-level mass),,low,not yet researched for this trim
-honda_odyssey_exl,2027 Honda Odyssey EX-L,4450,2670,1780,5750,3730,3100,1300,3500,9250,350,19.5,0,game data; game data (model-level mass),,low,not yet researched for this trim
-honda_odyssey_tsp,2027 Honda Odyssey Sport-L,4450,2670,1780,5750,3730,3100,1300,3500,9250,350,19.5,0,game data; game data (model-level mass),,low,not yet researched for this trim
-honda_odyssey_tour,2027 Honda Odyssey Touring,4450,2670,1780,5750,3730,3100,1300,3500,9250,350,19.5,0,game data; game data (model-level mass),,low,not yet researched for this trim
-honda_odyssey_elite,2027 Honda Odyssey Elite,4450,2670,1780,5750,3730,3100,1300,3500,9250,350,19.5,0,game data; game data (model-level mass),,low,not yet researched for this trim
-honda_passport_rtl,2027 Honda Passport RTL,4520,2531,1989,5720,3460,3210,1200,3500,9220,350,19.5,0,game data; game data (model-level mass),,low,not yet researched for this trim
-honda_passport_ts,2027 Honda Passport TrailSport,4520,2531,1989,5720,3460,3210,1200,3500,9220,350,19.5,0,game data; game data (model-level mass),,low,not yet researched for this trim
-honda_passport_tse,2027 Honda Passport TrailSport Elite,4520,2531,1989,5720,3460,3210,1200,3500,9220,350,19.5,0,game data; game data (model-level mass),,low,not yet researched for this trim
-honda_pilot_sp,2026 Honda Pilot Sport,4520,2531,1989,5720,3460,3210,1200,3500,9220,350,19.5,0,game data; game data (model-level mass),,low,not yet researched for this trim
-honda_pilot_exl,2026 Honda Pilot EX-L,4520,2531,1989,5720,3460,3210,1200,3500,9220,350,19.5,0,game data; game data (model-level mass),,low,not yet researched for this trim
-honda_pilot_tour,2026 Honda Pilot Touring,4520,2531,1989,5720,3460,3210,1200,3500,9220,350,19.5,0,game data; game data (model-level mass),,low,not yet researched for this trim
-honda_pilot_ts,2026 Honda Pilot TrailSport,4520,2531,1989,5720,3460,3210,1200,3500,9220,350,19.5,0,game data; game data (model-level mass),,low,not yet researched for this trim
-honda_pilot_elite,2026 Honda Pilot Elite,4520,2531,1989,5720,3460,3210,1200,3500,9220,350,19.5,0,game data; game data (model-level mass),,low,not yet researched for this trim
-honda_pilot_bl,2026 Honda Pilot Black Edition,4520,2531,1989,5720,3460,3210,1200,3500,9220,350,19.5,0,game data; game data (model-level mass),,low,not yet researched for this trim
-honda_prelude_hybrid_pr,2027 Honda Prelude Prelude,3220,1932,1288,3920,2540,2120,700,0,0,0,10.6,95,game data; game data (model-level mass),,low,not yet researched for this trim
-honda_prologue_ex,2026 Honda Prologue EX FWD,5050,2626,2424,6250,3510,3780,1200,3500,9750,350,0,1105,game data; game data (model-level mass),,low,not yet researched for this trim
-honda_prologue_exl,2026 Honda Prologue EX-L AWD,5050,2626,2424,6250,3510,3780,1200,3500,9750,350,0,1105,game data; game data (model-level mass),,low,not yet researched for this trim
-honda_prologue_tour,2026 Honda Prologue Touring AWD,5050,2626,2424,6250,3510,3780,1200,3500,9750,350,0,1105,game data; game data (model-level mass),,low,not yet researched for this trim
-honda_ridgeline_sp,2026 Honda Ridgeline Sport,4520,2531,1989,5920,3580,3320,1400,6500,12420,650,19.5,0,game data; game data (model-level mass),,low,not yet researched for this trim
-honda_ridgeline_rtl,2026 Honda Ridgeline RTL,4520,2531,1989,5920,3580,3320,1400,6500,12420,650,19.5,0,game data; game data (model-level mass),,low,not yet researched for this trim
-honda_ridgeline_ts,2026 Honda Ridgeline TrailSport,4520,2531,1989,5920,3580,3320,1400,6500,12420,650,19.5,0,game data; game data (model-level mass),,low,not yet researched for this trim
-honda_ridgeline_bl,2026 Honda Ridgeline Black Edition,4520,2531,1989,5920,3580,3320,1400,6500,12420,650,19.5,0,game data; game data (model-level mass),,low,not yet researched for this trim
+honda_hr_v_lx,2027 Honda HR-V LX,3276,1966,1310,5050,3270,2730,1700,8000,13050,800,14.0,0,"sibling: 2026 HR-V LX AWD (KBB 3,276 lb)",https://www.kbb.com/honda/hr-v/2026/specs,low,2027 not published; KBB lists AWD only
+honda_hr_v_sp,2027 Honda HR-V Sport,3311,1987,1324,4550,2950,2460,1200,3500,8050,350,14.0,0,"sibling: 2026 HR-V Sport AWD (KBB 3,311 lb)",https://www.kbb.com/honda/hr-v/2026/specs,low,2027 not published
+honda_hr_v_exl,2027 Honda HR-V EX-L AWD,3336,1868,1468,4550,2750,2560,1200,3500,8050,350,14.0,0,"sibling: 2026 HR-V EX-L AWD (KBB 3,336 lb)",https://www.kbb.com/honda/hr-v/2026/specs,low,2027 not published
+honda_odyssey_exl,2027 Honda Odyssey EX-L,4526,2512,2014,5750,3730,3100,1300,3500,9250,350,19.5,0,"sibling: 2026 Odyssey EX-L (Honda Information Center 4,526 lb)",https://www.hondainfocenter.com/2026/Odyssey/Feature-Guide/Specifications/,low,2027 not published
+honda_odyssey_tsp,2027 Honda Odyssey Sport-L,4535,2517,2018,5750,3730,3100,1300,3500,9250,350,19.5,0,"sibling: 2026 Odyssey Sport-L (Honda Information Center 4,535 lb)",https://www.hondainfocenter.com/2026/Odyssey/Feature-Guide/Specifications/,low,2027 not published
+honda_odyssey_tour,2027 Honda Odyssey Touring,4559,2530,2029,5750,3730,3100,1300,3500,9250,350,19.5,0,"sibling: 2026 Odyssey Touring (Honda Information Center 4,559 lb)",https://www.hondainfocenter.com/2026/Odyssey/Feature-Guide/Specifications/,low,2027 not published
+honda_odyssey_elite,2027 Honda Odyssey Elite,4590,2538,2052,5750,3730,3100,1300,3500,9250,350,19.5,0,"sibling: 2026 Odyssey Elite (Honda Information Center 4,590 lb)",https://www.hondainfocenter.com/2026/Odyssey/Feature-Guide/Specifications/,low,2027 not published
+honda_passport_rtl,2027 Honda Passport RTL,4478,2507,1971,5720,3460,3210,1200,3500,9220,350,18.5,0,"sibling: 2026 Passport RTL (KBB 4,478 lb)",https://www.kbb.com/honda/passport/2026/specs,low,not found for 2027; 2026 is the same generation
+honda_passport_ts,2027 Honda Passport TrailSport,4676,2618,2058,5720,3460,3210,1200,3500,9220,350,18.5,0,"sibling: 2026 Passport TrailSport (KBB 4,676 lb)",https://www.kbb.com/honda/passport/2026/specs,low,not found for 2027; 2026 is the same generation
+honda_passport_tse,2027 Honda Passport TrailSport Elite,4705,2635,2070,5720,3460,3210,1200,3500,9220,350,18.5,0,"sibling: 2026 Passport TrailSport Elite (KBB 4,705 lb)",https://www.kbb.com/honda/passport/2026/specs,low,not found for 2027; 2026 is the same generation
+honda_pilot_sp,2026 Honda Pilot Sport,4513,2527,1986,5720,3460,3210,1200,3500,9220,350,18.5,0,KBB,https://www.kbb.com/honda/pilot/2026/specs,medium,2026 Pilot Sport AWD
+honda_pilot_exl,2026 Honda Pilot EX-L,4528,2535,1993,5720,3460,3210,1200,3500,9220,350,18.5,0,KBB,https://www.kbb.com/honda/pilot/2026/specs,medium,2026 Pilot EX-L AWD
+honda_pilot_tour,2026 Honda Pilot Touring,4658,2608,2050,5720,3460,3210,1200,3500,9220,350,18.5,0,KBB,https://www.kbb.com/honda/pilot/2026/specs,medium,2026 Pilot Touring AWD
+honda_pilot_ts,2026 Honda Pilot TrailSport,4722,2644,2078,5720,3460,3210,1200,3500,9220,350,18.5,0,KBB,https://www.kbb.com/honda/pilot/2026/specs,medium,2026 Pilot TrailSport AWD
+honda_pilot_elite,2026 Honda Pilot Elite,4678,2619,2059,5720,3460,3210,1200,3500,9220,350,18.5,0,KBB,https://www.kbb.com/honda/pilot/2026/specs,medium,2026 Pilot Elite / Black Edition AWD
+honda_pilot_bl,2026 Honda Pilot Black Edition,4678,2619,2059,5720,3460,3210,1200,3500,9220,350,18.5,0,KBB,https://www.kbb.com/honda/pilot/2026/specs,medium,2026 Pilot Elite / Black Edition AWD
+honda_prelude_hybrid_pr,2027 Honda Prelude Prelude,3261,2054,1207,3920,2540,2120,700,0,0,0,10.6,95,"sibling: 2026 Prelude (Honda Information Center 3,261 lb)",https://www.hondainfocenter.com/2026/Prelude/Feature-Guide/Specifications/,low,2027 not published; same car
+honda_prologue_ex,2026 Honda Prologue EX FWD,4932,2757,2175,6250,3510,3780,1200,1500,9750,350,0,1105,Honda Information Center (American Honda); game data,https://www.hondainfocenter.com/2026/Prologue/Feature-Guide/Specifications/,high,2026 Prologue EX FWD
+honda_prologue_exl,2026 Honda Prologue EX-L AWD,5140,2791,2349,6250,3510,3780,1200,1500,9750,350,0,1105,"game data; siblings: 2026 Prologue EX AWD 5,086 lb and Touring AWD 5,207 lb (Honda)",https://www.hondainfocenter.com/2026/Prologue/Feature-Guide/Specifications/,low,not found: Honda's 2026 page has no EX-L; between EX AWD and Touring AWD
+honda_prologue_tour,2026 Honda Prologue Touring AWD,5207,2812,2395,6250,3510,3780,1200,1500,9750,350,0,1105,Honda Information Center (American Honda); game data,https://www.hondainfocenter.com/2026/Prologue/Feature-Guide/Specifications/,high,2026 Prologue Touring AWD
+honda_ridgeline_sp,2026 Honda Ridgeline Sport,4420,2475,1945,6003,3580,3320,1583,5000,12420,650,19.5,0,KBB,https://www.kbb.com/honda/ridgeline/2026/specs/,medium,2026 Ridgeline Sport AWD
+honda_ridgeline_rtl,2026 Honda Ridgeline RTL,4480,2509,1971,6024,3580,3320,1544,5000,12420,650,19.5,0,KBB,https://www.kbb.com/honda/ridgeline/2026/specs/,medium,2026 Ridgeline RTL
+honda_ridgeline_ts,2026 Honda Ridgeline TrailSport,4495,2517,1978,6016,3580,3320,1521,5000,12420,650,19.5,0,KBB,https://www.kbb.com/honda/ridgeline/2026/specs/,medium,2026 Ridgeline TrailSport
+honda_ridgeline_bl,2026 Honda Ridgeline Black Edition,4504,2522,1982,6013,3580,3320,1509,5000,12420,650,19.5,0,KBB,https://www.kbb.com/honda/ridgeline/2026/specs/,medium,2026 Ridgeline Black Edition
 nissan_armada_sv,2026 Nissan Armada SV,5950,3332,2618,7650,4630,4300,1700,8000,15650,800,25.9,0,game data; game data (model-level mass),,low,not yet researched for this trim
 nissan_armada_sl,2026 Nissan Armada SL,5950,3332,2618,7650,4630,4300,1700,8000,15650,800,25.9,0,game data; game data (model-level mass),,low,not yet researched for this trim
 nissan_armada_pro4x,2026 Nissan Armada PRO-4X,5950,3332,2618,7650,4630,4300,1700,8000,15650,800,25.9,0,game data; game data (model-level mass),,low,not yet researched for this trim
@@ -455,10 +455,10 @@ lucid_air_gt,2026 Lucid Air Grand Touring,5250,2625,2625,6200,3350,3880,950,0,0,
 lucid_air_saph,2026 Lucid Air Sapphire,5380,2690,2690,6330,3420,3970,950,0,0,0,0,1534,game data; game data (model-level mass),,low,not yet researched for this trim
 lucid_grav_tour,2026 Lucid Gravity Touring,5640,2820,2820,6840,3690,4280,1200,3500,10340,350,0,1248,game data; game data (model-level mass),,low,not yet researched for this trim
 lucid_grav_gt,2026 Lucid Gravity Grand Touring,5950,2975,2975,7150,3860,4480,1200,3500,10650,350,0,1560,game data; game data (model-level mass),,low,not yet researched for this trim
-mdx10_base,2010 Acura MDX SH-AWD,4520,2622,1898,5720,3580,3090,1200,3500,9220,350,20.9,0,game data; game data (model-level mass),,low,not yet researched for this trim
-mdx10_tech,2010 Acura MDX SH-AWD Technology,4540,2633,1907,5740,3600,3100,1200,3500,9240,350,20.9,0,game data; game data (model-level mass),,low,not yet researched for this trim
-mdx10_adv,2010 Acura MDX SH-AWD Advance,4610,2674,1936,5810,3640,3140,1200,3500,9310,350,20.9,0,game data; game data (model-level mass),,low,not yet researched for this trim
-mdx10_ent,2010 Acura MDX SH-AWD Entertainment,4590,2662,1928,5790,3630,3130,1200,3500,9290,350,20.9,0,game data; game data (model-level mass),,low,not yet researched for this trim
+mdx10_base,2010 Acura MDX SH-AWD,4550,2548,2002,5720,3580,3090,1200,5000,9220,350,21.0,0,Acura News (American Honda press site),https://acuranews.com/en-US/releases/release-4b27aaefa3eaa1f9f83074004c34bb32-2010-acura-mdx-specifications,high,2010 MDX SH-AWD
+mdx10_tech,2010 Acura MDX SH-AWD Technology,4550,2548,2002,5740,3600,3100,1200,5000,9240,350,21.0,0,Acura News (American Honda press site),https://acuranews.com/en-US/releases/release-4b27aaefa3eaa1f9f83074004c34bb32-2010-acura-mdx-specifications,high,2010 MDX with Technology Package
+mdx10_adv,2010 Acura MDX SH-AWD Advance,4603,2578,2025,5810,3640,3140,1200,5000,9310,350,21.0,0,Acura News (American Honda press site),https://acuranews.com/en-US/releases/release-4b27aaefa3eaa1f9f83074004c34bb32-2010-acura-mdx-specifications,high,2010 MDX with Advance Package
+mdx10_ent,2010 Acura MDX SH-AWD Entertainment,4570,2559,2011,5790,3630,3130,1200,5000,9290,350,21.0,0,Acura News (American Honda press site),https://acuranews.com/en-US/releases/release-4b27aaefa3eaa1f9f83074004c34bb32-2010-acura-mdx-specifications,high,2010 MDX with Technology and Entertainment Packages
 fus17_s,2017 Ford Fusion S,3440,1995,1445,4390,2750,2370,950,1000,5390,100,16.4,0,game data; game data (model-level mass),,low,not yet researched for this trim
 fus17_se,2017 Ford Fusion SE 1.5 EcoBoost,3480,2018,1462,4430,2770,2390,950,1000,5430,100,16.4,0,game data; game data (model-level mass),,low,not yet researched for this trim
 fus17_ti,2017 Ford Fusion Titanium 2.0 EcoBoost AWD,3730,2163,1567,4680,2930,2530,950,1000,5680,100,16.4,0,game data; game data (model-level mass),,low,not yet researched for this trim
@@ -854,7 +854,7 @@ hummersuv,2026 GMC Hummer EV SUV 3X,8820,4410,4410,10520,5680,6590,1700,8000,185
 savcargo,2027 GMC Savana 2500 Cargo Van,5950,3273,2677,9450,5610,5410,3500,6000,15450,600,30.9,0,game data; game data (model-level mass),,low,not yet researched for this trim
 savpass,2027 GMC Savana 3500 Passenger LT,6830,3757,3073,10330,6140,5910,3500,6000,16330,600,30.9,0,game data; game data (model-level mass),,low,not yet researched for this trim
 savcut,2027 GMC Savana 3500 Cutaway,7280,4004,3276,10780,6400,6170,3500,6000,16780,600,30.9,0,game data; game data (model-level mass),,low,not yet researched for this trim
-civic_si,2024 Honda Civic Si,2950,1829,1121,3900,2610,2110,950,1000,4900,100,12.4,0,game data; game data (model-level mass),,low,not yet researched for this trim
+civic_si,2024 Honda Civic Si,2952,1771,1181,3900,2610,2110,950,1000,4900,100,12.4,0,"sibling: 2026 Civic Si (Honda 2,952 lb)",https://www.hondainfocenter.com/2026/Civic-Si/Feature-Guide/Civic-Si-Specifications/,low,2024 Si is the same generation
 optima_lx,2019 Kia Optima LX,3310,2019,1291,4260,2810,2300,950,1000,5260,100,18.5,0,game data; game data (model-level mass),,low,not yet researched for this trim
 optima_sx,2019 Kia Optima SX,3510,2176,1334,4460,2990,2410,950,1000,5460,100,18.5,0,game data; game data (model-level mass),,low,not yet researched for this trim
 soul_lx,2023 Kia Soul LX,2930,1817,1113,3880,2600,2100,950,1000,4880,100,14.3,0,game data; game data (model-level mass),,low,not yet researched for this trim
@@ -1033,10 +1033,10 @@ bmw_alpb7_11,2011 BMW Alpina B7,4590,2295,2295,5540,2990,3470,950,1000,6540,100,
 chv_z06_3lz,2026 Chevrolet Corvette Z06 3LZ,3440,1376,2064,4140,2240,3040,700,0,0,0,18.5,0,game data; game data (model-level mass),,low,not yet researched for this trim
 chv_eray_3lz,2026 Chevrolet Corvette E-Ray 3LZ,3790,1554,2236,4490,2420,3250,700,0,0,0,18.5,0,game data; game data (model-level mass),,low,not yet researched for this trim
 chv_zr1_3lz,2026 Chevrolet Corvette ZR1 3LZ,3750,1538,2212,4450,2400,3220,700,0,0,0,18.5,0,game data; game data (model-level mass),,low,not yet researched for this trim
-honda_crv19_lx,2019 Honda CR-V LX,3310,1986,1324,5010,3250,2710,1700,8000,13010,800,14.0,0,game data; game data (model-level mass),,low,not yet researched for this trim
-honda_crv19_ex,2019 Honda CR-V EX,3370,2022,1348,4570,2960,2470,1200,3500,8070,350,14.0,0,game data; game data (model-level mass),,low,not yet researched for this trim
-honda_crv19_exl,2019 Honda CR-V EX-L AWD,3530,2118,1412,4730,3070,2550,1200,3500,8230,350,14.0,0,game data; game data (model-level mass),,low,not yet researched for this trim
-honda_crv19_tour,2019 Honda CR-V Touring AWD,3570,2142,1428,4770,3090,2580,1200,3500,8270,350,14.0,0,game data; game data (model-level mass),,low,not yet researched for this trim
+honda_crv19_lx,2019 Honda CR-V LX,3311,1987,1324,5010,3250,2710,1700,8000,13010,800,14,0,"sibling: 2019 CR-V LX AWD (KBB 3,421 lb) less ~110 lb for AWD",https://www.kbb.com/honda/cr-v/2019/specs/,low,not found: KBB lists AWD only
+honda_crv19_ex,2019 Honda CR-V EX,3363,2018,1345,4570,2960,2470,1200,3500,8070,350,14,0,"sibling: 2019 CR-V EX AWD (KBB 3,473 lb) less ~110 lb for AWD",https://www.kbb.com/honda/cr-v/2019/specs/,low,not found: KBB lists AWD only
+honda_crv19_exl,2019 Honda CR-V EX-L AWD,3492,2095,1397,4730,3070,2550,1200,3500,8230,350,14,0,KBB,https://www.kbb.com/honda/cr-v/2019/specs/,medium,2019 CR-V EX-L AWD
+honda_crv19_tour,2019 Honda CR-V Touring AWD,3512,2107,1405,4770,3090,2580,1200,3500,8270,350,14,0,KBB,https://www.kbb.com/honda/cr-v/2019/specs/,medium,2019 CR-V Touring AWD
 vw_alltrack19_s,2019 Volkswagen Golf Alltrack S 4MOTION,3370,1887,1483,4320,2610,2430,950,1000,5320,100,14.5,0,game data; game data (model-level mass),,low,not yet researched for this trim
 vw_alltrack19_se,2019 Volkswagen Golf Alltrack SE 4MOTION,3410,1910,1500,4360,2640,2450,950,1000,5360,100,14.5,0,game data; game data (model-level mass),,low,not yet researched for this trim
 vw_alltrack19_sel,2019 Volkswagen Golf Alltrack SEL 4MOTION,3440,1926,1514,4390,2660,2470,950,1000,5390,100,14.5,0,game data; game data (model-level mass),,low,not yet researched for this trim
@@ -1047,10 +1047,10 @@ vw_atlas18_s6,2018 Volkswagen Atlas S V6 4MOTION,4430,2481,1949,5630,3410,3160,1
 vw_atlas18_le,2018 Volkswagen Atlas Launch Edition V6 4MOTION,4450,2492,1958,5650,3420,3170,1200,3500,9150,350,18.5,0,game data; game data (model-level mass),,low,not yet researched for this trim
 vw_atlas18_set,2018 Volkswagen Atlas SE with Technology V6 4MOTION,4510,2526,1984,5710,3450,3210,1200,3500,9210,350,18.5,0,game data; game data (model-level mass),,low,not yet researched for this trim
 vw_atlas18_sel,2018 Volkswagen Atlas SEL V6 4MOTION,4550,2548,2002,5750,3480,3230,1200,3500,9250,350,18.5,0,game data; game data (model-level mass),,low,not yet researched for this trim
-honda_crv19_lxa,2019 Honda CR-V LX AWD,3440,2064,1376,5140,3330,2780,1700,8000,13140,800,14.0,0,game data; game data (model-level mass),,low,not yet researched for this trim
-honda_crv19_exa,2019 Honda CR-V EX AWD,3510,2106,1404,4710,3050,2540,1200,3500,8210,350,14.0,0,game data; game data (model-level mass),,low,not yet researched for this trim
-honda_crv19_exlf,2019 Honda CR-V EX-L,3410,2046,1364,4610,2990,2490,1200,3500,8110,350,14.0,0,game data; game data (model-level mass),,low,not yet researched for this trim
-honda_crv19_tourf,2019 Honda CR-V Touring,3450,2070,1380,4650,3010,2510,1200,3500,8150,350,14.0,0,game data; game data (model-level mass),,low,not yet researched for this trim
+honda_crv19_lxa,2019 Honda CR-V LX AWD,3421,2053,1368,5140,3330,2780,1700,8000,13140,800,14,0,KBB,https://www.kbb.com/honda/cr-v/2019/specs/,medium,2019 CR-V LX AWD
+honda_crv19_exa,2019 Honda CR-V EX AWD,3473,2084,1389,4710,3050,2540,1200,3500,8210,350,14,0,KBB,https://www.kbb.com/honda/cr-v/2019/specs/,medium,2019 CR-V EX AWD
+honda_crv19_exlf,2019 Honda CR-V EX-L,3382,2029,1353,4610,2990,2490,1200,3500,8110,350,14,0,"sibling: 2019 CR-V EX-L AWD (KBB 3,492 lb) less ~110 lb for AWD",https://www.kbb.com/honda/cr-v/2019/specs/,low,not found: KBB lists AWD only
+honda_crv19_tourf,2019 Honda CR-V Touring,3402,2041,1361,4650,3010,2510,1200,3500,8150,350,14,0,"sibling: 2019 CR-V Touring AWD (KBB 3,512 lb) less ~110 lb for AWD",https://www.kbb.com/honda/cr-v/2019/specs/,low,not found: KBB lists AWD only
 vw_alltrack19_smt,2019 Volkswagen Golf Alltrack S 4MOTION (manual),3370,1887,1483,4320,2610,2430,950,1000,5320,100,14.5,0,game data; game data (model-level mass),,low,not yet researched for this trim
 vw_alltrack19_semt,2019 Volkswagen Golf Alltrack SE 4MOTION (manual),3410,1910,1500,4360,2640,2450,950,1000,5360,100,14.5,0,game data; game data (model-level mass),,low,not yet researched for this trim
 fus_cu_flow,Fusion Current Flow,5250,2520,2730,6200,3350,4020,950,0,0,0,0,1105,game data; game data (model-level mass),,low,not yet researched for this trim

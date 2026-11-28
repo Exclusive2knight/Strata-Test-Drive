@@ -1,9 +1,124 @@
 {
 "not found": [
 [
+"acc_sport20",
+"curb_weight_lb",
+"not found: KBB lists no Sport 2.0T"
+],
+[
+"acc_sport20",
+"tank_gal",
+"not found: KBB lists no Sport 2.0T"
+],
+[
+"acura_adx_tech",
+"curb_weight_lb",
+"not found: no Technology trim on KBB"
+],
+[
+"acura_adx_tech",
+"tank_gal",
+"not found: no Technology trim on KBB"
+],
+[
+"honda_civic_hatchback_lx",
+"curb_weight_lb",
+"not found: Honda lists no 2026 Hatchback LX"
+],
+[
+"honda_civic_hatchback_lx",
+"tank_gal",
+"not found: Honda lists no 2026 Hatchback LX"
+],
+[
+"honda_passport_rtl",
+"curb_weight_lb",
+"not found for 2027; 2026 is the same generation"
+],
+[
+"honda_passport_rtl",
+"tank_gal",
+"not found for 2027; 2026 is the same generation"
+],
+[
+"honda_passport_ts",
+"curb_weight_lb",
+"not found for 2027; 2026 is the same generation"
+],
+[
+"honda_passport_ts",
+"tank_gal",
+"not found for 2027; 2026 is the same generation"
+],
+[
+"honda_passport_tse",
+"curb_weight_lb",
+"not found for 2027; 2026 is the same generation"
+],
+[
+"honda_passport_tse",
+"tank_gal",
+"not found for 2027; 2026 is the same generation"
+],
+[
+"honda_prologue_exl",
+"curb_weight_lb",
+"not found: Honda's 2026 page has no EX-L; between EX AWD and Touring AWD"
+],
+[
+"honda_prologue_exl",
+"tow_lb",
+"not found: Honda's 2026 page has no EX-L; between EX AWD and Touring AWD"
+],
+[
+"honda_prologue_exl",
+"battery_kwh",
+"not found: Honda's 2026 page has no EX-L; between EX AWD and Touring AWD"
+],
+[
 "toy_rav4_26_gr",
 "curb_weight_lb",
 "not found for the hybrid GR Sport; KBB lists GR Sport only as a plug-in"
+],
+[
+"honda_crv19_lx",
+"curb_weight_lb",
+"not found: KBB lists AWD only"
+],
+[
+"honda_crv19_lx",
+"tank_gal",
+"not found: KBB lists AWD only"
+],
+[
+"honda_crv19_ex",
+"curb_weight_lb",
+"not found: KBB lists AWD only"
+],
+[
+"honda_crv19_ex",
+"tank_gal",
+"not found: KBB lists AWD only"
+],
+[
+"honda_crv19_exlf",
+"curb_weight_lb",
+"not found: KBB lists AWD only"
+],
+[
+"honda_crv19_exlf",
+"tank_gal",
+"not found: KBB lists AWD only"
+],
+[
+"honda_crv19_tourf",
+"curb_weight_lb",
+"not found: KBB lists AWD only"
+],
+[
+"honda_crv19_tourf",
+"tank_gal",
+"not found: KBB lists AWD only"
 ]
 ],
 "conflicts": [
@@ -963,20 +1078,14 @@
 ],
 [
 "acc_lx",
-"curb_weight_lb",
-3220,
-"not yet researched for this trim"
-],
-[
-"acc_lx",
 "front_curb_lb",
-1964,
+1921,
 "front share 61% for this class / layout"
 ],
 [
 "acc_lx",
 "rear_curb_lb",
-1256,
+1229,
 ""
 ],
 [
@@ -1005,32 +1114,20 @@
 ],
 [
 "acc_lx",
-"tank_gal",
-14.8,
-""
-],
-[
-"acc_lx",
 "cg_height_in",
 21.1,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "acc_exl",
-"curb_weight_lb",
-3260,
-"not yet researched for this trim"
-],
-[
-"acc_exl",
 "front_curb_lb",
-1989,
+1965,
 "front share 61% for this class / layout"
 ],
 [
 "acc_exl",
 "rear_curb_lb",
-1271,
+1256,
 ""
 ],
 [
@@ -1059,21 +1156,15 @@
 ],
 [
 "acc_exl",
-"tank_gal",
-14.8,
-""
-],
-[
-"acc_exl",
 "cg_height_in",
-21.2,
+21.1,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "acc_sport20",
 "curb_weight_lb",
 3370,
-"not yet researched for this trim"
+"not found: KBB lists no Sport 2.0T"
 ],
 [
 "acc_sport20",
@@ -1115,7 +1206,7 @@
 "acc_sport20",
 "tank_gal",
 14.8,
-""
+"not found: KBB lists no Sport 2.0T"
 ],
 [
 "acc_sport20",
@@ -1125,20 +1216,14 @@
 ],
 [
 "acc_touring20",
-"curb_weight_lb",
-3440,
-"not yet researched for this trim"
-],
-[
-"acc_touring20",
 "front_curb_lb",
-2098,
+2092,
 "front share 61% for this class / layout"
 ],
 [
 "acc_touring20",
 "rear_curb_lb",
-1342,
+1338,
 ""
 ],
 [
@@ -1167,32 +1252,20 @@
 ],
 [
 "acc_touring20",
-"tank_gal",
-14.8,
-""
-],
-[
-"acc_touring20",
 "cg_height_in",
 21.3,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "acc_hyb",
-"curb_weight_lb",
-3420,
-"not yet researched for this trim"
-],
-[
-"acc_hyb",
 "front_curb_lb",
-2086,
+2066,
 "front share 61% for this class / layout"
 ],
 [
 "acc_hyb",
 "rear_curb_lb",
-1334,
+1322,
 ""
 ],
 [
@@ -1221,14 +1294,8 @@
 ],
 [
 "acc_hyb",
-"tank_gal",
-12.7,
-""
-],
-[
-"acc_hyb",
 "cg_height_in",
-21.0,
+20.9,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
@@ -10875,20 +10942,14 @@
 ],
 [
 "acura_adx_base",
-"curb_weight_lb",
-3420,
-"not yet researched for this trim"
-],
-[
-"acura_adx_base",
 "front_curb_lb",
-2052,
+2108,
 "front share 60% for this class / layout"
 ],
 [
 "acura_adx_base",
 "rear_curb_lb",
-1368,
+1406,
 ""
 ],
 [
@@ -10917,32 +10978,26 @@
 ],
 [
 "acura_adx_base",
-"tank_gal",
-14.3,
-""
-],
-[
-"acura_adx_base",
 "cg_height_in",
-24.5,
+24.6,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "acura_adx_tech",
 "curb_weight_lb",
-3420,
-"not yet researched for this trim"
+3545,
+"not found: no Technology trim on KBB"
 ],
 [
 "acura_adx_tech",
 "front_curb_lb",
-2052,
+2127,
 "front share 60% for this class / layout"
 ],
 [
 "acura_adx_tech",
 "rear_curb_lb",
-1368,
+1418,
 ""
 ],
 [
@@ -10972,31 +11027,25 @@
 [
 "acura_adx_tech",
 "tank_gal",
-14.3,
-""
+14,
+"not found: no Technology trim on KBB"
 ],
 [
 "acura_adx_tech",
 "cg_height_in",
-24.5,
+24.6,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "acura_adx_as",
-"curb_weight_lb",
-3420,
-"not yet researched for this trim"
-],
-[
-"acura_adx_as",
 "front_curb_lb",
-1915,
+2003,
 "front share 56% for this class / layout"
 ],
 [
 "acura_adx_as",
 "rear_curb_lb",
-1505,
+1575,
 ""
 ],
 [
@@ -11025,32 +11074,20 @@
 ],
 [
 "acura_adx_as",
-"tank_gal",
-14.3,
-""
-],
-[
-"acura_adx_as",
 "cg_height_in",
-24.5,
+24.6,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "acura_adx_asa",
-"curb_weight_lb",
-3420,
-"not yet researched for this trim"
-],
-[
-"acura_adx_asa",
 "front_curb_lb",
-1915,
+2022,
 "front share 56% for this class / layout"
 ],
 [
 "acura_adx_asa",
 "rear_curb_lb",
-1505,
+1589,
 ""
 ],
 [
@@ -11079,32 +11116,20 @@
 ],
 [
 "acura_adx_asa",
-"tank_gal",
-14.3,
-""
-],
-[
-"acura_adx_asa",
 "cg_height_in",
-24.5,
+24.6,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "acura_integra_base",
-"curb_weight_lb",
-3090,
-"not yet researched for this trim"
-],
-[
-"acura_integra_base",
 "front_curb_lb",
-1854,
+1850,
 "front share 60% for this class / layout"
 ],
 [
 "acura_integra_base",
 "rear_curb_lb",
-1236,
+1234,
 ""
 ],
 [
@@ -11133,32 +11158,20 @@
 ],
 [
 "acura_integra_base",
-"tank_gal",
-12.4,
-""
-],
-[
-"acura_integra_base",
 "cg_height_in",
 21.1,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "acura_integra_as",
-"curb_weight_lb",
-3090,
-"not yet researched for this trim"
-],
-[
-"acura_integra_as",
 "front_curb_lb",
-1854,
+1844,
 "front share 60% for this class / layout"
 ],
 [
 "acura_integra_as",
 "rear_curb_lb",
-1236,
+1229,
 ""
 ],
 [
@@ -11187,32 +11200,20 @@
 ],
 [
 "acura_integra_as",
-"tank_gal",
-12.4,
-""
-],
-[
-"acura_integra_as",
 "cg_height_in",
 21.1,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "acura_integra_tys",
-"curb_weight_lb",
-3090,
-"not yet researched for this trim"
-],
-[
-"acura_integra_tys",
 "front_curb_lb",
-1854,
+1931,
 "front share 60% for this class / layout"
 ],
 [
 "acura_integra_tys",
 "rear_curb_lb",
-1236,
+1288,
 ""
 ],
 [
@@ -11241,32 +11242,20 @@
 ],
 [
 "acura_integra_tys",
-"tank_gal",
-12.4,
-""
-],
-[
-"acura_integra_tys",
 "cg_height_in",
-21.1,
+21.2,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "acura_mdx_base",
-"curb_weight_lb",
-4410,
-"not yet researched for this trim"
-],
-[
-"acura_mdx_base",
 "front_curb_lb",
-2470,
+2526,
 "front share 56% for this class / layout"
 ],
 [
 "acura_mdx_base",
 "rear_curb_lb",
-1940,
+1984,
 ""
 ],
 [
@@ -11295,32 +11284,20 @@
 ],
 [
 "acura_mdx_base",
-"tank_gal",
-18.5,
-""
-],
-[
-"acura_mdx_base",
 "cg_height_in",
 25.3,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "acura_mdx_tech",
-"curb_weight_lb",
-4410,
-"not yet researched for this trim"
-],
-[
-"acura_mdx_tech",
 "front_curb_lb",
-2470,
+2545,
 "front share 56% for this class / layout"
 ],
 [
 "acura_mdx_tech",
 "rear_curb_lb",
-1940,
+1999,
 ""
 ],
 [
@@ -11349,32 +11326,20 @@
 ],
 [
 "acura_mdx_tech",
-"tank_gal",
-18.5,
-""
-],
-[
-"acura_mdx_tech",
 "cg_height_in",
 25.3,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "acura_mdx_as",
-"curb_weight_lb",
-4410,
-"not yet researched for this trim"
-],
-[
-"acura_mdx_as",
 "front_curb_lb",
-2470,
+2545,
 "front share 56% for this class / layout"
 ],
 [
 "acura_mdx_as",
 "rear_curb_lb",
-1940,
+1999,
 ""
 ],
 [
@@ -11403,32 +11368,20 @@
 ],
 [
 "acura_mdx_as",
-"tank_gal",
-18.5,
-""
-],
-[
-"acura_mdx_as",
 "cg_height_in",
 25.3,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "acura_mdx_adv",
-"curb_weight_lb",
-4410,
-"not yet researched for this trim"
-],
-[
-"acura_mdx_adv",
 "front_curb_lb",
-2470,
+2545,
 "front share 56% for this class / layout"
 ],
 [
 "acura_mdx_adv",
 "rear_curb_lb",
-1940,
+1999,
 ""
 ],
 [
@@ -11457,32 +11410,20 @@
 ],
 [
 "acura_mdx_adv",
-"tank_gal",
-18.5,
-""
-],
-[
-"acura_mdx_adv",
 "cg_height_in",
 25.3,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "acura_mdx_tys",
-"curb_weight_lb",
-4410,
-"not yet researched for this trim"
-],
-[
-"acura_mdx_tys",
 "front_curb_lb",
-2470,
+2675,
 "front share 56% for this class / layout"
 ],
 [
 "acura_mdx_tys",
 "rear_curb_lb",
-1940,
+2101,
 ""
 ],
 [
@@ -11511,33 +11452,9 @@
 ],
 [
 "acura_mdx_tys",
-"tank_gal",
-18.5,
-""
-],
-[
-"acura_mdx_tys",
 "cg_height_in",
-25.3,
+25.4,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
-],
-[
-"acura_rdx_base",
-"curb_weight_lb",
-4030,
-"not yet researched for this trim"
-],
-[
-"acura_rdx_base",
-"front_curb_lb",
-2257,
-"front share 56% for this class / layout"
-],
-[
-"acura_rdx_base",
-"rear_curb_lb",
-1773,
-""
 ],
 [
 "acura_rdx_base",
@@ -11562,12 +11479,6 @@
 "gcwr_lb",
 8730,
 "GVWR + tow rating (typical relation)"
-],
-[
-"acura_rdx_base",
-"tank_gal",
-17.2,
-""
 ],
 [
 "acura_rdx_base",
@@ -11577,24 +11488,6 @@
 ],
 [
 "acura_rdx_tech",
-"curb_weight_lb",
-4030,
-"not yet researched for this trim"
-],
-[
-"acura_rdx_tech",
-"front_curb_lb",
-2257,
-"front share 56% for this class / layout"
-],
-[
-"acura_rdx_tech",
-"rear_curb_lb",
-1773,
-""
-],
-[
-"acura_rdx_tech",
 "gvwr_lb",
 5230,
 "curb + 1200 lb typical suv payload"
@@ -11616,12 +11509,6 @@
 "gcwr_lb",
 8730,
 "GVWR + tow rating (typical relation)"
-],
-[
-"acura_rdx_tech",
-"tank_gal",
-17.2,
-""
 ],
 [
 "acura_rdx_tech",
@@ -11631,24 +11518,6 @@
 ],
 [
 "acura_rdx_as",
-"curb_weight_lb",
-4030,
-"not yet researched for this trim"
-],
-[
-"acura_rdx_as",
-"front_curb_lb",
-2257,
-"front share 56% for this class / layout"
-],
-[
-"acura_rdx_as",
-"rear_curb_lb",
-1773,
-""
-],
-[
-"acura_rdx_as",
 "gvwr_lb",
 5230,
 "curb + 1200 lb typical suv payload"
@@ -11670,12 +11539,6 @@
 "gcwr_lb",
 8730,
 "GVWR + tow rating (typical relation)"
-],
-[
-"acura_rdx_as",
-"tank_gal",
-17.2,
-""
 ],
 [
 "acura_rdx_as",
@@ -11685,24 +11548,6 @@
 ],
 [
 "acura_rdx_asa",
-"curb_weight_lb",
-4030,
-"not yet researched for this trim"
-],
-[
-"acura_rdx_asa",
-"front_curb_lb",
-2257,
-"front share 56% for this class / layout"
-],
-[
-"acura_rdx_asa",
-"rear_curb_lb",
-1773,
-""
-],
-[
-"acura_rdx_asa",
 "gvwr_lb",
 5230,
 "curb + 1200 lb typical suv payload"
@@ -11724,12 +11569,6 @@
 "gcwr_lb",
 8730,
 "GVWR + tow rating (typical relation)"
-],
-[
-"acura_rdx_asa",
-"tank_gal",
-17.2,
-""
 ],
 [
 "acura_rdx_asa",
@@ -11740,20 +11579,20 @@
 [
 "honda_cr_v_lx",
 "curb_weight_lb",
-3570,
-"not yet researched for this trim"
+3472,
+"2027 not published; same generation as 2026"
 ],
 [
 "honda_cr_v_lx",
 "front_curb_lb",
-2142,
-"front share 60% for this class / layout"
+2048,
+"59% front"
 ],
 [
 "honda_cr_v_lx",
 "rear_curb_lb",
-1428,
-""
+1424,
+"41% rear"
 ],
 [
 "honda_cr_v_lx",
@@ -11775,6 +11614,12 @@
 ],
 [
 "honda_cr_v_lx",
+"tow_lb",
+1500,
+"2027 not published; same generation as 2026"
+],
+[
+"honda_cr_v_lx",
 "gcwr_lb",
 13270,
 "GVWR + tow rating (typical relation)"
@@ -11783,31 +11628,37 @@
 "honda_cr_v_lx",
 "tank_gal",
 14.0,
-""
+"2027 not published; same generation as 2026"
 ],
 [
 "honda_cr_v_lx",
 "cg_height_in",
-26.3,
+26.2,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
+],
+[
+"honda_cr_v_lx",
+"tire",
+"235/65R17 104H",
+"2027 not published; same generation as 2026"
 ],
 [
 "honda_cr_v_ex",
 "curb_weight_lb",
-3570,
-"not yet researched for this trim"
+3616,
+"2027 not published; same generation as 2026"
 ],
 [
 "honda_cr_v_ex",
 "front_curb_lb",
-1999,
-"front share 56% for this class / layout"
+2097,
+"58% front"
 ],
 [
 "honda_cr_v_ex",
 "rear_curb_lb",
-1571,
-""
+1519,
+"42% rear"
 ],
 [
 "honda_cr_v_ex",
@@ -11829,6 +11680,12 @@
 ],
 [
 "honda_cr_v_ex",
+"tow_lb",
+1500,
+"2027 not published; same generation as 2026"
+],
+[
+"honda_cr_v_ex",
 "gcwr_lb",
 8270,
 "GVWR + tow rating (typical relation)"
@@ -11837,7 +11694,7 @@
 "honda_cr_v_ex",
 "tank_gal",
 14.0,
-""
+"2027 not published; same generation as 2026"
 ],
 [
 "honda_cr_v_ex",
@@ -11846,22 +11703,28 @@
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
+"honda_cr_v_ex",
+"tire",
+"235/60R18 103H",
+"2027 not published; same generation as 2026"
+],
+[
 "honda_cr_v_tsl",
 "curb_weight_lb",
-3570,
-"not yet researched for this trim"
+3900,
+"2027 not published; same generation as 2026"
 ],
 [
 "honda_cr_v_tsl",
 "front_curb_lb",
-1999,
-"front share 56% for this class / layout"
+2301,
+"59% front"
 ],
 [
 "honda_cr_v_tsl",
 "rear_curb_lb",
-1571,
-""
+1599,
+"41% rear"
 ],
 [
 "honda_cr_v_tsl",
@@ -11883,6 +11746,12 @@
 ],
 [
 "honda_cr_v_tsl",
+"tow_lb",
+1000,
+"2027 not published; same generation as 2026"
+],
+[
+"honda_cr_v_tsl",
 "gcwr_lb",
 8270,
 "GVWR + tow rating (typical relation)"
@@ -11891,31 +11760,37 @@
 "honda_cr_v_tsl",
 "tank_gal",
 14.0,
-""
+"2027 not published; same generation as 2026"
 ],
 [
 "honda_cr_v_tsl",
 "cg_height_in",
-24.4,
+24.6,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
+],
+[
+"honda_cr_v_tsl",
+"tire",
+"235/60R18 107V",
+"2027 not published; same generation as 2026"
 ],
 [
 "honda_cr_v_hybrid_sp",
 "curb_weight_lb",
-3810,
-"not yet researched for this trim"
+3752,
+"2027 not published"
 ],
 [
 "honda_cr_v_hybrid_sp",
 "front_curb_lb",
-2286,
-"front share 60% for this class / layout"
+2251,
+"60% front"
 ],
 [
 "honda_cr_v_hybrid_sp",
 "rear_curb_lb",
-1524,
-""
+1501,
+"40% rear"
 ],
 [
 "honda_cr_v_hybrid_sp",
@@ -11937,6 +11812,12 @@
 ],
 [
 "honda_cr_v_hybrid_sp",
+"tow_lb",
+1000,
+"2027 not published"
+],
+[
+"honda_cr_v_hybrid_sp",
 "gcwr_lb",
 8510,
 "GVWR + tow rating (typical relation)"
@@ -11945,31 +11826,31 @@
 "honda_cr_v_hybrid_sp",
 "tank_gal",
 14.0,
-""
+"2027 not published"
 ],
 [
 "honda_cr_v_hybrid_sp",
 "cg_height_in",
-24.6,
+24.5,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "honda_cr_v_hybrid_spa",
 "curb_weight_lb",
-3810,
-"not yet researched for this trim"
+3869,
+"2027 not published"
 ],
 [
 "honda_cr_v_hybrid_spa",
 "front_curb_lb",
-2134,
-"front share 56% for this class / layout"
+2283,
+"59% front"
 ],
 [
 "honda_cr_v_hybrid_spa",
 "rear_curb_lb",
-1676,
-""
+1586,
+"41% rear"
 ],
 [
 "honda_cr_v_hybrid_spa",
@@ -11991,6 +11872,12 @@
 ],
 [
 "honda_cr_v_hybrid_spa",
+"tow_lb",
+1000,
+"2027 not published"
+],
+[
+"honda_cr_v_hybrid_spa",
 "gcwr_lb",
 8510,
 "GVWR + tow rating (typical relation)"
@@ -11999,7 +11886,7 @@
 "honda_cr_v_hybrid_spa",
 "tank_gal",
 14.0,
-""
+"2027 not published"
 ],
 [
 "honda_cr_v_hybrid_spa",
@@ -12010,20 +11897,20 @@
 [
 "honda_cr_v_hybrid_spl",
 "curb_weight_lb",
-3810,
-"not yet researched for this trim"
+3893,
+"2027 not published"
 ],
 [
 "honda_cr_v_hybrid_spl",
 "front_curb_lb",
-2134,
-"front share 56% for this class / layout"
+2297,
+"59% front"
 ],
 [
 "honda_cr_v_hybrid_spl",
 "rear_curb_lb",
-1676,
-""
+1596,
+"41% rear"
 ],
 [
 "honda_cr_v_hybrid_spl",
@@ -12045,6 +11932,12 @@
 ],
 [
 "honda_cr_v_hybrid_spl",
+"tow_lb",
+1000,
+"2027 not published"
+],
+[
+"honda_cr_v_hybrid_spl",
 "gcwr_lb",
 8510,
 "GVWR + tow rating (typical relation)"
@@ -12053,7 +11946,7 @@
 "honda_cr_v_hybrid_spl",
 "tank_gal",
 14.0,
-""
+"2027 not published"
 ],
 [
 "honda_cr_v_hybrid_spl",
@@ -12064,20 +11957,20 @@
 [
 "honda_cr_v_hybrid_st",
 "curb_weight_lb",
-3810,
-"not yet researched for this trim"
+3926,
+"2027 not published"
 ],
 [
 "honda_cr_v_hybrid_st",
 "front_curb_lb",
-2134,
-"front share 56% for this class / layout"
+2277,
+"58% front"
 ],
 [
 "honda_cr_v_hybrid_st",
 "rear_curb_lb",
-1676,
-""
+1649,
+"42% rear"
 ],
 [
 "honda_cr_v_hybrid_st",
@@ -12099,6 +11992,12 @@
 ],
 [
 "honda_cr_v_hybrid_st",
+"tow_lb",
+1000,
+"2027 not published"
+],
+[
+"honda_cr_v_hybrid_st",
 "gcwr_lb",
 8510,
 "GVWR + tow rating (typical relation)"
@@ -12107,30 +12006,30 @@
 "honda_cr_v_hybrid_st",
 "tank_gal",
 14.0,
-""
+"2027 not published"
 ],
 [
 "honda_cr_v_hybrid_st",
 "cg_height_in",
 24.6,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
+],
+[
+"honda_cr_v_hybrid_st",
+"tire",
+"235/55R19 101H",
+"2027 not published"
 ],
 [
 "honda_cr_v_efcev_fc",
-"curb_weight_lb",
-4430,
-"not yet researched for this trim"
-],
-[
-"honda_cr_v_efcev_fc",
 "front_curb_lb",
-2304,
+2320,
 "front share 52% for this class / layout"
 ],
 [
 "honda_cr_v_efcev_fc",
 "rear_curb_lb",
-2126,
+2140,
 ""
 ],
 [
@@ -12165,27 +12064,33 @@
 ],
 [
 "honda_cr_v_efcev_fc",
+"battery_lb",
+230,
+"17.7 kWh pack x ~13 lb/kWh (pack-level ~170 Wh/kg, typical)"
+],
+[
+"honda_cr_v_efcev_fc",
 "cg_height_in",
-22.5,
+24.9,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "honda_civic_hatchback_lx",
 "curb_weight_lb",
-2950,
-"not yet researched for this trim"
+2925,
+"not found: Honda lists no 2026 Hatchback LX"
 ],
 [
 "honda_civic_hatchback_lx",
 "front_curb_lb",
-1770,
-"front share 60% for this class / layout"
+1755,
+"60% front"
 ],
 [
 "honda_civic_hatchback_lx",
 "rear_curb_lb",
-1180,
-""
+1170,
+"40% rear"
 ],
 [
 "honda_civic_hatchback_lx",
@@ -12215,31 +12120,13 @@
 "honda_civic_hatchback_lx",
 "tank_gal",
 12.4,
-""
+"not found: Honda lists no 2026 Hatchback LX"
 ],
 [
 "honda_civic_hatchback_lx",
 "cg_height_in",
 21.0,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
-],
-[
-"honda_civic_hatchback_sp",
-"curb_weight_lb",
-2950,
-"not yet researched for this trim"
-],
-[
-"honda_civic_hatchback_sp",
-"front_curb_lb",
-1770,
-"front share 60% for this class / layout"
-],
-[
-"honda_civic_hatchback_sp",
-"rear_curb_lb",
-1180,
-""
 ],
 [
 "honda_civic_hatchback_sp",
@@ -12267,33 +12154,9 @@
 ],
 [
 "honda_civic_hatchback_sp",
-"tank_gal",
-12.4,
-""
-],
-[
-"honda_civic_hatchback_sp",
 "cg_height_in",
 21.0,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
-],
-[
-"honda_civic_hatchback_hybrid_sp",
-"curb_weight_lb",
-3200,
-"not yet researched for this trim"
-],
-[
-"honda_civic_hatchback_hybrid_sp",
-"front_curb_lb",
-1920,
-"front share 60% for this class / layout"
-],
-[
-"honda_civic_hatchback_hybrid_sp",
-"rear_curb_lb",
-1280,
-""
 ],
 [
 "honda_civic_hatchback_hybrid_sp",
@@ -12321,33 +12184,9 @@
 ],
 [
 "honda_civic_hatchback_hybrid_sp",
-"tank_gal",
-10.6,
-""
-],
-[
-"honda_civic_hatchback_hybrid_sp",
 "cg_height_in",
 20.9,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
-],
-[
-"honda_civic_hatchback_hybrid_st",
-"curb_weight_lb",
-3200,
-"not yet researched for this trim"
-],
-[
-"honda_civic_hatchback_hybrid_st",
-"front_curb_lb",
-1920,
-"front share 60% for this class / layout"
-],
-[
-"honda_civic_hatchback_hybrid_st",
-"rear_curb_lb",
-1280,
-""
 ],
 [
 "honda_civic_hatchback_hybrid_st",
@@ -12375,36 +12214,12 @@
 ],
 [
 "honda_civic_hatchback_hybrid_st",
-"tank_gal",
-10.6,
-""
-],
-[
-"honda_civic_hatchback_hybrid_st",
 "cg_height_in",
 20.9,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "honda_civic_sedan_lx",
-"curb_weight_lb",
-2910,
-"not yet researched for this trim"
-],
-[
-"honda_civic_sedan_lx",
-"front_curb_lb",
-1746,
-"front share 60% for this class / layout"
-],
-[
-"honda_civic_sedan_lx",
-"rear_curb_lb",
-1164,
-""
-],
-[
-"honda_civic_sedan_lx",
 "gvwr_lb",
 3860,
 "curb + 950 lb typical car payload"
@@ -12429,33 +12244,9 @@
 ],
 [
 "honda_civic_sedan_lx",
-"tank_gal",
-12.4,
-""
-],
-[
-"honda_civic_sedan_lx",
 "cg_height_in",
 21.0,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
-],
-[
-"honda_civic_sedan_sp",
-"curb_weight_lb",
-2910,
-"not yet researched for this trim"
-],
-[
-"honda_civic_sedan_sp",
-"front_curb_lb",
-1746,
-"front share 60% for this class / layout"
-],
-[
-"honda_civic_sedan_sp",
-"rear_curb_lb",
-1164,
-""
 ],
 [
 "honda_civic_sedan_sp",
@@ -12483,36 +12274,12 @@
 ],
 [
 "honda_civic_sedan_sp",
-"tank_gal",
-12.4,
-""
-],
-[
-"honda_civic_sedan_sp",
 "cg_height_in",
 21.0,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "honda_civic_sedan_hybrid_sp",
-"curb_weight_lb",
-3150,
-"not yet researched for this trim"
-],
-[
-"honda_civic_sedan_hybrid_sp",
-"front_curb_lb",
-1890,
-"front share 60% for this class / layout"
-],
-[
-"honda_civic_sedan_hybrid_sp",
-"rear_curb_lb",
-1260,
-""
-],
-[
-"honda_civic_sedan_hybrid_sp",
 "gvwr_lb",
 4100,
 "curb + 950 lb typical car payload"
@@ -12537,33 +12304,9 @@
 ],
 [
 "honda_civic_sedan_hybrid_sp",
-"tank_gal",
-10.6,
-""
-],
-[
-"honda_civic_sedan_hybrid_sp",
 "cg_height_in",
-20.8,
+20.9,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
-],
-[
-"honda_civic_sedan_hybrid_st",
-"curb_weight_lb",
-3150,
-"not yet researched for this trim"
-],
-[
-"honda_civic_sedan_hybrid_st",
-"front_curb_lb",
-1890,
-"front share 60% for this class / layout"
-],
-[
-"honda_civic_sedan_hybrid_st",
-"rear_curb_lb",
-1260,
-""
 ],
 [
 "honda_civic_sedan_hybrid_st",
@@ -12591,33 +12334,9 @@
 ],
 [
 "honda_civic_sedan_hybrid_st",
-"tank_gal",
-10.6,
-""
-],
-[
-"honda_civic_sedan_hybrid_st",
 "cg_height_in",
-20.8,
+20.9,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
-],
-[
-"honda_civic_si_sedan_si",
-"curb_weight_lb",
-2950,
-"not yet researched for this trim"
-],
-[
-"honda_civic_si_sedan_si",
-"front_curb_lb",
-1770,
-"front share 60% for this class / layout"
-],
-[
-"honda_civic_si_sedan_si",
-"rear_curb_lb",
-1180,
-""
 ],
 [
 "honda_civic_si_sedan_si",
@@ -12642,12 +12361,6 @@
 "gcwr_lb",
 4900,
 "GVWR + tow rating (typical relation)"
-],
-[
-"honda_civic_si_sedan_si",
-"tank_gal",
-12.4,
-""
 ],
 [
 "honda_civic_si_sedan_si",
@@ -12688,19 +12401,19 @@
 [
 "honda_hr_v_lx",
 "curb_weight_lb",
-3350,
-"not yet researched for this trim"
+3276,
+"2027 not published; KBB lists AWD only"
 ],
 [
 "honda_hr_v_lx",
 "front_curb_lb",
-2010,
+1966,
 "front share 60% for this class / layout"
 ],
 [
 "honda_hr_v_lx",
 "rear_curb_lb",
-1340,
+1310,
 ""
 ],
 [
@@ -12730,31 +12443,31 @@
 [
 "honda_hr_v_lx",
 "tank_gal",
-13.2,
-""
+14.0,
+"2027 not published; KBB lists AWD only"
 ],
 [
 "honda_hr_v_lx",
 "cg_height_in",
-26.0,
+25.9,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "honda_hr_v_sp",
 "curb_weight_lb",
-3350,
-"not yet researched for this trim"
+3311,
+"2027 not published"
 ],
 [
 "honda_hr_v_sp",
 "front_curb_lb",
-2010,
+1987,
 "front share 60% for this class / layout"
 ],
 [
 "honda_hr_v_sp",
 "rear_curb_lb",
-1340,
+1324,
 ""
 ],
 [
@@ -12784,31 +12497,31 @@
 [
 "honda_hr_v_sp",
 "tank_gal",
-13.2,
-""
+14.0,
+"2027 not published"
 ],
 [
 "honda_hr_v_sp",
 "cg_height_in",
-24.5,
+24.4,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "honda_hr_v_exl",
 "curb_weight_lb",
-3350,
-"not yet researched for this trim"
+3336,
+"2027 not published"
 ],
 [
 "honda_hr_v_exl",
 "front_curb_lb",
-1876,
+1868,
 "front share 56% for this class / layout"
 ],
 [
 "honda_hr_v_exl",
 "rear_curb_lb",
-1474,
+1468,
 ""
 ],
 [
@@ -12838,8 +12551,8 @@
 [
 "honda_hr_v_exl",
 "tank_gal",
-13.2,
-""
+14.0,
+"2027 not published"
 ],
 [
 "honda_hr_v_exl",
@@ -12850,20 +12563,20 @@
 [
 "honda_odyssey_exl",
 "curb_weight_lb",
-4450,
-"not yet researched for this trim"
+4526,
+"2027 not published"
 ],
 [
 "honda_odyssey_exl",
 "front_curb_lb",
-2670,
-"front share 60% for this class / layout"
+2512,
+"55.5% front"
 ],
 [
 "honda_odyssey_exl",
 "rear_curb_lb",
-1780,
-""
+2014,
+"44.5% rear"
 ],
 [
 "honda_odyssey_exl",
@@ -12885,6 +12598,12 @@
 ],
 [
 "honda_odyssey_exl",
+"tow_lb",
+3500,
+"2027 not published"
+],
+[
+"honda_odyssey_exl",
 "gcwr_lb",
 9250,
 "GVWR + tow rating (typical relation)"
@@ -12893,7 +12612,7 @@
 "honda_odyssey_exl",
 "tank_gal",
 19.5,
-""
+"2027 not published"
 ],
 [
 "honda_odyssey_exl",
@@ -12902,22 +12621,28 @@
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
+"honda_odyssey_exl",
+"tire",
+"235/60R18 103H",
+"2027 not published"
+],
+[
 "honda_odyssey_tsp",
 "curb_weight_lb",
-4450,
-"not yet researched for this trim"
+4535,
+"2027 not published"
 ],
 [
 "honda_odyssey_tsp",
 "front_curb_lb",
-2670,
-"front share 60% for this class / layout"
+2517,
+"55.5% front"
 ],
 [
 "honda_odyssey_tsp",
 "rear_curb_lb",
-1780,
-""
+2018,
+"44.5% rear"
 ],
 [
 "honda_odyssey_tsp",
@@ -12939,6 +12664,12 @@
 ],
 [
 "honda_odyssey_tsp",
+"tow_lb",
+3500,
+"2027 not published"
+],
+[
+"honda_odyssey_tsp",
 "gcwr_lb",
 9250,
 "GVWR + tow rating (typical relation)"
@@ -12947,7 +12678,7 @@
 "honda_odyssey_tsp",
 "tank_gal",
 19.5,
-""
+"2027 not published"
 ],
 [
 "honda_odyssey_tsp",
@@ -12958,20 +12689,20 @@
 [
 "honda_odyssey_tour",
 "curb_weight_lb",
-4450,
-"not yet researched for this trim"
+4559,
+"2027 not published"
 ],
 [
 "honda_odyssey_tour",
 "front_curb_lb",
-2670,
-"front share 60% for this class / layout"
+2530,
+"55.5% front"
 ],
 [
 "honda_odyssey_tour",
 "rear_curb_lb",
-1780,
-""
+2029,
+"44.5% rear"
 ],
 [
 "honda_odyssey_tour",
@@ -12993,6 +12724,12 @@
 ],
 [
 "honda_odyssey_tour",
+"tow_lb",
+3500,
+"2027 not published"
+],
+[
+"honda_odyssey_tour",
 "gcwr_lb",
 9250,
 "GVWR + tow rating (typical relation)"
@@ -13001,7 +12738,7 @@
 "honda_odyssey_tour",
 "tank_gal",
 19.5,
-""
+"2027 not published"
 ],
 [
 "honda_odyssey_tour",
@@ -13012,20 +12749,20 @@
 [
 "honda_odyssey_elite",
 "curb_weight_lb",
-4450,
-"not yet researched for this trim"
+4590,
+"2027 not published"
 ],
 [
 "honda_odyssey_elite",
 "front_curb_lb",
-2670,
-"front share 60% for this class / layout"
+2538,
+"55.3% front"
 ],
 [
 "honda_odyssey_elite",
 "rear_curb_lb",
-1780,
-""
+2052,
+"44.7% rear"
 ],
 [
 "honda_odyssey_elite",
@@ -13047,6 +12784,12 @@
 ],
 [
 "honda_odyssey_elite",
+"tow_lb",
+3500,
+"2027 not published"
+],
+[
+"honda_odyssey_elite",
 "gcwr_lb",
 9250,
 "GVWR + tow rating (typical relation)"
@@ -13055,7 +12798,7 @@
 "honda_odyssey_elite",
 "tank_gal",
 19.5,
-""
+"2027 not published"
 ],
 [
 "honda_odyssey_elite",
@@ -13066,19 +12809,19 @@
 [
 "honda_passport_rtl",
 "curb_weight_lb",
-4520,
-"not yet researched for this trim"
+4478,
+"not found for 2027; 2026 is the same generation"
 ],
 [
 "honda_passport_rtl",
 "front_curb_lb",
-2531,
+2507,
 "front share 56% for this class / layout"
 ],
 [
 "honda_passport_rtl",
 "rear_curb_lb",
-1989,
+1971,
 ""
 ],
 [
@@ -13108,8 +12851,8 @@
 [
 "honda_passport_rtl",
 "tank_gal",
-19.5,
-""
+18.5,
+"not found for 2027; 2026 is the same generation"
 ],
 [
 "honda_passport_rtl",
@@ -13120,19 +12863,19 @@
 [
 "honda_passport_ts",
 "curb_weight_lb",
-4520,
-"not yet researched for this trim"
+4676,
+"not found for 2027; 2026 is the same generation"
 ],
 [
 "honda_passport_ts",
 "front_curb_lb",
-2531,
+2618,
 "front share 56% for this class / layout"
 ],
 [
 "honda_passport_ts",
 "rear_curb_lb",
-1989,
+2058,
 ""
 ],
 [
@@ -13162,247 +12905,205 @@
 [
 "honda_passport_ts",
 "tank_gal",
-19.5,
-""
+18.5,
+"not found for 2027; 2026 is the same generation"
 ],
 [
 "honda_passport_ts",
+"cg_height_in",
+25.4,
+"computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
+],
+[
+"honda_passport_tse",
+"curb_weight_lb",
+4705,
+"not found for 2027; 2026 is the same generation"
+],
+[
+"honda_passport_tse",
+"front_curb_lb",
+2635,
+"front share 56% for this class / layout"
+],
+[
+"honda_passport_tse",
+"rear_curb_lb",
+2070,
+""
+],
+[
+"honda_passport_tse",
+"gvwr_lb",
+5720,
+"curb + 1200 lb typical suv payload"
+],
+[
+"honda_passport_tse",
+"front_gawr_lb",
+3460,
+"front share of GVWR + 8% margin (typical)"
+],
+[
+"honda_passport_tse",
+"rear_gawr_lb",
+3210,
+"rear share of GVWR + 8% margin, load sits rearward (typical)"
+],
+[
+"honda_passport_tse",
+"gcwr_lb",
+9220,
+"GVWR + tow rating (typical relation)"
+],
+[
+"honda_passport_tse",
+"tank_gal",
+18.5,
+"not found for 2027; 2026 is the same generation"
+],
+[
+"honda_passport_tse",
+"cg_height_in",
+25.4,
+"computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
+],
+[
+"honda_pilot_sp",
+"front_curb_lb",
+2527,
+"front share 56% for this class / layout"
+],
+[
+"honda_pilot_sp",
+"rear_curb_lb",
+1986,
+""
+],
+[
+"honda_pilot_sp",
+"gvwr_lb",
+5720,
+"curb + 1200 lb typical suv payload"
+],
+[
+"honda_pilot_sp",
+"front_gawr_lb",
+3460,
+"front share of GVWR + 8% margin (typical)"
+],
+[
+"honda_pilot_sp",
+"rear_gawr_lb",
+3210,
+"rear share of GVWR + 8% margin, load sits rearward (typical)"
+],
+[
+"honda_pilot_sp",
+"gcwr_lb",
+9220,
+"GVWR + tow rating (typical relation)"
+],
+[
+"honda_pilot_sp",
+"cg_height_in",
+25.2,
+"computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
+],
+[
+"honda_pilot_exl",
+"front_curb_lb",
+2535,
+"front share 56% for this class / layout"
+],
+[
+"honda_pilot_exl",
+"rear_curb_lb",
+1993,
+""
+],
+[
+"honda_pilot_exl",
+"gvwr_lb",
+5720,
+"curb + 1200 lb typical suv payload"
+],
+[
+"honda_pilot_exl",
+"front_gawr_lb",
+3460,
+"front share of GVWR + 8% margin (typical)"
+],
+[
+"honda_pilot_exl",
+"rear_gawr_lb",
+3210,
+"rear share of GVWR + 8% margin, load sits rearward (typical)"
+],
+[
+"honda_pilot_exl",
+"gcwr_lb",
+9220,
+"GVWR + tow rating (typical relation)"
+],
+[
+"honda_pilot_exl",
 "cg_height_in",
 25.3,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
-"honda_passport_tse",
-"curb_weight_lb",
-4520,
-"not yet researched for this trim"
-],
-[
-"honda_passport_tse",
+"honda_pilot_tour",
 "front_curb_lb",
-2531,
+2608,
 "front share 56% for this class / layout"
 ],
 [
-"honda_passport_tse",
+"honda_pilot_tour",
 "rear_curb_lb",
-1989,
+2050,
 ""
 ],
 [
-"honda_passport_tse",
+"honda_pilot_tour",
 "gvwr_lb",
 5720,
 "curb + 1200 lb typical suv payload"
 ],
 [
-"honda_passport_tse",
+"honda_pilot_tour",
 "front_gawr_lb",
 3460,
 "front share of GVWR + 8% margin (typical)"
 ],
 [
-"honda_passport_tse",
+"honda_pilot_tour",
 "rear_gawr_lb",
 3210,
 "rear share of GVWR + 8% margin, load sits rearward (typical)"
 ],
 [
-"honda_passport_tse",
+"honda_pilot_tour",
 "gcwr_lb",
 9220,
 "GVWR + tow rating (typical relation)"
 ],
 [
-"honda_passport_tse",
-"tank_gal",
-19.5,
-""
-],
-[
-"honda_passport_tse",
+"honda_pilot_tour",
 "cg_height_in",
 25.3,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
-"honda_pilot_sp",
-"curb_weight_lb",
-4520,
-"not yet researched for this trim"
-],
-[
-"honda_pilot_sp",
-"front_curb_lb",
-2531,
-"front share 56% for this class / layout"
-],
-[
-"honda_pilot_sp",
-"rear_curb_lb",
-1989,
-""
-],
-[
-"honda_pilot_sp",
-"gvwr_lb",
-5720,
-"curb + 1200 lb typical suv payload"
-],
-[
-"honda_pilot_sp",
-"front_gawr_lb",
-3460,
-"front share of GVWR + 8% margin (typical)"
-],
-[
-"honda_pilot_sp",
-"rear_gawr_lb",
-3210,
-"rear share of GVWR + 8% margin, load sits rearward (typical)"
-],
-[
-"honda_pilot_sp",
-"gcwr_lb",
-9220,
-"GVWR + tow rating (typical relation)"
-],
-[
-"honda_pilot_sp",
-"tank_gal",
-19.5,
-""
-],
-[
-"honda_pilot_sp",
-"cg_height_in",
-25.2,
-"computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
-],
-[
-"honda_pilot_exl",
-"curb_weight_lb",
-4520,
-"not yet researched for this trim"
-],
-[
-"honda_pilot_exl",
-"front_curb_lb",
-2531,
-"front share 56% for this class / layout"
-],
-[
-"honda_pilot_exl",
-"rear_curb_lb",
-1989,
-""
-],
-[
-"honda_pilot_exl",
-"gvwr_lb",
-5720,
-"curb + 1200 lb typical suv payload"
-],
-[
-"honda_pilot_exl",
-"front_gawr_lb",
-3460,
-"front share of GVWR + 8% margin (typical)"
-],
-[
-"honda_pilot_exl",
-"rear_gawr_lb",
-3210,
-"rear share of GVWR + 8% margin, load sits rearward (typical)"
-],
-[
-"honda_pilot_exl",
-"gcwr_lb",
-9220,
-"GVWR + tow rating (typical relation)"
-],
-[
-"honda_pilot_exl",
-"tank_gal",
-19.5,
-""
-],
-[
-"honda_pilot_exl",
-"cg_height_in",
-25.2,
-"computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
-],
-[
-"honda_pilot_tour",
-"curb_weight_lb",
-4520,
-"not yet researched for this trim"
-],
-[
-"honda_pilot_tour",
-"front_curb_lb",
-2531,
-"front share 56% for this class / layout"
-],
-[
-"honda_pilot_tour",
-"rear_curb_lb",
-1989,
-""
-],
-[
-"honda_pilot_tour",
-"gvwr_lb",
-5720,
-"curb + 1200 lb typical suv payload"
-],
-[
-"honda_pilot_tour",
-"front_gawr_lb",
-3460,
-"front share of GVWR + 8% margin (typical)"
-],
-[
-"honda_pilot_tour",
-"rear_gawr_lb",
-3210,
-"rear share of GVWR + 8% margin, load sits rearward (typical)"
-],
-[
-"honda_pilot_tour",
-"gcwr_lb",
-9220,
-"GVWR + tow rating (typical relation)"
-],
-[
-"honda_pilot_tour",
-"tank_gal",
-19.5,
-""
-],
-[
-"honda_pilot_tour",
-"cg_height_in",
-25.2,
-"computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
-],
-[
-"honda_pilot_ts",
-"curb_weight_lb",
-4520,
-"not yet researched for this trim"
-],
-[
 "honda_pilot_ts",
 "front_curb_lb",
-2531,
+2644,
 "front share 56% for this class / layout"
 ],
 [
 "honda_pilot_ts",
 "rear_curb_lb",
-1989,
+2078,
 ""
 ],
 [
@@ -13431,32 +13132,20 @@
 ],
 [
 "honda_pilot_ts",
-"tank_gal",
-19.5,
-""
-],
-[
-"honda_pilot_ts",
 "cg_height_in",
-25.2,
+25.3,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "honda_pilot_elite",
-"curb_weight_lb",
-4520,
-"not yet researched for this trim"
-],
-[
-"honda_pilot_elite",
 "front_curb_lb",
-2531,
+2619,
 "front share 56% for this class / layout"
 ],
 [
 "honda_pilot_elite",
 "rear_curb_lb",
-1989,
+2059,
 ""
 ],
 [
@@ -13485,32 +13174,20 @@
 ],
 [
 "honda_pilot_elite",
-"tank_gal",
-19.5,
-""
-],
-[
-"honda_pilot_elite",
 "cg_height_in",
-25.2,
+25.3,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "honda_pilot_bl",
-"curb_weight_lb",
-4520,
-"not yet researched for this trim"
-],
-[
-"honda_pilot_bl",
 "front_curb_lb",
-2531,
+2619,
 "front share 56% for this class / layout"
 ],
 [
 "honda_pilot_bl",
 "rear_curb_lb",
-1989,
+2059,
 ""
 ],
 [
@@ -13539,33 +13216,27 @@
 ],
 [
 "honda_pilot_bl",
-"tank_gal",
-19.5,
-""
-],
-[
-"honda_pilot_bl",
 "cg_height_in",
-25.2,
+25.3,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "honda_prelude_hybrid_pr",
 "curb_weight_lb",
-3220,
-"not yet researched for this trim"
+3261,
+"2027 not published; same car"
 ],
 [
 "honda_prelude_hybrid_pr",
 "front_curb_lb",
-1932,
-"front share 60% for this class / layout"
+2054,
+"63% front"
 ],
 [
 "honda_prelude_hybrid_pr",
 "rear_curb_lb",
-1288,
-""
+1207,
+"37% rear"
 ],
 [
 "honda_prelude_hybrid_pr",
@@ -13587,6 +13258,12 @@
 ],
 [
 "honda_prelude_hybrid_pr",
+"tow_lb",
+0,
+"2027 not published; same car"
+],
+[
+"honda_prelude_hybrid_pr",
 "gcwr_lb",
 0,
 "GVWR + tow rating (typical relation)"
@@ -13595,7 +13272,7 @@
 "honda_prelude_hybrid_pr",
 "tank_gal",
 10.6,
-""
+"2027 not published; same car"
 ],
 [
 "honda_prelude_hybrid_pr",
@@ -13604,22 +13281,10 @@
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
-"honda_prologue_ex",
-"curb_weight_lb",
-5050,
-"not yet researched for this trim"
-],
-[
-"honda_prologue_ex",
-"front_curb_lb",
-2626,
-"front share 52% for this class / layout"
-],
-[
-"honda_prologue_ex",
-"rear_curb_lb",
-2424,
-""
+"honda_prelude_hybrid_pr",
+"tire",
+"235/40R19 96V",
+"2027 not published; same car"
 ],
 [
 "honda_prologue_ex",
@@ -13653,27 +13318,33 @@
 ],
 [
 "honda_prologue_ex",
+"battery_lb",
+1105,
+"85 kWh pack x ~13 lb/kWh (pack-level ~170 Wh/kg, typical)"
+],
+[
+"honda_prologue_ex",
 "cg_height_in",
-22.6,
+22.5,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "honda_prologue_exl",
 "curb_weight_lb",
-5050,
-"not yet researched for this trim"
+5140,
+"not found: Honda's 2026 page has no EX-L; between EX AWD and Touring AWD"
 ],
 [
 "honda_prologue_exl",
 "front_curb_lb",
-2626,
-"front share 52% for this class / layout"
+2791,
+"54.3% front"
 ],
 [
 "honda_prologue_exl",
 "rear_curb_lb",
-2424,
-""
+2349,
+"45.7% rear"
 ],
 [
 "honda_prologue_exl",
@@ -13695,6 +13366,12 @@
 ],
 [
 "honda_prologue_exl",
+"tow_lb",
+1500,
+"not found: Honda's 2026 page has no EX-L; between EX AWD and Touring AWD"
+],
+[
+"honda_prologue_exl",
 "gcwr_lb",
 9750,
 "GVWR + tow rating (typical relation)"
@@ -13707,27 +13384,21 @@
 ],
 [
 "honda_prologue_exl",
+"battery_lb",
+1105,
+"85 kWh pack x ~13 lb/kWh (pack-level ~170 Wh/kg, typical)"
+],
+[
+"honda_prologue_exl",
 "cg_height_in",
-22.6,
+22.7,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
-"honda_prologue_tour",
-"curb_weight_lb",
-5050,
-"not yet researched for this trim"
-],
-[
-"honda_prologue_tour",
-"front_curb_lb",
-2626,
-"front share 52% for this class / layout"
-],
-[
-"honda_prologue_tour",
-"rear_curb_lb",
-2424,
-""
+"honda_prologue_exl",
+"battery_kwh",
+85,
+"not found: Honda's 2026 page has no EX-L; between EX AWD and Touring AWD"
 ],
 [
 "honda_prologue_tour",
@@ -13761,33 +13432,33 @@
 ],
 [
 "honda_prologue_tour",
+"battery_lb",
+1105,
+"85 kWh pack x ~13 lb/kWh (pack-level ~170 Wh/kg, typical)"
+],
+[
+"honda_prologue_tour",
 "cg_height_in",
-22.6,
+22.8,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "honda_ridgeline_sp",
-"curb_weight_lb",
-4520,
-"not yet researched for this trim"
-],
-[
-"honda_ridgeline_sp",
 "front_curb_lb",
-2531,
+2475,
 "front share 56% for this class / layout"
 ],
 [
 "honda_ridgeline_sp",
 "rear_curb_lb",
-1989,
+1945,
 ""
 ],
 [
 "honda_ridgeline_sp",
 "gvwr_lb",
-5920,
-"curb + 1400 lb typical mid_pickup payload"
+6003,
+"curb + researched payload"
 ],
 [
 "honda_ridgeline_sp",
@@ -13806,12 +13477,6 @@
 "gcwr_lb",
 12420,
 "GVWR + tow rating (typical relation)"
-],
-[
-"honda_ridgeline_sp",
-"tank_gal",
-19.5,
-""
 ],
 [
 "honda_ridgeline_sp",
@@ -13821,27 +13486,21 @@
 ],
 [
 "honda_ridgeline_rtl",
-"curb_weight_lb",
-4520,
-"not yet researched for this trim"
-],
-[
-"honda_ridgeline_rtl",
 "front_curb_lb",
-2531,
+2509,
 "front share 56% for this class / layout"
 ],
 [
 "honda_ridgeline_rtl",
 "rear_curb_lb",
-1989,
+1971,
 ""
 ],
 [
 "honda_ridgeline_rtl",
 "gvwr_lb",
-5920,
-"curb + 1400 lb typical mid_pickup payload"
+6024,
+"curb + researched payload"
 ],
 [
 "honda_ridgeline_rtl",
@@ -13860,12 +13519,6 @@
 "gcwr_lb",
 12420,
 "GVWR + tow rating (typical relation)"
-],
-[
-"honda_ridgeline_rtl",
-"tank_gal",
-19.5,
-""
 ],
 [
 "honda_ridgeline_rtl",
@@ -13875,27 +13528,21 @@
 ],
 [
 "honda_ridgeline_ts",
-"curb_weight_lb",
-4520,
-"not yet researched for this trim"
-],
-[
-"honda_ridgeline_ts",
 "front_curb_lb",
-2531,
+2517,
 "front share 56% for this class / layout"
 ],
 [
 "honda_ridgeline_ts",
 "rear_curb_lb",
-1989,
+1978,
 ""
 ],
 [
 "honda_ridgeline_ts",
 "gvwr_lb",
-5920,
-"curb + 1400 lb typical mid_pickup payload"
+6016,
+"curb + researched payload"
 ],
 [
 "honda_ridgeline_ts",
@@ -13914,12 +13561,6 @@
 "gcwr_lb",
 12420,
 "GVWR + tow rating (typical relation)"
-],
-[
-"honda_ridgeline_ts",
-"tank_gal",
-19.5,
-""
 ],
 [
 "honda_ridgeline_ts",
@@ -13929,27 +13570,21 @@
 ],
 [
 "honda_ridgeline_bl",
-"curb_weight_lb",
-4520,
-"not yet researched for this trim"
-],
-[
-"honda_ridgeline_bl",
 "front_curb_lb",
-2531,
+2522,
 "front share 56% for this class / layout"
 ],
 [
 "honda_ridgeline_bl",
 "rear_curb_lb",
-1989,
+1982,
 ""
 ],
 [
 "honda_ridgeline_bl",
 "gvwr_lb",
-5920,
-"curb + 1400 lb typical mid_pickup payload"
+6013,
+"curb + researched payload"
 ],
 [
 "honda_ridgeline_bl",
@@ -13968,12 +13603,6 @@
 "gcwr_lb",
 12420,
 "GVWR + tow rating (typical relation)"
-],
-[
-"honda_ridgeline_bl",
-"tank_gal",
-19.5,
-""
 ],
 [
 "honda_ridgeline_bl",
@@ -24471,24 +24100,6 @@
 ],
 [
 "mdx10_base",
-"curb_weight_lb",
-4520,
-"not yet researched for this trim"
-],
-[
-"mdx10_base",
-"front_curb_lb",
-2622,
-"front share 58% for this class / layout"
-],
-[
-"mdx10_base",
-"rear_curb_lb",
-1898,
-""
-],
-[
-"mdx10_base",
 "gvwr_lb",
 5720,
 "curb + 1200 lb typical suv payload"
@@ -24513,33 +24124,9 @@
 ],
 [
 "mdx10_base",
-"tank_gal",
-20.9,
-""
-],
-[
-"mdx10_base",
 "cg_height_in",
 25.2,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
-],
-[
-"mdx10_tech",
-"curb_weight_lb",
-4540,
-"not yet researched for this trim"
-],
-[
-"mdx10_tech",
-"front_curb_lb",
-2633,
-"front share 58% for this class / layout"
-],
-[
-"mdx10_tech",
-"rear_curb_lb",
-1907,
-""
 ],
 [
 "mdx10_tech",
@@ -24567,33 +24154,9 @@
 ],
 [
 "mdx10_tech",
-"tank_gal",
-20.9,
-""
-],
-[
-"mdx10_tech",
 "cg_height_in",
 25.2,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
-],
-[
-"mdx10_adv",
-"curb_weight_lb",
-4610,
-"not yet researched for this trim"
-],
-[
-"mdx10_adv",
-"front_curb_lb",
-2674,
-"front share 58% for this class / layout"
-],
-[
-"mdx10_adv",
-"rear_curb_lb",
-1936,
-""
 ],
 [
 "mdx10_adv",
@@ -24621,33 +24184,9 @@
 ],
 [
 "mdx10_adv",
-"tank_gal",
-20.9,
-""
-],
-[
-"mdx10_adv",
 "cg_height_in",
 25.2,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
-],
-[
-"mdx10_ent",
-"curb_weight_lb",
-4590,
-"not yet researched for this trim"
-],
-[
-"mdx10_ent",
-"front_curb_lb",
-2662,
-"front share 58% for this class / layout"
-],
-[
-"mdx10_ent",
-"rear_curb_lb",
-1928,
-""
 ],
 [
 "mdx10_ent",
@@ -24672,12 +24211,6 @@
 "gcwr_lb",
 9290,
 "GVWR + tow rating (typical relation)"
-],
-[
-"mdx10_ent",
-"tank_gal",
-20.9,
-""
 ],
 [
 "mdx10_ent",
@@ -45982,20 +45515,20 @@
 [
 "civic_si",
 "curb_weight_lb",
-2950,
-"not yet researched for this trim"
+2952,
+"2024 Si is the same generation"
 ],
 [
 "civic_si",
 "front_curb_lb",
-1829,
-"front share 62% for this class / layout"
+1771,
+"60% front"
 ],
 [
 "civic_si",
 "rear_curb_lb",
-1121,
-""
+1181,
+"40% rear"
 ],
 [
 "civic_si",
@@ -46025,12 +45558,12 @@
 "civic_si",
 "tank_gal",
 12.4,
-""
+"2024 Si is the same generation"
 ],
 [
 "civic_si",
 "cg_height_in",
-20.9,
+21.0,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
@@ -55642,13 +55175,13 @@
 [
 "honda_crv19_lx",
 "curb_weight_lb",
-3310,
-"not yet researched for this trim"
+3311,
+"not found: KBB lists AWD only"
 ],
 [
 "honda_crv19_lx",
 "front_curb_lb",
-1986,
+1987,
 "front share 60% for this class / layout"
 ],
 [
@@ -55684,8 +55217,8 @@
 [
 "honda_crv19_lx",
 "tank_gal",
-14.0,
-""
+14,
+"not found: KBB lists AWD only"
 ],
 [
 "honda_crv19_lx",
@@ -55696,19 +55229,19 @@
 [
 "honda_crv19_ex",
 "curb_weight_lb",
-3370,
-"not yet researched for this trim"
+3363,
+"not found: KBB lists AWD only"
 ],
 [
 "honda_crv19_ex",
 "front_curb_lb",
-2022,
+2018,
 "front share 60% for this class / layout"
 ],
 [
 "honda_crv19_ex",
 "rear_curb_lb",
-1348,
+1345,
 ""
 ],
 [
@@ -55738,8 +55271,8 @@
 [
 "honda_crv19_ex",
 "tank_gal",
-14.0,
-""
+14,
+"not found: KBB lists AWD only"
 ],
 [
 "honda_crv19_ex",
@@ -55749,20 +55282,14 @@
 ],
 [
 "honda_crv19_exl",
-"curb_weight_lb",
-3530,
-"not yet researched for this trim"
-],
-[
-"honda_crv19_exl",
 "front_curb_lb",
-2118,
+2095,
 "front share 60% for this class / layout"
 ],
 [
 "honda_crv19_exl",
 "rear_curb_lb",
-1412,
+1397,
 ""
 ],
 [
@@ -55791,32 +55318,20 @@
 ],
 [
 "honda_crv19_exl",
-"tank_gal",
-14.0,
-""
-],
-[
-"honda_crv19_exl",
 "cg_height_in",
 24.7,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "honda_crv19_tour",
-"curb_weight_lb",
-3570,
-"not yet researched for this trim"
-],
-[
-"honda_crv19_tour",
 "front_curb_lb",
-2142,
+2107,
 "front share 60% for this class / layout"
 ],
 [
 "honda_crv19_tour",
 "rear_curb_lb",
-1428,
+1405,
 ""
 ],
 [
@@ -55845,14 +55360,8 @@
 ],
 [
 "honda_crv19_tour",
-"tank_gal",
-14.0,
-""
-],
-[
-"honda_crv19_tour",
 "cg_height_in",
-24.8,
+24.7,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
@@ -56397,20 +55906,14 @@
 ],
 [
 "honda_crv19_lxa",
-"curb_weight_lb",
-3440,
-"not yet researched for this trim"
-],
-[
-"honda_crv19_lxa",
 "front_curb_lb",
-2064,
+2053,
 "front share 60% for this class / layout"
 ],
 [
 "honda_crv19_lxa",
 "rear_curb_lb",
-1376,
+1368,
 ""
 ],
 [
@@ -56439,32 +55942,20 @@
 ],
 [
 "honda_crv19_lxa",
-"tank_gal",
-14.0,
-""
-],
-[
-"honda_crv19_lxa",
 "cg_height_in",
 26.2,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "honda_crv19_exa",
-"curb_weight_lb",
-3510,
-"not yet researched for this trim"
-],
-[
-"honda_crv19_exa",
 "front_curb_lb",
-2106,
+2084,
 "front share 60% for this class / layout"
 ],
 [
 "honda_crv19_exa",
 "rear_curb_lb",
-1404,
+1389,
 ""
 ],
 [
@@ -56493,12 +55984,6 @@
 ],
 [
 "honda_crv19_exa",
-"tank_gal",
-14.0,
-""
-],
-[
-"honda_crv19_exa",
 "cg_height_in",
 24.7,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
@@ -56506,19 +55991,19 @@
 [
 "honda_crv19_exlf",
 "curb_weight_lb",
-3410,
-"not yet researched for this trim"
+3382,
+"not found: KBB lists AWD only"
 ],
 [
 "honda_crv19_exlf",
 "front_curb_lb",
-2046,
+2029,
 "front share 60% for this class / layout"
 ],
 [
 "honda_crv19_exlf",
 "rear_curb_lb",
-1364,
+1353,
 ""
 ],
 [
@@ -56548,8 +56033,8 @@
 [
 "honda_crv19_exlf",
 "tank_gal",
-14.0,
-""
+14,
+"not found: KBB lists AWD only"
 ],
 [
 "honda_crv19_exlf",
@@ -56560,19 +56045,19 @@
 [
 "honda_crv19_tourf",
 "curb_weight_lb",
-3450,
-"not yet researched for this trim"
+3402,
+"not found: KBB lists AWD only"
 ],
 [
 "honda_crv19_tourf",
 "front_curb_lb",
-2070,
+2041,
 "front share 60% for this class / layout"
 ],
 [
 "honda_crv19_tourf",
 "rear_curb_lb",
-1380,
+1361,
 ""
 ],
 [
@@ -56602,13 +56087,13 @@
 [
 "honda_crv19_tourf",
 "tank_gal",
-14.0,
-""
+14,
+"not found: KBB lists AWD only"
 ],
 [
 "honda_crv19_tourf",
 "cg_height_in",
-24.7,
+24.6,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [

@@ -3,25 +3,25 @@
  "trim": "2027 Honda CR-V LX",
  "class": "full_suv",
  "curb_weight_lb": {
-  "value": 3570,
+  "value": 3472,
   "tag": "estimated for this class",
-  "source": "game data (model-level mass)",
-  "url": "",
-  "note": "not yet researched for this trim"
+  "source": "sibling: 2026 CR-V LX 2WD (Honda: 3,472 lb)",
+  "url": "https://automobiles.honda.com/2026/cr-v/specs-features-trim-comparison",
+  "note": "2027 not published; same generation as 2026"
  },
  "front_curb_lb": {
-  "value": 2142,
+  "value": 2048,
   "tag": "estimated for this class",
-  "source": "",
-  "url": "",
-  "note": "front share 60% for this class / layout"
+  "source": "sibling: 2026 CR-V LX 2WD (Honda: 3,472 lb)",
+  "url": "https://automobiles.honda.com/2026/cr-v/specs-features-trim-comparison",
+  "note": "59% front"
  },
  "rear_curb_lb": {
-  "value": 1428,
+  "value": 1424,
   "tag": "estimated for this class",
-  "source": "",
-  "url": "",
-  "note": ""
+  "source": "sibling: 2026 CR-V LX 2WD (Honda: 3,472 lb)",
+  "url": "https://automobiles.honda.com/2026/cr-v/specs-features-trim-comparison",
+  "note": "41% rear"
  },
  "gvwr_lb": {
   "value": 5270,
@@ -52,11 +52,11 @@
   "note": "typical full_suv payload"
  },
  "tow_lb": {
-  "value": 8000,
-  "tag": "typical",
-  "source": "",
-  "url": "",
-  "note": "typical full_suv tow rating"
+  "value": 1500,
+  "tag": "estimated for this class",
+  "source": "sibling: 2026 CR-V LX 2WD (Honda: 3,472 lb)",
+  "url": "https://automobiles.honda.com/2026/cr-v/specs-features-trim-comparison",
+  "note": "2027 not published; same generation as 2026"
  },
  "gcwr_lb": {
   "value": 13270,
@@ -75,9 +75,9 @@
  "tank_gal": {
   "value": 14.0,
   "tag": "estimated for this class",
-  "source": "game data",
-  "url": "",
-  "note": ""
+  "source": "sibling: 2026 CR-V LX 2WD (Honda: 3,472 lb)",
+  "url": "https://automobiles.honda.com/2026/cr-v/specs-features-trim-comparison",
+  "note": "2027 not published; same generation as 2026"
  },
  "battery_lb": {
   "value": 0,
@@ -87,7 +87,7 @@
   "note": "about 13 lb per kWh for a pack (pack-level energy density ~170 Wh/kg); hybrid packs ~70-110 lb"
  },
  "cg_height_in": {
-  "value": 26.3,
+  "value": 26.2,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -100,9 +100,16 @@
   "url": "",
   "note": ""
  },
+ "tire": {
+  "value": "235/65R17 104H",
+  "tag": "estimated for this class",
+  "source": "sibling: 2026 CR-V LX 2WD (Honda: 3,472 lb)",
+  "url": "https://automobiles.honda.com/2026/cr-v/specs-features-trim-comparison",
+  "note": "2027 not published; same generation as 2026"
+ },
  "breakdown": {
   "body_and_frame_lb": {
-   "value": 1539,
+   "value": 1460,
    "tag": "typical",
    "note": "body and frame = curb weight minus every other part"
   },
@@ -127,7 +134,7 @@
    "note": "typical for the class and powertrain"
   },
   "interior_lb": {
-   "value": 446,
+   "value": 434,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
@@ -142,7 +149,7 @@
    "note": "typical for the class and powertrain"
   },
   "suspension_and_steering_lb": {
-   "value": 250,
+   "value": 243,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   }
@@ -153,27 +160,27 @@
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "unsprung_rear_corner_lb": {
-  "value": 122,
+  "value": 121,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "sprung_lb": {
-  "value": 3078,
+  "value": 2982,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "inertia_yaw_lb_ft2": {
-  "value": 81628,
+  "value": 79387,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_pitch_lb_ft2": {
-  "value": 70675,
+  "value": 68735,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_roll_lb_ft2": {
-  "value": 15086,
+  "value": 14672,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },

@@ -3,25 +3,25 @@
  "trim": "2026 Acura RDX Technology",
  "class": "suv",
  "curb_weight_lb": {
-  "value": 4030,
-  "tag": "estimated for this class",
-  "source": "game data (model-level mass)",
-  "url": "",
-  "note": "not yet researched for this trim"
+  "value": 4040,
+  "tag": "from manufacturer",
+  "source": "Acura 2026 RDX fact sheet",
+  "url": "https://www.acura.com/-/media/Files/Vehicles/RDX/2026/Acura_2026_RDX_Fact-Sheet.pdf",
+  "note": "SH-AWD with Technology Package"
  },
  "front_curb_lb": {
-  "value": 2257,
-  "tag": "estimated for this class",
-  "source": "",
-  "url": "",
-  "note": "front share 56% for this class / layout"
+  "value": 2303,
+  "tag": "from manufacturer",
+  "source": "Acura 2026 RDX fact sheet",
+  "url": "https://www.acura.com/-/media/Files/Vehicles/RDX/2026/Acura_2026_RDX_Fact-Sheet.pdf",
+  "note": "57% front"
  },
  "rear_curb_lb": {
-  "value": 1773,
-  "tag": "estimated for this class",
-  "source": "",
-  "url": "",
-  "note": ""
+  "value": 1737,
+  "tag": "from manufacturer",
+  "source": "Acura 2026 RDX fact sheet",
+  "url": "https://www.acura.com/-/media/Files/Vehicles/RDX/2026/Acura_2026_RDX_Fact-Sheet.pdf",
+  "note": "43% rear"
  },
  "gvwr_lb": {
   "value": 5230,
@@ -52,11 +52,11 @@
   "note": "typical suv payload"
  },
  "tow_lb": {
-  "value": 3500,
-  "tag": "typical",
-  "source": "",
-  "url": "",
-  "note": "typical suv tow rating"
+  "value": 1500,
+  "tag": "from manufacturer",
+  "source": "Acura 2026 RDX fact sheet",
+  "url": "https://www.acura.com/-/media/Files/Vehicles/RDX/2026/Acura_2026_RDX_Fact-Sheet.pdf",
+  "note": "SH-AWD with Technology Package"
  },
  "gcwr_lb": {
   "value": 8730,
@@ -73,11 +73,11 @@
   "note": "10% of the tow rating (typical tongue limit)"
  },
  "tank_gal": {
-  "value": 17.2,
-  "tag": "estimated for this class",
-  "source": "game data",
-  "url": "",
-  "note": ""
+  "value": 17.1,
+  "tag": "from manufacturer",
+  "source": "Acura 2026 RDX fact sheet",
+  "url": "https://www.acura.com/-/media/Files/Vehicles/RDX/2026/Acura_2026_RDX_Fact-Sheet.pdf",
+  "note": "SH-AWD with Technology Package"
  },
  "battery_lb": {
   "value": 0,
@@ -102,7 +102,7 @@
  },
  "breakdown": {
   "body_and_frame_lb": {
-   "value": 2198,
+   "value": 2207,
    "tag": "typical",
    "note": "body and frame = curb weight minus every other part"
   },
@@ -122,12 +122,12 @@
    "note": "typical for the class and powertrain"
   },
   "fuel_and_fluids_lb": {
-   "value": 137,
+   "value": 136,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
   "interior_lb": {
-   "value": 504,
+   "value": 505,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
@@ -142,7 +142,7 @@
    "note": "typical for the class and powertrain"
   },
   "suspension_and_steering_lb": {
-   "value": 282,
+   "value": 283,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   }
@@ -158,22 +158,22 @@
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "sprung_lb": {
-  "value": 3610,
+  "value": 3620,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "inertia_yaw_lb_ft2": {
-  "value": 100951,
+  "value": 101202,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_pitch_lb_ft2": {
-  "value": 87999,
+  "value": 88217,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_roll_lb_ft2": {
-  "value": 16779,
+  "value": 16821,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },

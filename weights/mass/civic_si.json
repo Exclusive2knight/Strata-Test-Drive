@@ -3,25 +3,25 @@
  "trim": "2024 Honda Civic Si",
  "class": "car",
  "curb_weight_lb": {
-  "value": 2950,
+  "value": 2952,
   "tag": "estimated for this class",
-  "source": "game data (model-level mass)",
-  "url": "",
-  "note": "not yet researched for this trim"
+  "source": "sibling: 2026 Civic Si (Honda 2,952 lb)",
+  "url": "https://www.hondainfocenter.com/2026/Civic-Si/Feature-Guide/Civic-Si-Specifications/",
+  "note": "2024 Si is the same generation"
  },
  "front_curb_lb": {
-  "value": 1829,
+  "value": 1771,
   "tag": "estimated for this class",
-  "source": "",
-  "url": "",
-  "note": "front share 62% for this class / layout"
+  "source": "sibling: 2026 Civic Si (Honda 2,952 lb)",
+  "url": "https://www.hondainfocenter.com/2026/Civic-Si/Feature-Guide/Civic-Si-Specifications/",
+  "note": "60% front"
  },
  "rear_curb_lb": {
-  "value": 1121,
+  "value": 1181,
   "tag": "estimated for this class",
-  "source": "",
-  "url": "",
-  "note": ""
+  "source": "sibling: 2026 Civic Si (Honda 2,952 lb)",
+  "url": "https://www.hondainfocenter.com/2026/Civic-Si/Feature-Guide/Civic-Si-Specifications/",
+  "note": "40% rear"
  },
  "gvwr_lb": {
   "value": 3900,
@@ -75,9 +75,9 @@
  "tank_gal": {
   "value": 12.4,
   "tag": "estimated for this class",
-  "source": "game data",
-  "url": "",
-  "note": ""
+  "source": "sibling: 2026 Civic Si (Honda 2,952 lb)",
+  "url": "https://www.hondainfocenter.com/2026/Civic-Si/Feature-Guide/Civic-Si-Specifications/",
+  "note": "2024 Si is the same generation"
  },
  "battery_lb": {
   "value": 0,
@@ -87,7 +87,7 @@
   "note": "about 13 lb per kWh for a pack (pack-level energy density ~170 Wh/kg); hybrid packs ~70-110 lb"
  },
  "cg_height_in": {
-  "value": 20.9,
+  "value": 21.0,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -102,7 +102,7 @@
  },
  "breakdown": {
   "body_and_frame_lb": {
-   "value": 1463,
+   "value": 1465,
    "tag": "typical",
    "note": "body and frame = curb weight minus every other part"
   },
@@ -158,22 +158,22 @@
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "sprung_lb": {
-  "value": 2610,
+  "value": 2612,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "inertia_yaw_lb_ft2": {
-  "value": 69281,
+  "value": 69328,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_pitch_lb_ft2": {
-  "value": 58767,
+  "value": 58807,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_roll_lb_ft2": {
-  "value": 11314,
+  "value": 11322,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },

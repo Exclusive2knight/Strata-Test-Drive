@@ -3,21 +3,21 @@
  "trim": "2022 Honda Accord Hybrid EX-L",
  "class": "car",
  "curb_weight_lb": {
-  "value": 3420,
-  "tag": "estimated for this class",
-  "source": "game data (model-level mass)",
-  "url": "",
-  "note": "not yet researched for this trim"
+  "value": 3388,
+  "tag": "from third-party source",
+  "source": "KBB",
+  "url": "https://www.kbb.com/honda/accord-hybrid/2022/specs/",
+  "note": "2022 Accord Hybrid EX-L"
  },
  "front_curb_lb": {
-  "value": 2086,
+  "value": 2066,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
   "note": "front share 61% for this class / layout"
  },
  "rear_curb_lb": {
-  "value": 1334,
+  "value": 1322,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -73,11 +73,11 @@
   "note": "10% of the tow rating (typical tongue limit)"
  },
  "tank_gal": {
-  "value": 12.7,
-  "tag": "estimated for this class",
-  "source": "game data",
-  "url": "",
-  "note": ""
+  "value": 12.8,
+  "tag": "from third-party source",
+  "source": "KBB",
+  "url": "https://www.kbb.com/honda/accord-hybrid/2022/specs/",
+  "note": "2022 Accord Hybrid EX-L"
  },
  "battery_lb": {
   "value": 95,
@@ -87,7 +87,7 @@
   "note": "about 13 lb per kWh for a pack (pack-level energy density ~170 Wh/kg); hybrid packs ~70-110 lb"
  },
  "cg_height_in": {
-  "value": 21.0,
+  "value": 20.9,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -102,7 +102,7 @@
  },
  "breakdown": {
   "body_and_frame_lb": {
-   "value": 1726,
+   "value": 1699,
    "tag": "typical",
    "note": "body and frame = curb weight minus every other part"
   },
@@ -122,12 +122,12 @@
    "note": "typical for the class and powertrain"
   },
   "fuel_and_fluids_lb": {
-   "value": 109,
+   "value": 110,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
   "interior_lb": {
-   "value": 428,
+   "value": 424,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
@@ -142,13 +142,13 @@
    "note": "typical for the class and powertrain"
   },
   "suspension_and_steering_lb": {
-   "value": 239,
+   "value": 237,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   }
  },
  "unsprung_front_corner_lb": {
-  "value": 89,
+  "value": 88,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
@@ -158,22 +158,22 @@
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "sprung_lb": {
-  "value": 3070,
+  "value": 3040,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "inertia_yaw_lb_ft2": {
-  "value": 88375,
+  "value": 87548,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_pitch_lb_ft2": {
-  "value": 75136,
+  "value": 74433,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_roll_lb_ft2": {
-  "value": 13932,
+  "value": 13802,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },

@@ -3,14 +3,14 @@
  "trim": "2019 Honda CR-V LX",
  "class": "full_suv",
  "curb_weight_lb": {
-  "value": 3310,
+  "value": 3311,
   "tag": "estimated for this class",
-  "source": "game data (model-level mass)",
-  "url": "",
-  "note": "not yet researched for this trim"
+  "source": "sibling: 2019 CR-V LX AWD (KBB 3,421 lb) less ~110 lb for AWD",
+  "url": "https://www.kbb.com/honda/cr-v/2019/specs/",
+  "note": "not found: KBB lists AWD only"
  },
  "front_curb_lb": {
-  "value": 1986,
+  "value": 1987,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -73,11 +73,11 @@
   "note": "10% of the tow rating (typical tongue limit)"
  },
  "tank_gal": {
-  "value": 14.0,
+  "value": 14,
   "tag": "estimated for this class",
-  "source": "game data",
-  "url": "",
-  "note": ""
+  "source": "sibling: 2019 CR-V LX AWD (KBB 3,421 lb) less ~110 lb for AWD",
+  "url": "https://www.kbb.com/honda/cr-v/2019/specs/",
+  "note": "not found: KBB lists AWD only"
  },
  "battery_lb": {
   "value": 0,
@@ -102,7 +102,7 @@
  },
  "breakdown": {
   "body_and_frame_lb": {
-   "value": 1329,
+   "value": 1330,
    "tag": "typical",
    "note": "body and frame = curb weight minus every other part"
   },
@@ -158,22 +158,22 @@
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "sprung_lb": {
-  "value": 2822,
+  "value": 2823,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "inertia_yaw_lb_ft2": {
-  "value": 76913,
+  "value": 76936,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_pitch_lb_ft2": {
-  "value": 66326,
+  "value": 66346,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_roll_lb_ft2": {
-  "value": 15297,
+  "value": 15301,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },

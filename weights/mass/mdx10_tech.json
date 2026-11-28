@@ -3,25 +3,25 @@
  "trim": "2010 Acura MDX SH-AWD Technology",
  "class": "suv",
  "curb_weight_lb": {
-  "value": 4540,
-  "tag": "estimated for this class",
-  "source": "game data (model-level mass)",
-  "url": "",
-  "note": "not yet researched for this trim"
+  "value": 4550,
+  "tag": "from manufacturer",
+  "source": "Acura News (American Honda press site)",
+  "url": "https://acuranews.com/en-US/releases/release-4b27aaefa3eaa1f9f83074004c34bb32-2010-acura-mdx-specifications",
+  "note": "2010 MDX with Technology Package"
  },
  "front_curb_lb": {
-  "value": 2633,
-  "tag": "estimated for this class",
-  "source": "",
-  "url": "",
-  "note": "front share 58% for this class / layout"
+  "value": 2548,
+  "tag": "from manufacturer",
+  "source": "Acura News (American Honda press site)",
+  "url": "https://acuranews.com/en-US/releases/release-4b27aaefa3eaa1f9f83074004c34bb32-2010-acura-mdx-specifications",
+  "note": "56% front"
  },
  "rear_curb_lb": {
-  "value": 1907,
-  "tag": "estimated for this class",
-  "source": "",
-  "url": "",
-  "note": ""
+  "value": 2002,
+  "tag": "from manufacturer",
+  "source": "Acura News (American Honda press site)",
+  "url": "https://acuranews.com/en-US/releases/release-4b27aaefa3eaa1f9f83074004c34bb32-2010-acura-mdx-specifications",
+  "note": "44% rear"
  },
  "gvwr_lb": {
   "value": 5740,
@@ -52,11 +52,11 @@
   "note": "typical suv payload"
  },
  "tow_lb": {
-  "value": 3500,
-  "tag": "typical",
-  "source": "",
-  "url": "",
-  "note": "typical suv tow rating"
+  "value": 5000,
+  "tag": "from manufacturer",
+  "source": "Acura News (American Honda press site)",
+  "url": "https://acuranews.com/en-US/releases/release-4b27aaefa3eaa1f9f83074004c34bb32-2010-acura-mdx-specifications",
+  "note": "2010 MDX with Technology Package"
  },
  "gcwr_lb": {
   "value": 9240,
@@ -73,11 +73,11 @@
   "note": "10% of the tow rating (typical tongue limit)"
  },
  "tank_gal": {
-  "value": 20.9,
-  "tag": "estimated for this class",
-  "source": "game data",
-  "url": "",
-  "note": ""
+  "value": 21.0,
+  "tag": "from manufacturer",
+  "source": "Acura News (American Honda press site)",
+  "url": "https://acuranews.com/en-US/releases/release-4b27aaefa3eaa1f9f83074004c34bb32-2010-acura-mdx-specifications",
+  "note": "2010 MDX with Technology Package"
  },
  "battery_lb": {
   "value": 0,
@@ -102,7 +102,7 @@
  },
  "breakdown": {
   "body_and_frame_lb": {
-   "value": 2586,
+   "value": 2593,
    "tag": "typical",
    "note": "body and frame = curb weight minus every other part"
   },
@@ -122,12 +122,12 @@
    "note": "typical for the class and powertrain"
   },
   "fuel_and_fluids_lb": {
-   "value": 159,
+   "value": 160,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
   "interior_lb": {
-   "value": 568,
+   "value": 569,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
@@ -142,7 +142,7 @@
    "note": "typical for the class and powertrain"
   },
   "suspension_and_steering_lb": {
-   "value": 318,
+   "value": 319,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   }
@@ -153,27 +153,27 @@
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "unsprung_rear_corner_lb": {
-  "value": 106,
+  "value": 107,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "sprung_lb": {
-  "value": 4108,
+  "value": 4116,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "inertia_yaw_lb_ft2": {
-  "value": 118802,
+  "value": 119064,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_pitch_lb_ft2": {
-  "value": 103206,
+  "value": 103433,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_roll_lb_ft2": {
-  "value": 21025,
+  "value": 21072,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },

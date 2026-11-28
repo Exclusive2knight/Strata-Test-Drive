@@ -3,21 +3,21 @@
  "trim": "2026 Honda CR-V e:FCEV",
  "class": "suv",
  "curb_weight_lb": {
-  "value": 4430,
-  "tag": "estimated for this class",
-  "source": "game data (model-level mass)",
-  "url": "",
-  "note": "not yet researched for this trim"
+  "value": 4460,
+  "tag": "from third-party source",
+  "source": "KBB",
+  "url": "https://www.kbb.com/honda/cr-v-efcev/2026/specs",
+  "note": "2026 CR-V e:FCEV; 17.7 kWh plug-in battery is typical-known Honda figure (not on this page)"
  },
  "front_curb_lb": {
-  "value": 2304,
+  "value": 2320,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
   "note": "front share 52% for this class / layout"
  },
  "rear_curb_lb": {
-  "value": 2126,
+  "value": 2140,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -52,11 +52,11 @@
   "note": "typical suv payload"
  },
  "tow_lb": {
-  "value": 3500,
-  "tag": "typical",
-  "source": "",
-  "url": "",
-  "note": "typical suv tow rating"
+  "value": 0,
+  "tag": "from third-party source",
+  "source": "KBB",
+  "url": "https://www.kbb.com/honda/cr-v-efcev/2026/specs",
+  "note": "2026 CR-V e:FCEV; 17.7 kWh plug-in battery is typical-known Honda figure (not on this page)"
  },
  "gcwr_lb": {
   "value": 9130,
@@ -80,14 +80,14 @@
   "note": ""
  },
  "battery_lb": {
-  "value": 910,
-  "tag": "typical",
-  "source": "",
-  "url": "",
-  "note": "about 13 lb per kWh for a pack (pack-level energy density ~170 Wh/kg); hybrid packs ~70-110 lb"
+  "value": 230,
+  "tag": "estimated for this class",
+  "source": "KBB",
+  "url": "https://www.kbb.com/honda/cr-v-efcev/2026/specs",
+  "note": "17.7 kWh pack x ~13 lb/kWh (pack-level ~170 Wh/kg, typical)"
  },
  "cg_height_in": {
-  "value": 22.5,
+  "value": 24.9,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -100,9 +100,16 @@
   "url": "",
   "note": ""
  },
+ "battery_kwh": {
+  "value": 17.7,
+  "tag": "from third-party source",
+  "source": "KBB",
+  "url": "https://www.kbb.com/honda/cr-v-efcev/2026/specs",
+  "note": "2026 CR-V e:FCEV; 17.7 kWh plug-in battery is typical-known Honda figure (not on this page)"
+ },
  "breakdown": {
   "body_and_frame_lb": {
-   "value": 2177,
+   "value": 2881,
    "tag": "typical",
    "note": "body and frame = curb weight minus every other part"
   },
@@ -117,7 +124,7 @@
    "note": "typical for the class and powertrain"
   },
   "battery_lb": {
-   "value": 945,
+   "value": 265,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
@@ -127,7 +134,7 @@
    "note": "typical for the class and powertrain"
   },
   "interior_lb": {
-   "value": 554,
+   "value": 558,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
@@ -142,7 +149,7 @@
    "note": "typical for the class and powertrain"
   },
   "suspension_and_steering_lb": {
-   "value": 310,
+   "value": 312,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   }
@@ -158,22 +165,22 @@
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "sprung_lb": {
-  "value": 4000,
+  "value": 4030,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "inertia_yaw_lb_ft2": {
-  "value": 111678,
+  "value": 112434,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_pitch_lb_ft2": {
-  "value": 96199,
+  "value": 96851,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_roll_lb_ft2": {
-  "value": 19837,
+  "value": 19971,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },

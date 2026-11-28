@@ -3,21 +3,21 @@
  "trim": "2019 Honda CR-V LX AWD",
  "class": "full_suv",
  "curb_weight_lb": {
-  "value": 3440,
-  "tag": "estimated for this class",
-  "source": "game data (model-level mass)",
-  "url": "",
-  "note": "not yet researched for this trim"
+  "value": 3421,
+  "tag": "from third-party source",
+  "source": "KBB",
+  "url": "https://www.kbb.com/honda/cr-v/2019/specs/",
+  "note": "2019 CR-V LX AWD"
  },
  "front_curb_lb": {
-  "value": 2064,
+  "value": 2053,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
   "note": "front share 60% for this class / layout"
  },
  "rear_curb_lb": {
-  "value": 1376,
+  "value": 1368,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -73,11 +73,11 @@
   "note": "10% of the tow rating (typical tongue limit)"
  },
  "tank_gal": {
-  "value": 14.0,
-  "tag": "estimated for this class",
-  "source": "game data",
-  "url": "",
-  "note": ""
+  "value": 14,
+  "tag": "from third-party source",
+  "source": "KBB",
+  "url": "https://www.kbb.com/honda/cr-v/2019/specs/",
+  "note": "2019 CR-V LX AWD"
  },
  "battery_lb": {
   "value": 0,
@@ -102,7 +102,7 @@
  },
  "breakdown": {
   "body_and_frame_lb": {
-   "value": 1434,
+   "value": 1419,
    "tag": "typical",
    "note": "body and frame = curb weight minus every other part"
   },
@@ -127,7 +127,7 @@
    "note": "typical for the class and powertrain"
   },
   "interior_lb": {
-   "value": 430,
+   "value": 428,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
@@ -142,7 +142,7 @@
    "note": "typical for the class and powertrain"
   },
   "suspension_and_steering_lb": {
-   "value": 241,
+   "value": 239,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   }
@@ -158,22 +158,22 @@
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "sprung_lb": {
-  "value": 2950,
+  "value": 2931,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "inertia_yaw_lb_ft2": {
-  "value": 79934,
+  "value": 79492,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_pitch_lb_ft2": {
-  "value": 68931,
+  "value": 68550,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_roll_lb_ft2": {
-  "value": 15898,
+  "value": 15810,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
