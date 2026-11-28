@@ -3,21 +3,21 @@
  "trim": "2027 Chevrolet Traverse RS AWD",
  "class": "suv",
  "curb_weight_lb": {
-  "value": 4630,
+  "value": 4793,
   "tag": "estimated for this class",
-  "source": "game data (model-level mass)",
-  "url": "",
-  "note": "not yet researched for this trim"
+  "source": "sibling: 2026 Traverse AWD (KBB 4,793 lb, all trims)",
+  "url": "https://www.kbb.com/chevrolet/traverse/2026/specs",
+  "note": "2027 not published"
  },
  "front_curb_lb": {
-  "value": 2593,
+  "value": 2684,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
   "note": "front share 56% for this class / layout"
  },
  "rear_curb_lb": {
-  "value": 2037,
+  "value": 2109,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -73,11 +73,11 @@
   "note": "10% of the tow rating (typical tongue limit)"
  },
  "tank_gal": {
-  "value": 19.3,
+  "value": 21.7,
   "tag": "estimated for this class",
-  "source": "game data",
-  "url": "",
-  "note": ""
+  "source": "sibling: 2026 Traverse AWD (KBB 4,793 lb, all trims)",
+  "url": "https://www.kbb.com/chevrolet/traverse/2026/specs",
+  "note": "2027 not published"
  },
  "battery_lb": {
   "value": 0,
@@ -87,7 +87,7 @@
   "note": "about 13 lb per kWh for a pack (pack-level energy density ~170 Wh/kg); hybrid packs ~70-110 lb"
  },
  "cg_height_in": {
-  "value": 25.3,
+  "value": 25.4,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -102,7 +102,7 @@
  },
  "breakdown": {
   "body_and_frame_lb": {
-   "value": 2668,
+   "value": 2785,
    "tag": "typical",
    "note": "body and frame = curb weight minus every other part"
   },
@@ -122,12 +122,12 @@
    "note": "typical for the class and powertrain"
   },
   "fuel_and_fluids_lb": {
-   "value": 150,
+   "value": 164,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
   "interior_lb": {
-   "value": 579,
+   "value": 599,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
@@ -142,38 +142,38 @@
    "note": "typical for the class and powertrain"
   },
   "suspension_and_steering_lb": {
-   "value": 324,
+   "value": 336,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   }
  },
  "unsprung_front_corner_lb": {
-  "value": 110,
+  "value": 111,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "unsprung_rear_corner_lb": {
-  "value": 107,
+  "value": 108,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "sprung_lb": {
-  "value": 4196,
+  "value": 4355,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "inertia_yaw_lb_ft2": {
-  "value": 129240,
+  "value": 133790,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_pitch_lb_ft2": {
-  "value": 112211,
+  "value": 116161,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_roll_lb_ft2": {
-  "value": 22160,
+  "value": 22941,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },

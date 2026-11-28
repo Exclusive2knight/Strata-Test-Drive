@@ -3,21 +3,21 @@
  "trim": "2025 Chevrolet Malibu RS",
  "class": "car",
  "curb_weight_lb": {
-  "value": 3170,
+  "value": 3150,
   "tag": "estimated for this class",
-  "source": "game data (model-level mass)",
-  "url": "",
-  "note": "not yet researched for this trim"
+  "source": "sibling: 2025 Malibu LS (Cars.com 3,135 lb) plus ~15 lb trim",
+  "url": "https://www.cars.com/research/chevrolet-malibu-2025/specs/456584/",
+  "note": "not found"
  },
  "front_curb_lb": {
-  "value": 1775,
+  "value": 1764,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
   "note": "front share 56% for this class / layout"
  },
  "rear_curb_lb": {
-  "value": 1395,
+  "value": 1386,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -73,11 +73,11 @@
   "note": "10% of the tow rating (typical tongue limit)"
  },
  "tank_gal": {
-  "value": 15.6,
+  "value": 15.8,
   "tag": "estimated for this class",
-  "source": "game data",
-  "url": "",
-  "note": ""
+  "source": "sibling: 2025 Malibu LS (Cars.com 3,135 lb) plus ~15 lb trim",
+  "url": "https://www.cars.com/research/chevrolet-malibu-2025/specs/456584/",
+  "note": "not found"
  },
  "battery_lb": {
   "value": 0,
@@ -102,7 +102,7 @@
  },
  "breakdown": {
   "body_and_frame_lb": {
-   "value": 1622,
+   "value": 1604,
    "tag": "typical",
    "note": "body and frame = curb weight minus every other part"
   },
@@ -122,12 +122,12 @@
    "note": "typical for the class and powertrain"
   },
   "fuel_and_fluids_lb": {
-   "value": 127,
+   "value": 128,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
   "interior_lb": {
-   "value": 396,
+   "value": 394,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
@@ -142,7 +142,7 @@
    "note": "typical for the class and powertrain"
   },
   "suspension_and_steering_lb": {
-   "value": 222,
+   "value": 221,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   }
@@ -158,22 +158,22 @@
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "sprung_lb": {
-  "value": 2826,
+  "value": 2806,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "inertia_yaw_lb_ft2": {
-  "value": 83829,
+  "value": 83300,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_pitch_lb_ft2": {
-  "value": 72586,
+  "value": 72128,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_roll_lb_ft2": {
-  "value": 11704,
+  "value": 11631,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },

@@ -3,21 +3,21 @@
  "trim": "2026 Chevrolet Corvette Stingray 3LT",
  "class": "sports",
  "curb_weight_lb": {
-  "value": 3400,
-  "tag": "estimated for this class",
-  "source": "game data (model-level mass)",
-  "url": "",
-  "note": "not yet researched for this trim"
+  "value": 3366,
+  "tag": "from third-party source",
+  "source": "KBB",
+  "url": "https://www.kbb.com/chevrolet/corvette/2026/specs/",
+  "note": "2026 Corvette Stingray"
  },
  "front_curb_lb": {
-  "value": 1360,
+  "value": 1346,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
   "note": "front share 40% for this class / layout"
  },
  "rear_curb_lb": {
-  "value": 2040,
+  "value": 2020,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -53,10 +53,10 @@
  },
  "tow_lb": {
   "value": 0,
-  "tag": "typical",
-  "source": "",
-  "url": "",
-  "note": "typical sports tow rating"
+  "tag": "from third-party source",
+  "source": "KBB",
+  "url": "https://www.kbb.com/chevrolet/corvette/2026/specs/",
+  "note": "2026 Corvette Stingray"
  },
  "gcwr_lb": {
   "value": 0,
@@ -74,10 +74,10 @@
  },
  "tank_gal": {
   "value": 18.5,
-  "tag": "estimated for this class",
-  "source": "game data",
-  "url": "",
-  "note": ""
+  "tag": "from third-party source",
+  "source": "KBB",
+  "url": "https://www.kbb.com/chevrolet/corvette/2026/specs/",
+  "note": "2026 Corvette Stingray"
  },
  "battery_lb": {
   "value": 0,
@@ -102,7 +102,7 @@
  },
  "breakdown": {
   "body_and_frame_lb": {
-   "value": 1533,
+   "value": 1505,
    "tag": "typical",
    "note": "body and frame = curb weight minus every other part"
   },
@@ -127,7 +127,7 @@
    "note": "typical for the class and powertrain"
   },
   "interior_lb": {
-   "value": 425,
+   "value": 421,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
@@ -142,7 +142,7 @@
    "note": "typical for the class and powertrain"
   },
   "suspension_and_steering_lb": {
-   "value": 238,
+   "value": 236,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   }
@@ -158,22 +158,22 @@
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "sprung_lb": {
-  "value": 3016,
+  "value": 2982,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "inertia_yaw_lb_ft2": {
-  "value": 77283,
+  "value": 76510,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_pitch_lb_ft2": {
-  "value": 63601,
+  "value": 62965,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_roll_lb_ft2": {
-  "value": 13377,
+  "value": 13243,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },

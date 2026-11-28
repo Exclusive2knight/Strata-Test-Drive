@@ -3,21 +3,21 @@
  "trim": "2026 Chevrolet Trax 1RS",
  "class": "car",
  "curb_weight_lb": {
-  "value": 3090,
-  "tag": "estimated for this class",
-  "source": "game data (model-level mass)",
-  "url": "",
-  "note": "not yet researched for this trim"
+  "value": 3014,
+  "tag": "from third-party source",
+  "source": "KBB",
+  "url": "https://www.kbb.com/chevrolet/trax/2026/specs",
+  "note": "2026 Trax 1RS"
  },
  "front_curb_lb": {
-  "value": 1854,
+  "value": 1808,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
   "note": "front share 60% for this class / layout"
  },
  "rear_curb_lb": {
-  "value": 1236,
+  "value": 1206,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -73,11 +73,11 @@
   "note": "10% of the tow rating (typical tongue limit)"
  },
  "tank_gal": {
-  "value": 12.7,
-  "tag": "estimated for this class",
-  "source": "game data",
-  "url": "",
-  "note": ""
+  "value": 13.2,
+  "tag": "from third-party source",
+  "source": "KBB",
+  "url": "https://www.kbb.com/chevrolet/trax/2026/specs",
+  "note": "2026 Trax 1RS"
  },
  "battery_lb": {
   "value": 0,
@@ -102,7 +102,7 @@
  },
  "breakdown": {
   "body_and_frame_lb": {
-   "value": 1576,
+   "value": 1510,
    "tag": "typical",
    "note": "body and frame = curb weight minus every other part"
   },
@@ -122,12 +122,12 @@
    "note": "typical for the class and powertrain"
   },
   "fuel_and_fluids_lb": {
-   "value": 109,
+   "value": 113,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
   "interior_lb": {
-   "value": 386,
+   "value": 377,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
@@ -142,7 +142,7 @@
    "note": "typical for the class and powertrain"
   },
   "suspension_and_steering_lb": {
-   "value": 216,
+   "value": 211,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   }
@@ -158,22 +158,22 @@
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "sprung_lb": {
-  "value": 2750,
+  "value": 2674,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "inertia_yaw_lb_ft2": {
-  "value": 67116,
+  "value": 65465,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_pitch_lb_ft2": {
-  "value": 57720,
+  "value": 56300,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_roll_lb_ft2": {
-  "value": 12034,
+  "value": 11738,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },

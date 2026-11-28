@@ -3,21 +3,21 @@
  "trim": "2026 Chevrolet Silverado HD High Country Dually",
  "class": "hd_pickup",
  "curb_weight_lb": {
-  "value": 8380,
+  "value": 8180,
   "tag": "estimated for this class",
-  "source": "game data (model-level mass)",
-  "url": "",
-  "note": "not yet researched for this trim"
+  "source": "sibling: 2026 Silverado 2500 HD High Country (KBB 7,578 lb) plus ~600 lb for the dually",
+  "url": "https://www.kbb.com/chevrolet/silverado-2500-hd-crew-cab/2026/specs",
+  "note": "not found"
  },
  "front_curb_lb": {
-  "value": 4693,
+  "value": 4581,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
   "note": "front share 56% for this class / layout"
  },
  "rear_curb_lb": {
-  "value": 3687,
+  "value": 3599,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -73,11 +73,11 @@
   "note": "10% of the tow rating (typical tongue limit)"
  },
  "tank_gal": {
-  "value": 35.9,
+  "value": 36,
   "tag": "estimated for this class",
-  "source": "game data",
-  "url": "",
-  "note": ""
+  "source": "sibling: 2026 Silverado 2500 HD High Country (KBB 7,578 lb) plus ~600 lb for the dually",
+  "url": "https://www.kbb.com/chevrolet/silverado-2500-hd-crew-cab/2026/specs",
+  "note": "not found"
  },
  "battery_lb": {
   "value": 0,
@@ -87,7 +87,7 @@
   "note": "about 13 lb per kWh for a pack (pack-level energy density ~170 Wh/kg); hybrid packs ~70-110 lb"
  },
  "cg_height_in": {
-  "value": 32.6,
+  "value": 32.5,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -102,7 +102,7 @@
  },
  "breakdown": {
   "body_and_frame_lb": {
-   "value": 4954,
+   "value": 4787,
    "tag": "typical",
    "note": "body and frame = curb weight minus every other part"
   },
@@ -122,12 +122,12 @@
    "note": "typical for the class and powertrain"
   },
   "fuel_and_fluids_lb": {
-   "value": 274,
+   "value": 275,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
   "interior_lb": {
-   "value": 838,
+   "value": 818,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
@@ -142,13 +142,13 @@
    "note": "typical for the class and powertrain"
   },
   "suspension_and_steering_lb": {
-   "value": 628,
+   "value": 614,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   }
  },
  "unsprung_front_corner_lb": {
-  "value": 197,
+  "value": 195,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
@@ -158,22 +158,22 @@
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "sprung_lb": {
-  "value": 7496,
+  "value": 7300,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "inertia_yaw_lb_ft2": {
-  "value": 424695,
+  "value": 414560,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_pitch_lb_ft2": {
-  "value": 361412,
+  "value": 352786,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_roll_lb_ft2": {
-  "value": 67920,
+  "value": 66299,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },

@@ -341,12 +341,12 @@ gen_gv80_35ta,2027 Genesis GV80 3.5T Advanced AWD,5050,2828,2222,6250,3780,3510,
 gen_gv80_35tp,2027 Genesis GV80 3.5T Prestige AWD,5090,2850,2240,6290,3800,3530,1200,3500,9790,350,21.1,0,game data; game data (model-level mass),,low,not yet researched for this trim
 gen_gv80c_35ta,2027 Genesis GV80 Coupe 3.5T Advanced,4960,2778,2182,6160,3730,3460,1200,3500,9660,350,21.1,0,game data; game data (model-level mass),,low,not yet researched for this trim
 gen_gv80c_35t,2027 Genesis GV80 Coupe 3.5T e-SC Prestige,5070,2839,2231,6270,3790,3520,1200,3500,9770,350,21.1,0,game data; game data (model-level mass),,low,not yet researched for this trim
-chv_bolt_lt,2027 Chevrolet Bolt LT,3860,2007,1853,4810,2700,2910,950,0,0,0,0,845,game data; game data (model-level mass),,low,not yet researched for this trim
-chv_bolt_rs,2027 Chevrolet Bolt RS,3880,2018,1862,4830,2710,2920,950,0,0,0,0,845,game data; game data (model-level mass),,low,not yet researched for this trim
-chv_malibu_ls,2025 Chevrolet Malibu LS,3150,1764,1386,4100,2480,2300,950,1000,5100,100,15.6,0,game data; game data (model-level mass),,low,not yet researched for this trim
-chv_malibu_rs,2025 Chevrolet Malibu RS,3170,1775,1395,4120,2490,2310,950,1000,5120,100,15.6,0,game data; game data (model-level mass),,low,not yet researched for this trim
-chv_malibu_lt,2025 Chevrolet Malibu LT,3170,1775,1395,4120,2490,2310,950,1000,5120,100,15.6,0,game data; game data (model-level mass),,low,not yet researched for this trim
-chv_malibu_2lt,2025 Chevrolet Malibu 2LT,3220,1803,1417,4170,2520,2340,950,1000,5170,100,15.6,0,game data; game data (model-level mass),,low,not yet researched for this trim
+chv_bolt_lt,2027 Chevrolet Bolt LT,3776,1963,1813,4810,2700,2910,950,0,0,0,0,845,KBB; game data,https://www.kbb.com/chevrolet/bolt/2027/specs,medium,2027 Bolt LT
+chv_bolt_rs,2027 Chevrolet Bolt RS,3807,1980,1827,4830,2710,2920,950,0,0,0,0,845,KBB; game data,https://www.kbb.com/chevrolet/bolt/2027/specs,medium,2027 Bolt RS
+chv_malibu_ls,2025 Chevrolet Malibu LS,3135,1756,1379,4100,2480,2300,950,1000,5100,100,16,0,Cars.com,https://www.cars.com/research/chevrolet-malibu-2025/specs/456584/,medium,2025 Malibu LS
+chv_malibu_rs,2025 Chevrolet Malibu RS,3150,1764,1386,4120,2490,2310,950,1000,5120,100,15.8,0,"sibling: 2025 Malibu LS (Cars.com 3,135 lb) plus ~15 lb trim",https://www.cars.com/research/chevrolet-malibu-2025/specs/456584/,low,not found
+chv_malibu_lt,2025 Chevrolet Malibu LT,3150,1764,1386,4120,2490,2310,950,1000,5120,100,15.8,0,"sibling: 2025 Malibu LS (Cars.com 3,135 lb) plus ~15 lb trim",https://www.cars.com/research/chevrolet-malibu-2025/specs/456584/,low,not found
+chv_malibu_2lt,2025 Chevrolet Malibu 2LT,3150,1764,1386,4170,2520,2340,950,1000,5170,100,15.8,0,"sibling: 2025 Malibu LS (Cars.com 3,135 lb) plus ~15 lb trim",https://www.cars.com/research/chevrolet-malibu-2025/specs/456584/,low,not found
 nissan_altima27_sv,2027 Nissan Altima SV,3220,1803,1417,4170,2520,2340,950,1000,5170,100,16.1,0,game data; game data (model-level mass),,low,not yet researched for this trim
 nissan_altima27_sr,2027 Nissan Altima SR,3240,1814,1426,4190,2530,2350,950,1000,5190,100,16.1,0,game data; game data (model-level mass),,low,not yet researched for this trim
 nissan_altima27_sra,2027 Nissan Altima SR Intelligent AWD,3420,1915,1505,4370,2640,2450,950,1000,5370,100,16.1,0,game data; game data (model-level mass),,low,not yet researched for this trim
@@ -566,38 +566,38 @@ buick_envision_av,2026 Buick Envision Avenir,3970,2223,1747,5170,3130,2900,1200,
 buick_envista_pref,2026 Buick Envista Preferred,3090,1854,1236,4290,2780,2320,1200,3500,7790,350,12.7,0,game data; game data (model-level mass),,low,not yet researched for this trim
 buick_envista_st,2026 Buick Envista Sport Touring,3090,1854,1236,4290,2780,2320,1200,3500,7790,350,12.7,0,game data; game data (model-level mass),,low,not yet researched for this trim
 buick_envista_av,2026 Buick Envista Avenir,3090,1854,1236,4290,2780,2320,1200,3500,7790,350,12.7,0,game data; game data (model-level mass),,low,not yet researched for this trim
-chv_blazer_lt2,2026 Chevrolet Blazer 2LT FWD,4190,2514,1676,5390,3490,2910,1200,3500,8890,350,19.3,0,game data; game data (model-level mass),,low,not yet researched for this trim
-chv_blazer_rs,2026 Chevrolet Blazer RS AWD,4190,2346,1844,5390,3260,3030,1200,3500,8890,350,19.3,0,game data; game data (model-level mass),,low,not yet researched for this trim
-chv_blazer_prem,2026 Chevrolet Blazer 3LT AWD,4190,2346,1844,5390,3260,3030,1200,3500,8890,350,19.3,0,game data; game data (model-level mass),,low,not yet researched for this trim
-chv_blazer_ev_lt,2027 Chevrolet Blazer EV LT AWD,5730,2980,2750,6930,3890,4190,1200,3500,10430,350,0,1105,game data; game data (model-level mass),,low,not yet researched for this trim
-chv_blazer_ev_rs,2027 Chevrolet Blazer EV RS AWD,5730,2980,2750,6930,3890,4190,1200,3500,10430,350,0,1105,game data; game data (model-level mass),,low,not yet researched for this trim
-chv_blazer_ev_ss,2027 Chevrolet Blazer EV SS,5730,2980,2750,6930,3890,4190,1200,3500,10430,350,0,1105,game data; game data (model-level mass),,low,not yet researched for this trim
-chv_colorado_wt,2026 Chevrolet Colorado WT,4520,2531,1989,5920,3580,3320,1400,6500,12420,650,21.1,0,game data; game data (model-level mass),,low,not yet researched for this trim
-chv_colorado_lt,2026 Chevrolet Colorado LT,4520,2531,1989,5920,3580,3320,1400,6500,12420,650,21.1,0,game data; game data (model-level mass),,low,not yet researched for this trim
-chv_colorado_tb,2026 Chevrolet Colorado Trail Boss,4520,2531,1989,5920,3580,3320,1400,6500,12420,650,21.1,0,game data; game data (model-level mass),,low,not yet researched for this trim
-chv_colorado_z71,2026 Chevrolet Colorado Z71,4520,2531,1989,5920,3580,3320,1400,6500,12420,650,21.1,0,game data; game data (model-level mass),,low,not yet researched for this trim
-chv_colorado_zr2,2026 Chevrolet Colorado ZR2,4520,2531,1989,5920,3580,3320,1400,6500,12420,650,21.1,0,game data; game data (model-level mass),,low,not yet researched for this trim
-chv_equinox_lt,2027 Chevrolet Equinox LT FWD,3570,2142,1428,4770,3090,2580,1200,3500,8270,350,14.8,0,game data; game data (model-level mass),,low,not yet researched for this trim
-chv_equinox_rs,2027 Chevrolet Equinox RS AWD,3570,1999,1571,4770,2880,2680,1200,3500,8270,350,14.8,0,game data; game data (model-level mass),,low,not yet researched for this trim
-chv_equinox_activ,2027 Chevrolet Equinox ACTIV AWD,3570,1999,1571,4770,2880,2680,1200,3500,8270,350,14.8,0,game data; game data (model-level mass),,low,not yet researched for this trim
-chv_equinox_ev_lt,2027 Chevrolet Equinox EV LT FWD,4850,2522,2328,6050,3400,3660,1200,3500,9550,350,0,1105,game data; game data (model-level mass),,low,not yet researched for this trim
-chv_equinox_ev_2rs,2027 Chevrolet Equinox EV RS FWD,4850,2522,2328,6050,3400,3660,1200,3500,9550,350,0,1105,game data; game data (model-level mass),,low,not yet researched for this trim
-chv_equinox_ev_3rs,2027 Chevrolet Equinox EV RS eAWD,4850,2522,2328,6050,3400,3660,1200,3500,9550,350,0,1105,game data; game data (model-level mass),,low,not yet researched for this trim
+chv_blazer_lt2,2026 Chevrolet Blazer 2LT FWD,3994,2396,1598,5390,3490,2910,1200,3500,8890,350,19,0,"sibling: 2026 Blazer 2LT AWD (KBB 4,144 lb) less ~150 lb for AWD",https://www.kbb.com/chevrolet/blazer/2026/specs,low,not found for FWD
+chv_blazer_rs,2026 Chevrolet Blazer RS AWD,4180,2340,1840,5390,3260,3030,1200,4500,8890,350,21.7,0,"sibling: 2026 Blazer 3LT AWD (KBB 4,144 lb) plus ~35 lb RS equipment",https://www.kbb.com/chevrolet/blazer/2026/specs,low,not found: KBB lists no RS curb weight
+chv_blazer_prem,2026 Chevrolet Blazer 3LT AWD,4144,2320,1824,5390,3260,3030,1200,3250,8890,350,21.7,0,KBB,https://www.kbb.com/chevrolet/blazer/2026/specs,medium,2026 Blazer 3LT AWD
+chv_blazer_ev_lt,2027 Chevrolet Blazer EV LT AWD,5163,2685,2478,6930,3890,4190,1200,3500,10430,350,0,1105,"game data; sibling: 2026 Blazer EV LT AWD (KBB 5,163 lb)",https://www.kbb.com/chevrolet/blazer-ev/2026/specs,low,2027 not published
+chv_blazer_ev_rs,2027 Chevrolet Blazer EV RS AWD,5236,2723,2513,6930,3890,4190,1200,3500,10430,350,0,1105,"game data; sibling: 2026 Blazer EV RS AWD (KBB 5,236 lb)",https://www.kbb.com/chevrolet/blazer-ev/2026/specs,low,2027 not published
+chv_blazer_ev_ss,2027 Chevrolet Blazer EV SS,5730,2980,2750,6930,3890,4190,1200,3500,10430,350,0,1326,"game data; sibling: 2026 Blazer EV SS (KBB 5,730 lb)",https://www.kbb.com/chevrolet/blazer-ev/2026/specs,low,2027 not published
+chv_colorado_wt,2026 Chevrolet Colorado WT,4520,2531,1989,6220,3580,3320,1700,7700,12420,650,21.4,0,KBB,https://www.kbb.com/chevrolet/colorado-crew-cab/2026/specs/,medium,2026 Colorado Crew Cab WT / LT
+chv_colorado_lt,2026 Chevrolet Colorado LT,4520,2531,1989,6220,3580,3320,1700,7700,12420,650,21.4,0,KBB,https://www.kbb.com/chevrolet/colorado-crew-cab/2026/specs/,medium,2026 Colorado Crew Cab WT / LT
+chv_colorado_tb,2026 Chevrolet Colorado Trail Boss,4650,2604,2046,6220,3580,3320,1570,7700,12420,650,21.4,0,KBB,https://www.kbb.com/chevrolet/colorado-crew-cab/2026/specs/,medium,2026 Colorado Trail Boss
+chv_colorado_z71,2026 Chevrolet Colorado Z71,4630,2593,2037,6220,3580,3320,1590,7700,12420,650,21.4,0,KBB,https://www.kbb.com/chevrolet/colorado-crew-cab/2026/specs/,medium,2026 Colorado Z71
+chv_colorado_zr2,2026 Chevrolet Colorado ZR2,4910,2749,2161,6220,3580,3320,1310,6000,12420,650,21.4,0,KBB,https://www.kbb.com/chevrolet/colorado-crew-cab/2026/specs/,medium,2026 Colorado ZR2
+chv_equinox_lt,2027 Chevrolet Equinox LT FWD,3450,2070,1380,4770,3090,2580,1200,1500,8270,350,15.6,0,"sibling: 2026 Equinox LT AWD (KBB 3,583 lb) less ~135 lb for AWD",https://www.kbb.com/chevrolet/equinox/2026/specs,low,2027 and FWD not published
+chv_equinox_rs,2027 Chevrolet Equinox RS AWD,3629,2032,1597,4770,2880,2680,1200,1500,8270,350,15.6,0,"sibling: 2026 Equinox RS AWD (KBB 3,629 lb)",https://www.kbb.com/chevrolet/equinox/2026/specs,low,2027 not published
+chv_equinox_activ,2027 Chevrolet Equinox ACTIV AWD,3607,2020,1587,4770,2880,2680,1200,1500,8270,350,15.6,0,"sibling: 2026 Equinox ACTIV AWD (KBB 3,607 lb)",https://www.kbb.com/chevrolet/equinox/2026/specs,low,2027 not published
+chv_equinox_ev_lt,2027 Chevrolet Equinox EV LT FWD,4840,2517,2323,6050,3400,3660,1200,3500,9550,350,0,1105,"game data; sibling: 2026 Blazer EV LT AWD (KBB 5,163 lb) less the front motor (~220 lb) and the smaller body (~100 lb); same 85 kWh pack (KBB)",https://www.kbb.com/chevrolet/equinox-ev/2026/specs,low,not found: KBB and Cars.com list no Equinox EV curb weight
+chv_equinox_ev_2rs,2027 Chevrolet Equinox EV RS FWD,4840,2517,2323,6050,3400,3660,1200,3500,9550,350,0,1105,"game data; sibling: 2026 Blazer EV LT AWD (KBB 5,163 lb) less the front motor (~220 lb) and the smaller body (~100 lb); same 85 kWh pack (KBB)",https://www.kbb.com/chevrolet/equinox-ev/2026/specs,low,not found: KBB and Cars.com list no Equinox EV curb weight
+chv_equinox_ev_3rs,2027 Chevrolet Equinox EV RS eAWD,5060,2631,2429,6050,3400,3660,1200,3500,9550,350,0,1105,"game data; sibling: Equinox EV FWD estimate (4,840 lb) plus ~220 lb for the eAWD front motor",https://www.kbb.com/chevrolet/equinox-ev/2026/specs,low,not found
 chv_express_cargo_wt,2026 Chevrolet Express 2500 Cargo WT,5840,3270,2570,9340,5650,5250,3500,6000,15340,600,30.9,0,game data; game data (model-level mass),,low,not yet researched for this trim
 chv_express_cutaway_ctw,2026 Chevrolet Express 3500 Cutaway,7050,3948,3102,10550,6380,5920,3500,6000,16550,600,54.9,0,game data; game data (model-level mass),,low,not yet researched for this trim
 chv_express_passenger_lt,2026 Chevrolet Express 3500 LT Passenger,6390,3578,2812,9890,5980,5550,3500,6000,15890,600,30.9,0,game data; game data (model-level mass),,low,not yet researched for this trim
-chv_silverado_1500_wt,2026 Chevrolet Silverado WT,5510,3086,2424,7210,4360,4050,1700,11000,18210,1100,24.0,0,game data; game data (model-level mass),,low,not yet researched for this trim
-chv_silverado_1500_cus,2026 Chevrolet Silverado Custom,5510,3086,2424,7210,4360,4050,1700,11000,18210,1100,24.0,0,game data; game data (model-level mass),,low,not yet researched for this trim
-chv_silverado_1500_ctb,2026 Chevrolet Silverado Custom Trail Boss,5510,3086,2424,7210,4360,4050,1700,11000,18210,1100,24.0,0,game data; game data (model-level mass),,low,not yet researched for this trim
+chv_silverado_1500_wt,2026 Chevrolet Silverado WT,5010,2806,2204,7210,4360,4050,1700,11000,18210,1100,24,0,KBB,https://www.kbb.com/chevrolet/silverado-1500/2026/specs,medium,"2026 Silverado 1500 Crew Cab 4WD (WT, Custom, Custom Trail Boss, RST, LT Trail Boss all list 5,010 lb)"
+chv_silverado_1500_cus,2026 Chevrolet Silverado Custom,5010,2806,2204,7210,4360,4050,1700,11000,18210,1100,24,0,KBB,https://www.kbb.com/chevrolet/silverado-1500/2026/specs,medium,"2026 Silverado 1500 Crew Cab 4WD (WT, Custom, Custom Trail Boss, RST, LT Trail Boss all list 5,010 lb)"
+chv_silverado_1500_ctb,2026 Chevrolet Silverado Custom Trail Boss,5010,2806,2204,7210,4360,4050,1700,11000,18210,1100,24,0,KBB,https://www.kbb.com/chevrolet/silverado-1500/2026/specs,medium,"2026 Silverado 1500 Crew Cab 4WD (WT, Custom, Custom Trail Boss, RST, LT Trail Boss all list 5,010 lb)"
 chv_silverado_1500_lt,2026 Chevrolet Silverado LT,4594,2682,1912,6800,4360,4050,2206,13300,14500,1100,24,0,Cars.com,https://www.cars.com/research/chevrolet-silverado_1500-2026/specs/474887/,medium,"2026 Silverado 1500 LT 2WD Double Cab 147 in, 2.7L TurboMax"
-chv_silverado_1500_rst,2026 Chevrolet Silverado RST,5510,3086,2424,7210,4360,4050,1700,11000,18210,1100,24.0,0,game data; game data (model-level mass),,low,not yet researched for this trim
-chv_silverado_1500_tb,2026 Chevrolet Silverado LT Trail Boss,5510,3086,2424,7210,4360,4050,1700,11000,18210,1100,24.0,0,game data; game data (model-level mass),,low,not yet researched for this trim
-chv_silverado_1500_ltz,2026 Chevrolet Silverado LTZ,5510,3086,2424,7210,4360,4050,1700,11000,18210,1100,24.0,0,game data; game data (model-level mass),,low,not yet researched for this trim
-chv_silverado_1500_hc,2026 Chevrolet Silverado High Country,5510,3086,2424,7210,4360,4050,1700,11000,18210,1100,24.0,0,game data; game data (model-level mass),,low,not yet researched for this trim
-chv_silverado_1500_zr2,2026 Chevrolet Silverado ZR2,5510,3086,2424,7210,4360,4050,1700,11000,18210,1100,24.0,0,game data; game data (model-level mass),,low,not yet researched for this trim
-chv_silverado_1500_dsl,2026 Chevrolet Silverado LTZ Duramax 3.0,5510,3086,2424,7210,4360,4050,1700,11000,18210,1100,24.0,0,game data; game data (model-level mass),,low,not yet researched for this trim
-chv_silverado_2500_hd_wt,2026 Chevrolet Silverado HD WT 6.6 V8 gas,7500,4200,3300,10800,6530,6070,3300,18000,28800,1800,35.9,0,game data; game data (model-level mass),,low,not yet researched for this trim
-chv_silverado_2500_hd_cus,2026 Chevrolet Silverado HD Custom 6.6 V8 gas,7500,4200,3300,10800,6530,6070,3300,18000,28800,1800,35.9,0,game data; game data (model-level mass),,low,not yet researched for this trim
+chv_silverado_1500_rst,2026 Chevrolet Silverado RST,5010,2806,2204,7210,4360,4050,1700,11000,18210,1100,24,0,KBB,https://www.kbb.com/chevrolet/silverado-1500/2026/specs,medium,"2026 Silverado 1500 Crew Cab 4WD (WT, Custom, Custom Trail Boss, RST, LT Trail Boss all list 5,010 lb)"
+chv_silverado_1500_tb,2026 Chevrolet Silverado LT Trail Boss,5010,2806,2204,7210,4360,4050,1700,11000,18210,1100,24,0,KBB,https://www.kbb.com/chevrolet/silverado-1500/2026/specs,medium,"2026 Silverado 1500 Crew Cab 4WD (WT, Custom, Custom Trail Boss, RST, LT Trail Boss all list 5,010 lb)"
+chv_silverado_1500_ltz,2026 Chevrolet Silverado LTZ,5130,2873,2257,7060,4360,4050,1930,13200,18210,1100,24,0,KBB,https://www.kbb.com/chevrolet/silverado-1500/2026/specs,medium,2026 Silverado 1500 LTZ / High Country Crew Cab 4WD
+chv_silverado_1500_hc,2026 Chevrolet Silverado High Country,5130,2873,2257,7060,4360,4050,1930,13200,18210,1100,24,0,KBB,https://www.kbb.com/chevrolet/silverado-1500/2026/specs,medium,2026 Silverado 1500 LTZ / High Country Crew Cab 4WD
+chv_silverado_1500_zr2,2026 Chevrolet Silverado ZR2,5710,3198,2512,7260,4360,4050,1550,9100,18210,1100,24,0,KBB,https://www.kbb.com/chevrolet/silverado-1500/2026/specs,medium,2026 Silverado 1500 ZR2
+chv_silverado_1500_dsl,2026 Chevrolet Silverado LTZ Duramax 3.0,5280,2957,2323,7210,4360,4050,1700,11000,18210,1100,24,0,"sibling: 2026 Silverado 1500 LTZ Crew Cab 4WD (KBB 5,130 lb) plus ~150 lb for the 3.0L Duramax",https://www.kbb.com/chevrolet/silverado-1500/2026/specs,low,not found for the diesel
+chv_silverado_2500_hd_wt,2026 Chevrolet Silverado HD WT 6.6 V8 gas,7047,3946,3101,10800,6530,6070,3300,18000,28800,1800,36,0,KBB,https://www.kbb.com/chevrolet/silverado-2500-hd-crew-cab/2026/specs,medium,"2026 Silverado 2500 HD Crew Cab (KBB 7,047 lb; KBB's towing figure implies the Duramax config)"
+chv_silverado_2500_hd_cus,2026 Chevrolet Silverado HD Custom 6.6 V8 gas,7075,3962,3113,10800,6530,6070,3300,18000,28800,1800,36,0,KBB,https://www.kbb.com/chevrolet/silverado-2500-hd-crew-cab/2026/specs,medium,2026 Silverado 2500 HD Crew Cab
 wk_plow_m,2026 City Plow & Salt Truck,21610,11237,10373,29110,16350,17610,7500,20000,49110,2000,50.2,0,game data; game data (model-level mass),,low,not yet researched for this trim
 wk_rollback_m,2026 Rollback Tow Truck,18080,8498,9582,25580,13810,16850,7500,20000,45580,2000,50.2,0,game data; game data (model-level mass),,low,not yet researched for this trim
 wk_wrecker_m,2026 Wheel-Lift Wrecker,17420,8187,9233,24920,13460,16420,7500,20000,44920,2000,50.2,0,game data; game data (model-level mass),,low,not yet researched for this trim
@@ -607,42 +607,42 @@ wk_garbage_m,2026 Sanitation Rear Loader,23150,10880,12270,30650,16550,20190,750
 wk_bucket_m,2026 Electric Utility Bucket Truck,19400,9118,10282,26900,14530,17720,7500,20000,46900,2000,50.2,0,game data; game data (model-level mass),,low,not yet researched for this trim
 wk_vacuum_m,2026 Sewer Vacuum Truck,24250,11398,12852,31750,17140,20920,7500,20000,51750,2000,50.2,0,game data; game data (model-level mass),,low,not yet researched for this trim
 wk_van_m,2026 Traffic Maintenance Van,8600,4042,4558,16100,8690,10610,7500,20000,36100,2000,50.2,0,game data; game data (model-level mass),,low,not yet researched for this trim
-chv_silverado_2500_hd_lt,2026 Chevrolet Silverado HD LT Duramax,7500,4200,3300,10800,6530,6070,3300,18000,28800,1800,35.9,0,game data; game data (model-level mass),,low,not yet researched for this trim
-chv_silverado_2500_hd_ltz,2026 Chevrolet Silverado HD LTZ Duramax,7500,4200,3300,10800,6530,6070,3300,18000,28800,1800,35.9,0,game data; game data (model-level mass),,low,not yet researched for this trim
-chv_silverado_2500_hd_zr2,2026 Chevrolet Silverado HD ZR2,7500,4200,3300,10800,6530,6070,3300,18000,28800,1800,35.9,0,game data; game data (model-level mass),,low,not yet researched for this trim
-chv_silverado_2500_hd_hc,2026 Chevrolet Silverado HD High Country,7500,4200,3300,10800,6530,6070,3300,18000,28800,1800,35.9,0,game data; game data (model-level mass),,low,not yet researched for this trim
-chv_silverado_3500_hd_dually_lt,2026 Chevrolet Silverado HD LT Dually,8380,4693,3687,11680,7060,6560,3300,18000,29680,1800,35.9,0,game data; game data (model-level mass),,low,not yet researched for this trim
-chv_silverado_3500_hd_dually_ltz,2026 Chevrolet Silverado HD LTZ Dually,8380,4693,3687,11680,7060,6560,3300,18000,29680,1800,35.9,0,game data; game data (model-level mass),,low,not yet researched for this trim
-chv_silverado_3500_hd_dually_hc,2026 Chevrolet Silverado HD High Country Dually,8380,4693,3687,11680,7060,6560,3300,18000,29680,1800,35.9,0,game data; game data (model-level mass),,low,not yet researched for this trim
-chv_silverado_ev_wt,2026 Chevrolet Silverado EV WT,8490,4754,3736,10190,6160,5720,1700,11000,21190,1100,0,2210,game data; game data (model-level mass),,low,not yet researched for this trim
-chv_silverado_ev_lt,2026 Chevrolet Silverado EV LT,8490,4754,3736,10190,6160,5720,1700,11000,21190,1100,0,2210,game data; game data (model-level mass),,low,not yet researched for this trim
-chv_silverado_ev_trail,2026 Chevrolet Silverado EV Trail Boss,8490,4754,3736,10190,6160,5720,1700,11000,21190,1100,0,2210,game data; game data (model-level mass),,low,not yet researched for this trim
-chv_silverado_ev_rst,2026 Chevrolet Silverado EV LT Max Range,8490,4754,3736,10190,6160,5720,1700,11000,21190,1100,0,2210,game data; game data (model-level mass),,low,not yet researched for this trim
-chv_suburban_ls,2026 Chevrolet Suburban LS,5950,3332,2618,7650,4630,4300,1700,8000,15650,800,28.0,0,game data; game data (model-level mass),,low,not yet researched for this trim
-chv_suburban_lt,2026 Chevrolet Suburban LT,5950,3332,2618,7650,4630,4300,1700,8000,15650,800,28.0,0,game data; game data (model-level mass),,low,not yet researched for this trim
-chv_suburban_rst,2026 Chevrolet Suburban RST,5950,3332,2618,7650,4630,4300,1700,8000,15650,800,28.0,0,game data; game data (model-level mass),,low,not yet researched for this trim
-chv_suburban_z71,2026 Chevrolet Suburban Z71,5950,3332,2618,7650,4630,4300,1700,8000,15650,800,28.0,0,game data; game data (model-level mass),,low,not yet researched for this trim
-chv_suburban_prem,2026 Chevrolet Suburban Premier,5950,3332,2618,7650,4630,4300,1700,8000,15650,800,28.0,0,game data; game data (model-level mass),,low,not yet researched for this trim
-chv_suburban_hc,2026 Chevrolet Suburban High Country,5950,3332,2618,7650,4630,4300,1700,8000,15650,800,28.0,0,game data; game data (model-level mass),,low,not yet researched for this trim
-chv_tahoe_ls,2026 Chevrolet Tahoe LS,5730,3209,2521,7430,4490,4170,1700,8000,15430,800,24.0,0,game data; game data (model-level mass),,low,not yet researched for this trim
-chv_tahoe_lt,2026 Chevrolet Tahoe LT,5730,3209,2521,7430,4490,4170,1700,8000,15430,800,24.0,0,game data; game data (model-level mass),,low,not yet researched for this trim
-chv_tahoe_z71,2026 Chevrolet Tahoe Z71,5730,3209,2521,7430,4490,4170,1700,8000,15430,800,24.0,0,game data; game data (model-level mass),,low,not yet researched for this trim
-chv_tahoe_rst,2026 Chevrolet Tahoe RST,5730,3209,2521,7430,4490,4170,1700,8000,15430,800,24.0,0,game data; game data (model-level mass),,low,not yet researched for this trim
-chv_tahoe_prem,2026 Chevrolet Tahoe Premier,5730,3209,2521,7430,4490,4170,1700,8000,15430,800,24.0,0,game data; game data (model-level mass),,low,not yet researched for this trim
-chv_tahoe_hc,2026 Chevrolet Tahoe High Country,5730,3209,2521,7430,4490,4170,1700,8000,15430,800,24.0,0,game data; game data (model-level mass),,low,not yet researched for this trim
-chv_trailblazer_ls,2026 Chevrolet Trailblazer LS FWD,3260,1956,1304,4460,2890,2410,1200,3500,7960,350,13.2,0,game data; game data (model-level mass),,low,not yet researched for this trim
-chv_trailblazer_lt,2026 Chevrolet Trailblazer LT FWD,3260,1956,1304,4460,2890,2410,1200,3500,7960,350,13.2,0,game data; game data (model-level mass),,low,not yet researched for this trim
-chv_trailblazer_activ,2026 Chevrolet Trailblazer ACTIV AWD,3260,1826,1434,4460,2700,2500,1200,3500,7960,350,13.2,0,game data; game data (model-level mass),,low,not yet researched for this trim
-chv_trailblazer_rs,2026 Chevrolet Trailblazer RS AWD,3260,1826,1434,4460,2700,2500,1200,3500,7960,350,13.2,0,game data; game data (model-level mass),,low,not yet researched for this trim
-chv_traverse_lt,2027 Chevrolet Traverse LT,4630,2778,1852,5830,3780,3150,1200,3500,9330,350,19.3,0,game data; game data (model-level mass),,low,not yet researched for this trim
-chv_traverse_z71,2027 Chevrolet Traverse Z71 AWD,4630,2593,2037,5830,3530,3270,1200,3500,9330,350,19.3,0,game data; game data (model-level mass),,low,not yet researched for this trim
-chv_traverse_rs,2027 Chevrolet Traverse RS AWD,4630,2593,2037,5830,3530,3270,1200,3500,9330,350,19.3,0,game data; game data (model-level mass),,low,not yet researched for this trim
-chv_traverse_hc,2027 Chevrolet Traverse High Country AWD,4630,2593,2037,5830,3530,3270,1200,3500,9330,350,19.3,0,game data; game data (model-level mass),,low,not yet researched for this trim
-chv_trax_ls,2026 Chevrolet Trax LS,3090,1854,1236,4040,2620,2180,950,1000,5040,100,12.7,0,game data; game data (model-level mass),,low,not yet researched for this trim
-chv_trax_lt,2026 Chevrolet Trax 1RS,3090,1854,1236,4040,2620,2180,950,1000,5040,100,12.7,0,game data; game data (model-level mass),,low,not yet researched for this trim
-chv_trax_lt2,2026 Chevrolet Trax LT,3090,1854,1236,4040,2620,2180,950,1000,5040,100,12.7,0,game data; game data (model-level mass),,low,not yet researched for this trim
-chv_trax_2rs,2026 Chevrolet Trax 2RS,3090,1854,1236,4040,2620,2180,950,1000,5040,100,12.7,0,game data; game data (model-level mass),,low,not yet researched for this trim
-chv_trax_activ,2026 Chevrolet Trax ACTIV,3090,1854,1236,4040,2620,2180,950,1000,5040,100,12.7,0,game data; game data (model-level mass),,low,not yet researched for this trim
+chv_silverado_2500_hd_lt,2026 Chevrolet Silverado HD LT Duramax,7047,3946,3101,10800,6530,6070,3300,18000,28800,1800,36,0,KBB,https://www.kbb.com/chevrolet/silverado-2500-hd-crew-cab/2026/specs,medium,"2026 Silverado 2500 HD Crew Cab (KBB 7,047 lb; KBB's towing figure implies the Duramax config)"
+chv_silverado_2500_hd_ltz,2026 Chevrolet Silverado HD LTZ Duramax,7075,3962,3113,10800,6530,6070,3300,18000,28800,1800,36,0,KBB,https://www.kbb.com/chevrolet/silverado-2500-hd-crew-cab/2026/specs,medium,2026 Silverado 2500 HD Crew Cab
+chv_silverado_2500_hd_zr2,2026 Chevrolet Silverado HD ZR2,7410,4150,3260,10812,6530,6070,3402,18500,28800,1800,36,0,KBB,https://www.kbb.com/chevrolet/silverado-2500-hd-crew-cab/2026/specs,medium,2026 Silverado 2500 HD ZR2
+chv_silverado_2500_hd_hc,2026 Chevrolet Silverado HD High Country,7578,4244,3334,11012,6530,6070,3434,18700,28800,1800,36,0,KBB,https://www.kbb.com/chevrolet/silverado-2500-hd-crew-cab/2026/specs,medium,2026 Silverado 2500 HD High Country
+chv_silverado_3500_hd_dually_lt,2026 Chevrolet Silverado HD LT Dually,7650,4284,3366,11680,7060,6560,3300,18000,29680,1800,36,0,"sibling: 2026 Silverado 2500 HD LT (KBB 7,047 lb) plus ~600 lb for the 3500 dual-rear-wheel axle",https://www.kbb.com/chevrolet/silverado-2500-hd-crew-cab/2026/specs,low,not found
+chv_silverado_3500_hd_dually_ltz,2026 Chevrolet Silverado HD LTZ Dually,7680,4301,3379,11680,7060,6560,3300,18000,29680,1800,36,0,"sibling: 2026 Silverado 2500 HD LTZ (KBB 7,075 lb) plus ~600 lb for the dually",https://www.kbb.com/chevrolet/silverado-2500-hd-crew-cab/2026/specs,low,not found
+chv_silverado_3500_hd_dually_hc,2026 Chevrolet Silverado HD High Country Dually,8180,4581,3599,11680,7060,6560,3300,18000,29680,1800,36,0,"sibling: 2026 Silverado 2500 HD High Country (KBB 7,578 lb) plus ~600 lb for the dually",https://www.kbb.com/chevrolet/silverado-2500-hd-crew-cab/2026/specs,low,not found
+chv_silverado_ev_wt,2026 Chevrolet Silverado EV WT,7403,4145,3258,10190,6160,5720,1700,11000,21190,1100,0,2210,KBB; game data,https://www.kbb.com/chevrolet/silverado-ev/2026/specs,medium,2026 Silverado EV Work Truck Standard Range
+chv_silverado_ev_lt,2026 Chevrolet Silverado EV LT,8102,4537,3565,10190,6160,5720,1700,11000,21190,1100,0,2210,KBB; game data,https://www.kbb.com/chevrolet/silverado-ev/2026/specs,medium,2026 Silverado EV LT Extended Range
+chv_silverado_ev_trail,2026 Chevrolet Silverado EV Trail Boss,8102,4537,3565,10190,6160,5720,1700,11000,21190,1100,0,2210,KBB; game data,https://www.kbb.com/chevrolet/silverado-ev/2026/specs,medium,2026 Silverado EV Trail Boss Extended Range
+chv_silverado_ev_rst,2026 Chevrolet Silverado EV LT Max Range,8464,4739,3725,10190,6160,5720,1700,11000,21190,1100,0,2210,KBB; game data,https://www.kbb.com/chevrolet/silverado-ev/2026/specs,medium,2026 Silverado EV LT Max Range
+chv_suburban_ls,2026 Chevrolet Suburban LS,5873,3289,2584,7650,4630,4300,1700,8000,15650,800,28,0,KBB,https://www.kbb.com/chevrolet/suburban/2026/specs,medium,2026 Suburban
+chv_suburban_lt,2026 Chevrolet Suburban LT,5873,3289,2584,7650,4630,4300,1700,8000,15650,800,28,0,KBB,https://www.kbb.com/chevrolet/suburban/2026/specs,medium,2026 Suburban
+chv_suburban_rst,2026 Chevrolet Suburban RST,5873,3289,2584,7650,4630,4300,1700,8000,15650,800,28,0,KBB,https://www.kbb.com/chevrolet/suburban/2026/specs,medium,2026 Suburban
+chv_suburban_z71,2026 Chevrolet Suburban Z71,5873,3289,2584,7650,4630,4300,1700,8000,15650,800,28,0,KBB,https://www.kbb.com/chevrolet/suburban/2026/specs,medium,2026 Suburban
+chv_suburban_prem,2026 Chevrolet Suburban Premier,5873,3289,2584,7650,4630,4300,1700,8000,15650,800,28,0,KBB,https://www.kbb.com/chevrolet/suburban/2026/specs,medium,2026 Suburban
+chv_suburban_hc,2026 Chevrolet Suburban High Country,6051,3389,2662,7650,4630,4300,1700,7900,15650,800,28,0,KBB,https://www.kbb.com/chevrolet/suburban/2026/specs,medium,2026 Suburban High Country
+chv_tahoe_ls,2026 Chevrolet Tahoe LS,5705,3195,2510,7430,4490,4170,1700,8000,15430,800,24,0,KBB,https://www.kbb.com/chevrolet/tahoe/2026/specs,medium,"2026 Tahoe (LS through Premier list 5,705 lb)"
+chv_tahoe_lt,2026 Chevrolet Tahoe LT,5705,3195,2510,7430,4490,4170,1700,8000,15430,800,24,0,KBB,https://www.kbb.com/chevrolet/tahoe/2026/specs,medium,"2026 Tahoe (LS through Premier list 5,705 lb)"
+chv_tahoe_z71,2026 Chevrolet Tahoe Z71,5705,3195,2510,7430,4490,4170,1700,7600,15430,800,24,0,KBB,https://www.kbb.com/chevrolet/tahoe/2026/specs,medium,"2026 Tahoe (LS through Premier list 5,705 lb)"
+chv_tahoe_rst,2026 Chevrolet Tahoe RST,5705,3195,2510,7430,4490,4170,1700,8000,15430,800,24,0,KBB,https://www.kbb.com/chevrolet/tahoe/2026/specs,medium,"2026 Tahoe (LS through Premier list 5,705 lb)"
+chv_tahoe_prem,2026 Chevrolet Tahoe Premier,5705,3195,2510,7430,4490,4170,1700,8000,15430,800,24,0,KBB,https://www.kbb.com/chevrolet/tahoe/2026/specs,medium,"2026 Tahoe (LS through Premier list 5,705 lb)"
+chv_tahoe_hc,2026 Chevrolet Tahoe High Country,5877,3291,2586,7430,4490,4170,1700,8000,15430,800,24,0,KBB,https://www.kbb.com/chevrolet/tahoe/2026/specs,medium,2026 Tahoe High Country
+chv_trailblazer_ls,2026 Chevrolet Trailblazer LS FWD,3110,1866,1244,4460,2890,2410,1200,3500,7960,350,13.2,0,"sibling: 2026 Trailblazer AWD (KBB 3,252 lb) less ~140 lb for AWD",https://www.kbb.com/chevrolet/trailblazer/2026/specs,low,not found for FWD
+chv_trailblazer_lt,2026 Chevrolet Trailblazer LT FWD,3110,1866,1244,4460,2890,2410,1200,3500,7960,350,13.2,0,"sibling: 2026 Trailblazer AWD (KBB 3,252 lb) less ~140 lb for AWD",https://www.kbb.com/chevrolet/trailblazer/2026/specs,low,not found for FWD
+chv_trailblazer_activ,2026 Chevrolet Trailblazer ACTIV AWD,3252,1822,1430,4460,2700,2500,1200,3500,7960,350,13.2,0,KBB,https://www.kbb.com/chevrolet/trailblazer/2026/specs,medium,2026 Trailblazer AWD
+chv_trailblazer_rs,2026 Chevrolet Trailblazer RS AWD,3252,1822,1430,4460,2700,2500,1200,3500,7960,350,13.2,0,KBB,https://www.kbb.com/chevrolet/trailblazer/2026/specs,medium,2026 Trailblazer AWD
+chv_traverse_lt,2027 Chevrolet Traverse LT,4620,2772,1848,5830,3780,3150,1200,3500,9330,350,21.7,0,"sibling: 2026 Traverse LT AWD (KBB 4,793 lb) less ~170 lb for AWD",https://www.kbb.com/chevrolet/traverse/2026/specs,low,2027 and FWD not published
+chv_traverse_z71,2027 Chevrolet Traverse Z71 AWD,4793,2684,2109,5830,3530,3270,1200,3500,9330,350,21.7,0,"sibling: 2026 Traverse AWD (KBB 4,793 lb, all trims)",https://www.kbb.com/chevrolet/traverse/2026/specs,low,2027 not published
+chv_traverse_rs,2027 Chevrolet Traverse RS AWD,4793,2684,2109,5830,3530,3270,1200,3500,9330,350,21.7,0,"sibling: 2026 Traverse AWD (KBB 4,793 lb, all trims)",https://www.kbb.com/chevrolet/traverse/2026/specs,low,2027 not published
+chv_traverse_hc,2027 Chevrolet Traverse High Country AWD,4793,2684,2109,5830,3530,3270,1200,3500,9330,350,21.7,0,"sibling: 2026 Traverse AWD (KBB 4,793 lb, all trims)",https://www.kbb.com/chevrolet/traverse/2026/specs,low,2027 not published
+chv_trax_ls,2026 Chevrolet Trax LS,2983,1790,1193,4040,2620,2180,950,1000,5040,100,13.2,0,KBB,https://www.kbb.com/chevrolet/trax/2026/specs,medium,2026 Trax LS
+chv_trax_lt,2026 Chevrolet Trax 1RS,3014,1808,1206,4040,2620,2180,950,1000,5040,100,13.2,0,KBB,https://www.kbb.com/chevrolet/trax/2026/specs,medium,2026 Trax 1RS
+chv_trax_lt2,2026 Chevrolet Trax LT,2994,1796,1198,4040,2620,2180,950,1000,5040,100,13.2,0,KBB,https://www.kbb.com/chevrolet/trax/2026/specs,medium,2026 Trax LT
+chv_trax_2rs,2026 Chevrolet Trax 2RS,3040,1824,1216,4040,2620,2180,950,1000,5040,100,13.2,0,KBB,https://www.kbb.com/chevrolet/trax/2026/specs,medium,2026 Trax 2RS
+chv_trax_activ,2026 Chevrolet Trax ACTIV,3036,1822,1214,4040,2620,2180,950,1000,5040,100,13.2,0,KBB,https://www.kbb.com/chevrolet/trax/2026/specs,medium,2026 Trax ACTIV
 audi_a6_allroad_pp,2026 Audi A6 allroad Premium Plus,4410,2470,1940,5360,3240,3010,950,1000,6360,100,16.6,0,game data; game data (model-level mass),,low,not yet researched for this trim
 audi_a6_allroad_pr,2026 Audi A6 allroad Prestige,4410,2470,1940,5360,3240,3010,950,1000,6360,100,16.6,0,game data; game data (model-level mass),,low,not yet researched for this trim
 audi_q3_pr,2027 Audi Q3 Premium,3750,2100,1650,4950,2990,2780,1200,3500,8450,350,15.9,0,game data; game data (model-level mass),,low,not yet researched for this trim
@@ -957,8 +957,8 @@ inf_qx80_pure,2027 Infiniti QX80 Pure,5800,3248,2552,7500,4540,4210,1700,8000,15
 inf_qx80_luxe,2027 Infiniti QX80 Luxe,6060,3394,2666,7760,4690,4360,1700,8000,15760,800,25.9,0,game data; game data (model-level mass),,low,not yet researched for this trim
 inf_qx80_sport,2027 Infiniti QX80 Sport,6080,3405,2675,7780,4710,4370,1700,8000,15780,800,25.9,0,game data; game data (model-level mass),,low,not yet researched for this trim
 inf_qx80_auto,2027 Infiniti QX80 Autograph,6130,3433,2697,7830,4740,4400,1700,8000,15830,800,25.9,0,game data; game data (model-level mass),,low,not yet researched for this trim
-chv_c8_1lt,2026 Chevrolet Corvette Stingray 1LT,3370,1348,2022,4070,2200,2990,700,0,0,0,18.5,0,game data; game data (model-level mass),,low,not yet researched for this trim
-chv_zr1x,2026 Chevrolet Corvette ZR1X,3980,1632,2348,4680,2530,3390,700,0,0,0,18.5,0,game data; game data (model-level mass),,low,not yet researched for this trim
+chv_c8_1lt,2026 Chevrolet Corvette Stingray 1LT,3366,1346,2020,4070,2200,2990,700,0,0,0,18.5,0,KBB,https://www.kbb.com/chevrolet/corvette/2026/specs/,medium,2026 Corvette Stingray
+chv_zr1x,2026 Chevrolet Corvette ZR1X,3914,1605,2309,4680,2530,3390,700,0,0,0,18.5,0,KBB,https://www.kbb.com/chevrolet/corvette/2026/specs/,medium,2026 Corvette ZR1X
 por_911_c,2026 Porsche 911 Carrera,3320,1295,2025,4020,2170,3000,700,0,0,0,16.9,0,game data; game data (model-level mass),,low,not yet researched for this trim
 por_911_cab,2026 Porsche 911 Carrera Cabriolet,3510,1369,2141,4210,2270,3140,700,0,0,0,16.9,0,game data; game data (model-level mass),,low,not yet researched for this trim
 por_911_t4,2026 Porsche 911 Targa 4,3620,1412,2208,4320,2330,3220,700,0,0,0,16.9,0,game data; game data (model-level mass),,low,not yet researched for this trim
@@ -1021,18 +1021,18 @@ bmw_740i_11,2011 BMW 740i,4280,2140,2140,5230,2820,3280,950,1000,6230,100,21.1,0
 bmw_750i_11,2011 BMW 750i,4440,2220,2220,5390,2910,3380,950,1000,6390,100,21.1,0,game data; game data (model-level mass),,low,not yet researched for this trim
 bmw_750ix_11,2011 BMW 750i xDrive,4650,2325,2325,5600,3020,3510,950,1000,6600,100,21.1,0,game data; game data (model-level mass),,low,not yet researched for this trim
 bmw_760li_11,2011 BMW 760Li,4960,2480,2480,5910,3190,3700,950,1000,6910,100,21.1,0,game data; game data (model-level mass),,low,not yet researched for this trim
-chv_c8_2lt,2026 Chevrolet Corvette Stingray 2LT,3380,1352,2028,4080,2200,3000,700,0,0,0,18.5,0,game data; game data (model-level mass),,low,not yet researched for this trim
-chv_c8_3lt,2026 Chevrolet Corvette Stingray 3LT,3400,1360,2040,4100,2210,3010,700,0,0,0,18.5,0,game data; game data (model-level mass),,low,not yet researched for this trim
-chv_eray,2026 Chevrolet Corvette E-Ray 1LZ,3790,1554,2236,4490,2420,3250,700,0,0,0,18.5,0,game data; game data (model-level mass),,low,not yet researched for this trim
-chv_z06,2026 Chevrolet Corvette Z06 1LZ,3440,1376,2064,4140,2240,3040,700,0,0,0,18.5,0,game data; game data (model-level mass),,low,not yet researched for this trim
-chv_zr1,2026 Chevrolet Corvette ZR1 1LZ,3750,1538,2212,4450,2400,3220,700,0,0,0,18.5,0,game data; game data (model-level mass),,low,not yet researched for this trim
+chv_c8_2lt,2026 Chevrolet Corvette Stingray 2LT,3366,1346,2020,4080,2200,3000,700,0,0,0,18.5,0,KBB,https://www.kbb.com/chevrolet/corvette/2026/specs/,medium,2026 Corvette Stingray
+chv_c8_3lt,2026 Chevrolet Corvette Stingray 3LT,3366,1346,2020,4100,2210,3010,700,0,0,0,18.5,0,KBB,https://www.kbb.com/chevrolet/corvette/2026/specs/,medium,2026 Corvette Stingray
+chv_eray,2026 Chevrolet Corvette E-Ray 1LZ,3774,1547,2227,4490,2420,3250,700,0,0,0,18.5,0,KBB,https://www.kbb.com/chevrolet/corvette/2026/specs/,medium,2026 Corvette E-Ray
+chv_z06,2026 Chevrolet Corvette Z06 1LZ,3500,1400,2100,4140,2240,3040,700,0,0,0,18.5,0,KBB,https://www.kbb.com/chevrolet/corvette/2026/specs/,medium,2026 Corvette Z06
+chv_zr1,2026 Chevrolet Corvette ZR1 1LZ,3670,1505,2165,4450,2400,3220,700,0,0,0,18.5,0,KBB,https://www.kbb.com/chevrolet/corvette/2026/specs/,medium,2026 Corvette ZR1
 bmw_740li_11,2011 BMW 740Li,4380,2190,2190,5330,2880,3340,950,1000,6330,100,21.1,0,game data; game data (model-level mass),,low,not yet researched for this trim
 bmw_750li_11,2011 BMW 750Li,4530,2265,2265,5480,2960,3430,950,1000,6480,100,21.1,0,game data; game data (model-level mass),,low,not yet researched for this trim
 bmw_750lix_11,2011 BMW 750Li xDrive,4740,2370,2370,5690,3070,3560,950,1000,6690,100,21.1,0,game data; game data (model-level mass),,low,not yet researched for this trim
 bmw_alpb7_11,2011 BMW Alpina B7,4590,2295,2295,5540,2990,3470,950,1000,6540,100,21.1,0,game data; game data (model-level mass),,low,not yet researched for this trim
-chv_z06_3lz,2026 Chevrolet Corvette Z06 3LZ,3440,1376,2064,4140,2240,3040,700,0,0,0,18.5,0,game data; game data (model-level mass),,low,not yet researched for this trim
-chv_eray_3lz,2026 Chevrolet Corvette E-Ray 3LZ,3790,1554,2236,4490,2420,3250,700,0,0,0,18.5,0,game data; game data (model-level mass),,low,not yet researched for this trim
-chv_zr1_3lz,2026 Chevrolet Corvette ZR1 3LZ,3750,1538,2212,4450,2400,3220,700,0,0,0,18.5,0,game data; game data (model-level mass),,low,not yet researched for this trim
+chv_z06_3lz,2026 Chevrolet Corvette Z06 3LZ,3500,1400,2100,4140,2240,3040,700,0,0,0,18.5,0,KBB,https://www.kbb.com/chevrolet/corvette/2026/specs/,medium,2026 Corvette Z06
+chv_eray_3lz,2026 Chevrolet Corvette E-Ray 3LZ,3774,1547,2227,4490,2420,3250,700,0,0,0,18.5,0,KBB,https://www.kbb.com/chevrolet/corvette/2026/specs/,medium,2026 Corvette E-Ray
+chv_zr1_3lz,2026 Chevrolet Corvette ZR1 3LZ,3670,1505,2165,4450,2400,3220,700,0,0,0,18.5,0,KBB,https://www.kbb.com/chevrolet/corvette/2026/specs/,medium,2026 Corvette ZR1
 honda_crv19_lx,2019 Honda CR-V LX,3311,1987,1324,5010,3250,2710,1700,8000,13010,800,14,0,"sibling: 2019 CR-V LX AWD (KBB 3,421 lb) less ~110 lb for AWD",https://www.kbb.com/honda/cr-v/2019/specs/,low,not found: KBB lists AWD only
 honda_crv19_ex,2019 Honda CR-V EX,3363,2018,1345,4570,2960,2470,1200,3500,8070,350,14,0,"sibling: 2019 CR-V EX AWD (KBB 3,473 lb) less ~110 lb for AWD",https://www.kbb.com/honda/cr-v/2019/specs/,low,not found: KBB lists AWD only
 honda_crv19_exl,2019 Honda CR-V EX-L AWD,3492,2095,1397,4730,3070,2550,1200,3500,8230,350,14,0,KBB,https://www.kbb.com/honda/cr-v/2019/specs/,medium,2019 CR-V EX-L AWD

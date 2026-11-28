@@ -3,21 +3,21 @@
  "trim": "2027 Chevrolet Traverse LT",
  "class": "suv",
  "curb_weight_lb": {
-  "value": 4630,
+  "value": 4620,
   "tag": "estimated for this class",
-  "source": "game data (model-level mass)",
-  "url": "",
-  "note": "not yet researched for this trim"
+  "source": "sibling: 2026 Traverse LT AWD (KBB 4,793 lb) less ~170 lb for AWD",
+  "url": "https://www.kbb.com/chevrolet/traverse/2026/specs",
+  "note": "2027 and FWD not published"
  },
  "front_curb_lb": {
-  "value": 2778,
+  "value": 2772,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
   "note": "front share 60% for this class / layout"
  },
  "rear_curb_lb": {
-  "value": 1852,
+  "value": 1848,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -73,11 +73,11 @@
   "note": "10% of the tow rating (typical tongue limit)"
  },
  "tank_gal": {
-  "value": 19.3,
+  "value": 21.7,
   "tag": "estimated for this class",
-  "source": "game data",
-  "url": "",
-  "note": ""
+  "source": "sibling: 2026 Traverse LT AWD (KBB 4,793 lb) less ~170 lb for AWD",
+  "url": "https://www.kbb.com/chevrolet/traverse/2026/specs",
+  "note": "2027 and FWD not published"
  },
  "battery_lb": {
   "value": 0,
@@ -102,7 +102,7 @@
  },
  "breakdown": {
   "body_and_frame_lb": {
-   "value": 2668,
+   "value": 2646,
    "tag": "typical",
    "note": "body and frame = curb weight minus every other part"
   },
@@ -122,12 +122,12 @@
    "note": "typical for the class and powertrain"
   },
   "fuel_and_fluids_lb": {
-   "value": 150,
+   "value": 164,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
   "interior_lb": {
-   "value": 579,
+   "value": 578,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
@@ -142,7 +142,7 @@
    "note": "typical for the class and powertrain"
   },
   "suspension_and_steering_lb": {
-   "value": 324,
+   "value": 323,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   }
@@ -158,22 +158,22 @@
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "sprung_lb": {
-  "value": 4196,
+  "value": 4186,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "inertia_yaw_lb_ft2": {
-  "value": 129240,
+  "value": 128961,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_pitch_lb_ft2": {
-  "value": 112211,
+  "value": 111968,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_roll_lb_ft2": {
-  "value": 22160,
+  "value": 22113,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
