@@ -3,21 +3,21 @@
  "trim": "2007 Ford Shelby GT500 Coupe",
  "class": "sports",
  "curb_weight_lb": {
-  "value": 3860,
-  "tag": "estimated for this class",
-  "source": "game data (model-level mass)",
-  "url": "",
-  "note": "not yet researched for this trim"
+  "value": 3920,
+  "tag": "from third-party source",
+  "source": "KBB; Cars.com agrees",
+  "url": "https://www.cars.com/research/ford-mustang-2007/specs/283327",
+  "note": "2007 Shelby GT500 coupe"
  },
  "front_curb_lb": {
-  "value": 2007,
+  "value": 2038,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
   "note": "front share 52% for this class / layout"
  },
  "rear_curb_lb": {
-  "value": 1853,
+  "value": 1882,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -73,11 +73,11 @@
   "note": "10% of the tow rating (typical tongue limit)"
  },
  "tank_gal": {
-  "value": 16.1,
-  "tag": "estimated for this class",
-  "source": "game data",
-  "url": "",
-  "note": ""
+  "value": 16,
+  "tag": "from third-party source",
+  "source": "KBB; Cars.com agrees",
+  "url": "https://www.cars.com/research/ford-mustang-2007/specs/283327",
+  "note": "2007 Shelby GT500 coupe"
  },
  "battery_lb": {
   "value": 0,
@@ -102,7 +102,7 @@
  },
  "breakdown": {
   "body_and_frame_lb": {
-   "value": 1919,
+   "value": 1967,
    "tag": "typical",
    "note": "body and frame = curb weight minus every other part"
   },
@@ -127,7 +127,7 @@
    "note": "typical for the class and powertrain"
   },
   "interior_lb": {
-   "value": 482,
+   "value": 490,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
@@ -142,13 +142,13 @@
    "note": "typical for the class and powertrain"
   },
   "suspension_and_steering_lb": {
-   "value": 270,
+   "value": 274,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   }
  },
  "unsprung_front_corner_lb": {
-  "value": 100,
+  "value": 101,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
@@ -158,22 +158,22 @@
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "sprung_lb": {
-  "value": 3464,
+  "value": 3522,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "inertia_yaw_lb_ft2": {
-  "value": 96377,
+  "value": 97876,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_pitch_lb_ft2": {
-  "value": 82713,
+  "value": 83999,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_roll_lb_ft2": {
-  "value": 14184,
+  "value": 14404,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },

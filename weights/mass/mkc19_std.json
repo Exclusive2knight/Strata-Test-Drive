@@ -3,21 +3,21 @@
  "trim": "2019 Lincoln MKC Standard FWD",
  "class": "suv",
  "curb_weight_lb": {
-  "value": 3860,
+  "value": 3850,
   "tag": "estimated for this class",
-  "source": "game data (model-level mass)",
-  "url": "",
-  "note": "not yet researched for this trim"
+  "source": "sibling: 2019 MKC Standard AWD (Cars.com 3,997 lb) less ~145 lb for AWD",
+  "url": "https://www.cars.com/research/lincoln-mkc-2019/specs/399689/",
+  "note": "not found for FWD"
  },
  "front_curb_lb": {
-  "value": 2316,
+  "value": 2310,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
   "note": "front share 60% for this class / layout"
  },
  "rear_curb_lb": {
-  "value": 1544,
+  "value": 1540,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -73,11 +73,11 @@
   "note": "10% of the tow rating (typical tongue limit)"
  },
  "tank_gal": {
-  "value": 15.6,
+  "value": 15.7,
   "tag": "estimated for this class",
-  "source": "game data",
-  "url": "",
-  "note": ""
+  "source": "sibling: 2019 MKC Standard AWD (Cars.com 3,997 lb) less ~145 lb for AWD",
+  "url": "https://www.cars.com/research/lincoln-mkc-2019/specs/399689/",
+  "note": "not found for FWD"
  },
  "battery_lb": {
   "value": 0,
@@ -87,7 +87,7 @@
   "note": "about 13 lb per kWh for a pack (pack-level energy density ~170 Wh/kg); hybrid packs ~70-110 lb"
  },
  "cg_height_in": {
-  "value": 24.8,
+  "value": 24.7,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -102,7 +102,7 @@
  },
  "breakdown": {
   "body_and_frame_lb": {
-   "value": 2072,
+   "value": 2062,
    "tag": "typical",
    "note": "body and frame = curb weight minus every other part"
   },
@@ -122,12 +122,12 @@
    "note": "typical for the class and powertrain"
   },
   "fuel_and_fluids_lb": {
-   "value": 127,
+   "value": 128,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
   "interior_lb": {
-   "value": 482,
+   "value": 481,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
@@ -158,22 +158,22 @@
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "sprung_lb": {
-  "value": 3444,
+  "value": 3434,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "inertia_yaw_lb_ft2": {
-  "value": 84961,
+  "value": 84741,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_pitch_lb_ft2": {
-  "value": 73464,
+  "value": 73274,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_roll_lb_ft2": {
-  "value": 16674,
+  "value": 16631,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },

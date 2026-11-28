@@ -3,25 +3,25 @@
  "trim": "2022 Ford F-150 Tremor SuperCrew 4x4",
  "class": "pickup",
  "curb_weight_lb": {
-  "value": 5400,
+  "value": 5380,
   "tag": "estimated for this class",
-  "source": "game data (model-level mass)",
-  "url": "",
-  "note": "not yet researched for this trim"
+  "source": "sibling: 2025 F-150 XLT SuperCrew 4x4 6.5 ft 5.0 V8 (Cars.com 5,122 lb, 3,115/2,007) plus ~260 lb",
+  "url": "https://cars.com/research/ford-f_150-2025/specs/464020",
+  "note": "not found for 2022"
  },
  "front_curb_lb": {
-  "value": 3024,
+  "value": 3282,
   "tag": "estimated for this class",
-  "source": "",
-  "url": "",
-  "note": "front share 56% for this class / layout"
+  "source": "sibling: 2025 F-150 XLT SuperCrew 4x4 6.5 ft 5.0 V8 (Cars.com 5,122 lb, 3,115/2,007) plus ~260 lb",
+  "url": "https://cars.com/research/ford-f_150-2025/specs/464020",
+  "note": "61% front"
  },
  "rear_curb_lb": {
-  "value": 2376,
+  "value": 2098,
   "tag": "estimated for this class",
-  "source": "",
-  "url": "",
-  "note": ""
+  "source": "sibling: 2025 F-150 XLT SuperCrew 4x4 6.5 ft 5.0 V8 (Cars.com 5,122 lb, 3,115/2,007) plus ~260 lb",
+  "url": "https://cars.com/research/ford-f_150-2025/specs/464020",
+  "note": "39% rear"
  },
  "gvwr_lb": {
   "value": 7100,
@@ -73,11 +73,11 @@
   "note": "10% of the tow rating (typical tongue limit)"
  },
  "tank_gal": {
-  "value": 25.9,
+  "value": 36,
   "tag": "estimated for this class",
-  "source": "game data",
-  "url": "",
-  "note": ""
+  "source": "sibling: 2025 F-150 XLT SuperCrew 4x4 6.5 ft 5.0 V8 (Cars.com 5,122 lb, 3,115/2,007) plus ~260 lb",
+  "url": "https://cars.com/research/ford-f_150-2025/specs/464020",
+  "note": "not found for 2022"
  },
  "battery_lb": {
   "value": 0,
@@ -87,7 +87,7 @@
   "note": "about 13 lb per kWh for a pack (pack-level energy density ~170 Wh/kg); hybrid packs ~70-110 lb"
  },
  "cg_height_in": {
-  "value": 29.6,
+  "value": 29.4,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -102,7 +102,7 @@
  },
  "breakdown": {
   "body_and_frame_lb": {
-   "value": 3000,
+   "value": 2921,
    "tag": "typical",
    "note": "body and frame = curb weight minus every other part"
   },
@@ -122,12 +122,12 @@
    "note": "typical for the class and powertrain"
   },
   "fuel_and_fluids_lb": {
-   "value": 213,
+   "value": 275,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
   "interior_lb": {
-   "value": 540,
+   "value": 538,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
@@ -142,7 +142,7 @@
    "note": "typical for the class and powertrain"
   },
   "suspension_and_steering_lb": {
-   "value": 405,
+   "value": 404,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   }
@@ -158,22 +158,22 @@
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "sprung_lb": {
-  "value": 4756,
+  "value": 4736,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "inertia_yaw_lb_ft2": {
-  "value": 210189,
+  "value": 209411,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_pitch_lb_ft2": {
-  "value": 181554,
+  "value": 180882,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_roll_lb_ft2": {
-  "value": 33784,
+  "value": 33658,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },

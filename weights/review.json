@@ -1,6 +1,16 @@
 {
 "not found": [
 [
+"expl_active",
+"curb_weight_lb",
+"not found for RWD"
+],
+[
+"expl_active",
+"tank_gal",
+"not found for RWD"
+],
+[
 "acc_sport20",
 "curb_weight_lb",
 "not found: KBB lists no Sport 2.0T"
@@ -9,6 +19,156 @@
 "acc_sport20",
 "tank_gal",
 "not found: KBB lists no Sport 2.0T"
+],
+[
+"f150_lariat",
+"curb_weight_lb",
+"not found for the Lariat 4x4"
+],
+[
+"f150_lariat",
+"tank_gal",
+"not found for the Lariat 4x4"
+],
+[
+"f150_tremor",
+"curb_weight_lb",
+"not found for the Tremor"
+],
+[
+"f150_tremor",
+"tank_gal",
+"not found for the Tremor"
+],
+[
+"f150_pb",
+"curb_weight_lb",
+"not found for the Platinum PowerBoost"
+],
+[
+"cor_prem",
+"curb_weight_lb",
+"not found for AWD"
+],
+[
+"cor_prem",
+"tow_lb",
+"not found for AWD"
+],
+[
+"cor_prem",
+"tank_gal",
+"not found for AWD"
+],
+[
+"cor_res",
+"curb_weight_lb",
+"not found for AWD"
+],
+[
+"cor_res",
+"tow_lb",
+"not found for AWD"
+],
+[
+"cor_res",
+"tank_gal",
+"not found for AWD"
+],
+[
+"av_gt",
+"curb_weight_lb",
+"not found: the Grand Touring isn't in the 2025 or 2026 spec sheets"
+],
+[
+"av_gt",
+"tow_lb",
+"not found: the Grand Touring isn't in the 2025 or 2026 spec sheets"
+],
+[
+"av_gt",
+"tank_gal",
+"not found: the Grand Touring isn't in the 2025 or 2026 spec sheets"
+],
+[
+"av_blgt",
+"curb_weight_lb",
+"not found: the Grand Touring isn't in the 2025 or 2026 spec sheets"
+],
+[
+"av_blgt",
+"tow_lb",
+"not found: the Grand Touring isn't in the 2025 or 2026 spec sheets"
+],
+[
+"av_blgt",
+"tank_gal",
+"not found: the Grand Touring isn't in the 2025 or 2026 spec sheets"
+],
+[
+"ford_bronco_sport_sq",
+"curb_weight_lb",
+"not found for the Sasquatch"
+],
+[
+"ford_bronco_sport_sq",
+"tow_lb",
+"not found for the Sasquatch"
+],
+[
+"ford_bronco_sport_sq",
+"tank_gal",
+"not found for the Sasquatch"
+],
+[
+"ford_e_transit_cc",
+"curb_weight_lb",
+"not found for the cutaway"
+],
+[
+"ford_e_transit_cc",
+"gvwr_lb",
+"not found for the cutaway"
+],
+[
+"ford_machE_prem",
+"curb_weight_lb",
+"not found for Extended Range"
+],
+[
+"ford_machE_rally",
+"curb_weight_lb",
+"not found for the Rally"
+],
+[
+"ford_f450_lar",
+"curb_weight_lb",
+"not found"
+],
+[
+"ford_f450_lar",
+"tank_gal",
+"not found"
+],
+[
+"ford_f450_plat",
+"curb_weight_lb",
+"not found"
+],
+[
+"ford_f450_plat",
+"tank_gal",
+"not found"
+],
+[
+"ford_transit_trail",
+"curb_weight_lb",
+"not found for the Trail"
+],
+[
+"ford_transit_trail",
+"tank_gal",
+"not found for the Trail"
 ],
 [
 "acura_adx_tech",
@@ -76,9 +236,189 @@
 "not found: Honda's 2026 page has no EX-L; between EX AWD and Touring AWD"
 ],
 [
+"f150_22_xl",
+"curb_weight_lb",
+"not found for 2022"
+],
+[
+"f150_22_xl",
+"tank_gal",
+"not found for 2022"
+],
+[
+"f150_22_stx",
+"curb_weight_lb",
+"not found for 2022"
+],
+[
+"f150_22_stx",
+"tank_gal",
+"not found for 2022"
+],
+[
+"f150_22_xlt",
+"curb_weight_lb",
+"not found for 2022; same generation"
+],
+[
+"f150_22_xlt",
+"tank_gal",
+"not found for 2022; same generation"
+],
+[
+"f150_22_lariat",
+"curb_weight_lb",
+"not found for 2022"
+],
+[
+"f150_22_lariat",
+"tank_gal",
+"not found for 2022"
+],
+[
+"f150_22_kr",
+"curb_weight_lb",
+"not found for 2022"
+],
+[
+"f150_22_kr",
+"tank_gal",
+"not found for 2022"
+],
+[
+"f150_22_plat",
+"curb_weight_lb",
+"not found for 2022"
+],
+[
+"f150_22_plat",
+"tank_gal",
+"not found for 2022"
+],
+[
+"f150_22_ltd",
+"curb_weight_lb",
+"not found for 2022"
+],
+[
+"f150_22_ltd",
+"tank_gal",
+"not found for 2022"
+],
+[
+"f150_22_tremor",
+"curb_weight_lb",
+"not found for 2022"
+],
+[
+"f150_22_tremor",
+"tank_gal",
+"not found for 2022"
+],
+[
+"f150_22_raptor",
+"curb_weight_lb",
+"not found for 2022"
+],
+[
+"f150_22_raptor",
+"tank_gal",
+"not found for 2022"
+],
+[
+"f150_22_xlt_pb",
+"curb_weight_lb",
+"not found for 2022"
+],
+[
+"f150_22_xlt_pb",
+"tank_gal",
+"not found for 2022"
+],
+[
+"f150_22_lariat_pb",
+"curb_weight_lb",
+"not found for 2022"
+],
+[
+"f150_22_lariat_pb",
+"tank_gal",
+"not found for 2022"
+],
+[
+"f150_22_kr_pb",
+"curb_weight_lb",
+"not found for 2022"
+],
+[
+"f150_22_kr_pb",
+"tank_gal",
+"not found for 2022"
+],
+[
+"f150_22_plat_pb",
+"curb_weight_lb",
+"not found for 2022"
+],
+[
+"f150_22_plat_pb",
+"tank_gal",
+"not found for 2022"
+],
+[
 "toy_rav4_26_gr",
 "curb_weight_lb",
 "not found for the hybrid GR Sport; KBB lists GR Sport only as a plug-in"
+],
+[
+"fus17_ti",
+"curb_weight_lb",
+"not found: KBB lists FWD Titanium / Platinum only"
+],
+[
+"fus17_ti",
+"tank_gal",
+"not found: KBB lists FWD Titanium / Platinum only"
+],
+[
+"fus17_plat",
+"curb_weight_lb",
+"not found: KBB lists FWD Titanium / Platinum only"
+],
+[
+"fus17_plat",
+"tank_gal",
+"not found: KBB lists FWD Titanium / Platinum only"
+],
+[
+"mkc19_std",
+"curb_weight_lb",
+"not found for FWD"
+],
+[
+"mkc19_std",
+"tank_gal",
+"not found for FWD"
+],
+[
+"mkc19_sel",
+"curb_weight_lb",
+"not found for Select / Reserve AWD"
+],
+[
+"mkc19_sel",
+"tank_gal",
+"not found for Select / Reserve AWD"
+],
+[
+"mkc19_res",
+"curb_weight_lb",
+"not found for Select / Reserve AWD"
+],
+[
+"mkc19_res",
+"tank_gal",
+"not found for Select / Reserve AWD"
 ],
 [
 "toy_4runner_sr5",
@@ -276,6 +616,16 @@
 "not found for the gas Limited"
 ],
 [
+"f150_plat",
+"curb_weight_lb",
+"not found for the Platinum"
+],
+[
+"f150_plat",
+"tank_gal",
+"not found for the Platinum"
+],
+[
 "toy_prius20_le",
 "curb_weight_lb",
 "not found for the LE"
@@ -465,20 +815,14 @@
 ],
 [
 "explorer23",
-"curb_weight_lb",
-4760,
-"not yet researched for this trim"
-],
-[
-"explorer23",
 "front_curb_lb",
-2523,
+2311,
 "front share 53% for this class / layout"
 ],
 [
 "explorer23",
 "rear_curb_lb",
-2237,
+2049,
 ""
 ],
 [
@@ -507,32 +851,20 @@
 ],
 [
 "explorer23",
-"tank_gal",
-18.0,
-""
-],
-[
-"explorer23",
 "cg_height_in",
-25.4,
+25.2,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "explorerST",
-"curb_weight_lb",
-4940,
-"not yet researched for this trim"
-],
-[
-"explorerST",
 "front_curb_lb",
-2618,
+2484,
 "front share 53% for this class / layout"
 ],
 [
 "explorerST",
 "rear_curb_lb",
-2322,
+2204,
 ""
 ],
 [
@@ -561,14 +893,8 @@
 ],
 [
 "explorerST",
-"tank_gal",
-18.0,
-""
-],
-[
-"explorerST",
 "cg_height_in",
-25.5,
+25.3,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
@@ -1054,19 +1380,19 @@
 [
 "expl_active",
 "curb_weight_lb",
-4540,
-"not yet researched for this trim"
+4200,
+"not found for RWD"
 ],
 [
 "expl_active",
 "front_curb_lb",
-2406,
+2226,
 "front share 53% for this class / layout"
 ],
 [
 "expl_active",
 "rear_curb_lb",
-2134,
+1974,
 ""
 ],
 [
@@ -1096,31 +1422,25 @@
 [
 "expl_active",
 "tank_gal",
-18.0,
-""
+17.9,
+"not found for RWD"
 ],
 [
 "expl_active",
 "cg_height_in",
-25.3,
+25.2,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "expl_stline",
-"curb_weight_lb",
-4650,
-"not yet researched for this trim"
-],
-[
-"expl_stline",
 "front_curb_lb",
-2464,
+2310,
 "front share 53% for this class / layout"
 ],
 [
 "expl_stline",
 "rear_curb_lb",
-2186,
+2050,
 ""
 ],
 [
@@ -1149,32 +1469,20 @@
 ],
 [
 "expl_stline",
-"tank_gal",
-18.0,
-""
-],
-[
-"expl_stline",
 "cg_height_in",
-25.4,
+25.2,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "expl_tremor",
-"curb_weight_lb",
-4830,
-"not yet researched for this trim"
-],
-[
-"expl_tremor",
 "front_curb_lb",
-2560,
+2397,
 "front share 53% for this class / layout"
 ],
 [
 "expl_tremor",
 "rear_curb_lb",
-2270,
+2126,
 ""
 ],
 [
@@ -1203,14 +1511,8 @@
 ],
 [
 "expl_tremor",
-"tank_gal",
-18.0,
-""
-],
-[
-"expl_tremor",
 "cg_height_in",
-25.4,
+25.3,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
@@ -1881,20 +2183,14 @@
 ],
 [
 "naut_prem",
-"curb_weight_lb",
-4390,
-"not yet researched for this trim"
-],
-[
-"naut_prem",
 "front_curb_lb",
-2414,
+2368,
 "front share 55% for this class / layout"
 ],
 [
 "naut_prem",
 "rear_curb_lb",
-1976,
+1939,
 ""
 ],
 [
@@ -1923,32 +2219,20 @@
 ],
 [
 "naut_prem",
-"tank_gal",
-17.7,
-""
-],
-[
-"naut_prem",
 "cg_height_in",
 25.2,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "naut_res",
-"curb_weight_lb",
-4450,
-"not yet researched for this trim"
-],
-[
-"naut_res",
 "front_curb_lb",
-2448,
+2369,
 "front share 55% for this class / layout"
 ],
 [
 "naut_res",
 "rear_curb_lb",
-2002,
+1938,
 ""
 ],
 [
@@ -1977,32 +2261,20 @@
 ],
 [
 "naut_res",
-"tank_gal",
-17.7,
-""
-],
-[
-"naut_res",
 "cg_height_in",
-25.3,
+25.2,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "naut_resh",
-"curb_weight_lb",
-4670,
-"not yet researched for this trim"
-],
-[
-"naut_resh",
 "front_curb_lb",
-2568,
+2468,
 "front share 55% for this class / layout"
 ],
 [
 "naut_resh",
 "rear_curb_lb",
-2102,
+2021,
 ""
 ],
 [
@@ -2031,32 +2303,20 @@
 ],
 [
 "naut_resh",
-"tank_gal",
-17.7,
-""
-],
-[
-"naut_resh",
 "cg_height_in",
-25.1,
+24.9,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "naut_bl",
-"curb_weight_lb",
-4760,
-"not yet researched for this trim"
-],
-[
-"naut_bl",
 "front_curb_lb",
-2618,
+2469,
 "front share 55% for this class / layout"
 ],
 [
 "naut_bl",
 "rear_curb_lb",
-2142,
+2020,
 ""
 ],
 [
@@ -2085,14 +2345,8 @@
 ],
 [
 "naut_bl",
-"tank_gal",
-17.7,
-""
-],
-[
-"naut_bl",
 "cg_height_in",
-25.1,
+24.9,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
@@ -3177,30 +3431,6 @@
 ],
 [
 "f150_xlt",
-"curb_weight_lb",
-4890,
-"not yet researched for this trim"
-],
-[
-"f150_xlt",
-"front_curb_lb",
-2738,
-"front share 56% for this class / layout"
-],
-[
-"f150_xlt",
-"rear_curb_lb",
-2152,
-""
-],
-[
-"f150_xlt",
-"gvwr_lb",
-7065,
-"curb + researched payload"
-],
-[
-"f150_xlt",
 "front_gawr_lb",
 3990,
 "front share of GVWR + 8% margin (typical)"
@@ -3213,38 +3443,32 @@
 ],
 [
 "f150_xlt",
-"gcwr_lb",
-17590,
-"GVWR + tow rating (typical relation)"
-],
-[
-"f150_xlt",
 "cg_height_in",
-29.1,
+29.3,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "f150_lariat",
 "curb_weight_lb",
-5200,
-"not yet researched for this trim"
+5240,
+"not found for the Lariat 4x4"
 ],
 [
 "f150_lariat",
 "front_curb_lb",
-2912,
-"front share 56% for this class / layout"
+3186,
+"60.8% front"
 ],
 [
 "f150_lariat",
 "rear_curb_lb",
-2288,
-""
+2054,
+"39.2% rear"
 ],
 [
 "f150_lariat",
 "gvwr_lb",
-7375,
+7415,
 "curb + researched payload"
 ],
 [
@@ -3267,32 +3491,38 @@
 ],
 [
 "f150_lariat",
+"tank_gal",
+36,
+"not found for the Lariat 4x4"
+],
+[
+"f150_lariat",
 "cg_height_in",
-29.3,
+29.4,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "f150_tremor",
 "curb_weight_lb",
-5400,
-"not yet researched for this trim"
+5380,
+"not found for the Tremor"
 ],
 [
 "f150_tremor",
 "front_curb_lb",
-3024,
-"front share 56% for this class / layout"
+3282,
+"61% front"
 ],
 [
 "f150_tremor",
 "rear_curb_lb",
-2376,
-""
+2098,
+"39% rear"
 ],
 [
 "f150_tremor",
 "gvwr_lb",
-7575,
+7555,
 "curb + researched payload"
 ],
 [
@@ -3315,32 +3545,38 @@
 ],
 [
 "f150_tremor",
+"tank_gal",
+36,
+"not found for the Tremor"
+],
+[
+"f150_tremor",
 "cg_height_in",
-29.5,
+29.4,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "f150_pb",
 "curb_weight_lb",
-5600,
-"not yet researched for this trim"
+5650,
+"not found for the Platinum PowerBoost"
 ],
 [
 "f150_pb",
 "front_curb_lb",
-3136,
-"front share 56% for this class / layout"
+3418,
+"60.5% front"
 ],
 [
 "f150_pb",
 "rear_curb_lb",
-2464,
-""
+2232,
+"39.5% rear"
 ],
 [
 "f150_pb",
 "gvwr_lb",
-7340,
+7390,
 "curb + researched payload"
 ],
 [
@@ -3801,20 +4037,14 @@
 ],
 [
 "esc_active",
-"curb_weight_lb",
-3370,
-"not yet researched for this trim"
-],
-[
-"esc_active",
 "front_curb_lb",
-2022,
+2071,
 "front share 60% for this class / layout"
 ],
 [
 "esc_active",
 "rear_curb_lb",
-1348,
+1380,
 ""
 ],
 [
@@ -3843,32 +4073,20 @@
 ],
 [
 "esc_active",
-"tank_gal",
-14.3,
-""
-],
-[
-"esc_active",
 "cg_height_in",
-24.5,
+24.6,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "esc_elite",
-"curb_weight_lb",
-3730,
-"not yet researched for this trim"
-],
-[
-"esc_elite",
 "front_curb_lb",
-2238,
+2144,
 "front share 60% for this class / layout"
 ],
 [
 "esc_elite",
 "rear_curb_lb",
-1492,
+1430,
 ""
 ],
 [
@@ -3897,32 +4115,20 @@
 ],
 [
 "esc_elite",
-"tank_gal",
-14.3,
-""
-],
-[
-"esc_elite",
 "cg_height_in",
-24.8,
+24.7,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "esc_hyb",
-"curb_weight_lb",
-3790,
-"not yet researched for this trim"
-],
-[
-"esc_hyb",
 "front_curb_lb",
-2274,
+2210,
 "front share 60% for this class / layout"
 ],
 [
 "esc_hyb",
 "rear_curb_lb",
-1516,
+1474,
 ""
 ],
 [
@@ -3951,32 +4157,20 @@
 ],
 [
 "esc_hyb",
-"tank_gal",
-14.3,
-""
-],
-[
-"esc_hyb",
 "cg_height_in",
-24.5,
+24.4,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "esc_phev",
-"curb_weight_lb",
-3860,
-"not yet researched for this trim"
-],
-[
-"esc_phev",
 "front_curb_lb",
-2316,
+2342,
 "front share 60% for this class / layout"
 ],
 [
 "esc_phev",
 "rear_curb_lb",
-1544,
+1561,
 ""
 ],
 [
@@ -4005,12 +4199,6 @@
 ],
 [
 "esc_phev",
-"tank_gal",
-11.1,
-""
-],
-[
-"esc_phev",
 "cg_height_in",
 24.4,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
@@ -4018,19 +4206,19 @@
 [
 "cor_prem",
 "curb_weight_lb",
-3750,
-"not yet researched for this trim"
+3830,
+"not found for AWD"
 ],
 [
 "cor_prem",
 "front_curb_lb",
-2212,
+2259,
 "front share 59% for this class / layout"
 ],
 [
 "cor_prem",
 "rear_curb_lb",
-1538,
+1571,
 ""
 ],
 [
@@ -4053,6 +4241,12 @@
 ],
 [
 "cor_prem",
+"tow_lb",
+2000,
+"not found for AWD"
+],
+[
+"cor_prem",
 "gcwr_lb",
 8450,
 "GVWR + tow rating (typical relation)"
@@ -4060,8 +4254,8 @@
 [
 "cor_prem",
 "tank_gal",
-14.3,
-""
+16,
+"not found for AWD"
 ],
 [
 "cor_prem",
@@ -4072,19 +4266,19 @@
 [
 "cor_res",
 "curb_weight_lb",
-3810,
-"not yet researched for this trim"
+3830,
+"not found for AWD"
 ],
 [
 "cor_res",
 "front_curb_lb",
-2248,
+2260,
 "front share 59% for this class / layout"
 ],
 [
 "cor_res",
 "rear_curb_lb",
-1562,
+1570,
 ""
 ],
 [
@@ -4107,6 +4301,12 @@
 ],
 [
 "cor_res",
+"tow_lb",
+2000,
+"not found for AWD"
+],
+[
+"cor_res",
 "gcwr_lb",
 8510,
 "GVWR + tow rating (typical relation)"
@@ -4114,8 +4314,8 @@
 [
 "cor_res",
 "tank_gal",
-14.3,
-""
+16,
+"not found for AWD"
 ],
 [
 "cor_res",
@@ -4125,20 +4325,14 @@
 ],
 [
 "cor_gt",
-"curb_weight_lb",
-4190,
-"not yet researched for this trim"
-],
-[
-"cor_gt",
 "front_curb_lb",
-2472,
+2651,
 "front share 59% for this class / layout"
 ],
 [
 "cor_gt",
 "rear_curb_lb",
-1718,
+1842,
 ""
 ],
 [
@@ -4167,14 +4361,8 @@
 ],
 [
 "cor_gt",
-"tank_gal",
-11.1,
-""
-],
-[
-"cor_gt",
 "cg_height_in",
-24.6,
+24.7,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
@@ -4395,20 +4583,14 @@
 ],
 [
 "av_std",
-"curb_weight_lb",
-4720,
-"not yet researched for this trim"
-],
-[
-"av_std",
 "front_curb_lb",
-2407,
+2402,
 "front share 51% for this class / layout"
 ],
 [
 "av_std",
 "rear_curb_lb",
-2313,
+2309,
 ""
 ],
 [
@@ -4437,32 +4619,20 @@
 ],
 [
 "av_std",
-"tank_gal",
-20.1,
-""
-],
-[
-"av_std",
 "cg_height_in",
 25.4,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "av_res",
-"curb_weight_lb",
-4920,
-"not yet researched for this trim"
-],
-[
-"av_res",
 "front_curb_lb",
-2509,
+2463,
 "front share 51% for this class / layout"
 ],
 [
 "av_res",
 "rear_curb_lb",
-2411,
+2366,
 ""
 ],
 [
@@ -4491,12 +4661,6 @@
 ],
 [
 "av_res",
-"tank_gal",
-20.1,
-""
-],
-[
-"av_res",
 "cg_height_in",
 25.5,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
@@ -4504,19 +4668,19 @@
 [
 "av_gt",
 "curb_weight_lb",
-5690,
-"not yet researched for this trim"
+5600,
+"not found: the Grand Touring isn't in the 2025 or 2026 spec sheets"
 ],
 [
 "av_gt",
 "front_curb_lb",
-2902,
+2856,
 "front share 51% for this class / layout"
 ],
 [
 "av_gt",
 "rear_curb_lb",
-2788,
+2744,
 ""
 ],
 [
@@ -4539,6 +4703,12 @@
 ],
 [
 "av_gt",
+"tow_lb",
+5600,
+"not found: the Grand Touring isn't in the 2025 or 2026 spec sheets"
+],
+[
+"av_gt",
 "gcwr_lb",
 10390,
 "GVWR + tow rating (typical relation)"
@@ -4546,8 +4716,8 @@
 [
 "av_gt",
 "tank_gal",
-20.1,
-""
+17.6,
+"not found: the Grand Touring isn't in the 2025 or 2026 spec sheets"
 ],
 [
 "av_gt",
@@ -4558,19 +4728,19 @@
 [
 "av_blgt",
 "curb_weight_lb",
-5730,
-"not yet researched for this trim"
+5600,
+"not found: the Grand Touring isn't in the 2025 or 2026 spec sheets"
 ],
 [
 "av_blgt",
 "front_curb_lb",
-2922,
+2856,
 "front share 51% for this class / layout"
 ],
 [
 "av_blgt",
 "rear_curb_lb",
-2808,
+2744,
 ""
 ],
 [
@@ -4593,6 +4763,12 @@
 ],
 [
 "av_blgt",
+"tow_lb",
+5600,
+"not found: the Grand Touring isn't in the 2025 or 2026 spec sheets"
+],
+[
+"av_blgt",
 "gcwr_lb",
 10430,
 "GVWR + tow rating (typical relation)"
@@ -4600,8 +4776,8 @@
 [
 "av_blgt",
 "tank_gal",
-20.1,
-""
+17.6,
+"not found: the Grand Touring isn't in the 2025 or 2026 spec sheets"
 ],
 [
 "av_blgt",
@@ -5583,20 +5759,14 @@
 ],
 [
 "ford_bronco_sport_bl",
-"curb_weight_lb",
-3640,
-"not yet researched for this trim"
-],
-[
-"ford_bronco_sport_bl",
 "front_curb_lb",
-2038,
+1936,
 "front share 56% for this class / layout"
 ],
 [
 "ford_bronco_sport_bl",
 "rear_curb_lb",
-1602,
+1522,
 ""
 ],
 [
@@ -5625,32 +5795,20 @@
 ],
 [
 "ford_bronco_sport_bl",
-"tank_gal",
-15.9,
-""
-],
-[
-"ford_bronco_sport_bl",
 "cg_height_in",
-24.7,
+24.6,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "ford_bronco_sport_ol",
-"curb_weight_lb",
-3640,
-"not yet researched for this trim"
-],
-[
-"ford_bronco_sport_ol",
 "front_curb_lb",
-2038,
+1936,
 "front share 56% for this class / layout"
 ],
 [
 "ford_bronco_sport_ol",
 "rear_curb_lb",
-1602,
+1522,
 ""
 ],
 [
@@ -5679,32 +5837,20 @@
 ],
 [
 "ford_bronco_sport_ol",
-"tank_gal",
-15.9,
-""
-],
-[
-"ford_bronco_sport_ol",
 "cg_height_in",
-24.7,
+24.6,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "ford_bronco_sport_bad",
-"curb_weight_lb",
-3640,
-"not yet researched for this trim"
-],
-[
-"ford_bronco_sport_bad",
 "front_curb_lb",
-2038,
+2133,
 "front share 56% for this class / layout"
 ],
 [
 "ford_bronco_sport_bad",
 "rear_curb_lb",
-1602,
+1676,
 ""
 ],
 [
@@ -5733,32 +5879,26 @@
 ],
 [
 "ford_bronco_sport_bad",
-"tank_gal",
-15.9,
-""
-],
-[
-"ford_bronco_sport_bad",
 "cg_height_in",
-24.7,
+24.8,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "ford_bronco_sport_sq",
 "curb_weight_lb",
-3640,
-"not yet researched for this trim"
+3860,
+"not found for the Sasquatch"
 ],
 [
 "ford_bronco_sport_sq",
 "front_curb_lb",
-2038,
+2161,
 "front share 56% for this class / layout"
 ],
 [
 "ford_bronco_sport_sq",
 "rear_curb_lb",
-1602,
+1699,
 ""
 ],
 [
@@ -5781,6 +5921,12 @@
 ],
 [
 "ford_bronco_sport_sq",
+"tow_lb",
+2700,
+"not found for the Sasquatch"
+],
+[
+"ford_bronco_sport_sq",
 "gcwr_lb",
 8340,
 "GVWR + tow rating (typical relation)"
@@ -5788,38 +5934,26 @@
 [
 "ford_bronco_sport_sq",
 "tank_gal",
-15.9,
-""
+16,
+"not found for the Sasquatch"
 ],
 [
 "ford_bronco_sport_sq",
 "cg_height_in",
-24.7,
+24.8,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "ford_e_transit_cv",
-"curb_weight_lb",
-6500,
-"not yet researched for this trim"
-],
-[
-"ford_e_transit_cv",
 "front_curb_lb",
-3120,
+3185,
 "front share 48% for this class / layout"
 ],
 [
 "ford_e_transit_cv",
 "rear_curb_lb",
-3380,
+3450,
 ""
-],
-[
-"ford_e_transit_cv",
-"gvwr_lb",
-10000,
-"curb + 3500 lb typical van payload"
 ],
 [
 "ford_e_transit_cv",
@@ -5832,6 +5966,12 @@
 "rear_gawr_lb",
 6480,
 "rear share of GVWR + 8% margin, load sits rearward (typical)"
+],
+[
+"ford_e_transit_cv",
+"payload_lb",
+2865,
+"GVWR - curb"
 ],
 [
 "ford_e_transit_cv",
@@ -5848,32 +5988,32 @@
 [
 "ford_e_transit_cv",
 "cg_height_in",
-26.1,
+26.2,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "ford_e_transit_cc",
 "curb_weight_lb",
-6500,
-"not yet researched for this trim"
+5900,
+"not found for the cutaway"
 ],
 [
 "ford_e_transit_cc",
 "front_curb_lb",
-3120,
+2832,
 "front share 48% for this class / layout"
 ],
 [
 "ford_e_transit_cc",
 "rear_curb_lb",
-3380,
+3068,
 ""
 ],
 [
 "ford_e_transit_cc",
 "gvwr_lb",
-10000,
-"curb + 3500 lb typical van payload"
+9500,
+"not found for the cutaway"
 ],
 [
 "ford_e_transit_cc",
@@ -5902,25 +6042,25 @@
 [
 "ford_e_transit_cc",
 "cg_height_in",
-26.1,
+25.6,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "ford_expedition_act",
 "curb_weight_lb",
-5950,
-"not yet researched for this trim"
+5668,
+"2027 not published"
 ],
 [
 "ford_expedition_act",
 "front_curb_lb",
-3332,
+3174,
 "front share 56% for this class / layout"
 ],
 [
 "ford_expedition_act",
 "rear_curb_lb",
-2618,
+2494,
 ""
 ],
 [
@@ -5950,31 +6090,31 @@
 [
 "ford_expedition_act",
 "tank_gal",
-28.0,
-""
+23.3,
+"2027 not published"
 ],
 [
 "ford_expedition_act",
 "cg_height_in",
-27.8,
+27.7,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "ford_expedition_plat",
 "curb_weight_lb",
-5950,
-"not yet researched for this trim"
+5668,
+"2027 not published"
 ],
 [
 "ford_expedition_plat",
 "front_curb_lb",
-3332,
+3174,
 "front share 56% for this class / layout"
 ],
 [
 "ford_expedition_plat",
 "rear_curb_lb",
-2618,
+2494,
 ""
 ],
 [
@@ -6004,8 +6144,8 @@
 [
 "ford_expedition_plat",
 "tank_gal",
-28.0,
-""
+23.3,
+"2027 not published"
 ],
 [
 "ford_expedition_plat",
@@ -6016,19 +6156,19 @@
 [
 "ford_expedition_trem",
 "curb_weight_lb",
-5950,
-"not yet researched for this trim"
+5668,
+"2027 not published"
 ],
 [
 "ford_expedition_trem",
 "front_curb_lb",
-3332,
+3174,
 "front share 56% for this class / layout"
 ],
 [
 "ford_expedition_trem",
 "rear_curb_lb",
-2618,
+2494,
 ""
 ],
 [
@@ -6058,8 +6198,8 @@
 [
 "ford_expedition_trem",
 "tank_gal",
-28.0,
-""
+23.3,
+"2027 not published"
 ],
 [
 "ford_expedition_trem",
@@ -6070,19 +6210,19 @@
 [
 "ford_expedition_ki",
 "curb_weight_lb",
-5950,
-"not yet researched for this trim"
+5668,
+"2027 not published"
 ],
 [
 "ford_expedition_ki",
 "front_curb_lb",
-3332,
+3174,
 "front share 56% for this class / layout"
 ],
 [
 "ford_expedition_ki",
 "rear_curb_lb",
-2618,
+2494,
 ""
 ],
 [
@@ -6112,8 +6252,8 @@
 [
 "ford_expedition_ki",
 "tank_gal",
-28.0,
-""
+23.3,
+"2027 not published"
 ],
 [
 "ford_expedition_ki",
@@ -6124,26 +6264,26 @@
 [
 "ford_expmax_plat",
 "curb_weight_lb",
-6190,
-"not yet researched for this trim"
+5794,
+"2027 not published"
 ],
 [
 "ford_expmax_plat",
 "front_curb_lb",
-3466,
+3244,
 "front share 56% for this class / layout"
 ],
 [
 "ford_expmax_plat",
 "rear_curb_lb",
-2724,
+2550,
 ""
 ],
 [
 "ford_expmax_plat",
 "gvwr_lb",
-7890,
-"curb + 1700 lb typical full_suv payload"
+7750,
+"2027 not published"
 ],
 [
 "ford_expmax_plat",
@@ -6159,6 +6299,12 @@
 ],
 [
 "ford_expmax_plat",
+"tow_lb",
+9000,
+"2027 not published"
+],
+[
+"ford_expmax_plat",
 "gcwr_lb",
 15890,
 "GVWR + tow rating (typical relation)"
@@ -6166,38 +6312,38 @@
 [
 "ford_expmax_plat",
 "tank_gal",
-29.1,
-""
+28,
+"2027 not published"
 ],
 [
 "ford_expmax_plat",
 "cg_height_in",
-27.8,
+27.7,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "ford_expmax_ki",
 "curb_weight_lb",
-6220,
-"not yet researched for this trim"
+5794,
+"2027 not published"
 ],
 [
 "ford_expmax_ki",
 "front_curb_lb",
-3483,
+3244,
 "front share 56% for this class / layout"
 ],
 [
 "ford_expmax_ki",
 "rear_curb_lb",
-2737,
+2550,
 ""
 ],
 [
 "ford_expmax_ki",
 "gvwr_lb",
-7920,
-"curb + 1700 lb typical full_suv payload"
+7750,
+"2027 not published"
 ],
 [
 "ford_expmax_ki",
@@ -6213,6 +6359,12 @@
 ],
 [
 "ford_expmax_ki",
+"tow_lb",
+9000,
+"2027 not published"
+],
+[
+"ford_expmax_ki",
 "gcwr_lb",
 15920,
 "GVWR + tow rating (typical relation)"
@@ -6220,38 +6372,26 @@
 [
 "ford_expmax_ki",
 "tank_gal",
-29.1,
-""
+28,
+"2027 not published"
 ],
 [
 "ford_expmax_ki",
 "cg_height_in",
-27.8,
+27.7,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "ford_maverick_xl",
-"curb_weight_lb",
-3620,
-"not yet researched for this trim"
-],
-[
-"ford_maverick_xl",
 "front_curb_lb",
-2172,
+2200,
 "front share 60% for this class / layout"
 ],
 [
 "ford_maverick_xl",
 "rear_curb_lb",
-1448,
+1467,
 ""
-],
-[
-"ford_maverick_xl",
-"gvwr_lb",
-5020,
-"curb + 1400 lb typical mid_pickup payload"
 ],
 [
 "ford_maverick_xl",
@@ -6273,39 +6413,21 @@
 ],
 [
 "ford_maverick_xl",
-"tank_gal",
-13.7,
-""
-],
-[
-"ford_maverick_xl",
 "cg_height_in",
 25.9,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "ford_maverick_xlt",
-"curb_weight_lb",
-3620,
-"not yet researched for this trim"
-],
-[
-"ford_maverick_xlt",
 "front_curb_lb",
-2172,
+2303,
 "front share 60% for this class / layout"
 ],
 [
 "ford_maverick_xlt",
 "rear_curb_lb",
-1448,
+1535,
 ""
-],
-[
-"ford_maverick_xlt",
-"gvwr_lb",
-5020,
-"curb + 1400 lb typical mid_pickup payload"
 ],
 [
 "ford_maverick_xlt",
@@ -6327,39 +6449,21 @@
 ],
 [
 "ford_maverick_xlt",
-"tank_gal",
-13.7,
-""
-],
-[
-"ford_maverick_xlt",
 "cg_height_in",
-25.9,
+26.1,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "ford_maverick_lar",
-"curb_weight_lb",
-3620,
-"not yet researched for this trim"
-],
-[
-"ford_maverick_lar",
 "front_curb_lb",
-2172,
+2303,
 "front share 60% for this class / layout"
 ],
 [
 "ford_maverick_lar",
 "rear_curb_lb",
-1448,
+1535,
 ""
-],
-[
-"ford_maverick_lar",
-"gvwr_lb",
-5020,
-"curb + 1400 lb typical mid_pickup payload"
 ],
 [
 "ford_maverick_lar",
@@ -6381,39 +6485,21 @@
 ],
 [
 "ford_maverick_lar",
-"tank_gal",
-13.7,
-""
-],
-[
-"ford_maverick_lar",
 "cg_height_in",
-25.9,
+26.1,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "ford_maverick_trem",
-"curb_weight_lb",
-3620,
-"not yet researched for this trim"
-],
-[
-"ford_maverick_trem",
 "front_curb_lb",
-2027,
+2178,
 "front share 56% for this class / layout"
 ],
 [
 "ford_maverick_trem",
 "rear_curb_lb",
-1593,
+1712,
 ""
-],
-[
-"ford_maverick_trem",
-"gvwr_lb",
-5020,
-"curb + 1400 lb typical mid_pickup payload"
 ],
 [
 "ford_maverick_trem",
@@ -6435,39 +6521,21 @@
 ],
 [
 "ford_maverick_trem",
-"tank_gal",
-13.7,
-""
-],
-[
-"ford_maverick_trem",
 "cg_height_in",
-26.3,
+26.5,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "ford_maverick_lobo",
-"curb_weight_lb",
-3620,
-"not yet researched for this trim"
-],
-[
-"ford_maverick_lobo",
 "front_curb_lb",
-2172,
+2288,
 "front share 60% for this class / layout"
 ],
 [
 "ford_maverick_lobo",
 "rear_curb_lb",
-1448,
+1526,
 ""
-],
-[
-"ford_maverick_lobo",
-"gvwr_lb",
-5020,
-"curb + 1400 lb typical mid_pickup payload"
 ],
 [
 "ford_maverick_lobo",
@@ -6489,32 +6557,20 @@
 ],
 [
 "ford_maverick_lobo",
-"tank_gal",
-13.7,
-""
-],
-[
-"ford_maverick_lobo",
 "cg_height_in",
-26.3,
+26.4,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "ford_machE_sel",
-"curb_weight_lb",
-4920,
-"not yet researched for this trim"
-],
-[
-"ford_machE_sel",
 "front_curb_lb",
-2362,
+2206,
 "front share 48% for this class / layout"
 ],
 [
 "ford_machE_sel",
 "rear_curb_lb",
-2558,
+2389,
 ""
 ],
 [
@@ -6550,25 +6606,25 @@
 [
 "ford_machE_sel",
 "cg_height_in",
-18.0,
+17.7,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "ford_machE_prem",
 "curb_weight_lb",
-4920,
-"not yet researched for this trim"
+4930,
+"not found for Extended Range"
 ],
 [
 "ford_machE_prem",
 "front_curb_lb",
-2755,
+2761,
 "front share 56% for this class / layout"
 ],
 [
 "ford_machE_prem",
 "rear_curb_lb",
-2165,
+2169,
 ""
 ],
 [
@@ -6610,19 +6666,19 @@
 [
 "ford_machE_rally",
 "curb_weight_lb",
-4920,
-"not yet researched for this trim"
+4990,
+"not found for the Rally"
 ],
 [
 "ford_machE_rally",
 "front_curb_lb",
-2755,
+2794,
 "front share 56% for this class / layout"
 ],
 [
 "ford_machE_rally",
 "rear_curb_lb",
-2165,
+2196,
 ""
 ],
 [
@@ -6663,20 +6719,14 @@
 ],
 [
 "ford_machE_gt",
-"curb_weight_lb",
-4920,
-"not yet researched for this trim"
-],
-[
-"ford_machE_gt",
 "front_curb_lb",
-2755,
+2773,
 "front share 56% for this class / layout"
 ],
 [
 "ford_machE_gt",
 "rear_curb_lb",
-2165,
+2179,
 ""
 ],
 [
@@ -6717,27 +6767,15 @@
 ],
 [
 "ford_ranger_xl",
-"curb_weight_lb",
-4520,
-"not yet researched for this trim"
-],
-[
-"ford_ranger_xl",
 "front_curb_lb",
-2531,
+2374,
 "front share 56% for this class / layout"
 ],
 [
 "ford_ranger_xl",
 "rear_curb_lb",
-1989,
+1866,
 ""
-],
-[
-"ford_ranger_xl",
-"gvwr_lb",
-5920,
-"curb + 1400 lb typical mid_pickup payload"
 ],
 [
 "ford_ranger_xl",
@@ -6753,200 +6791,116 @@
 ],
 [
 "ford_ranger_xl",
-"gcwr_lb",
-12420,
-"GVWR + tow rating (typical relation)"
-],
-[
-"ford_ranger_xl",
-"tank_gal",
-18.5,
-""
-],
-[
-"ford_ranger_xl",
-"cg_height_in",
-27.1,
-"computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
-],
-[
-"ford_ranger_xlt",
-"curb_weight_lb",
-4520,
-"not yet researched for this trim"
-],
-[
-"ford_ranger_xlt",
-"front_curb_lb",
-2531,
-"front share 56% for this class / layout"
-],
-[
-"ford_ranger_xlt",
-"rear_curb_lb",
-1989,
-""
-],
-[
-"ford_ranger_xlt",
-"gvwr_lb",
-5920,
-"curb + 1400 lb typical mid_pickup payload"
-],
-[
-"ford_ranger_xlt",
-"front_gawr_lb",
-3580,
-"front share of GVWR + 8% margin (typical)"
-],
-[
-"ford_ranger_xlt",
-"rear_gawr_lb",
-3320,
-"rear share of GVWR + 8% margin, load sits rearward (typical)"
-],
-[
-"ford_ranger_xlt",
-"gcwr_lb",
-12420,
-"GVWR + tow rating (typical relation)"
-],
-[
-"ford_ranger_xlt",
-"tank_gal",
-18.5,
-""
-],
-[
-"ford_ranger_xlt",
-"cg_height_in",
-27.1,
-"computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
-],
-[
-"ford_ranger_lar",
-"curb_weight_lb",
-4520,
-"not yet researched for this trim"
-],
-[
-"ford_ranger_lar",
-"front_curb_lb",
-2531,
-"front share 56% for this class / layout"
-],
-[
-"ford_ranger_lar",
-"rear_curb_lb",
-1989,
-""
-],
-[
-"ford_ranger_lar",
-"gvwr_lb",
-5920,
-"curb + 1400 lb typical mid_pickup payload"
-],
-[
-"ford_ranger_lar",
-"front_gawr_lb",
-3580,
-"front share of GVWR + 8% margin (typical)"
-],
-[
-"ford_ranger_lar",
-"rear_gawr_lb",
-3320,
-"rear share of GVWR + 8% margin, load sits rearward (typical)"
-],
-[
-"ford_ranger_lar",
-"gcwr_lb",
-12420,
-"GVWR + tow rating (typical relation)"
-],
-[
-"ford_ranger_lar",
-"tank_gal",
-18.5,
-""
-],
-[
-"ford_ranger_lar",
-"cg_height_in",
-27.1,
-"computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
-],
-[
-"ford_ranger_rap",
-"curb_weight_lb",
-4520,
-"not yet researched for this trim"
-],
-[
-"ford_ranger_rap",
-"front_curb_lb",
-2531,
-"front share 56% for this class / layout"
-],
-[
-"ford_ranger_rap",
-"rear_curb_lb",
-1989,
-""
-],
-[
-"ford_ranger_rap",
-"gvwr_lb",
-5920,
-"curb + 1400 lb typical mid_pickup payload"
-],
-[
-"ford_ranger_rap",
-"front_gawr_lb",
-3580,
-"front share of GVWR + 8% margin (typical)"
-],
-[
-"ford_ranger_rap",
-"rear_gawr_lb",
-3320,
-"rear share of GVWR + 8% margin, load sits rearward (typical)"
-],
-[
-"ford_ranger_rap",
-"gcwr_lb",
-12420,
-"GVWR + tow rating (typical relation)"
-],
-[
-"ford_ranger_rap",
-"tank_gal",
-18.5,
-""
-],
-[
-"ford_ranger_rap",
 "cg_height_in",
 27.0,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
+"ford_ranger_xlt",
+"front_curb_lb",
+2374,
+"front share 56% for this class / layout"
+],
+[
+"ford_ranger_xlt",
+"rear_curb_lb",
+1866,
+""
+],
+[
+"ford_ranger_xlt",
+"front_gawr_lb",
+3580,
+"front share of GVWR + 8% margin (typical)"
+],
+[
+"ford_ranger_xlt",
+"rear_gawr_lb",
+3320,
+"rear share of GVWR + 8% margin, load sits rearward (typical)"
+],
+[
+"ford_ranger_xlt",
+"cg_height_in",
+27.0,
+"computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
+],
+[
+"ford_ranger_lar",
+"front_curb_lb",
+2499,
+"front share 56% for this class / layout"
+],
+[
+"ford_ranger_lar",
+"rear_curb_lb",
+1963,
+""
+],
+[
+"ford_ranger_lar",
+"front_gawr_lb",
+3580,
+"front share of GVWR + 8% margin (typical)"
+],
+[
+"ford_ranger_lar",
+"rear_gawr_lb",
+3320,
+"rear share of GVWR + 8% margin, load sits rearward (typical)"
+],
+[
+"ford_ranger_lar",
+"cg_height_in",
+27.1,
+"computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
+],
+[
+"ford_ranger_rap",
+"front_curb_lb",
+3003,
+"front share 56% for this class / layout"
+],
+[
+"ford_ranger_rap",
+"rear_curb_lb",
+2360,
+""
+],
+[
+"ford_ranger_rap",
+"front_gawr_lb",
+3580,
+"front share of GVWR + 8% margin (typical)"
+],
+[
+"ford_ranger_rap",
+"rear_gawr_lb",
+3320,
+"rear share of GVWR + 8% margin, load sits rearward (typical)"
+],
+[
+"ford_ranger_rap",
+"cg_height_in",
+27.4,
+"computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
+],
+[
 "ford_super_duty_xl",
 "curb_weight_lb",
-7050,
-"not yet researched for this trim"
+6699,
+"2027 not published"
 ],
 [
 "ford_super_duty_xl",
 "front_curb_lb",
-3948,
+3751,
 "front share 56% for this class / layout"
 ],
 [
 "ford_super_duty_xl",
 "rear_curb_lb",
-3102,
+2948,
 ""
 ],
 [
@@ -6976,31 +6930,31 @@
 [
 "ford_super_duty_xl",
 "tank_gal",
-33.8,
-""
+48,
+"2027 not published"
 ],
 [
 "ford_super_duty_xl",
 "cg_height_in",
-32.3,
+32.0,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "ford_super_duty_xlt",
 "curb_weight_lb",
-7050,
-"not yet researched for this trim"
+6783,
+"2027 not published"
 ],
 [
 "ford_super_duty_xlt",
 "front_curb_lb",
-3948,
+3798,
 "front share 56% for this class / layout"
 ],
 [
 "ford_super_duty_xlt",
 "rear_curb_lb",
-3102,
+2985,
 ""
 ],
 [
@@ -7030,31 +6984,31 @@
 [
 "ford_super_duty_xlt",
 "tank_gal",
-33.8,
-""
+48,
+"2027 not published"
 ],
 [
 "ford_super_duty_xlt",
 "cg_height_in",
-32.3,
+32.0,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "ford_super_duty_lar",
 "curb_weight_lb",
-7050,
-"not yet researched for this trim"
+7300,
+"2027 not published; no diesel figure on KBB"
 ],
 [
 "ford_super_duty_lar",
 "front_curb_lb",
-3948,
+4088,
 "front share 56% for this class / layout"
 ],
 [
 "ford_super_duty_lar",
 "rear_curb_lb",
-3102,
+3212,
 ""
 ],
 [
@@ -7084,139 +7038,139 @@
 [
 "ford_super_duty_lar",
 "tank_gal",
-33.8,
-""
+48,
+"2027 not published; no diesel figure on KBB"
 ],
 [
 "ford_super_duty_lar",
+"cg_height_in",
+32.0,
+"computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
+],
+[
+"ford_super_duty_plat",
+"curb_weight_lb",
+6783,
+"2027 not published"
+],
+[
+"ford_super_duty_plat",
+"front_curb_lb",
+3798,
+"front share 56% for this class / layout"
+],
+[
+"ford_super_duty_plat",
+"rear_curb_lb",
+2985,
+""
+],
+[
+"ford_super_duty_plat",
+"gvwr_lb",
+10350,
+"curb + 3300 lb typical hd_pickup payload"
+],
+[
+"ford_super_duty_plat",
+"front_gawr_lb",
+6260,
+"front share of GVWR + 8% margin (typical)"
+],
+[
+"ford_super_duty_plat",
+"rear_gawr_lb",
+5810,
+"rear share of GVWR + 8% margin, load sits rearward (typical)"
+],
+[
+"ford_super_duty_plat",
+"gcwr_lb",
+28350,
+"GVWR + tow rating (typical relation)"
+],
+[
+"ford_super_duty_plat",
+"tank_gal",
+48,
+"2027 not published"
+],
+[
+"ford_super_duty_plat",
+"cg_height_in",
+32.0,
+"computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
+],
+[
+"ford_super_duty_trem",
+"curb_weight_lb",
+6950,
+"2027 not published"
+],
+[
+"ford_super_duty_trem",
+"front_curb_lb",
+3892,
+"front share 56% for this class / layout"
+],
+[
+"ford_super_duty_trem",
+"rear_curb_lb",
+3058,
+""
+],
+[
+"ford_super_duty_trem",
+"gvwr_lb",
+10350,
+"curb + 3300 lb typical hd_pickup payload"
+],
+[
+"ford_super_duty_trem",
+"front_gawr_lb",
+6260,
+"front share of GVWR + 8% margin (typical)"
+],
+[
+"ford_super_duty_trem",
+"rear_gawr_lb",
+5810,
+"rear share of GVWR + 8% margin, load sits rearward (typical)"
+],
+[
+"ford_super_duty_trem",
+"gcwr_lb",
+28350,
+"GVWR + tow rating (typical relation)"
+],
+[
+"ford_super_duty_trem",
+"tank_gal",
+48,
+"2027 not published"
+],
+[
+"ford_super_duty_trem",
 "cg_height_in",
 32.1,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
-"ford_super_duty_plat",
-"curb_weight_lb",
-7050,
-"not yet researched for this trim"
-],
-[
-"ford_super_duty_plat",
-"front_curb_lb",
-3948,
-"front share 56% for this class / layout"
-],
-[
-"ford_super_duty_plat",
-"rear_curb_lb",
-3102,
-""
-],
-[
-"ford_super_duty_plat",
-"gvwr_lb",
-10350,
-"curb + 3300 lb typical hd_pickup payload"
-],
-[
-"ford_super_duty_plat",
-"front_gawr_lb",
-6260,
-"front share of GVWR + 8% margin (typical)"
-],
-[
-"ford_super_duty_plat",
-"rear_gawr_lb",
-5810,
-"rear share of GVWR + 8% margin, load sits rearward (typical)"
-],
-[
-"ford_super_duty_plat",
-"gcwr_lb",
-28350,
-"GVWR + tow rating (typical relation)"
-],
-[
-"ford_super_duty_plat",
-"tank_gal",
-33.8,
-""
-],
-[
-"ford_super_duty_plat",
-"cg_height_in",
-32.3,
-"computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
-],
-[
-"ford_super_duty_trem",
-"curb_weight_lb",
-7050,
-"not yet researched for this trim"
-],
-[
-"ford_super_duty_trem",
-"front_curb_lb",
-3948,
-"front share 56% for this class / layout"
-],
-[
-"ford_super_duty_trem",
-"rear_curb_lb",
-3102,
-""
-],
-[
-"ford_super_duty_trem",
-"gvwr_lb",
-10350,
-"curb + 3300 lb typical hd_pickup payload"
-],
-[
-"ford_super_duty_trem",
-"front_gawr_lb",
-6260,
-"front share of GVWR + 8% margin (typical)"
-],
-[
-"ford_super_duty_trem",
-"rear_gawr_lb",
-5810,
-"rear share of GVWR + 8% margin, load sits rearward (typical)"
-],
-[
-"ford_super_duty_trem",
-"gcwr_lb",
-28350,
-"GVWR + tow rating (typical relation)"
-],
-[
-"ford_super_duty_trem",
-"tank_gal",
-33.8,
-""
-],
-[
-"ford_super_duty_trem",
-"cg_height_in",
-32.3,
-"computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
-],
-[
 "ford_f350_xlt",
 "curb_weight_lb",
-7540,
-"not yet researched for this trim"
+6880,
+"2027 not published"
 ],
 [
 "ford_f350_xlt",
 "front_curb_lb",
-4222,
+3852,
 "front share 56% for this class / layout"
 ],
 [
 "ford_f350_xlt",
 "rear_curb_lb",
-3318,
+3028,
 ""
 ],
 [
@@ -7246,31 +7200,31 @@
 [
 "ford_f350_xlt",
 "tank_gal",
-33.8,
-""
+48,
+"2027 not published"
 ],
 [
 "ford_f350_xlt",
 "cg_height_in",
-32.6,
+32.1,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "ford_f350_lar",
 "curb_weight_lb",
-7940,
-"not yet researched for this trim"
+7400,
+"2027 not published"
 ],
 [
 "ford_f350_lar",
 "front_curb_lb",
-4446,
+4144,
 "front share 56% for this class / layout"
 ],
 [
 "ford_f350_lar",
 "rear_curb_lb",
-3494,
+3256,
 ""
 ],
 [
@@ -7300,31 +7254,31 @@
 [
 "ford_f350_lar",
 "tank_gal",
-33.8,
-""
+48,
+"2027 not published"
 ],
 [
 "ford_f350_lar",
 "cg_height_in",
-32.5,
+32.1,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "ford_f450_lar",
 "curb_weight_lb",
-8710,
-"not yet researched for this trim"
+8300,
+"not found"
 ],
 [
 "ford_f450_lar",
 "front_curb_lb",
-4878,
+4648,
 "front share 56% for this class / layout"
 ],
 [
 "ford_f450_lar",
 "rear_curb_lb",
-3832,
+3652,
 ""
 ],
 [
@@ -7354,31 +7308,31 @@
 [
 "ford_f450_lar",
 "tank_gal",
-33.8,
-""
+48,
+"not found"
 ],
 [
 "ford_f450_lar",
 "cg_height_in",
-32.8,
+32.5,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "ford_f450_plat",
 "curb_weight_lb",
-8770,
-"not yet researched for this trim"
+8350,
+"not found"
 ],
 [
 "ford_f450_plat",
 "front_curb_lb",
-4911,
+4676,
 "front share 56% for this class / layout"
 ],
 [
 "ford_f450_plat",
 "rear_curb_lb",
-3859,
+3674,
 ""
 ],
 [
@@ -7408,38 +7362,26 @@
 [
 "ford_f450_plat",
 "tank_gal",
-33.8,
-""
+48,
+"not found"
 ],
 [
 "ford_f450_plat",
 "cg_height_in",
-33.0,
+32.8,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "ford_transit_cv",
-"curb_weight_lb",
-5400,
-"not yet researched for this trim"
-],
-[
-"ford_transit_cv",
 "front_curb_lb",
-3024,
+2967,
 "front share 56% for this class / layout"
 ],
 [
 "ford_transit_cv",
 "rear_curb_lb",
-2376,
+2332,
 ""
-],
-[
-"ford_transit_cv",
-"gvwr_lb",
-8900,
-"curb + 3500 lb typical van payload"
 ],
 [
 "ford_transit_cv",
@@ -7455,15 +7397,15 @@
 ],
 [
 "ford_transit_cv",
-"gcwr_lb",
-14900,
-"GVWR + tow rating (typical relation)"
+"payload_lb",
+4201,
+"GVWR - curb"
 ],
 [
 "ford_transit_cv",
-"tank_gal",
-25.1,
-""
+"gcwr_lb",
+14900,
+"GVWR + tow rating (typical relation)"
 ],
 [
 "ford_transit_cv",
@@ -7473,27 +7415,15 @@
 ],
 [
 "ford_transit_pv",
-"curb_weight_lb",
-5400,
-"not yet researched for this trim"
-],
-[
-"ford_transit_pv",
 "front_curb_lb",
-3024,
+3542,
 "front share 56% for this class / layout"
 ],
 [
 "ford_transit_pv",
 "rear_curb_lb",
-2376,
+2783,
 ""
-],
-[
-"ford_transit_pv",
-"gvwr_lb",
-8900,
-"curb + 3500 lb typical van payload"
 ],
 [
 "ford_transit_pv",
@@ -7509,38 +7439,38 @@
 ],
 [
 "ford_transit_pv",
+"payload_lb",
+3225,
+"GVWR - curb"
+],
+[
+"ford_transit_pv",
 "gcwr_lb",
 14900,
 "GVWR + tow rating (typical relation)"
 ],
 [
 "ford_transit_pv",
-"tank_gal",
-25.1,
-""
-],
-[
-"ford_transit_pv",
 "cg_height_in",
-28.0,
+28.4,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "ford_transit_trail",
 "curb_weight_lb",
-5400,
-"not yet researched for this trim"
+5700,
+"not found for the Trail"
 ],
 [
 "ford_transit_trail",
 "front_curb_lb",
-3024,
+3192,
 "front share 56% for this class / layout"
 ],
 [
 "ford_transit_trail",
 "rear_curb_lb",
-2376,
+2508,
 ""
 ],
 [
@@ -7570,13 +7500,13 @@
 [
 "ford_transit_trail",
 "tank_gal",
-25.1,
-""
+25,
+"not found for the Trail"
 ],
 [
 "ford_transit_trail",
 "cg_height_in",
-28.0,
+28.2,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
@@ -18940,20 +18870,20 @@
 [
 "f150_22_xl",
 "curb_weight_lb",
-4520,
-"not yet researched for this trim"
+4950,
+"not found for 2022"
 ],
 [
 "f150_22_xl",
 "front_curb_lb",
-2531,
-"front share 56% for this class / layout"
+3010,
+"60.8% front"
 ],
 [
 "f150_22_xl",
 "rear_curb_lb",
-1989,
-""
+1940,
+"39.2% rear"
 ],
 [
 "f150_22_xl",
@@ -18982,8 +18912,8 @@
 [
 "f150_22_xl",
 "tank_gal",
-23.0,
-""
+36,
+"not found for 2022"
 ],
 [
 "f150_22_xl",
@@ -18994,20 +18924,20 @@
 [
 "f150_22_stx",
 "curb_weight_lb",
-4670,
-"not yet researched for this trim"
+4990,
+"not found for 2022"
 ],
 [
 "f150_22_stx",
 "front_curb_lb",
-2615,
-"front share 56% for this class / layout"
+3034,
+"60.8% front"
 ],
 [
 "f150_22_stx",
 "rear_curb_lb",
-2055,
-""
+1956,
+"39.2% rear"
 ],
 [
 "f150_22_stx",
@@ -19036,8 +18966,8 @@
 [
 "f150_22_stx",
 "tank_gal",
-23.0,
-""
+36,
+"not found for 2022"
 ],
 [
 "f150_22_stx",
@@ -19048,20 +18978,20 @@
 [
 "f150_22_xlt",
 "curb_weight_lb",
-4810,
-"not yet researched for this trim"
+5122,
+"not found for 2022; same generation"
 ],
 [
 "f150_22_xlt",
 "front_curb_lb",
-2694,
-"front share 56% for this class / layout"
+3114,
+"60.8% front"
 ],
 [
 "f150_22_xlt",
 "rear_curb_lb",
-2116,
-""
+2008,
+"39.2% rear"
 ],
 [
 "f150_22_xlt",
@@ -19090,32 +19020,32 @@
 [
 "f150_22_xlt",
 "tank_gal",
-23.0,
-""
+36,
+"not found for 2022; same generation"
 ],
 [
 "f150_22_xlt",
 "cg_height_in",
-29.3,
+29.2,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "f150_22_lariat",
 "curb_weight_lb",
-5070,
-"not yet researched for this trim"
+5240,
+"not found for 2022"
 ],
 [
 "f150_22_lariat",
 "front_curb_lb",
-2839,
-"front share 56% for this class / layout"
+3186,
+"60.8% front"
 ],
 [
 "f150_22_lariat",
 "rear_curb_lb",
-2231,
-""
+2054,
+"39.2% rear"
 ],
 [
 "f150_22_lariat",
@@ -19144,32 +19074,32 @@
 [
 "f150_22_lariat",
 "tank_gal",
-25.9,
-""
+36,
+"not found for 2022"
 ],
 [
 "f150_22_lariat",
 "cg_height_in",
-29.4,
+29.3,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "f150_22_kr",
 "curb_weight_lb",
-5250,
-"not yet researched for this trim"
+5370,
+"not found for 2022"
 ],
 [
 "f150_22_kr",
 "front_curb_lb",
-2940,
-"front share 56% for this class / layout"
+3276,
+"61% front"
 ],
 [
 "f150_22_kr",
 "rear_curb_lb",
-2310,
-""
+2094,
+"39% rear"
 ],
 [
 "f150_22_kr",
@@ -19198,32 +19128,32 @@
 [
 "f150_22_kr",
 "tank_gal",
-25.9,
-""
+36,
+"not found for 2022"
 ],
 [
 "f150_22_kr",
 "cg_height_in",
-29.5,
+29.4,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "f150_22_plat",
 "curb_weight_lb",
-5290,
-"not yet researched for this trim"
+5370,
+"not found for 2022"
 ],
 [
 "f150_22_plat",
 "front_curb_lb",
-2962,
-"front share 56% for this class / layout"
+3276,
+"61% front"
 ],
 [
 "f150_22_plat",
 "rear_curb_lb",
-2328,
-""
+2094,
+"39% rear"
 ],
 [
 "f150_22_plat",
@@ -19252,32 +19182,32 @@
 [
 "f150_22_plat",
 "tank_gal",
-25.9,
-""
+36,
+"not found for 2022"
 ],
 [
 "f150_22_plat",
 "cg_height_in",
-29.5,
+29.4,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "f150_22_ltd",
 "curb_weight_lb",
-5730,
-"not yet researched for this trim"
+5600,
+"not found for 2022"
 ],
 [
 "f150_22_ltd",
 "front_curb_lb",
-3209,
-"front share 56% for this class / layout"
+3388,
+"60.5% front"
 ],
 [
 "f150_22_ltd",
 "rear_curb_lb",
-2521,
-""
+2212,
+"39.5% rear"
 ],
 [
 "f150_22_ltd",
@@ -19307,31 +19237,31 @@
 "f150_22_ltd",
 "tank_gal",
 30.6,
-""
+"not found for 2022"
 ],
 [
 "f150_22_ltd",
 "cg_height_in",
-29.6,
+29.5,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "f150_22_tremor",
 "curb_weight_lb",
-5400,
-"not yet researched for this trim"
+5380,
+"not found for 2022"
 ],
 [
 "f150_22_tremor",
 "front_curb_lb",
-3024,
-"front share 56% for this class / layout"
+3282,
+"61% front"
 ],
 [
 "f150_22_tremor",
 "rear_curb_lb",
-2376,
-""
+2098,
+"39% rear"
 ],
 [
 "f150_22_tremor",
@@ -19360,32 +19290,32 @@
 [
 "f150_22_tremor",
 "tank_gal",
-25.9,
-""
+36,
+"not found for 2022"
 ],
 [
 "f150_22_tremor",
 "cg_height_in",
-29.6,
+29.4,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "f150_22_raptor",
 "curb_weight_lb",
-5730,
-"not yet researched for this trim"
+5700,
+"not found for 2022"
 ],
 [
 "f150_22_raptor",
 "front_curb_lb",
-3209,
-"front share 56% for this class / layout"
+3420,
+"60% front"
 ],
 [
 "f150_22_raptor",
 "rear_curb_lb",
-2521,
-""
+2280,
+"40% rear"
 ],
 [
 "f150_22_raptor",
@@ -19414,8 +19344,8 @@
 [
 "f150_22_raptor",
 "tank_gal",
-35.9,
-""
+36,
+"not found for 2022"
 ],
 [
 "f150_22_raptor",
@@ -19426,20 +19356,20 @@
 [
 "f150_22_xlt_pb",
 "curb_weight_lb",
-5490,
-"not yet researched for this trim"
+5480,
+"not found for 2022"
 ],
 [
 "f150_22_xlt_pb",
 "front_curb_lb",
-3074,
-"front share 56% for this class / layout"
+3315,
+"60.5% front"
 ],
 [
 "f150_22_xlt_pb",
 "rear_curb_lb",
-2416,
-""
+2165,
+"39.5% rear"
 ],
 [
 "f150_22_xlt_pb",
@@ -19469,7 +19399,7 @@
 "f150_22_xlt_pb",
 "tank_gal",
 30.6,
-""
+"not found for 2022"
 ],
 [
 "f150_22_xlt_pb",
@@ -19480,20 +19410,20 @@
 [
 "f150_22_lariat_pb",
 "curb_weight_lb",
-5600,
-"not yet researched for this trim"
+5480,
+"not found for 2022"
 ],
 [
 "f150_22_lariat_pb",
 "front_curb_lb",
-3136,
-"front share 56% for this class / layout"
+3315,
+"60.5% front"
 ],
 [
 "f150_22_lariat_pb",
 "rear_curb_lb",
-2464,
-""
+2165,
+"39.5% rear"
 ],
 [
 "f150_22_lariat_pb",
@@ -19523,7 +19453,7 @@
 "f150_22_lariat_pb",
 "tank_gal",
 30.6,
-""
+"not found for 2022"
 ],
 [
 "f150_22_lariat_pb",
@@ -19534,20 +19464,20 @@
 [
 "f150_22_kr_pb",
 "curb_weight_lb",
-5640,
-"not yet researched for this trim"
+5650,
+"not found for 2022"
 ],
 [
 "f150_22_kr_pb",
 "front_curb_lb",
-3158,
-"front share 56% for this class / layout"
+3418,
+"60.5% front"
 ],
 [
 "f150_22_kr_pb",
 "rear_curb_lb",
-2482,
-""
+2232,
+"39.5% rear"
 ],
 [
 "f150_22_kr_pb",
@@ -19577,7 +19507,7 @@
 "f150_22_kr_pb",
 "tank_gal",
 30.6,
-""
+"not found for 2022"
 ],
 [
 "f150_22_kr_pb",
@@ -19588,20 +19518,20 @@
 [
 "f150_22_plat_pb",
 "curb_weight_lb",
-5690,
-"not yet researched for this trim"
+5650,
+"not found for 2022"
 ],
 [
 "f150_22_plat_pb",
 "front_curb_lb",
-3186,
-"front share 56% for this class / layout"
+3418,
+"60.5% front"
 ],
 [
 "f150_22_plat_pb",
 "rear_curb_lb",
-2504,
-""
+2232,
+"39.5% rear"
 ],
 [
 "f150_22_plat_pb",
@@ -19631,12 +19561,12 @@
 "f150_22_plat_pb",
 "tank_gal",
 30.6,
-""
+"not found for 2022"
 ],
 [
 "f150_22_plat_pb",
 "cg_height_in",
-29.6,
+29.5,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
@@ -24309,20 +24239,14 @@
 ],
 [
 "fus17_s",
-"curb_weight_lb",
-3440,
-"not yet researched for this trim"
-],
-[
-"fus17_s",
 "front_curb_lb",
-1995,
+1981,
 "front share 58% for this class / layout"
 ],
 [
 "fus17_s",
 "rear_curb_lb",
-1445,
+1434,
 ""
 ],
 [
@@ -24351,32 +24275,20 @@
 ],
 [
 "fus17_s",
-"tank_gal",
-16.4,
-""
-],
-[
-"fus17_s",
 "cg_height_in",
 21.2,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "fus17_se",
-"curb_weight_lb",
-3480,
-"not yet researched for this trim"
-],
-[
-"fus17_se",
 "front_curb_lb",
-2018,
+1980,
 "front share 58% for this class / layout"
 ],
 [
 "fus17_se",
 "rear_curb_lb",
-1462,
+1435,
 ""
 ],
 [
@@ -24405,12 +24317,6 @@
 ],
 [
 "fus17_se",
-"tank_gal",
-16.4,
-""
-],
-[
-"fus17_se",
 "cg_height_in",
 21.2,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
@@ -24418,19 +24324,19 @@
 [
 "fus17_ti",
 "curb_weight_lb",
-3730,
-"not yet researched for this trim"
+3700,
+"not found: KBB lists FWD Titanium / Platinum only"
 ],
 [
 "fus17_ti",
 "front_curb_lb",
-2163,
+2146,
 "front share 58% for this class / layout"
 ],
 [
 "fus17_ti",
 "rear_curb_lb",
-1567,
+1554,
 ""
 ],
 [
@@ -24460,31 +24366,25 @@
 [
 "fus17_ti",
 "tank_gal",
-16.4,
-""
+17.5,
+"not found: KBB lists FWD Titanium / Platinum only"
 ],
 [
 "fus17_ti",
 "cg_height_in",
-21.4,
+21.3,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "fus17_sport",
-"curb_weight_lb",
-3860,
-"not yet researched for this trim"
-],
-[
-"fus17_sport",
 "front_curb_lb",
-2239,
+2310,
 "front share 58% for this class / layout"
 ],
 [
 "fus17_sport",
 "rear_curb_lb",
-1621,
+1672,
 ""
 ],
 [
@@ -24513,32 +24413,26 @@
 ],
 [
 "fus17_sport",
-"tank_gal",
-16.4,
-""
-],
-[
-"fus17_sport",
 "cg_height_in",
-21.4,
+21.5,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "fus17_plat",
 "curb_weight_lb",
-3790,
-"not yet researched for this trim"
+3700,
+"not found: KBB lists FWD Titanium / Platinum only"
 ],
 [
 "fus17_plat",
 "front_curb_lb",
-2198,
+2146,
 "front share 58% for this class / layout"
 ],
 [
 "fus17_plat",
 "rear_curb_lb",
-1592,
+1554,
 ""
 ],
 [
@@ -24568,31 +24462,25 @@
 [
 "fus17_plat",
 "tank_gal",
-16.4,
-""
+17.5,
+"not found: KBB lists FWD Titanium / Platinum only"
 ],
 [
 "fus17_plat",
 "cg_height_in",
-21.4,
+21.3,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "fus17_hyb",
-"curb_weight_lb",
-3640,
-"not yet researched for this trim"
-],
-[
-"fus17_hyb",
 "front_curb_lb",
-2111,
+2127,
 "front share 58% for this class / layout"
 ],
 [
 "fus17_hyb",
 "rear_curb_lb",
-1529,
+1541,
 ""
 ],
 [
@@ -24621,32 +24509,20 @@
 ],
 [
 "fus17_hyb",
-"tank_gal",
-13.5,
-""
-],
-[
-"fus17_hyb",
 "cg_height_in",
 21.1,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "fus17_energi",
-"curb_weight_lb",
-3920,
-"not yet researched for this trim"
-],
-[
-"fus17_energi",
 "front_curb_lb",
-2274,
+2287,
 "front share 58% for this class / layout"
 ],
 [
 "fus17_energi",
 "rear_curb_lb",
-1646,
+1656,
 ""
 ],
 [
@@ -24675,32 +24551,20 @@
 ],
 [
 "fus17_energi",
-"tank_gal",
-14.0,
-""
-],
-[
-"fus17_energi",
 "cg_height_in",
 21.2,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "must07_v6",
-"curb_weight_lb",
-3350,
-"not yet researched for this trim"
-],
-[
-"must07_v6",
 "front_curb_lb",
-1742,
+1743,
 "front share 52% for this class / layout"
 ],
 [
 "must07_v6",
 "rear_curb_lb",
-1608,
+1609,
 ""
 ],
 [
@@ -24729,32 +24593,20 @@
 ],
 [
 "must07_v6",
-"tank_gal",
-16.1,
-""
-],
-[
-"must07_v6",
 "cg_height_in",
 19.1,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "must07_v6p",
-"curb_weight_lb",
-3370,
-"not yet researched for this trim"
-],
-[
-"must07_v6p",
 "front_curb_lb",
-1752,
+1743,
 "front share 52% for this class / layout"
 ],
 [
 "must07_v6p",
 "rear_curb_lb",
-1618,
+1609,
 ""
 ],
 [
@@ -24783,32 +24635,20 @@
 ],
 [
 "must07_v6p",
-"tank_gal",
-16.1,
-""
-],
-[
-"must07_v6p",
 "cg_height_in",
 19.1,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "must07_gt",
-"curb_weight_lb",
-3490,
-"not yet researched for this trim"
-],
-[
-"must07_gt",
 "front_curb_lb",
-1815,
+1745,
 "front share 52% for this class / layout"
 ],
 [
 "must07_gt",
 "rear_curb_lb",
-1675,
+1611,
 ""
 ],
 [
@@ -24837,32 +24677,20 @@
 ],
 [
 "must07_gt",
-"tank_gal",
-16.1,
-""
-],
-[
-"must07_gt",
 "cg_height_in",
-19.2,
+19.1,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "must07_gtp",
-"curb_weight_lb",
-3520,
-"not yet researched for this trim"
-],
-[
-"must07_gtp",
 "front_curb_lb",
-1830,
+1745,
 "front share 52% for this class / layout"
 ],
 [
 "must07_gtp",
 "rear_curb_lb",
-1690,
+1611,
 ""
 ],
 [
@@ -24891,32 +24719,20 @@
 ],
 [
 "must07_gtp",
-"tank_gal",
-16.1,
-""
-],
-[
-"must07_gtp",
 "cg_height_in",
-19.2,
+19.1,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "must07_gt500",
-"curb_weight_lb",
-3860,
-"not yet researched for this trim"
-],
-[
-"must07_gt500",
 "front_curb_lb",
-2007,
+2038,
 "front share 52% for this class / layout"
 ],
 [
 "must07_gt500",
 "rear_curb_lb",
-1853,
+1882,
 ""
 ],
 [
@@ -24942,12 +24758,6 @@
 "gcwr_lb",
 0,
 "GVWR + tow rating (typical relation)"
-],
-[
-"must07_gt500",
-"tank_gal",
-16.1,
-""
 ],
 [
 "must07_gt500",
@@ -37882,19 +37692,19 @@
 [
 "mkc19_std",
 "curb_weight_lb",
-3860,
-"not yet researched for this trim"
+3850,
+"not found for FWD"
 ],
 [
 "mkc19_std",
 "front_curb_lb",
-2316,
+2310,
 "front share 60% for this class / layout"
 ],
 [
 "mkc19_std",
 "rear_curb_lb",
-1544,
+1540,
 ""
 ],
 [
@@ -37924,31 +37734,31 @@
 [
 "mkc19_std",
 "tank_gal",
-15.6,
-""
+15.7,
+"not found for FWD"
 ],
 [
 "mkc19_std",
 "cg_height_in",
-24.8,
+24.7,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "mkc19_sel",
 "curb_weight_lb",
-3990,
-"not yet researched for this trim"
+3997,
+"not found for Select / Reserve AWD"
 ],
 [
 "mkc19_sel",
 "front_curb_lb",
-2234,
+2238,
 "front share 56% for this class / layout"
 ],
 [
 "mkc19_sel",
 "rear_curb_lb",
-1756,
+1759,
 ""
 ],
 [
@@ -37978,8 +37788,8 @@
 [
 "mkc19_sel",
 "tank_gal",
-15.6,
-""
+15.7,
+"not found for Select / Reserve AWD"
 ],
 [
 "mkc19_sel",
@@ -37990,19 +37800,19 @@
 [
 "mkc19_res",
 "curb_weight_lb",
-3990,
-"not yet researched for this trim"
+3997,
+"not found for Select / Reserve AWD"
 ],
 [
 "mkc19_res",
 "front_curb_lb",
-2234,
+2238,
 "front share 56% for this class / layout"
 ],
 [
 "mkc19_res",
 "rear_curb_lb",
-1756,
+1759,
 ""
 ],
 [
@@ -38032,8 +37842,8 @@
 [
 "mkc19_res",
 "tank_gal",
-15.6,
-""
+15.7,
+"not found for Select / Reserve AWD"
 ],
 [
 "mkc19_res",
@@ -38043,20 +37853,14 @@
 ],
 [
 "mkc19_bl",
-"curb_weight_lb",
-3990,
-"not yet researched for this trim"
-],
-[
-"mkc19_bl",
 "front_curb_lb",
-2234,
+2216,
 "front share 56% for this class / layout"
 ],
 [
 "mkc19_bl",
 "rear_curb_lb",
-1756,
+1741,
 ""
 ],
 [
@@ -38082,12 +37886,6 @@
 "gcwr_lb",
 8690,
 "GVWR + tow rating (typical relation)"
-],
-[
-"mkc19_bl",
-"tank_gal",
-15.6,
-""
 ],
 [
 "mkc19_bl",
@@ -48105,20 +47903,14 @@
 ],
 [
 "nav_prem",
-"curb_weight_lb",
-5950,
-"not yet researched for this trim"
-],
-[
-"nav_prem",
 "front_curb_lb",
-3332,
+3296,
 "front share 56% for this class / layout"
 ],
 [
 "nav_prem",
 "rear_curb_lb",
-2618,
+2590,
 ""
 ],
 [
@@ -48147,32 +47939,20 @@
 ],
 [
 "nav_prem",
-"tank_gal",
-28.0,
-""
-],
-[
-"nav_prem",
 "cg_height_in",
-27.8,
+27.9,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "nav_res",
-"curb_weight_lb",
-6000,
-"not yet researched for this trim"
-],
-[
-"nav_res",
 "front_curb_lb",
-3360,
+3296,
 "front share 56% for this class / layout"
 ],
 [
 "nav_res",
 "rear_curb_lb",
-2640,
+2590,
 ""
 ],
 [
@@ -48201,32 +47981,20 @@
 ],
 [
 "nav_res",
-"tank_gal",
-28.0,
-""
-],
-[
-"nav_res",
 "cg_height_in",
-27.8,
+27.9,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "nav_bl",
-"curb_weight_lb",
-6040,
-"not yet researched for this trim"
-],
-[
-"nav_bl",
 "front_curb_lb",
-3382,
+3296,
 "front share 56% for this class / layout"
 ],
 [
 "nav_bl",
 "rear_curb_lb",
-2658,
+2590,
 ""
 ],
 [
@@ -48252,12 +48020,6 @@
 "gcwr_lb",
 15740,
 "GVWR + tow rating (typical relation)"
-],
-[
-"nav_bl",
-"tank_gal",
-28.0,
-""
 ],
 [
 "nav_bl",
@@ -48375,20 +48137,14 @@
 ],
 [
 "naut_blg",
-"curb_weight_lb",
-4450,
-"not yet researched for this trim"
-],
-[
-"naut_blg",
 "front_curb_lb",
-2448,
+2485,
 "front share 55% for this class / layout"
 ],
 [
 "naut_blg",
 "rear_curb_lb",
-2002,
+2032,
 ""
 ],
 [
@@ -48417,32 +48173,20 @@
 ],
 [
 "naut_blg",
-"tank_gal",
-17.7,
-""
-],
-[
-"naut_blg",
 "cg_height_in",
 25.3,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "av_bl",
-"curb_weight_lb",
-4920,
-"not yet researched for this trim"
-],
-[
-"av_bl",
 "front_curb_lb",
-2509,
+2463,
 "front share 51% for this class / layout"
 ],
 [
 "av_bl",
 "rear_curb_lb",
-2411,
+2366,
 ""
 ],
 [
@@ -48471,12 +48215,6 @@
 ],
 [
 "av_bl",
-"tank_gal",
-20.1,
-""
-],
-[
-"av_bl",
 "cg_height_in",
 25.5,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
@@ -48484,25 +48222,25 @@
 [
 "f150_plat",
 "curb_weight_lb",
-5360,
-"not yet researched for this trim"
+5370,
+"not found for the Platinum"
 ],
 [
 "f150_plat",
 "front_curb_lb",
-3002,
-"front share 56% for this class / layout"
+3276,
+"61% front"
 ],
 [
 "f150_plat",
 "rear_curb_lb",
-2358,
-""
+2094,
+"39% rear"
 ],
 [
 "f150_plat",
 "gvwr_lb",
-7535,
+7545,
 "curb + researched payload"
 ],
 [
@@ -48522,6 +48260,12 @@
 "gcwr_lb",
 18060,
 "GVWR + tow rating (typical relation)"
+],
+[
+"f150_plat",
+"tank_gal",
+36,
+"not found for the Platinum"
 ],
 [
 "f150_plat",
@@ -53451,20 +53195,14 @@
 ],
 [
 "lin_towncar03",
-"curb_weight_lb",
-4370,
-"not yet researched for this trim"
-],
-[
-"lin_towncar03",
 "front_curb_lb",
-2316,
+2131,
 "front share 53% for this class / layout"
 ],
 [
 "lin_towncar03",
 "rear_curb_lb",
-2054,
+1889,
 ""
 ],
 [
@@ -53493,14 +53231,8 @@
 ],
 [
 "lin_towncar03",
-"tank_gal",
-19.0,
-""
-],
-[
-"lin_towncar03",
 "cg_height_in",
-21.7,
+21.5,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
@@ -57453,20 +57185,14 @@
 ],
 [
 "ex20_base",
-"curb_weight_lb",
-4340,
-"not yet researched for this trim"
-],
-[
-"ex20_base",
 "front_curb_lb",
-2300,
+2303,
 "front share 53% for this class / layout"
 ],
 [
 "ex20_base",
 "rear_curb_lb",
-2040,
+2042,
 ""
 ],
 [
@@ -57495,32 +57221,20 @@
 ],
 [
 "ex20_base",
-"tank_gal",
-18.0,
-""
-],
-[
-"ex20_base",
 "cg_height_in",
 25.3,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "ex20_xlt",
-"curb_weight_lb",
-4380,
-"not yet researched for this trim"
-],
-[
-"ex20_xlt",
 "front_curb_lb",
-2321,
+2302,
 "front share 53% for this class / layout"
 ],
 [
 "ex20_xlt",
 "rear_curb_lb",
-2059,
+2043,
 ""
 ],
 [
@@ -57549,32 +57263,20 @@
 ],
 [
 "ex20_xlt",
-"tank_gal",
-18.0,
-""
-],
-[
-"ex20_xlt",
 "cg_height_in",
 25.3,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "ex20_lim",
-"curb_weight_lb",
-4510,
-"not yet researched for this trim"
-],
-[
-"ex20_lim",
 "front_curb_lb",
-2390,
+2303,
 "front share 53% for this class / layout"
 ],
 [
 "ex20_lim",
 "rear_curb_lb",
-2120,
+2042,
 ""
 ],
 [
@@ -57603,32 +57305,20 @@
 ],
 [
 "ex20_lim",
-"tank_gal",
-18.0,
-""
-],
-[
-"ex20_lim",
 "cg_height_in",
-25.4,
+25.3,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "ex20_limh",
-"curb_weight_lb",
-4740,
-"not yet researched for this trim"
-],
-[
-"ex20_limh",
 "front_curb_lb",
-2512,
+2633,
 "front share 53% for this class / layout"
 ],
 [
 "ex20_limh",
 "rear_curb_lb",
-2228,
+2336,
 ""
 ],
 [
@@ -57657,32 +57347,20 @@
 ],
 [
 "ex20_limh",
-"tank_gal",
-18.0,
-""
-],
-[
-"ex20_limh",
 "cg_height_in",
 25.5,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "ex20_st",
-"curb_weight_lb",
-4780,
-"not yet researched for this trim"
-],
-[
-"ex20_st",
 "front_curb_lb",
-2533,
+2491,
 "front share 53% for this class / layout"
 ],
 [
 "ex20_st",
 "rear_curb_lb",
-2247,
+2210,
 ""
 ],
 [
@@ -57711,32 +57389,20 @@
 ],
 [
 "ex20_st",
-"tank_gal",
-18.0,
-""
-],
-[
-"ex20_st",
 "cg_height_in",
-25.5,
+25.4,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "ex20_plat",
-"curb_weight_lb",
-4760,
-"not yet researched for this trim"
-],
-[
-"ex20_plat",
 "front_curb_lb",
-2523,
+2506,
 "front share 53% for this class / layout"
 ],
 [
 "ex20_plat",
 "rear_curb_lb",
-2237,
+2221,
 ""
 ],
 [
@@ -57765,14 +57431,8 @@
 ],
 [
 "ex20_plat",
-"tank_gal",
-18.0,
-""
-],
-[
-"ex20_plat",
 "cg_height_in",
-25.5,
+25.4,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ]
 ]

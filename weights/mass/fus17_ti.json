@@ -3,21 +3,21 @@
  "trim": "2017 Ford Fusion Titanium 2.0 EcoBoost AWD",
  "class": "car",
  "curb_weight_lb": {
-  "value": 3730,
+  "value": 3700,
   "tag": "estimated for this class",
-  "source": "game data (model-level mass)",
-  "url": "",
-  "note": "not yet researched for this trim"
+  "source": "sibling: 2017 Fusion Titanium FWD (KBB 3,543 lb) plus ~160 lb for AWD",
+  "url": "https://www.kbb.com/ford/fusion/2017/specs/",
+  "note": "not found: KBB lists FWD Titanium / Platinum only"
  },
  "front_curb_lb": {
-  "value": 2163,
+  "value": 2146,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
   "note": "front share 58% for this class / layout"
  },
  "rear_curb_lb": {
-  "value": 1567,
+  "value": 1554,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -73,11 +73,11 @@
   "note": "10% of the tow rating (typical tongue limit)"
  },
  "tank_gal": {
-  "value": 16.4,
+  "value": 17.5,
   "tag": "estimated for this class",
-  "source": "game data",
-  "url": "",
-  "note": ""
+  "source": "sibling: 2017 Fusion Titanium FWD (KBB 3,543 lb) plus ~160 lb for AWD",
+  "url": "https://www.kbb.com/ford/fusion/2017/specs/",
+  "note": "not found: KBB lists FWD Titanium / Platinum only"
  },
  "battery_lb": {
   "value": 0,
@@ -87,7 +87,7 @@
   "note": "about 13 lb per kWh for a pack (pack-level energy density ~170 Wh/kg); hybrid packs ~70-110 lb"
  },
  "cg_height_in": {
-  "value": 21.4,
+  "value": 21.3,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -102,7 +102,7 @@
  },
  "breakdown": {
   "body_and_frame_lb": {
-   "value": 2068,
+   "value": 2037,
    "tag": "typical",
    "note": "body and frame = curb weight minus every other part"
   },
@@ -122,12 +122,12 @@
    "note": "typical for the class and powertrain"
   },
   "fuel_and_fluids_lb": {
-   "value": 132,
+   "value": 139,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
   "interior_lb": {
-   "value": 466,
+   "value": 462,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
@@ -142,7 +142,7 @@
    "note": "typical for the class and powertrain"
   },
   "suspension_and_steering_lb": {
-   "value": 261,
+   "value": 259,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   }
@@ -158,22 +158,22 @@
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "sprung_lb": {
-  "value": 3374,
+  "value": 3344,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "inertia_yaw_lb_ft2": {
-  "value": 95540,
+  "value": 94772,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_pitch_lb_ft2": {
-  "value": 82685,
+  "value": 82020,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_roll_lb_ft2": {
-  "value": 13867,
+  "value": 13755,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },

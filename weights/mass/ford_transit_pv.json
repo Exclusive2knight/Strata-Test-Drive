@@ -3,32 +3,32 @@
  "trim": "2027 Ford Transit Passenger Van XLT",
  "class": "van",
  "curb_weight_lb": {
-  "value": 5400,
-  "tag": "estimated for this class",
-  "source": "game data (model-level mass)",
-  "url": "",
-  "note": "not yet researched for this trim"
+  "value": 6325,
+  "tag": "from manufacturer",
+  "source": "Ford 2026 Transit spec sheet",
+  "url": "https://www.fromtheroad.ford.com/content/dam/fordmediasite/us/en/library/2026/specs/2026_Ford_Transit_Specs.pdf",
+  "note": "Passenger Van long wheelbase high roof (6,325-6,596 lb)"
  },
  "front_curb_lb": {
-  "value": 3024,
+  "value": 3542,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
   "note": "front share 56% for this class / layout"
  },
  "rear_curb_lb": {
-  "value": 2376,
+  "value": 2783,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
   "note": ""
  },
  "gvwr_lb": {
-  "value": 8900,
-  "tag": "estimated for this class",
-  "source": "",
-  "url": "",
-  "note": "curb + 3500 lb typical van payload"
+  "value": 9550,
+  "tag": "from manufacturer",
+  "source": "Ford 2026 Transit spec sheet",
+  "url": "https://www.fromtheroad.ford.com/content/dam/fordmediasite/us/en/library/2026/specs/2026_Ford_Transit_Specs.pdf",
+  "note": "Passenger Van long wheelbase high roof (6,325-6,596 lb)"
  },
  "front_gawr_lb": {
   "value": 5380,
@@ -45,11 +45,11 @@
   "note": "rear share of GVWR + 8% margin, load sits rearward (typical)"
  },
  "payload_lb": {
-  "value": 3500,
-  "tag": "typical",
+  "value": 3225,
+  "tag": "estimated for this class",
   "source": "",
   "url": "",
-  "note": "typical van payload"
+  "note": "GVWR - curb"
  },
  "tow_lb": {
   "value": 6000,
@@ -73,11 +73,11 @@
   "note": "10% of the tow rating (typical tongue limit)"
  },
  "tank_gal": {
-  "value": 25.1,
-  "tag": "estimated for this class",
-  "source": "game data",
-  "url": "",
-  "note": ""
+  "value": 25,
+  "tag": "from manufacturer",
+  "source": "Ford 2026 Transit spec sheet",
+  "url": "https://www.fromtheroad.ford.com/content/dam/fordmediasite/us/en/library/2026/specs/2026_Ford_Transit_Specs.pdf",
+  "note": "Passenger Van long wheelbase high roof (6,325-6,596 lb)"
  },
  "battery_lb": {
   "value": 0,
@@ -87,7 +87,7 @@
   "note": "about 13 lb per kWh for a pack (pack-level energy density ~170 Wh/kg); hybrid packs ~70-110 lb"
  },
  "cg_height_in": {
-  "value": 28.0,
+  "value": 28.4,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -102,7 +102,7 @@
  },
  "breakdown": {
   "body_and_frame_lb": {
-   "value": 3037,
+   "value": 3801,
    "tag": "typical",
    "note": "body and frame = curb weight minus every other part"
   },
@@ -127,7 +127,7 @@
    "note": "typical for the class and powertrain"
   },
   "interior_lb": {
-   "value": 540,
+   "value": 632,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
@@ -142,38 +142,38 @@
    "note": "typical for the class and powertrain"
   },
   "suspension_and_steering_lb": {
-   "value": 405,
+   "value": 474,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   }
  },
  "unsprung_front_corner_lb": {
-  "value": 136,
+  "value": 143,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "unsprung_rear_corner_lb": {
-  "value": 132,
+  "value": 138,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "sprung_lb": {
-  "value": 4864,
+  "value": 5763,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "inertia_yaw_lb_ft2": {
-  "value": 202057,
+  "value": 236668,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_pitch_lb_ft2": {
-  "value": 185581,
+  "value": 217371,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_roll_lb_ft2": {
-  "value": 34946,
+  "value": 40932,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },

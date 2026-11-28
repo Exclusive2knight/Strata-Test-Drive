@@ -3,28 +3,28 @@
  "trim": "2025 Ford F-150 Lariat SuperCrew 4x4",
  "class": "pickup",
  "curb_weight_lb": {
-  "value": 5200,
+  "value": 5240,
   "tag": "estimated for this class",
-  "source": "game data (model-level mass)",
-  "url": "",
-  "note": "not yet researched for this trim"
+  "source": "sibling: 2025 F-150 XLT SuperCrew 4x4 6.5 ft 5.0 V8 (Cars.com 5,122 lb, 3,115/2,007) plus ~120 lb Lariat equipment",
+  "url": "https://cars.com/research/ford-f_150-2025/specs/464020",
+  "note": "not found for the Lariat 4x4"
  },
  "front_curb_lb": {
-  "value": 2912,
+  "value": 3186,
   "tag": "estimated for this class",
-  "source": "",
-  "url": "",
-  "note": "front share 56% for this class / layout"
+  "source": "sibling: 2025 F-150 XLT SuperCrew 4x4 6.5 ft 5.0 V8 (Cars.com 5,122 lb, 3,115/2,007) plus ~120 lb Lariat equipment",
+  "url": "https://cars.com/research/ford-f_150-2025/specs/464020",
+  "note": "60.8% front"
  },
  "rear_curb_lb": {
-  "value": 2288,
+  "value": 2054,
   "tag": "estimated for this class",
-  "source": "",
-  "url": "",
-  "note": ""
+  "source": "sibling: 2025 F-150 XLT SuperCrew 4x4 6.5 ft 5.0 V8 (Cars.com 5,122 lb, 3,115/2,007) plus ~120 lb Lariat equipment",
+  "url": "https://cars.com/research/ford-f_150-2025/specs/464020",
+  "note": "39.2% rear"
  },
  "gvwr_lb": {
-  "value": 7375,
+  "value": 7415,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -74,10 +74,10 @@
  },
  "tank_gal": {
   "value": 36,
-  "tag": "from manufacturer",
-  "source": "Ford 2026 F-150 spec sheet",
-  "url": "https://www.fromtheroad.ford.com/content/dam/fordmediasite/us/en/library/2026/specs/2026_Ford_F150_Specs.pdf",
-  "note": "3.5L EcoBoost, SuperCrew"
+  "tag": "estimated for this class",
+  "source": "sibling: 2025 F-150 XLT SuperCrew 4x4 6.5 ft 5.0 V8 (Cars.com 5,122 lb, 3,115/2,007) plus ~120 lb Lariat equipment",
+  "url": "https://cars.com/research/ford-f_150-2025/specs/464020",
+  "note": "not found for the Lariat 4x4"
  },
  "battery_lb": {
   "value": 0,
@@ -87,7 +87,7 @@
   "note": "about 13 lb per kWh for a pack (pack-level energy density ~170 Wh/kg); hybrid packs ~70-110 lb"
  },
  "cg_height_in": {
-  "value": 29.3,
+  "value": 29.4,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -102,7 +102,7 @@
  },
  "breakdown": {
   "body_and_frame_lb": {
-   "value": 2773,
+   "value": 2806,
    "tag": "typical",
    "note": "body and frame = curb weight minus every other part"
   },
@@ -127,7 +127,7 @@
    "note": "typical for the class and powertrain"
   },
   "interior_lb": {
-   "value": 520,
+   "value": 524,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
@@ -142,7 +142,7 @@
    "note": "typical for the class and powertrain"
   },
   "suspension_and_steering_lb": {
-   "value": 390,
+   "value": 393,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   }
@@ -158,22 +158,22 @@
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "sprung_lb": {
-  "value": 4558,
+  "value": 4598,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "inertia_yaw_lb_ft2": {
-  "value": 189001,
+  "value": 190455,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_pitch_lb_ft2": {
-  "value": 168024,
+  "value": 169317,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_roll_lb_ft2": {
-  "value": 26527,
+  "value": 26731,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },

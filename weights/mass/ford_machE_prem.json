@@ -3,21 +3,21 @@
  "trim": "2026 Ford Mustang Mach-E Premium AWD Extended Range",
  "class": "sports",
  "curb_weight_lb": {
-  "value": 4920,
+  "value": 4930,
   "tag": "estimated for this class",
-  "source": "game data (model-level mass)",
-  "url": "",
-  "note": "not yet researched for this trim"
+  "source": "sibling: 2026 Mach-E Premium AWD (Cars.com 4,759 lb base) plus ~170 lb for the Extended Range pack",
+  "url": "https://www.cars.com/research/ford-mustang_mach_e-2026/specs/481826",
+  "note": "not found for Extended Range"
  },
  "front_curb_lb": {
-  "value": 2755,
+  "value": 2761,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
   "note": "front share 56% for this class / layout"
  },
  "rear_curb_lb": {
-  "value": 2165,
+  "value": 2169,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -102,7 +102,7 @@
  },
  "breakdown": {
   "body_and_frame_lb": {
-   "value": 2269,
+   "value": 2277,
    "tag": "typical",
    "note": "body and frame = curb weight minus every other part"
   },
@@ -127,7 +127,7 @@
    "note": "typical for the class and powertrain"
   },
   "interior_lb": {
-   "value": 615,
+   "value": 616,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
@@ -142,7 +142,7 @@
    "note": "typical for the class and powertrain"
   },
   "suspension_and_steering_lb": {
-   "value": 344,
+   "value": 345,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   }
@@ -158,22 +158,22 @@
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "sprung_lb": {
-  "value": 4498,
+  "value": 4508,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "inertia_yaw_lb_ft2": {
-  "value": 116883,
+  "value": 117121,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_pitch_lb_ft2": {
-  "value": 101349,
+  "value": 101555,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_roll_lb_ft2": {
-  "value": 19833,
+  "value": 19874,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },

@@ -1,0 +1,300 @@
+[
+{
+"match": "^av_std$",
+"fields": {
+"curb_weight_lb": [
+4711,
+"from manufacturer",
+"Lincoln 2026 Aviator spec sheet (Ford media)",
+"https://www.fromtheroad.ford.com/content/dam/fordmediasite/us/en/library/2026/specs/2026_Lincoln_Aviator_Specs.pdf",
+"2026 Aviator RWD"
+],
+"tank_gal": [
+20.2,
+"from manufacturer",
+"Lincoln 2026 Aviator spec sheet (Ford media)",
+"https://www.fromtheroad.ford.com/content/dam/fordmediasite/us/en/library/2026/specs/2026_Lincoln_Aviator_Specs.pdf",
+"2026 Aviator RWD"
+],
+"tow_lb": [
+5000,
+"from manufacturer",
+"Lincoln 2026 Aviator spec sheet (Ford media)",
+"https://www.fromtheroad.ford.com/content/dam/fordmediasite/us/en/library/2026/specs/2026_Lincoln_Aviator_Specs.pdf",
+"2026 Aviator RWD"
+]
+}
+},
+{
+"match": "^av_(res|bl)$",
+"fields": {
+"curb_weight_lb": [
+4829,
+"from manufacturer",
+"Lincoln 2026 Aviator spec sheet (Ford media)",
+"https://www.fromtheroad.ford.com/content/dam/fordmediasite/us/en/library/2026/specs/2026_Lincoln_Aviator_Specs.pdf",
+"2026 Aviator AWD"
+],
+"tank_gal": [
+20.2,
+"from manufacturer",
+"Lincoln 2026 Aviator spec sheet (Ford media)",
+"https://www.fromtheroad.ford.com/content/dam/fordmediasite/us/en/library/2026/specs/2026_Lincoln_Aviator_Specs.pdf",
+"2026 Aviator AWD"
+],
+"tow_lb": [
+5000,
+"from manufacturer",
+"Lincoln 2026 Aviator spec sheet (Ford media)",
+"https://www.fromtheroad.ford.com/content/dam/fordmediasite/us/en/library/2026/specs/2026_Lincoln_Aviator_Specs.pdf",
+"2026 Aviator AWD"
+]
+}
+},
+{
+"match": "^av_(gt|blgt)$",
+"fields": {
+"curb_weight_lb": [
+5600,
+"estimated for this class",
+"sibling: 2026 Aviator AWD (Lincoln 4,829 lb) plus ~770 lb for the plug-in hybrid system (13.6 kWh pack, motor, inverter)",
+"https://www.fromtheroad.ford.com/content/dam/fordmediasite/us/en/library/2026/specs/2026_Lincoln_Aviator_Specs.pdf",
+"not found: the Grand Touring isn't in the 2025 or 2026 spec sheets"
+],
+"tank_gal": [
+17.6,
+"estimated for this class",
+"sibling: 2026 Aviator AWD (Lincoln 4,829 lb) plus ~770 lb for the plug-in hybrid system (13.6 kWh pack, motor, inverter)",
+"https://www.fromtheroad.ford.com/content/dam/fordmediasite/us/en/library/2026/specs/2026_Lincoln_Aviator_Specs.pdf",
+"not found: the Grand Touring isn't in the 2025 or 2026 spec sheets"
+],
+"tow_lb": [
+5600,
+"estimated for this class",
+"sibling: 2026 Aviator AWD (Lincoln 4,829 lb) plus ~770 lb for the plug-in hybrid system (13.6 kWh pack, motor, inverter)",
+"https://www.fromtheroad.ford.com/content/dam/fordmediasite/us/en/library/2026/specs/2026_Lincoln_Aviator_Specs.pdf",
+"not found: the Grand Touring isn't in the 2025 or 2026 spec sheets"
+]
+}
+},
+{
+"match": "^naut_(prem|res)$",
+"fields": {
+"curb_weight_lb": [
+4307,
+"from manufacturer",
+"Lincoln 2026 Nautilus technical specs (Ford media)",
+"https://www.fromtheroad.ford.com/content/dam/fordmediasite/us/en/library/2026/specs/2026_Lincoln_Nautilus_Technical_Specs.pdf",
+"2026 Nautilus 2.0T AWD"
+],
+"tank_gal": [
+20,
+"from manufacturer",
+"Lincoln 2026 Nautilus technical specs (Ford media)",
+"https://www.fromtheroad.ford.com/content/dam/fordmediasite/us/en/library/2026/specs/2026_Lincoln_Nautilus_Technical_Specs.pdf",
+"2026 Nautilus 2.0T AWD"
+],
+"tow_lb": [
+1750,
+"from manufacturer",
+"Lincoln 2026 Nautilus technical specs (Ford media)",
+"https://www.fromtheroad.ford.com/content/dam/fordmediasite/us/en/library/2026/specs/2026_Lincoln_Nautilus_Technical_Specs.pdf",
+"2026 Nautilus 2.0T AWD"
+]
+}
+},
+{
+"match": "^naut_blg$",
+"fields": {
+"curb_weight_lb": [
+4517,
+"from manufacturer",
+"Lincoln 2026 Nautilus technical specs (Ford media)",
+"https://www.fromtheroad.ford.com/content/dam/fordmediasite/us/en/library/2026/specs/2026_Lincoln_Nautilus_Technical_Specs.pdf",
+"2026 Nautilus Black Label 2.0T AWD"
+],
+"tank_gal": [
+20,
+"from manufacturer",
+"Lincoln 2026 Nautilus technical specs (Ford media)",
+"https://www.fromtheroad.ford.com/content/dam/fordmediasite/us/en/library/2026/specs/2026_Lincoln_Nautilus_Technical_Specs.pdf",
+"2026 Nautilus Black Label 2.0T AWD"
+],
+"tow_lb": [
+1750,
+"from manufacturer",
+"Lincoln 2026 Nautilus technical specs (Ford media)",
+"https://www.fromtheroad.ford.com/content/dam/fordmediasite/us/en/library/2026/specs/2026_Lincoln_Nautilus_Technical_Specs.pdf",
+"2026 Nautilus Black Label 2.0T AWD"
+]
+}
+},
+{
+"match": "^naut_(resh|bl)$",
+"fields": {
+"curb_weight_lb": [
+4489,
+"from manufacturer",
+"Lincoln 2026 Nautilus technical specs (Ford media)",
+"https://www.fromtheroad.ford.com/content/dam/fordmediasite/us/en/library/2026/specs/2026_Lincoln_Nautilus_Technical_Specs.pdf",
+"2026 Nautilus Hybrid AWD"
+],
+"tank_gal": [
+20,
+"from manufacturer",
+"Lincoln 2026 Nautilus technical specs (Ford media)",
+"https://www.fromtheroad.ford.com/content/dam/fordmediasite/us/en/library/2026/specs/2026_Lincoln_Nautilus_Technical_Specs.pdf",
+"2026 Nautilus Hybrid AWD"
+],
+"tow_lb": [
+1750,
+"from manufacturer",
+"Lincoln 2026 Nautilus technical specs (Ford media)",
+"https://www.fromtheroad.ford.com/content/dam/fordmediasite/us/en/library/2026/specs/2026_Lincoln_Nautilus_Technical_Specs.pdf",
+"2026 Nautilus Hybrid AWD"
+]
+}
+},
+{
+"match": "^cor_(prem|res)$",
+"fields": {
+"curb_weight_lb": [
+3830,
+"estimated for this class",
+"sibling: 2026 Corsair Premiere / Reserve FWD (Cars.com 3,685 lb) plus ~145 lb for AWD",
+"https://www.cars.com/research/lincoln-corsair-2026/specs/479114",
+"not found for AWD"
+],
+"tank_gal": [
+16,
+"estimated for this class",
+"sibling: 2026 Corsair Premiere / Reserve FWD (Cars.com 3,685 lb) plus ~145 lb for AWD",
+"https://www.cars.com/research/lincoln-corsair-2026/specs/479114",
+"not found for AWD"
+],
+"tow_lb": [
+2000,
+"estimated for this class",
+"sibling: 2026 Corsair Premiere / Reserve FWD (Cars.com 3,685 lb) plus ~145 lb for AWD",
+"https://www.cars.com/research/lincoln-corsair-2026/specs/479114",
+"not found for AWD"
+]
+}
+},
+{
+"match": "^cor_gt$",
+"fields": {
+"curb_weight_lb": [
+4493,
+"from third-party source",
+"Cars.com",
+"https://www.cars.com/research/lincoln-corsair-2026/specs/479117",
+"2026 Corsair Grand Touring AWD"
+],
+"tank_gal": [
+11,
+"from third-party source",
+"Cars.com",
+"https://www.cars.com/research/lincoln-corsair-2026/specs/479117",
+"2026 Corsair Grand Touring AWD"
+],
+"tow_lb": [
+2000,
+"from third-party source",
+"Cars.com",
+"https://www.cars.com/research/lincoln-corsair-2026/specs/479117",
+"2026 Corsair Grand Touring AWD"
+]
+}
+},
+{
+"match": "^mkc19_std$",
+"fields": {
+"curb_weight_lb": [
+3850,
+"estimated for this class",
+"sibling: 2019 MKC Standard AWD (Cars.com 3,997 lb) less ~145 lb for AWD",
+"https://www.cars.com/research/lincoln-mkc-2019/specs/399689/",
+"not found for FWD"
+],
+"tank_gal": [
+15.7,
+"estimated for this class",
+"sibling: 2019 MKC Standard AWD (Cars.com 3,997 lb) less ~145 lb for AWD",
+"https://www.cars.com/research/lincoln-mkc-2019/specs/399689/",
+"not found for FWD"
+]
+}
+},
+{
+"match": "^mkc19_(sel|res)$",
+"fields": {
+"curb_weight_lb": [
+3997,
+"estimated for this class",
+"sibling: 2019 MKC Standard AWD (Cars.com 3,997 lb)",
+"https://www.cars.com/research/lincoln-mkc-2019/specs/399689/",
+"not found for Select / Reserve AWD"
+],
+"tank_gal": [
+15.7,
+"estimated for this class",
+"sibling: 2019 MKC Standard AWD (Cars.com 3,997 lb)",
+"https://www.cars.com/research/lincoln-mkc-2019/specs/399689/",
+"not found for Select / Reserve AWD"
+]
+}
+},
+{
+"match": "^mkc19_bl$",
+"fields": {
+"curb_weight_lb": [
+3957,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/lincoln/mkc/2019/specs/",
+"2019 MKC Black Label 2.3L AWD"
+],
+"tank_gal": [
+15.7,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/lincoln/mkc/2019/specs/",
+"2019 MKC Black Label 2.3L AWD"
+]
+}
+},
+{
+"match": "^lin_towncar03$",
+"fields": {
+"curb_weight_lb": [
+4020,
+"from third-party source",
+"Cars.com",
+"https://www.cars.com/research/lincoln-town_car-2003/specs/1261/",
+"2003 Town Car Signature"
+],
+"tank_gal": [
+19,
+"from third-party source",
+"Cars.com",
+"https://www.cars.com/research/lincoln-town_car-2003/specs/1261/",
+"2003 Town Car Signature"
+],
+"tow_lb": [
+2000,
+"from third-party source",
+"Cars.com",
+"https://www.cars.com/research/lincoln-town_car-2003/specs/1261/",
+"2003 Town Car Signature"
+],
+"tongue_lb": [
+200,
+"from third-party source",
+"Cars.com",
+"https://www.cars.com/research/lincoln-town_car-2003/specs/1261/",
+"2003 Town Car Signature"
+]
+}
+}
+]

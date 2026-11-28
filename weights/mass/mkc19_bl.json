@@ -3,21 +3,21 @@
  "trim": "2019 Lincoln MKC Black Label 2.3L AWD",
  "class": "suv",
  "curb_weight_lb": {
-  "value": 3990,
-  "tag": "estimated for this class",
-  "source": "game data (model-level mass)",
-  "url": "",
-  "note": "not yet researched for this trim"
+  "value": 3957,
+  "tag": "from third-party source",
+  "source": "KBB",
+  "url": "https://www.kbb.com/lincoln/mkc/2019/specs/",
+  "note": "2019 MKC Black Label 2.3L AWD"
  },
  "front_curb_lb": {
-  "value": 2234,
+  "value": 2216,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
   "note": "front share 56% for this class / layout"
  },
  "rear_curb_lb": {
-  "value": 1756,
+  "value": 1741,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -73,11 +73,11 @@
   "note": "10% of the tow rating (typical tongue limit)"
  },
  "tank_gal": {
-  "value": 15.6,
-  "tag": "estimated for this class",
-  "source": "game data",
-  "url": "",
-  "note": ""
+  "value": 15.7,
+  "tag": "from third-party source",
+  "source": "KBB",
+  "url": "https://www.kbb.com/lincoln/mkc/2019/specs/",
+  "note": "2019 MKC Black Label 2.3L AWD"
  },
  "battery_lb": {
   "value": 0,
@@ -102,7 +102,7 @@
  },
  "breakdown": {
   "body_and_frame_lb": {
-   "value": 2176,
+   "value": 2148,
    "tag": "typical",
    "note": "body and frame = curb weight minus every other part"
   },
@@ -122,12 +122,12 @@
    "note": "typical for the class and powertrain"
   },
   "fuel_and_fluids_lb": {
-   "value": 127,
+   "value": 128,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
   "interior_lb": {
-   "value": 499,
+   "value": 495,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
@@ -142,7 +142,7 @@
    "note": "typical for the class and powertrain"
   },
   "suspension_and_steering_lb": {
-   "value": 279,
+   "value": 277,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   }
@@ -158,22 +158,22 @@
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "sprung_lb": {
-  "value": 3572,
+  "value": 3539,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "inertia_yaw_lb_ft2": {
-  "value": 87823,
+  "value": 87096,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_pitch_lb_ft2": {
-  "value": 75938,
+  "value": 75310,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_roll_lb_ft2": {
-  "value": 17235,
+  "value": 17093,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },

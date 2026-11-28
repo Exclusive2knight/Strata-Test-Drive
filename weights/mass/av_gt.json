@@ -3,21 +3,21 @@
  "trim": "2026 Lincoln Aviator Grand Touring AWD",
  "class": "suv",
  "curb_weight_lb": {
-  "value": 5690,
+  "value": 5600,
   "tag": "estimated for this class",
-  "source": "game data (model-level mass)",
-  "url": "",
-  "note": "not yet researched for this trim"
+  "source": "sibling: 2026 Aviator AWD (Lincoln 4,829 lb) plus ~770 lb for the plug-in hybrid system (13.6 kWh pack, motor, inverter)",
+  "url": "https://www.fromtheroad.ford.com/content/dam/fordmediasite/us/en/library/2026/specs/2026_Lincoln_Aviator_Specs.pdf",
+  "note": "not found: the Grand Touring isn't in the 2025 or 2026 spec sheets"
  },
  "front_curb_lb": {
-  "value": 2902,
+  "value": 2856,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
   "note": "front share 51% for this class / layout"
  },
  "rear_curb_lb": {
-  "value": 2788,
+  "value": 2744,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -52,11 +52,11 @@
   "note": "typical suv payload"
  },
  "tow_lb": {
-  "value": 3500,
-  "tag": "typical",
-  "source": "",
-  "url": "",
-  "note": "typical suv tow rating"
+  "value": 5600,
+  "tag": "estimated for this class",
+  "source": "sibling: 2026 Aviator AWD (Lincoln 4,829 lb) plus ~770 lb for the plug-in hybrid system (13.6 kWh pack, motor, inverter)",
+  "url": "https://www.fromtheroad.ford.com/content/dam/fordmediasite/us/en/library/2026/specs/2026_Lincoln_Aviator_Specs.pdf",
+  "note": "not found: the Grand Touring isn't in the 2025 or 2026 spec sheets"
  },
  "gcwr_lb": {
   "value": 10390,
@@ -73,11 +73,11 @@
   "note": "10% of the tow rating (typical tongue limit)"
  },
  "tank_gal": {
-  "value": 20.1,
+  "value": 17.6,
   "tag": "estimated for this class",
-  "source": "game data",
-  "url": "",
-  "note": ""
+  "source": "sibling: 2026 Aviator AWD (Lincoln 4,829 lb) plus ~770 lb for the plug-in hybrid system (13.6 kWh pack, motor, inverter)",
+  "url": "https://www.fromtheroad.ford.com/content/dam/fordmediasite/us/en/library/2026/specs/2026_Lincoln_Aviator_Specs.pdf",
+  "note": "not found: the Grand Touring isn't in the 2025 or 2026 spec sheets"
  },
  "battery_lb": {
   "value": 0,
@@ -102,7 +102,7 @@
  },
  "breakdown": {
   "body_and_frame_lb": {
-   "value": 3437,
+   "value": 3380,
    "tag": "typical",
    "note": "body and frame = curb weight minus every other part"
   },
@@ -122,12 +122,12 @@
    "note": "typical for the class and powertrain"
   },
   "fuel_and_fluids_lb": {
-   "value": 155,
+   "value": 139,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
   "interior_lb": {
-   "value": 711,
+   "value": 700,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
@@ -142,38 +142,38 @@
    "note": "typical for the class and powertrain"
   },
   "suspension_and_steering_lb": {
-   "value": 398,
+   "value": 392,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   }
  },
  "unsprung_front_corner_lb": {
-  "value": 117,
+  "value": 116,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "unsprung_rear_corner_lb": {
-  "value": 113,
+  "value": 112,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "sprung_lb": {
-  "value": 5230,
+  "value": 5144,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "inertia_yaw_lb_ft2": {
-  "value": 159277,
+  "value": 156757,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_pitch_lb_ft2": {
-  "value": 138807,
+  "value": 136611,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_roll_lb_ft2": {
-  "value": 27379,
+  "value": 26946,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },

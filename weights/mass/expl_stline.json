@@ -3,21 +3,21 @@
  "trim": "2026 Ford Explorer ST-Line 4WD",
  "class": "suv",
  "curb_weight_lb": {
-  "value": 4650,
-  "tag": "estimated for this class",
-  "source": "game data (model-level mass)",
-  "url": "",
-  "note": "not yet researched for this trim"
+  "value": 4360,
+  "tag": "from third-party source",
+  "source": "KBB",
+  "url": "https://www.kbb.com/ford/explorer/2026/specs",
+  "note": "2026 Explorer ST-Line 4WD"
  },
  "front_curb_lb": {
-  "value": 2464,
+  "value": 2310,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
   "note": "front share 53% for this class / layout"
  },
  "rear_curb_lb": {
-  "value": 2186,
+  "value": 2050,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -73,11 +73,11 @@
   "note": "10% of the tow rating (typical tongue limit)"
  },
  "tank_gal": {
-  "value": 18.0,
-  "tag": "estimated for this class",
-  "source": "game data",
-  "url": "",
-  "note": ""
+  "value": 17.9,
+  "tag": "from third-party source",
+  "source": "KBB",
+  "url": "https://www.kbb.com/ford/explorer/2026/specs",
+  "note": "2026 Explorer ST-Line 4WD"
  },
  "battery_lb": {
   "value": 0,
@@ -87,7 +87,7 @@
   "note": "about 13 lb per kWh for a pack (pack-level energy density ~170 Wh/kg); hybrid packs ~70-110 lb"
  },
  "cg_height_in": {
-  "value": 25.4,
+  "value": 25.2,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -102,7 +102,7 @@
  },
  "breakdown": {
   "body_and_frame_lb": {
-   "value": 2692,
+   "value": 2460,
    "tag": "typical",
    "note": "body and frame = curb weight minus every other part"
   },
@@ -122,12 +122,12 @@
    "note": "typical for the class and powertrain"
   },
   "fuel_and_fluids_lb": {
-   "value": 142,
+   "value": 141,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
   "interior_lb": {
-   "value": 581,
+   "value": 545,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
@@ -142,38 +142,38 @@
    "note": "typical for the class and powertrain"
   },
   "suspension_and_steering_lb": {
-   "value": 326,
+   "value": 305,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   }
  },
  "unsprung_front_corner_lb": {
-  "value": 110,
+  "value": 108,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "unsprung_rear_corner_lb": {
-  "value": 107,
+  "value": 105,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "sprung_lb": {
-  "value": 4216,
+  "value": 3934,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "inertia_yaw_lb_ft2": {
-  "value": 123864,
+  "value": 116139,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_pitch_lb_ft2": {
-  "value": 107190,
+  "value": 100505,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_roll_lb_ft2": {
-  "value": 22440,
+  "value": 21041,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },

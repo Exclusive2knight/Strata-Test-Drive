@@ -3,21 +3,21 @@
  "trim": "2026 Lincoln Nautilus Black Label AWD",
  "class": "suv",
  "curb_weight_lb": {
-  "value": 4450,
-  "tag": "estimated for this class",
-  "source": "game data (model-level mass)",
-  "url": "",
-  "note": "not yet researched for this trim"
+  "value": 4517,
+  "tag": "from manufacturer",
+  "source": "Lincoln 2026 Nautilus technical specs (Ford media)",
+  "url": "https://www.fromtheroad.ford.com/content/dam/fordmediasite/us/en/library/2026/specs/2026_Lincoln_Nautilus_Technical_Specs.pdf",
+  "note": "2026 Nautilus Black Label 2.0T AWD"
  },
  "front_curb_lb": {
-  "value": 2448,
+  "value": 2485,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
   "note": "front share 55% for this class / layout"
  },
  "rear_curb_lb": {
-  "value": 2002,
+  "value": 2032,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -52,11 +52,11 @@
   "note": "typical suv payload"
  },
  "tow_lb": {
-  "value": 3500,
-  "tag": "typical",
-  "source": "",
-  "url": "",
-  "note": "typical suv tow rating"
+  "value": 1750,
+  "tag": "from manufacturer",
+  "source": "Lincoln 2026 Nautilus technical specs (Ford media)",
+  "url": "https://www.fromtheroad.ford.com/content/dam/fordmediasite/us/en/library/2026/specs/2026_Lincoln_Nautilus_Technical_Specs.pdf",
+  "note": "2026 Nautilus Black Label 2.0T AWD"
  },
  "gcwr_lb": {
   "value": 9150,
@@ -73,11 +73,11 @@
   "note": "10% of the tow rating (typical tongue limit)"
  },
  "tank_gal": {
-  "value": 17.7,
-  "tag": "estimated for this class",
-  "source": "game data",
-  "url": "",
-  "note": ""
+  "value": 20,
+  "tag": "from manufacturer",
+  "source": "Lincoln 2026 Nautilus technical specs (Ford media)",
+  "url": "https://www.fromtheroad.ford.com/content/dam/fordmediasite/us/en/library/2026/specs/2026_Lincoln_Nautilus_Technical_Specs.pdf",
+  "note": "2026 Nautilus Black Label 2.0T AWD"
  },
  "battery_lb": {
   "value": 0,
@@ -102,7 +102,7 @@
  },
  "breakdown": {
   "body_and_frame_lb": {
-   "value": 2533,
+   "value": 2573,
    "tag": "typical",
    "note": "body and frame = curb weight minus every other part"
   },
@@ -122,12 +122,12 @@
    "note": "typical for the class and powertrain"
   },
   "fuel_and_fluids_lb": {
-   "value": 140,
+   "value": 154,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
   "interior_lb": {
-   "value": 556,
+   "value": 565,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
@@ -142,7 +142,7 @@
    "note": "typical for the class and powertrain"
   },
   "suspension_and_steering_lb": {
-   "value": 312,
+   "value": 316,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   }
@@ -158,22 +158,22 @@
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "sprung_lb": {
-  "value": 4020,
+  "value": 4087,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "inertia_yaw_lb_ft2": {
-  "value": 117071,
+  "value": 118834,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_pitch_lb_ft2": {
-  "value": 102370,
+  "value": 103911,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_roll_lb_ft2": {
-  "value": 20189,
+  "value": 20493,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
