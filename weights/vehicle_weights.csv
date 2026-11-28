@@ -82,8 +82,8 @@ av_std,2026 Lincoln Aviator RWD,4711,2402,2309,5920,3260,3640,1200,5000,9420,350
 av_res,2026 Lincoln Aviator Reserve AWD,4829,2463,2366,6120,3370,3770,1200,5000,9620,350,20.2,0,Lincoln 2026 Aviator spec sheet (Ford media),https://www.fromtheroad.ford.com/content/dam/fordmediasite/us/en/library/2026/specs/2026_Lincoln_Aviator_Specs.pdf,high,2026 Aviator AWD
 av_gt,2026 Lincoln Aviator Grand Touring AWD,5600,2856,2744,6890,3800,4240,1200,5600,10390,350,17.6,0,"sibling: 2026 Aviator AWD (Lincoln 4,829 lb) plus ~770 lb for the plug-in hybrid system (13.6 kWh pack, motor, inverter)",https://www.fromtheroad.ford.com/content/dam/fordmediasite/us/en/library/2026/specs/2026_Lincoln_Aviator_Specs.pdf,low,not found: the Grand Touring isn't in the 2025 or 2026 spec sheets
 av_blgt,2026 Lincoln Aviator Black Label Grand Touring,5600,2856,2744,6930,3820,4270,1200,5600,10430,350,17.6,0,"sibling: 2026 Aviator AWD (Lincoln 4,829 lb) plus ~770 lb for the plug-in hybrid system (13.6 kWh pack, motor, inverter)",https://www.fromtheroad.ford.com/content/dam/fordmediasite/us/en/library/2026/specs/2026_Lincoln_Aviator_Specs.pdf,low,not found: the Grand Touring isn't in the 2025 or 2026 spec sheets
-qx_sens,2027 Infiniti QX55 Concept Sensory AWD,4100,2378,1722,5300,3320,2860,1200,3500,8800,350,15.9,0,game data; game data (model-level mass),,low,not yet researched for this trim
-qx_auto,2027 Infiniti QX55 Concept Autograph AWD,4140,2401,1739,5340,3340,2880,1200,3500,8840,350,15.9,0,game data; game data (model-level mass),,low,not yet researched for this trim
+qx_sens,2027 Infiniti QX55 Concept Sensory AWD,4700,2726,1974,5300,3320,2860,1200,6000,8800,350,15.9,0,"game data; sibling: 2027 QX65 (KBB 4,663-4,715 lb); the QX55 Concept is the game's own concept on that platform",https://www.kbb.com/infiniti/qx65/2027/specs/,low,"concept, not a real car"
+qx_auto,2027 Infiniti QX55 Concept Autograph AWD,4700,2726,1974,5340,3340,2880,1200,6000,8840,350,15.9,0,"game data; sibling: 2027 QX65 (KBB 4,663-4,715 lb); the QX55 Concept is the game's own concept on that platform",https://www.kbb.com/infiniti/qx65/2027/specs/,low,"concept, not a real car"
 ms_awd,2026 Tesla Model S All-Wheel Drive,4560,2189,2371,5510,2980,3570,950,0,0,0,0,1300,game data; game data (model-level mass),,low,not yet researched for this trim
 ms_plaid,2026 Tesla Model S Plaid,4760,2285,2475,5710,3080,3700,950,0,0,0,0,1300,game data; game data (model-level mass),,low,not yet researched for this trim
 mx_awd,2026 Tesla Model X All-Wheel Drive,5180,2538,2642,6380,3450,4070,1200,3500,9880,350,0,1300,game data; game data (model-level mass),,low,not yet researched for this trim
@@ -259,38 +259,38 @@ honda_ridgeline_sp,2026 Honda Ridgeline Sport,4420,2475,1945,6003,3580,3320,1583
 honda_ridgeline_rtl,2026 Honda Ridgeline RTL,4480,2509,1971,6024,3580,3320,1544,5000,12420,650,19.5,0,KBB,https://www.kbb.com/honda/ridgeline/2026/specs/,medium,2026 Ridgeline RTL
 honda_ridgeline_ts,2026 Honda Ridgeline TrailSport,4495,2517,1978,6016,3580,3320,1521,5000,12420,650,19.5,0,KBB,https://www.kbb.com/honda/ridgeline/2026/specs/,medium,2026 Ridgeline TrailSport
 honda_ridgeline_bl,2026 Honda Ridgeline Black Edition,4504,2522,1982,6013,3580,3320,1509,5000,12420,650,19.5,0,KBB,https://www.kbb.com/honda/ridgeline/2026/specs/,medium,2026 Ridgeline Black Edition
-nissan_armada_sv,2026 Nissan Armada SV,5950,3332,2618,7650,4630,4300,1700,8000,15650,800,25.9,0,game data; game data (model-level mass),,low,not yet researched for this trim
-nissan_armada_sl,2026 Nissan Armada SL,5950,3332,2618,7650,4630,4300,1700,8000,15650,800,25.9,0,game data; game data (model-level mass),,low,not yet researched for this trim
-nissan_armada_pro4x,2026 Nissan Armada PRO-4X,5950,3332,2618,7650,4630,4300,1700,8000,15650,800,25.9,0,game data; game data (model-level mass),,low,not yet researched for this trim
-nissan_armada_plat,2026 Nissan Armada Platinum,5950,3332,2618,7650,4630,4300,1700,8000,15650,800,25.9,0,game data; game data (model-level mass),,low,not yet researched for this trim
-nissan_frontier_s,2026 Nissan Frontier S,4630,2593,2037,6030,3650,3390,1400,6500,12530,650,21.1,0,game data; game data (model-level mass),,low,not yet researched for this trim
-nissan_frontier_sv,2026 Nissan Frontier SV,4630,2593,2037,6030,3650,3390,1400,6500,12530,650,21.1,0,game data; game data (model-level mass),,low,not yet researched for this trim
-nissan_frontier_pro4x,2026 Nissan Frontier PRO-4X,4630,2593,2037,6030,3650,3390,1400,6500,12530,650,21.1,0,game data; game data (model-level mass),,low,not yet researched for this trim
-nissan_frontier_prox,2026 Nissan Frontier PRO-X,4630,2593,2037,6030,3650,3390,1400,6500,12530,650,21.1,0,game data; game data (model-level mass),,low,not yet researched for this trim
-nissan_kicks_s,2027 Nissan Kicks S,3130,1878,1252,4080,2640,2200,950,1000,5080,100,10.8,0,game data; game data (model-level mass),,low,not yet researched for this trim
-nissan_kicks_sv,2027 Nissan Kicks SV AWD,3130,1753,1377,4080,2470,2290,950,1000,5080,100,10.8,0,game data; game data (model-level mass),,low,not yet researched for this trim
-nissan_kicks_sr,2027 Nissan Kicks SR AWD,3130,1753,1377,4080,2470,2290,950,1000,5080,100,10.8,0,game data; game data (model-level mass),,low,not yet researched for this trim
-nissan_kicks_ep_sv,2027 Nissan Kicks SV e-POWER,3200,1920,1280,4150,2690,2240,950,1000,5150,100,10.8,95,game data; game data (model-level mass),,low,not yet researched for this trim
-nissan_kicks_ep_sr,2027 Nissan Kicks SR e-POWER,3370,2022,1348,4320,2800,2330,950,1000,5320,100,10.8,95,game data; game data (model-level mass),,low,not yet researched for this trim
-nissan_leaf_s,2026 Nissan LEAF S,4170,2168,2002,5120,2880,3100,950,0,0,0,0,676,game data; game data (model-level mass),,low,not yet researched for this trim
-nissan_leaf_sv,2026 Nissan LEAF SV+,4170,2168,2002,5120,2880,3100,950,0,0,0,0,975,game data; game data (model-level mass),,low,not yet researched for this trim
-nissan_leaf_plat,2026 Nissan LEAF Platinum+,4170,2168,2002,5120,2880,3100,950,0,0,0,0,975,game data; game data (model-level mass),,low,not yet researched for this trim
-nissan_murano_sv,2026 Nissan Murano SV,4300,2408,1892,5500,3330,3090,1200,3500,9000,350,19.0,0,game data; game data (model-level mass),,low,not yet researched for this trim
-nissan_murano_sl,2026 Nissan Murano SL,4300,2408,1892,5500,3330,3090,1200,3500,9000,350,19.0,0,game data; game data (model-level mass),,low,not yet researched for this trim
-nissan_murano_plat,2026 Nissan Murano Platinum,4300,2408,1892,5500,3330,3090,1200,3500,9000,350,19.0,0,game data; game data (model-level mass),,low,not yet researched for this trim
-nissan_pathfinder_s,2026 Nissan Pathfinder S,4520,2712,1808,5720,3710,3090,1200,3500,9220,350,19.5,0,game data; game data (model-level mass),,low,not yet researched for this trim
-nissan_pathfinder_sv,2026 Nissan Pathfinder SV,4520,2531,1989,5720,3460,3210,1200,3500,9220,350,19.5,0,game data; game data (model-level mass),,low,not yet researched for this trim
-nissan_pathfinder_sl,2026 Nissan Pathfinder SL,4520,2531,1989,5720,3460,3210,1200,3500,9220,350,19.5,0,game data; game data (model-level mass),,low,not yet researched for this trim
-nissan_pathfinder_rs,2026 Nissan Pathfinder Rock Creek,4520,2531,1989,5720,3460,3210,1200,3500,9220,350,19.5,0,game data; game data (model-level mass),,low,not yet researched for this trim
-nissan_pathfinder_plat,2026 Nissan Pathfinder Platinum,4520,2531,1989,5720,3460,3210,1200,3500,9220,350,19.5,0,game data; game data (model-level mass),,low,not yet researched for this trim
-nissan_rogue_s,2027 Nissan Rogue S,3660,2196,1464,4860,3150,2620,1200,3500,8360,350,14.5,0,game data; game data (model-level mass),,low,not yet researched for this trim
-nissan_rogue_sv,2027 Nissan Rogue SV,3660,2050,1610,4860,2940,2730,1200,3500,8360,350,14.5,0,game data; game data (model-level mass),,low,not yet researched for this trim
-nissan_rogue_rs,2027 Nissan Rogue Rock Creek,3660,2050,1610,4860,2940,2730,1200,3500,8360,350,14.5,0,game data; game data (model-level mass),,low,not yet researched for this trim
-nissan_rogue_sl,2027 Nissan Rogue SL,3660,2050,1610,4860,2940,2730,1200,3500,8360,350,14.5,0,game data; game data (model-level mass),,low,not yet researched for this trim
-nissan_rogue_plat,2027 Nissan Rogue Platinum,3660,2050,1610,4860,2940,2730,1200,3500,8360,350,14.5,0,game data; game data (model-level mass),,low,not yet researched for this trim
-nissan_rogue_ep_sv,2027 Nissan Rogue SV e-POWER,4070,2320,1750,5270,3240,2900,1200,3500,8770,350,14.5,95,game data; game data (model-level mass),,low,not yet researched for this trim
-nissan_rogue_ep_sr,2027 Nissan Rogue SR e-POWER,4070,2320,1750,5270,3240,2900,1200,3500,8770,350,14.5,95,game data; game data (model-level mass),,low,not yet researched for this trim
-nissan_rogue_ep_plat,2027 Nissan Rogue Platinum e-POWER,4070,2320,1750,5270,3240,2900,1200,3500,8770,350,14.5,95,game data; game data (model-level mass),,low,not yet researched for this trim
+nissan_armada_sv,2026 Nissan Armada SV,5870,3287,2583,7650,4630,4300,1700,8000,15650,800,23.6,0,KBB,https://www.kbb.com/nissan/armada/2026/specs,medium,2026 Armada SV
+nissan_armada_sl,2026 Nissan Armada SL,5965,3340,2625,7650,4630,4300,1700,8000,15650,800,23.6,0,KBB,https://www.kbb.com/nissan/armada/2026/specs,medium,2026 Armada SL
+nissan_armada_pro4x,2026 Nissan Armada PRO-4X,6055,3391,2664,7650,4630,4300,1700,8000,15650,800,23.6,0,KBB,https://www.kbb.com/nissan/armada/2026/specs,medium,2026 Armada PRO-4X / Platinum
+nissan_armada_plat,2026 Nissan Armada Platinum,6055,3391,2664,7650,4630,4300,1700,8000,15650,800,23.6,0,KBB,https://www.kbb.com/nissan/armada/2026/specs,medium,2026 Armada PRO-4X / Platinum
+nissan_frontier_s,2026 Nissan Frontier S,4626,2591,2035,5956,3650,3390,1330,6960,12530,650,21,0,KBB,https://www.kbb.com/nissan/frontier-crew-cab/2026/specs,medium,2026 Frontier Crew Cab S 4WD
+nissan_frontier_sv,2026 Nissan Frontier SV,4758,2665,2093,5958,3650,3390,1200,6760,12530,650,21,0,KBB,https://www.kbb.com/nissan/frontier-crew-cab/2026/specs,medium,2026 Frontier Crew Cab SV 4WD
+nissan_frontier_pro4x,2026 Nissan Frontier PRO-4X,4865,2725,2140,5965,3650,3390,1100,6310,12530,650,21,0,KBB,https://www.kbb.com/nissan/frontier-crew-cab/2026/specs,medium,2026 Frontier Crew Cab PRO-4X
+nissan_frontier_prox,2026 Nissan Frontier PRO-X,4561,2554,2007,5991,3650,3390,1430,6900,12530,650,21,0,KBB,https://www.kbb.com/nissan/frontier-crew-cab/2026/specs,medium,2026 Frontier Crew Cab PRO-X 2WD
+nissan_kicks_s,2027 Nissan Kicks S,3060,1836,1224,4080,2640,2200,950,1000,5080,100,12.4,0,"sibling: 2026 Kicks S (KBB 3,196 lb, listed AWD) less ~135 lb for AWD",https://www.kbb.com/nissan/kicks/2026/specs,low,2027 FWD not published
+nissan_kicks_sv,2027 Nissan Kicks SV AWD,3233,1811,1422,4080,2470,2290,950,1000,5080,100,12.4,0,"sibling: 2026 Kicks SV AWD (KBB 3,233 lb)",https://www.kbb.com/nissan/kicks/2026/specs,low,2027 not published
+nissan_kicks_sr,2027 Nissan Kicks SR AWD,3253,1822,1431,4080,2470,2290,950,1000,5080,100,12.4,0,"sibling: 2026 Kicks SR AWD (KBB 3,253 lb)",https://www.kbb.com/nissan/kicks/2026/specs,low,2027 not published
+nissan_kicks_ep_sv,2027 Nissan Kicks SV e-POWER,3330,1998,1332,4150,2690,2240,950,1000,5150,100,11,95,"sibling: 2026 Kicks SV FWD (est. 3,100 lb) plus the e-POWER system (~230 lb)",https://www.kbb.com/nissan/kicks/2026/specs,low,not found: the Kicks e-POWER is not sold in the US
+nissan_kicks_ep_sr,2027 Nissan Kicks SR e-POWER,3330,1998,1332,4320,2800,2330,950,1000,5320,100,11,95,"sibling: 2026 Kicks SV FWD (est. 3,100 lb) plus the e-POWER system (~230 lb)",https://www.kbb.com/nissan/kicks/2026/specs,low,not found: the Kicks e-POWER is not sold in the US
+nissan_leaf_s,2026 Nissan LEAF S,4187,2177,2010,5120,2880,3100,950,0,0,0,0,676,KBB; game data,https://www.kbb.com/nissan/leaf/2026/specs,medium,2026 LEAF S+ (closest listed trim)
+nissan_leaf_sv,2026 Nissan LEAF SV+,4231,2200,2031,5120,2880,3100,950,0,0,0,0,975,KBB; game data,https://www.kbb.com/nissan/leaf/2026/specs,medium,2026 LEAF SV+
+nissan_leaf_plat,2026 Nissan LEAF Platinum+,4369,2271,2098,5120,2880,3100,950,0,0,0,0,975,KBB; game data,https://www.kbb.com/nissan/leaf/2026/specs,medium,2026 LEAF Platinum+
+nissan_murano_sv,2026 Nissan Murano SV,4290,2402,1888,5500,3330,3090,1200,1500,9000,350,18.7,0,KBB,https://www.kbb.com/nissan/murano/2026/specs,medium,2026 Murano SV
+nissan_murano_sl,2026 Nissan Murano SL,4355,2439,1916,5500,3330,3090,1200,1500,9000,350,18.7,0,KBB,https://www.kbb.com/nissan/murano/2026/specs,medium,2026 Murano SL
+nissan_murano_plat,2026 Nissan Murano Platinum,4386,2456,1930,5500,3330,3090,1200,1500,9000,350,18.7,0,KBB,https://www.kbb.com/nissan/murano/2026/specs,medium,2026 Murano Platinum
+nissan_pathfinder_s,2026 Nissan Pathfinder S,4482,2689,1793,5720,3710,3090,1200,3500,9220,350,18.5,0,KBB,https://www.kbb.com/nissan/pathfinder/2026/specs,medium,2026 Pathfinder S 4WD
+nissan_pathfinder_sv,2026 Nissan Pathfinder SV,4495,2517,1978,5720,3460,3210,1200,6000,9220,350,18.5,0,KBB,https://www.kbb.com/nissan/pathfinder/2026/specs,medium,2026 Pathfinder SV 4WD
+nissan_pathfinder_sl,2026 Nissan Pathfinder SL,4506,2523,1983,5720,3460,3210,1200,6000,9220,350,18.5,0,KBB,https://www.kbb.com/nissan/pathfinder/2026/specs,medium,2026 Pathfinder SL 4WD
+nissan_pathfinder_rs,2026 Nissan Pathfinder Rock Creek,4579,2564,2015,5720,3460,3210,1200,6000,9220,350,18.5,0,KBB,https://www.kbb.com/nissan/pathfinder/2026/specs,medium,2026 Pathfinder Rock Creek
+nissan_pathfinder_plat,2026 Nissan Pathfinder Platinum,4641,2599,2042,5720,3460,3210,1200,6000,9220,350,18.5,0,KBB,https://www.kbb.com/nissan/pathfinder/2026/specs,medium,2026 Pathfinder Platinum
+nissan_rogue_s,2027 Nissan Rogue S,3492,2095,1397,4860,3150,2620,1200,1500,8360,150,15,0,"sibling: 2026.5 Rogue SV FWD (Cars.com 3,492 lb)",https://www.cars.com/research/nissan-rogue-2026/specs/482080/,low,2027 not published
+nissan_rogue_sv,2027 Nissan Rogue SV,3492,1956,1536,4860,2940,2730,1200,1500,8360,150,15,0,"sibling: 2026.5 Rogue SV FWD (Cars.com 3,492 lb)",https://www.cars.com/research/nissan-rogue-2026/specs/482080/,low,2027 not published
+nissan_rogue_rs,2027 Nissan Rogue Rock Creek,3680,2061,1619,4860,2940,2730,1200,1500,8360,350,15,0,"sibling: 2026.5 Rogue SV FWD (Cars.com 3,492 lb) plus ~150 lb for AWD and ~40 lb equipment",https://www.cars.com/research/nissan-rogue-2026/specs/482080/,low,2027 not published
+nissan_rogue_sl,2027 Nissan Rogue SL,3680,2061,1619,4860,2940,2730,1200,1500,8360,350,15,0,"sibling: 2026.5 Rogue SV FWD (Cars.com 3,492 lb) plus ~150 lb for AWD and ~40 lb equipment",https://www.cars.com/research/nissan-rogue-2026/specs/482080/,low,2027 not published
+nissan_rogue_plat,2027 Nissan Rogue Platinum,3680,2061,1619,4860,2940,2730,1200,1500,8360,350,15,0,"sibling: 2026.5 Rogue SV FWD (Cars.com 3,492 lb) plus ~150 lb for AWD and ~40 lb equipment",https://www.cars.com/research/nissan-rogue-2026/specs/482080/,low,2027 not published
+nissan_rogue_ep_sv,2027 Nissan Rogue SV e-POWER,3880,2212,1668,5270,3240,2900,1200,3500,8770,350,14.5,95,"sibling: 2026.5 Rogue SV FWD (Cars.com 3,492 lb) plus the e-POWER series-hybrid system (~390 lb: generator, motor, battery)",https://www.cars.com/research/nissan-rogue-2026/specs/482080/,low,not found: the Rogue e-POWER isn't on sale yet
+nissan_rogue_ep_sr,2027 Nissan Rogue SR e-POWER,3880,2212,1668,5270,3240,2900,1200,3500,8770,350,14.5,95,"sibling: 2026.5 Rogue SV FWD (Cars.com 3,492 lb) plus the e-POWER series-hybrid system (~390 lb: generator, motor, battery)",https://www.cars.com/research/nissan-rogue-2026/specs/482080/,low,not found: the Rogue e-POWER isn't on sale yet
+nissan_rogue_ep_plat,2027 Nissan Rogue Platinum e-POWER,3880,2212,1668,5270,3240,2900,1200,3500,8770,350,14.5,95,"sibling: 2026.5 Rogue SV FWD (Cars.com 3,492 lb) plus the e-POWER series-hybrid system (~390 lb: generator, motor, battery)",https://www.cars.com/research/nissan-rogue-2026/specs/482080/,low,not found: the Rogue e-POWER isn't on sale yet
 bmw_x1_28i,2026 BMW X1 xDrive28i,3770,2111,1659,4970,3010,2790,1200,3500,8470,350,14.3,0,game data; game data (model-level mass),,low,not yet researched for this trim
 bmw_x1_m35i,2026 BMW X1 M35i xDrive,3880,2173,1707,5080,3070,2850,1200,3500,8580,350,14.3,0,game data; game data (model-level mass),,low,not yet researched for this trim
 bmw_x2_28i,2026 BMW X2 xDrive28i,3790,2122,1668,4990,3020,2800,1200,3500,8490,350,14.3,0,game data; game data (model-level mass),,low,not yet researched for this trim
@@ -347,9 +347,9 @@ chv_malibu_ls,2025 Chevrolet Malibu LS,3135,1756,1379,4100,2480,2300,950,1000,51
 chv_malibu_rs,2025 Chevrolet Malibu RS,3150,1764,1386,4120,2490,2310,950,1000,5120,100,15.8,0,"sibling: 2025 Malibu LS (Cars.com 3,135 lb) plus ~15 lb trim",https://www.cars.com/research/chevrolet-malibu-2025/specs/456584/,low,not found
 chv_malibu_lt,2025 Chevrolet Malibu LT,3150,1764,1386,4120,2490,2310,950,1000,5120,100,15.8,0,"sibling: 2025 Malibu LS (Cars.com 3,135 lb) plus ~15 lb trim",https://www.cars.com/research/chevrolet-malibu-2025/specs/456584/,low,not found
 chv_malibu_2lt,2025 Chevrolet Malibu 2LT,3150,1764,1386,4170,2520,2340,950,1000,5170,100,15.8,0,"sibling: 2025 Malibu LS (Cars.com 3,135 lb) plus ~15 lb trim",https://www.cars.com/research/chevrolet-malibu-2025/specs/456584/,low,not found
-nissan_altima27_sv,2027 Nissan Altima SV,3220,1803,1417,4170,2520,2340,950,1000,5170,100,16.1,0,game data; game data (model-level mass),,low,not yet researched for this trim
-nissan_altima27_sr,2027 Nissan Altima SR,3240,1814,1426,4190,2530,2350,950,1000,5190,100,16.1,0,game data; game data (model-level mass),,low,not yet researched for this trim
-nissan_altima27_sra,2027 Nissan Altima SR Intelligent AWD,3420,1915,1505,4370,2640,2450,950,1000,5370,100,16.1,0,game data; game data (model-level mass),,low,not yet researched for this trim
+nissan_altima27_sv,2027 Nissan Altima SV,3253,1821,1432,4170,2520,2340,950,1000,5170,100,16,0,"sibling: 2026 Altima 2.5 SV (KBB 3,253 lb)",https://www.kbb.com/nissan/altima/2026/specs,low,2027 not published
+nissan_altima27_sr,2027 Nissan Altima SR,3300,1848,1452,4190,2530,2350,950,1000,5190,100,16,0,"sibling: 2026 Altima 2.5 SR AWD (KBB 3,442 lb) less ~140 lb for AWD",https://www.kbb.com/nissan/altima/2026/specs,low,2027 not published
+nissan_altima27_sra,2027 Nissan Altima SR Intelligent AWD,3442,1927,1515,4370,2640,2450,950,1000,5370,100,16,0,"sibling: 2026 Altima 2.5 SR AWD (KBB 3,442 lb)",https://www.kbb.com/nissan/altima/2026/specs,low,2027 not published
 q5_25_pr,2025 Audi Q5 Premium,4240,2374,1866,5440,3290,3060,1200,3500,8940,350,17.2,0,game data; game data (model-level mass),,low,not yet researched for this trim
 q5_25_pp,2025 Audi Q5 Premium Plus,4270,2391,1879,5470,3310,3070,1200,3500,8970,350,17.2,0,game data; game data (model-level mass),,low,not yet researched for this trim
 q5_25_prest,2025 Audi Q5 Prestige,4300,2408,1892,5500,3330,3090,1200,3500,9000,350,17.2,0,game data; game data (model-level mass),,low,not yet researched for this trim
@@ -549,11 +549,11 @@ mb_gls_450,2026 Mercedes-Benz GLS 450 4MATIC,5620,3147,2473,7320,4430,4110,1700,
 mb_gls_580,2026 Mercedes-Benz GLS 580 4MATIC,5840,3270,2570,7540,4560,4230,1700,8000,15540,800,23.8,0,game data; game data (model-level mass),,low,not yet researched for this trim
 mb_maybach_eqs_680,2026 Mercedes-Maybach EQS 680 SUV,6500,3380,3120,7700,4320,4660,1200,3500,11200,350,0,1409,game data; game data (model-level mass),,low,not yet researched for this trim
 mb_maybach_gls_600,2026 Mercedes-Maybach GLS 600 4MATIC,6170,3455,2715,7870,4760,4420,1700,8000,15870,800,23.8,0,game data; game data (model-level mass),,low,not yet researched for this trim
-nissan_rogue_plug_in_hybrid_sl,2026 Nissan Rogue SL,4650,2604,2046,5850,3540,3290,1200,3500,9350,350,14.8,260,game data; game data (model-level mass),,low,not yet researched for this trim
-nissan_rogue_plug_in_hybrid_plat,2026 Nissan Rogue Platinum,4650,2604,2046,5850,3540,3290,1200,3500,9350,350,14.8,260,game data; game data (model-level mass),,low,not yet researched for this trim
-nissan_sentra_s,2027 Nissan Sentra S,2980,1788,1192,3930,2550,2120,950,1000,4930,100,12.4,0,game data; game data (model-level mass),,low,not yet researched for this trim
-nissan_sentra_sv,2027 Nissan Sentra SV,2980,1788,1192,3930,2550,2120,950,1000,4930,100,12.4,0,game data; game data (model-level mass),,low,not yet researched for this trim
-nissan_sentra_sr,2027 Nissan Sentra SR,2980,1788,1192,3930,2550,2120,950,1000,4930,100,12.4,0,game data; game data (model-level mass),,low,not yet researched for this trim
+nissan_rogue_plug_in_hybrid_sl,2026 Nissan Rogue SL,4674,2617,2057,5850,3540,3290,1200,3500,9350,350,14.8,260,KBB,https://www.kbb.com/nissan/rogue-plug-in-hybrid/2026/specs/,medium,2026 Rogue Plug-in Hybrid SL
+nissan_rogue_plug_in_hybrid_plat,2026 Nissan Rogue Platinum,4751,2661,2090,5850,3540,3290,1200,3500,9350,350,14.8,260,KBB,https://www.kbb.com/nissan/rogue-plug-in-hybrid/2026/specs/,medium,2026 Rogue Plug-in Hybrid Platinum
+nissan_sentra_s,2027 Nissan Sentra S,3097,1858,1239,3930,2550,2120,950,1000,4930,100,12.4,0,"sibling: 2026 Sentra S / SV (KBB 3,097 lb)",https://www.kbb.com/nissan/sentra/2026/specs,low,2027 not published
+nissan_sentra_sv,2027 Nissan Sentra SV,3097,1858,1239,3930,2550,2120,950,1000,4930,100,12.4,0,"sibling: 2026 Sentra S / SV (KBB 3,097 lb)",https://www.kbb.com/nissan/sentra/2026/specs,low,2027 not published
+nissan_sentra_sr,2027 Nissan Sentra SR,3153,1892,1261,3930,2550,2120,950,1000,4930,100,12.4,0,"sibling: 2026 Sentra SR (KBB 3,153 lb)",https://www.kbb.com/nissan/sentra/2026/specs,low,2027 not published
 buick_enclave_pref,2027 Buick Enclave Preferred,4733,2650,2083,5940,3590,3340,1200,3500,9440,350,21.7,0,"sibling: 2026 Enclave (KBB 4,733 lb, all trims)",https://www.kbb.com/buick/enclave/2026/specs,low,2027 not published
 buick_enclave_st,2027 Buick Enclave Sport Touring,4733,2650,2083,5940,3590,3340,1200,3500,9440,350,21.7,0,"sibling: 2026 Enclave (KBB 4,733 lb, all trims)",https://www.kbb.com/buick/enclave/2026/specs,low,2027 not published
 buick_enclave_av,2027 Buick Enclave Avenir,4733,2650,2083,5940,3590,3340,1200,3500,9440,350,21.7,0,"sibling: 2026 Enclave (KBB 4,733 lb, all trims)",https://www.kbb.com/buick/enclave/2026/specs,low,2027 not published
@@ -859,9 +859,9 @@ optima_lx,2019 Kia Optima LX,3230,1970,1260,4260,2810,2300,950,1000,5260,100,18.
 optima_sx,2019 Kia Optima SX,3558,2170,1388,4460,2990,2410,950,1000,5460,100,18.5,0,Kia Media (Kia America press site),https://www.kiamedia.com/us/es/models/optima/2019/specifications,high,2019 Optima SX 2.0T
 soul_lx,2023 Kia Soul LX,2888,1791,1097,3880,2600,2100,950,1000,4880,100,14.3,0,KBB,https://www.kbb.com/kia/soul/2023/specs/,medium,2023 Soul LX
 soul_ex,2023 Kia Soul EX,2987,1852,1135,3930,2630,2120,950,1000,4930,100,14.3,0,KBB,https://www.kbb.com/kia/soul/2023/specs/,medium,2023 Soul EX
-altima_s,2021 Nissan Altima 2.5 S,3220,1996,1224,4170,2790,2250,950,1000,5170,100,16.1,0,game data; game data (model-level mass),,low,not yet researched for this trim
-altima_sv,2021 Nissan Altima 2.5 SV,3260,2021,1239,4210,2820,2270,950,1000,5210,100,16.1,0,game data; game data (model-level mass),,low,not yet researched for this trim
-altima_sr,2021 Nissan Altima 2.0 SR VC-Turbo,3370,2089,1281,4320,2890,2330,950,1000,5320,100,16.1,0,game data; game data (model-level mass),,low,not yet researched for this trim
+altima_s,2021 Nissan Altima 2.5 S,3207,1988,1219,4170,2790,2250,950,1000,5170,100,16.2,0,KBB,https://www.kbb.com/nissan/altima/2021/specs,medium,2021 Altima 2.5 S
+altima_sv,2021 Nissan Altima 2.5 SV,3245,2012,1233,4210,2820,2270,950,1000,5210,100,16.2,0,KBB,https://www.kbb.com/nissan/altima/2021/specs,medium,2021 Altima 2.5 SV
+altima_sr,2021 Nissan Altima 2.0 SR VC-Turbo,3425,2123,1302,4320,2890,2330,950,1000,5320,100,16.2,0,KBB,https://www.kbb.com/nissan/altima/2021/specs,medium,2021 Altima 2.0 SR VC-Turbo
 sx4,2011 Suzuki SX4 Crossover AWD,2930,1817,1113,3880,2600,2100,950,1000,4880,100,13.2,0,game data; game data (model-level mass),,low,not yet researched for this trim
 r1t_prem,2027 Rivian R1T Premium,6660,3330,3330,8360,4510,5240,1700,11000,19360,1100,0,1417,game data; game data (model-level mass),,low,not yet researched for this trim
 r1t_perf,2027 Rivian R1T Performance,7050,3525,3525,8750,4720,5480,1700,11000,19750,1100,0,1820,game data; game data (model-level mass),,low,not yet researched for this trim
@@ -946,17 +946,17 @@ v60cc17,2017 Volvo V60 Cross Country T5 AWD,3900,2262,1638,4850,3040,2620,950,10
 hy_sonata_se,2025 Hyundai Sonata SE,3380,2028,1352,4120,2670,2220,950,1000,5120,100,15.9,0,"sibling: 2025 Sonata SEL Convenience FWD (KBB 3,413 lb) less ~30 lb",https://www.kbb.com/hyundai/sonata/2025/specs/,low,not found for the SE
 hy_sonata_sel,2025 Hyundai Sonata SEL AWD,3466,2080,1386,4420,2860,2390,950,1000,5420,100,15.9,0,KBB,https://www.kbb.com/hyundai/sonata/2025/specs/,medium,2025 Sonata SEL AWD
 hy_sonata_nl,2025 Hyundai Sonata N Line,3534,2120,1414,4460,2890,2410,950,1000,5460,100,15.9,0,KBB,https://www.kbb.com/hyundai/sonata/2025/specs/,medium,2025 Sonata N Line
-inf_qx60_pure,2027 Infiniti QX60 Pure,4430,2481,1949,5630,3410,3160,1200,3500,9130,350,18.5,0,game data; game data (model-level mass),,low,not yet researched for this trim
-inf_qx60_luxe,2027 Infiniti QX60 Luxe,4480,2509,1971,5680,3440,3190,1200,3500,9180,350,18.5,0,game data; game data (model-level mass),,low,not yet researched for this trim
-inf_qx60_sport,2027 Infiniti QX60 Sport,4630,2593,2037,5830,3530,3270,1200,3500,9330,350,18.5,0,game data; game data (model-level mass),,low,not yet researched for this trim
-inf_qx60_auto,2027 Infiniti QX60 Autograph,4670,2615,2055,5870,3550,3300,1200,3500,9370,350,18.5,0,game data; game data (model-level mass),,low,not yet researched for this trim
-inf_qx65_luxe,2027 Infiniti QX65 Luxe,4590,2570,2020,5790,3500,3250,1200,3500,9290,350,18.5,0,game data; game data (model-level mass),,low,not yet researched for this trim
-inf_qx65_sport,2027 Infiniti QX65 Sport,4620,2587,2033,5820,3520,3270,1200,3500,9320,350,18.5,0,game data; game data (model-level mass),,low,not yet researched for this trim
-inf_qx65_auto,2027 Infiniti QX65 Autograph,4650,2604,2046,5850,3540,3290,1200,3500,9350,350,18.5,0,game data; game data (model-level mass),,low,not yet researched for this trim
-inf_qx80_pure,2027 Infiniti QX80 Pure,5800,3248,2552,7500,4540,4210,1700,8000,15500,800,25.9,0,game data; game data (model-level mass),,low,not yet researched for this trim
-inf_qx80_luxe,2027 Infiniti QX80 Luxe,6060,3394,2666,7760,4690,4360,1700,8000,15760,800,25.9,0,game data; game data (model-level mass),,low,not yet researched for this trim
-inf_qx80_sport,2027 Infiniti QX80 Sport,6080,3405,2675,7780,4710,4370,1700,8000,15780,800,25.9,0,game data; game data (model-level mass),,low,not yet researched for this trim
-inf_qx80_auto,2027 Infiniti QX80 Autograph,6130,3433,2697,7830,4740,4400,1700,8000,15830,800,25.9,0,game data; game data (model-level mass),,low,not yet researched for this trim
+inf_qx60_pure,2027 Infiniti QX60 Pure,4669,2615,2054,5630,3410,3160,1200,3500,9130,350,18.5,0,"game data; sibling: 2026 QX60 PURE (KBB 4,669 lb)",https://www.kbb.com/infiniti/qx60/2026/specs/,low,2027 not published
+inf_qx60_luxe,2027 Infiniti QX60 Luxe,4698,2631,2067,5680,3440,3190,1200,3500,9180,350,18.5,0,"game data; sibling: 2026 QX60 LUXE (KBB 4,698 lb)",https://www.kbb.com/infiniti/qx60/2026/specs/,low,2027 not published
+inf_qx60_sport,2027 Infiniti QX60 Sport,4720,2643,2077,5830,3530,3270,1200,3500,9330,350,18.5,0,"game data; siblings: 2026 QX60 LUXE 4,698 lb and AUTOGRAPH 4,742 lb (KBB)",https://www.kbb.com/infiniti/qx60/2026/specs/,low,not found for the SPORT
+inf_qx60_auto,2027 Infiniti QX60 Autograph,4742,2655,2087,5870,3550,3300,1200,3500,9370,350,18.5,0,"game data; sibling: 2026 QX60 AUTOGRAPH (KBB 4,742 lb)",https://www.kbb.com/infiniti/qx60/2026/specs/,low,2027 not published
+inf_qx65_luxe,2027 Infiniti QX65 Luxe,4663,2611,2052,5790,3500,3250,1200,6000,9290,350,18.5,0,KBB; game data,https://www.kbb.com/infiniti/qx65/2027/specs/,medium,2027 QX65 LUXE
+inf_qx65_sport,2027 Infiniti QX65 Sport,4681,2621,2060,5820,3520,3270,1200,6000,9320,350,18.5,0,KBB; game data,https://www.kbb.com/infiniti/qx65/2027/specs/,medium,2027 QX65 SPORT
+inf_qx65_auto,2027 Infiniti QX65 Autograph,4715,2640,2075,5850,3540,3290,1200,6000,9350,350,18.5,0,KBB; game data,https://www.kbb.com/infiniti/qx65/2027/specs/,medium,2027 QX65 AUTOGRAPH
+inf_qx80_pure,2027 Infiniti QX80 Pure,6006,3363,2643,7500,4540,4210,1700,8500,15500,800,23.6,0,"sibling: 2026 QX80 PURE (KBB 6,006 lb)",https://www.kbb.com/infiniti/qx80/2026/specs/,low,2027 not published
+inf_qx80_luxe,2027 Infiniti QX80 Luxe,6094,3413,2681,7760,4690,4360,1700,8500,15760,800,23.6,0,"sibling: 2026 QX80 LUXE (KBB 6,094 lb)",https://www.kbb.com/infiniti/qx80/2026/specs/,low,2027 not published
+inf_qx80_sport,2027 Infiniti QX80 Sport,6127,3431,2696,7780,4710,4370,1700,8500,15780,800,23.6,0,"sibling: 2026 QX80 SPORT (KBB 6,127 lb)",https://www.kbb.com/infiniti/qx80/2026/specs/,low,2027 not published
+inf_qx80_auto,2027 Infiniti QX80 Autograph,6205,3475,2730,7830,4740,4400,1700,8500,15830,800,23.6,0,"sibling: 2026 QX80 AUTOGRAPH (KBB 6,205 lb)",https://www.kbb.com/infiniti/qx80/2026/specs/,low,2027 not published
 chv_c8_1lt,2026 Chevrolet Corvette Stingray 1LT,3366,1346,2020,4070,2200,2990,700,0,0,0,18.5,0,KBB,https://www.kbb.com/chevrolet/corvette/2026/specs/,medium,2026 Corvette Stingray
 chv_zr1x,2026 Chevrolet Corvette ZR1X,3914,1605,2309,4680,2530,3390,700,0,0,0,18.5,0,KBB,https://www.kbb.com/chevrolet/corvette/2026/specs/,medium,2026 Corvette ZR1X
 por_911_c,2026 Porsche 911 Carrera,3320,1295,2025,4020,2170,3000,700,0,0,0,16.9,0,game data; game data (model-level mass),,low,not yet researched for this trim

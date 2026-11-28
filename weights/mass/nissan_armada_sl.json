@@ -3,21 +3,21 @@
  "trim": "2026 Nissan Armada SL",
  "class": "full_suv",
  "curb_weight_lb": {
-  "value": 5950,
-  "tag": "estimated for this class",
-  "source": "game data (model-level mass)",
-  "url": "",
-  "note": "not yet researched for this trim"
+  "value": 5965,
+  "tag": "from third-party source",
+  "source": "KBB",
+  "url": "https://www.kbb.com/nissan/armada/2026/specs",
+  "note": "2026 Armada SL"
  },
  "front_curb_lb": {
-  "value": 3332,
+  "value": 3340,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
   "note": "front share 56% for this class / layout"
  },
  "rear_curb_lb": {
-  "value": 2618,
+  "value": 2625,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -73,11 +73,11 @@
   "note": "10% of the tow rating (typical tongue limit)"
  },
  "tank_gal": {
-  "value": 25.9,
-  "tag": "estimated for this class",
-  "source": "game data",
-  "url": "",
-  "note": ""
+  "value": 23.6,
+  "tag": "from third-party source",
+  "source": "KBB",
+  "url": "https://www.kbb.com/nissan/armada/2026/specs",
+  "note": "2026 Armada SL"
  },
  "battery_lb": {
   "value": 0,
@@ -102,7 +102,7 @@
  },
  "breakdown": {
   "body_and_frame_lb": {
-   "value": 3301,
+   "value": 3327,
    "tag": "typical",
    "note": "body and frame = curb weight minus every other part"
   },
@@ -122,12 +122,12 @@
    "note": "typical for the class and powertrain"
   },
   "fuel_and_fluids_lb": {
-   "value": 190,
+   "value": 176,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
   "interior_lb": {
-   "value": 744,
+   "value": 746,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
@@ -142,7 +142,7 @@
    "note": "typical for the class and powertrain"
   },
   "suspension_and_steering_lb": {
-   "value": 417,
+   "value": 418,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   }
@@ -158,22 +158,22 @@
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "sprung_lb": {
-  "value": 5400,
+  "value": 5415,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "inertia_yaw_lb_ft2": {
-  "value": 181960,
+  "value": 182419,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_pitch_lb_ft2": {
-  "value": 158338,
+  "value": 158737,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_roll_lb_ft2": {
-  "value": 32430,
+  "value": 32512,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },

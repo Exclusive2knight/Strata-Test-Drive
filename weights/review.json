@@ -311,6 +311,56 @@
 "not found: Honda's 2026 page has no EX-L; between EX AWD and Touring AWD"
 ],
 [
+"nissan_kicks_ep_sv",
+"curb_weight_lb",
+"not found: the Kicks e-POWER is not sold in the US"
+],
+[
+"nissan_kicks_ep_sv",
+"tank_gal",
+"not found: the Kicks e-POWER is not sold in the US"
+],
+[
+"nissan_kicks_ep_sr",
+"curb_weight_lb",
+"not found: the Kicks e-POWER is not sold in the US"
+],
+[
+"nissan_kicks_ep_sr",
+"tank_gal",
+"not found: the Kicks e-POWER is not sold in the US"
+],
+[
+"nissan_rogue_ep_sv",
+"curb_weight_lb",
+"not found: the Rogue e-POWER isn't on sale yet"
+],
+[
+"nissan_rogue_ep_sv",
+"tank_gal",
+"not found: the Rogue e-POWER isn't on sale yet"
+],
+[
+"nissan_rogue_ep_sr",
+"curb_weight_lb",
+"not found: the Rogue e-POWER isn't on sale yet"
+],
+[
+"nissan_rogue_ep_sr",
+"tank_gal",
+"not found: the Rogue e-POWER isn't on sale yet"
+],
+[
+"nissan_rogue_ep_plat",
+"curb_weight_lb",
+"not found: the Rogue e-POWER isn't on sale yet"
+],
+[
+"nissan_rogue_ep_plat",
+"tank_gal",
+"not found: the Rogue e-POWER isn't on sale yet"
+],
+[
 "cad_optiq_v",
 "curb_weight_lb",
 "not found"
@@ -1204,6 +1254,11 @@
 "hy_sonata_se",
 "tank_gal",
 "not found for the SE"
+],
+[
+"inf_qx60_sport",
+"curb_weight_lb",
+"not found for the SPORT"
 ],
 [
 "honda_crv19_lx",
@@ -5292,19 +5347,19 @@
 [
 "qx_sens",
 "curb_weight_lb",
-4100,
-"not yet researched for this trim"
+4700,
+"concept, not a real car"
 ],
 [
 "qx_sens",
 "front_curb_lb",
-2378,
+2726,
 "front share 58% for this class / layout"
 ],
 [
 "qx_sens",
 "rear_curb_lb",
-1722,
+1974,
 ""
 ],
 [
@@ -5327,6 +5382,12 @@
 ],
 [
 "qx_sens",
+"tow_lb",
+6000,
+"concept, not a real car"
+],
+[
+"qx_sens",
 "gcwr_lb",
 8800,
 "GVWR + tow rating (typical relation)"
@@ -5340,25 +5401,25 @@
 [
 "qx_sens",
 "cg_height_in",
-25.0,
+25.2,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "qx_auto",
 "curb_weight_lb",
-4140,
-"not yet researched for this trim"
+4700,
+"concept, not a real car"
 ],
 [
 "qx_auto",
 "front_curb_lb",
-2401,
+2726,
 "front share 58% for this class / layout"
 ],
 [
 "qx_auto",
 "rear_curb_lb",
-1739,
+1974,
 ""
 ],
 [
@@ -5381,6 +5442,12 @@
 ],
 [
 "qx_auto",
+"tow_lb",
+6000,
+"concept, not a real car"
+],
+[
+"qx_auto",
 "gcwr_lb",
 8840,
 "GVWR + tow rating (typical relation)"
@@ -5394,7 +5461,7 @@
 [
 "qx_auto",
 "cg_height_in",
-25.0,
+25.2,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
@@ -14135,20 +14202,14 @@
 ],
 [
 "nissan_armada_sv",
-"curb_weight_lb",
-5950,
-"not yet researched for this trim"
-],
-[
-"nissan_armada_sv",
 "front_curb_lb",
-3332,
+3287,
 "front share 56% for this class / layout"
 ],
 [
 "nissan_armada_sv",
 "rear_curb_lb",
-2618,
+2583,
 ""
 ],
 [
@@ -14177,32 +14238,20 @@
 ],
 [
 "nissan_armada_sv",
-"tank_gal",
-25.9,
-""
-],
-[
-"nissan_armada_sv",
 "cg_height_in",
 27.8,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "nissan_armada_sl",
-"curb_weight_lb",
-5950,
-"not yet researched for this trim"
-],
-[
-"nissan_armada_sl",
 "front_curb_lb",
-3332,
+3340,
 "front share 56% for this class / layout"
 ],
 [
 "nissan_armada_sl",
 "rear_curb_lb",
-2618,
+2625,
 ""
 ],
 [
@@ -14231,32 +14280,20 @@
 ],
 [
 "nissan_armada_sl",
-"tank_gal",
-25.9,
-""
-],
-[
-"nissan_armada_sl",
 "cg_height_in",
 27.8,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "nissan_armada_pro4x",
-"curb_weight_lb",
-5950,
-"not yet researched for this trim"
-],
-[
-"nissan_armada_pro4x",
 "front_curb_lb",
-3332,
+3391,
 "front share 56% for this class / layout"
 ],
 [
 "nissan_armada_pro4x",
 "rear_curb_lb",
-2618,
+2664,
 ""
 ],
 [
@@ -14285,32 +14322,20 @@
 ],
 [
 "nissan_armada_pro4x",
-"tank_gal",
-25.9,
-""
-],
-[
-"nissan_armada_pro4x",
 "cg_height_in",
 27.8,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "nissan_armada_plat",
-"curb_weight_lb",
-5950,
-"not yet researched for this trim"
-],
-[
-"nissan_armada_plat",
 "front_curb_lb",
-3332,
+3391,
 "front share 56% for this class / layout"
 ],
 [
 "nissan_armada_plat",
 "rear_curb_lb",
-2618,
+2664,
 ""
 ],
 [
@@ -14339,39 +14364,27 @@
 ],
 [
 "nissan_armada_plat",
-"tank_gal",
-25.9,
-""
-],
-[
-"nissan_armada_plat",
 "cg_height_in",
 27.8,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "nissan_frontier_s",
-"curb_weight_lb",
-4630,
-"not yet researched for this trim"
-],
-[
-"nissan_frontier_s",
 "front_curb_lb",
-2593,
+2591,
 "front share 56% for this class / layout"
 ],
 [
 "nissan_frontier_s",
 "rear_curb_lb",
-2037,
+2035,
 ""
 ],
 [
 "nissan_frontier_s",
 "gvwr_lb",
-6030,
-"curb + 1400 lb typical mid_pickup payload"
+5956,
+"curb + researched payload"
 ],
 [
 "nissan_frontier_s",
@@ -14390,12 +14403,6 @@
 "gcwr_lb",
 12530,
 "GVWR + tow rating (typical relation)"
-],
-[
-"nissan_frontier_s",
-"tank_gal",
-21.1,
-""
 ],
 [
 "nissan_frontier_s",
@@ -14405,27 +14412,21 @@
 ],
 [
 "nissan_frontier_sv",
-"curb_weight_lb",
-4630,
-"not yet researched for this trim"
-],
-[
-"nissan_frontier_sv",
 "front_curb_lb",
-2593,
+2665,
 "front share 56% for this class / layout"
 ],
 [
 "nissan_frontier_sv",
 "rear_curb_lb",
-2037,
+2093,
 ""
 ],
 [
 "nissan_frontier_sv",
 "gvwr_lb",
-6030,
-"curb + 1400 lb typical mid_pickup payload"
+5958,
+"curb + researched payload"
 ],
 [
 "nissan_frontier_sv",
@@ -14444,42 +14445,30 @@
 "gcwr_lb",
 12530,
 "GVWR + tow rating (typical relation)"
-],
-[
-"nissan_frontier_sv",
-"tank_gal",
-21.1,
-""
 ],
 [
 "nissan_frontier_sv",
 "cg_height_in",
-27.2,
+27.3,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "nissan_frontier_pro4x",
-"curb_weight_lb",
-4630,
-"not yet researched for this trim"
-],
-[
-"nissan_frontier_pro4x",
 "front_curb_lb",
-2593,
+2725,
 "front share 56% for this class / layout"
 ],
 [
 "nissan_frontier_pro4x",
 "rear_curb_lb",
-2037,
+2140,
 ""
 ],
 [
 "nissan_frontier_pro4x",
 "gvwr_lb",
-6030,
-"curb + 1400 lb typical mid_pickup payload"
+5965,
+"curb + researched payload"
 ],
 [
 "nissan_frontier_pro4x",
@@ -14498,42 +14487,30 @@
 "gcwr_lb",
 12530,
 "GVWR + tow rating (typical relation)"
-],
-[
-"nissan_frontier_pro4x",
-"tank_gal",
-21.1,
-""
 ],
 [
 "nissan_frontier_pro4x",
 "cg_height_in",
-27.2,
+27.3,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "nissan_frontier_prox",
-"curb_weight_lb",
-4630,
-"not yet researched for this trim"
-],
-[
-"nissan_frontier_prox",
 "front_curb_lb",
-2593,
+2554,
 "front share 56% for this class / layout"
 ],
 [
 "nissan_frontier_prox",
 "rear_curb_lb",
-2037,
+2007,
 ""
 ],
 [
 "nissan_frontier_prox",
 "gvwr_lb",
-6030,
-"curb + 1400 lb typical mid_pickup payload"
+5991,
+"curb + researched payload"
 ],
 [
 "nissan_frontier_prox",
@@ -14552,12 +14529,6 @@
 "gcwr_lb",
 12530,
 "GVWR + tow rating (typical relation)"
-],
-[
-"nissan_frontier_prox",
-"tank_gal",
-21.1,
-""
 ],
 [
 "nissan_frontier_prox",
@@ -14568,19 +14539,19 @@
 [
 "nissan_kicks_s",
 "curb_weight_lb",
-3130,
-"not yet researched for this trim"
+3060,
+"2027 FWD not published"
 ],
 [
 "nissan_kicks_s",
 "front_curb_lb",
-1878,
+1836,
 "front share 60% for this class / layout"
 ],
 [
 "nissan_kicks_s",
 "rear_curb_lb",
-1252,
+1224,
 ""
 ],
 [
@@ -14610,31 +14581,31 @@
 [
 "nissan_kicks_s",
 "tank_gal",
-10.8,
-""
+12.4,
+"2027 FWD not published"
 ],
 [
 "nissan_kicks_s",
 "cg_height_in",
-21.2,
+21.1,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "nissan_kicks_sv",
 "curb_weight_lb",
-3130,
-"not yet researched for this trim"
+3233,
+"2027 not published"
 ],
 [
 "nissan_kicks_sv",
 "front_curb_lb",
-1753,
+1811,
 "front share 56% for this class / layout"
 ],
 [
 "nissan_kicks_sv",
 "rear_curb_lb",
-1377,
+1422,
 ""
 ],
 [
@@ -14664,8 +14635,8 @@
 [
 "nissan_kicks_sv",
 "tank_gal",
-10.8,
-""
+12.4,
+"2027 not published"
 ],
 [
 "nissan_kicks_sv",
@@ -14676,19 +14647,19 @@
 [
 "nissan_kicks_sr",
 "curb_weight_lb",
-3130,
-"not yet researched for this trim"
+3253,
+"2027 not published"
 ],
 [
 "nissan_kicks_sr",
 "front_curb_lb",
-1753,
+1822,
 "front share 56% for this class / layout"
 ],
 [
 "nissan_kicks_sr",
 "rear_curb_lb",
-1377,
+1431,
 ""
 ],
 [
@@ -14718,8 +14689,8 @@
 [
 "nissan_kicks_sr",
 "tank_gal",
-10.8,
-""
+12.4,
+"2027 not published"
 ],
 [
 "nissan_kicks_sr",
@@ -14730,19 +14701,19 @@
 [
 "nissan_kicks_ep_sv",
 "curb_weight_lb",
-3200,
-"not yet researched for this trim"
+3330,
+"not found: the Kicks e-POWER is not sold in the US"
 ],
 [
 "nissan_kicks_ep_sv",
 "front_curb_lb",
-1920,
+1998,
 "front share 60% for this class / layout"
 ],
 [
 "nissan_kicks_ep_sv",
 "rear_curb_lb",
-1280,
+1332,
 ""
 ],
 [
@@ -14772,8 +14743,8 @@
 [
 "nissan_kicks_ep_sv",
 "tank_gal",
-10.8,
-""
+11,
+"not found: the Kicks e-POWER is not sold in the US"
 ],
 [
 "nissan_kicks_ep_sv",
@@ -14784,19 +14755,19 @@
 [
 "nissan_kicks_ep_sr",
 "curb_weight_lb",
-3370,
-"not yet researched for this trim"
+3330,
+"not found: the Kicks e-POWER is not sold in the US"
 ],
 [
 "nissan_kicks_ep_sr",
 "front_curb_lb",
-2022,
+1998,
 "front share 60% for this class / layout"
 ],
 [
 "nissan_kicks_ep_sr",
 "rear_curb_lb",
-1348,
+1332,
 ""
 ],
 [
@@ -14826,31 +14797,25 @@
 [
 "nissan_kicks_ep_sr",
 "tank_gal",
-10.8,
-""
+11,
+"not found: the Kicks e-POWER is not sold in the US"
 ],
 [
 "nissan_kicks_ep_sr",
 "cg_height_in",
-21.0,
+20.9,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "nissan_leaf_s",
-"curb_weight_lb",
-4170,
-"not yet researched for this trim"
-],
-[
-"nissan_leaf_s",
 "front_curb_lb",
-2168,
+2177,
 "front share 52% for this class / layout"
 ],
 [
 "nissan_leaf_s",
 "rear_curb_lb",
-2002,
+2010,
 ""
 ],
 [
@@ -14882,6 +14847,12 @@
 "tank_gal",
 0,
 ""
+],
+[
+"nissan_leaf_s",
+"battery_lb",
+676,
+"52 kWh pack x ~13 lb/kWh (pack-level ~170 Wh/kg, typical)"
 ],
 [
 "nissan_leaf_s",
@@ -14891,20 +14862,14 @@
 ],
 [
 "nissan_leaf_sv",
-"curb_weight_lb",
-4170,
-"not yet researched for this trim"
-],
-[
-"nissan_leaf_sv",
 "front_curb_lb",
-2168,
+2200,
 "front share 52% for this class / layout"
 ],
 [
 "nissan_leaf_sv",
 "rear_curb_lb",
-2002,
+2031,
 ""
 ],
 [
@@ -14939,26 +14904,26 @@
 ],
 [
 "nissan_leaf_sv",
+"battery_lb",
+975,
+"75 kWh pack x ~13 lb/kWh (pack-level ~170 Wh/kg, typical)"
+],
+[
+"nissan_leaf_sv",
 "cg_height_in",
 19.0,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "nissan_leaf_plat",
-"curb_weight_lb",
-4170,
-"not yet researched for this trim"
-],
-[
-"nissan_leaf_plat",
 "front_curb_lb",
-2168,
+2271,
 "front share 52% for this class / layout"
 ],
 [
 "nissan_leaf_plat",
 "rear_curb_lb",
-2002,
+2098,
 ""
 ],
 [
@@ -14993,26 +14958,26 @@
 ],
 [
 "nissan_leaf_plat",
+"battery_lb",
+975,
+"75 kWh pack x ~13 lb/kWh (pack-level ~170 Wh/kg, typical)"
+],
+[
+"nissan_leaf_plat",
 "cg_height_in",
-19.0,
+19.2,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "nissan_murano_sv",
-"curb_weight_lb",
-4300,
-"not yet researched for this trim"
-],
-[
-"nissan_murano_sv",
 "front_curb_lb",
-2408,
+2402,
 "front share 56% for this class / layout"
 ],
 [
 "nissan_murano_sv",
 "rear_curb_lb",
-1892,
+1888,
 ""
 ],
 [
@@ -15041,32 +15006,20 @@
 ],
 [
 "nissan_murano_sv",
-"tank_gal",
-19.0,
-""
-],
-[
-"nissan_murano_sv",
 "cg_height_in",
 25.1,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "nissan_murano_sl",
-"curb_weight_lb",
-4300,
-"not yet researched for this trim"
-],
-[
-"nissan_murano_sl",
 "front_curb_lb",
-2408,
+2439,
 "front share 56% for this class / layout"
 ],
 [
 "nissan_murano_sl",
 "rear_curb_lb",
-1892,
+1916,
 ""
 ],
 [
@@ -15095,32 +15048,20 @@
 ],
 [
 "nissan_murano_sl",
-"tank_gal",
-19.0,
-""
-],
-[
-"nissan_murano_sl",
 "cg_height_in",
-25.1,
+25.2,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "nissan_murano_plat",
-"curb_weight_lb",
-4300,
-"not yet researched for this trim"
-],
-[
-"nissan_murano_plat",
 "front_curb_lb",
-2408,
+2456,
 "front share 56% for this class / layout"
 ],
 [
 "nissan_murano_plat",
 "rear_curb_lb",
-1892,
+1930,
 ""
 ],
 [
@@ -15149,32 +15090,20 @@
 ],
 [
 "nissan_murano_plat",
-"tank_gal",
-19.0,
-""
-],
-[
-"nissan_murano_plat",
 "cg_height_in",
-25.1,
+25.2,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "nissan_pathfinder_s",
-"curb_weight_lb",
-4520,
-"not yet researched for this trim"
-],
-[
-"nissan_pathfinder_s",
 "front_curb_lb",
-2712,
+2689,
 "front share 60% for this class / layout"
 ],
 [
 "nissan_pathfinder_s",
 "rear_curb_lb",
-1808,
+1793,
 ""
 ],
 [
@@ -15203,32 +15132,20 @@
 ],
 [
 "nissan_pathfinder_s",
-"tank_gal",
-19.5,
-""
-],
-[
-"nissan_pathfinder_s",
 "cg_height_in",
 25.3,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "nissan_pathfinder_sv",
-"curb_weight_lb",
-4520,
-"not yet researched for this trim"
-],
-[
-"nissan_pathfinder_sv",
 "front_curb_lb",
-2531,
+2517,
 "front share 56% for this class / layout"
 ],
 [
 "nissan_pathfinder_sv",
 "rear_curb_lb",
-1989,
+1978,
 ""
 ],
 [
@@ -15257,32 +15174,20 @@
 ],
 [
 "nissan_pathfinder_sv",
-"tank_gal",
-19.5,
-""
-],
-[
-"nissan_pathfinder_sv",
 "cg_height_in",
 25.3,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "nissan_pathfinder_sl",
-"curb_weight_lb",
-4520,
-"not yet researched for this trim"
-],
-[
-"nissan_pathfinder_sl",
 "front_curb_lb",
-2531,
+2523,
 "front share 56% for this class / layout"
 ],
 [
 "nissan_pathfinder_sl",
 "rear_curb_lb",
-1989,
+1983,
 ""
 ],
 [
@@ -15311,32 +15216,20 @@
 ],
 [
 "nissan_pathfinder_sl",
-"tank_gal",
-19.5,
-""
-],
-[
-"nissan_pathfinder_sl",
 "cg_height_in",
 25.3,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "nissan_pathfinder_rs",
-"curb_weight_lb",
-4520,
-"not yet researched for this trim"
-],
-[
-"nissan_pathfinder_rs",
 "front_curb_lb",
-2531,
+2564,
 "front share 56% for this class / layout"
 ],
 [
 "nissan_pathfinder_rs",
 "rear_curb_lb",
-1989,
+2015,
 ""
 ],
 [
@@ -15365,32 +15258,20 @@
 ],
 [
 "nissan_pathfinder_rs",
-"tank_gal",
-19.5,
-""
-],
-[
-"nissan_pathfinder_rs",
 "cg_height_in",
 25.3,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "nissan_pathfinder_plat",
-"curb_weight_lb",
-4520,
-"not yet researched for this trim"
-],
-[
-"nissan_pathfinder_plat",
 "front_curb_lb",
-2531,
+2599,
 "front share 56% for this class / layout"
 ],
 [
 "nissan_pathfinder_plat",
 "rear_curb_lb",
-1989,
+2042,
 ""
 ],
 [
@@ -15419,32 +15300,26 @@
 ],
 [
 "nissan_pathfinder_plat",
-"tank_gal",
-19.5,
-""
-],
-[
-"nissan_pathfinder_plat",
 "cg_height_in",
-25.3,
+25.4,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "nissan_rogue_s",
 "curb_weight_lb",
-3660,
-"not yet researched for this trim"
+3492,
+"2027 not published"
 ],
 [
 "nissan_rogue_s",
 "front_curb_lb",
-2196,
+2095,
 "front share 60% for this class / layout"
 ],
 [
 "nissan_rogue_s",
 "rear_curb_lb",
-1464,
+1397,
 ""
 ],
 [
@@ -15467,38 +15342,50 @@
 ],
 [
 "nissan_rogue_s",
+"tow_lb",
+1500,
+"2027 not published"
+],
+[
+"nissan_rogue_s",
 "gcwr_lb",
 8360,
 "GVWR + tow rating (typical relation)"
 ],
 [
 "nissan_rogue_s",
+"tongue_lb",
+150,
+"2027 not published"
+],
+[
+"nissan_rogue_s",
 "tank_gal",
-14.5,
-""
+15,
+"2027 not published"
 ],
 [
 "nissan_rogue_s",
 "cg_height_in",
-24.6,
+24.5,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "nissan_rogue_sv",
 "curb_weight_lb",
-3660,
-"not yet researched for this trim"
+3492,
+"2027 not published"
 ],
 [
 "nissan_rogue_sv",
 "front_curb_lb",
-2050,
+1956,
 "front share 56% for this class / layout"
 ],
 [
 "nissan_rogue_sv",
 "rear_curb_lb",
-1610,
+1536,
 ""
 ],
 [
@@ -15521,92 +15408,110 @@
 ],
 [
 "nissan_rogue_sv",
+"tow_lb",
+1500,
+"2027 not published"
+],
+[
+"nissan_rogue_sv",
 "gcwr_lb",
 8360,
 "GVWR + tow rating (typical relation)"
 ],
 [
 "nissan_rogue_sv",
-"tank_gal",
-14.5,
-""
+"tongue_lb",
+150,
+"2027 not published"
 ],
 [
 "nissan_rogue_sv",
+"tank_gal",
+15,
+"2027 not published"
+],
+[
+"nissan_rogue_sv",
+"cg_height_in",
+24.5,
+"computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
+],
+[
+"nissan_rogue_rs",
+"curb_weight_lb",
+3680,
+"2027 not published"
+],
+[
+"nissan_rogue_rs",
+"front_curb_lb",
+2061,
+"front share 56% for this class / layout"
+],
+[
+"nissan_rogue_rs",
+"rear_curb_lb",
+1619,
+""
+],
+[
+"nissan_rogue_rs",
+"gvwr_lb",
+4860,
+"curb + 1200 lb typical suv payload"
+],
+[
+"nissan_rogue_rs",
+"front_gawr_lb",
+2940,
+"front share of GVWR + 8% margin (typical)"
+],
+[
+"nissan_rogue_rs",
+"rear_gawr_lb",
+2730,
+"rear share of GVWR + 8% margin, load sits rearward (typical)"
+],
+[
+"nissan_rogue_rs",
+"tow_lb",
+1500,
+"2027 not published"
+],
+[
+"nissan_rogue_rs",
+"gcwr_lb",
+8360,
+"GVWR + tow rating (typical relation)"
+],
+[
+"nissan_rogue_rs",
+"tank_gal",
+15,
+"2027 not published"
+],
+[
+"nissan_rogue_rs",
 "cg_height_in",
 24.6,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
-"nissan_rogue_rs",
-"curb_weight_lb",
-3660,
-"not yet researched for this trim"
-],
-[
-"nissan_rogue_rs",
-"front_curb_lb",
-2050,
-"front share 56% for this class / layout"
-],
-[
-"nissan_rogue_rs",
-"rear_curb_lb",
-1610,
-""
-],
-[
-"nissan_rogue_rs",
-"gvwr_lb",
-4860,
-"curb + 1200 lb typical suv payload"
-],
-[
-"nissan_rogue_rs",
-"front_gawr_lb",
-2940,
-"front share of GVWR + 8% margin (typical)"
-],
-[
-"nissan_rogue_rs",
-"rear_gawr_lb",
-2730,
-"rear share of GVWR + 8% margin, load sits rearward (typical)"
-],
-[
-"nissan_rogue_rs",
-"gcwr_lb",
-8360,
-"GVWR + tow rating (typical relation)"
-],
-[
-"nissan_rogue_rs",
-"tank_gal",
-14.5,
-""
-],
-[
-"nissan_rogue_rs",
-"cg_height_in",
-24.6,
-"computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
-],
-[
 "nissan_rogue_sl",
 "curb_weight_lb",
-3660,
-"not yet researched for this trim"
+3680,
+"2027 not published"
 ],
 [
 "nissan_rogue_sl",
 "front_curb_lb",
-2050,
+2061,
 "front share 56% for this class / layout"
 ],
 [
 "nissan_rogue_sl",
 "rear_curb_lb",
-1610,
+1619,
 ""
 ],
 [
@@ -15629,6 +15534,12 @@
 ],
 [
 "nissan_rogue_sl",
+"tow_lb",
+1500,
+"2027 not published"
+],
+[
+"nissan_rogue_sl",
 "gcwr_lb",
 8360,
 "GVWR + tow rating (typical relation)"
@@ -15636,8 +15547,8 @@
 [
 "nissan_rogue_sl",
 "tank_gal",
-14.5,
-""
+15,
+"2027 not published"
 ],
 [
 "nissan_rogue_sl",
@@ -15648,19 +15559,19 @@
 [
 "nissan_rogue_plat",
 "curb_weight_lb",
-3660,
-"not yet researched for this trim"
+3680,
+"2027 not published"
 ],
 [
 "nissan_rogue_plat",
 "front_curb_lb",
-2050,
+2061,
 "front share 56% for this class / layout"
 ],
 [
 "nissan_rogue_plat",
 "rear_curb_lb",
-1610,
+1619,
 ""
 ],
 [
@@ -15683,6 +15594,12 @@
 ],
 [
 "nissan_rogue_plat",
+"tow_lb",
+1500,
+"2027 not published"
+],
+[
+"nissan_rogue_plat",
 "gcwr_lb",
 8360,
 "GVWR + tow rating (typical relation)"
@@ -15690,8 +15607,8 @@
 [
 "nissan_rogue_plat",
 "tank_gal",
-14.5,
-""
+15,
+"2027 not published"
 ],
 [
 "nissan_rogue_plat",
@@ -15702,19 +15619,19 @@
 [
 "nissan_rogue_ep_sv",
 "curb_weight_lb",
-4070,
-"not yet researched for this trim"
+3880,
+"not found: the Rogue e-POWER isn't on sale yet"
 ],
 [
 "nissan_rogue_ep_sv",
 "front_curb_lb",
-2320,
+2212,
 "front share 57% for this class / layout"
 ],
 [
 "nissan_rogue_ep_sv",
 "rear_curb_lb",
-1750,
+1668,
 ""
 ],
 [
@@ -15745,30 +15662,30 @@
 "nissan_rogue_ep_sv",
 "tank_gal",
 14.5,
-""
+"not found: the Rogue e-POWER isn't on sale yet"
 ],
 [
 "nissan_rogue_ep_sv",
 "cg_height_in",
-24.5,
+24.4,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "nissan_rogue_ep_sr",
 "curb_weight_lb",
-4070,
-"not yet researched for this trim"
+3880,
+"not found: the Rogue e-POWER isn't on sale yet"
 ],
 [
 "nissan_rogue_ep_sr",
 "front_curb_lb",
-2320,
+2212,
 "front share 57% for this class / layout"
 ],
 [
 "nissan_rogue_ep_sr",
 "rear_curb_lb",
-1750,
+1668,
 ""
 ],
 [
@@ -15799,30 +15716,30 @@
 "nissan_rogue_ep_sr",
 "tank_gal",
 14.5,
-""
+"not found: the Rogue e-POWER isn't on sale yet"
 ],
 [
 "nissan_rogue_ep_sr",
 "cg_height_in",
-24.5,
+24.4,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "nissan_rogue_ep_plat",
 "curb_weight_lb",
-4070,
-"not yet researched for this trim"
+3880,
+"not found: the Rogue e-POWER isn't on sale yet"
 ],
 [
 "nissan_rogue_ep_plat",
 "front_curb_lb",
-2320,
+2212,
 "front share 57% for this class / layout"
 ],
 [
 "nissan_rogue_ep_plat",
 "rear_curb_lb",
-1750,
+1668,
 ""
 ],
 [
@@ -15853,12 +15770,12 @@
 "nissan_rogue_ep_plat",
 "tank_gal",
 14.5,
-""
+"not found: the Rogue e-POWER isn't on sale yet"
 ],
 [
 "nissan_rogue_ep_plat",
 "cg_height_in",
-24.5,
+24.4,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
@@ -19032,19 +18949,19 @@
 [
 "nissan_altima27_sv",
 "curb_weight_lb",
-3220,
-"not yet researched for this trim"
+3253,
+"2027 not published"
 ],
 [
 "nissan_altima27_sv",
 "front_curb_lb",
-1803,
+1821,
 "front share 56% for this class / layout"
 ],
 [
 "nissan_altima27_sv",
 "rear_curb_lb",
-1417,
+1432,
 ""
 ],
 [
@@ -19074,8 +18991,8 @@
 [
 "nissan_altima27_sv",
 "tank_gal",
-16.1,
-""
+16,
+"2027 not published"
 ],
 [
 "nissan_altima27_sv",
@@ -19086,19 +19003,19 @@
 [
 "nissan_altima27_sr",
 "curb_weight_lb",
-3240,
-"not yet researched for this trim"
+3300,
+"2027 not published"
 ],
 [
 "nissan_altima27_sr",
 "front_curb_lb",
-1814,
+1848,
 "front share 56% for this class / layout"
 ],
 [
 "nissan_altima27_sr",
 "rear_curb_lb",
-1426,
+1452,
 ""
 ],
 [
@@ -19128,8 +19045,8 @@
 [
 "nissan_altima27_sr",
 "tank_gal",
-16.1,
-""
+16,
+"2027 not published"
 ],
 [
 "nissan_altima27_sr",
@@ -19140,19 +19057,19 @@
 [
 "nissan_altima27_sra",
 "curb_weight_lb",
-3420,
-"not yet researched for this trim"
+3442,
+"2027 not published"
 ],
 [
 "nissan_altima27_sra",
 "front_curb_lb",
-1915,
+1927,
 "front share 56% for this class / layout"
 ],
 [
 "nissan_altima27_sra",
 "rear_curb_lb",
-1505,
+1515,
 ""
 ],
 [
@@ -19182,8 +19099,8 @@
 [
 "nissan_altima27_sra",
 "tank_gal",
-16.1,
-""
+16,
+"2027 not published"
 ],
 [
 "nissan_altima27_sra",
@@ -29279,20 +29196,14 @@
 ],
 [
 "nissan_rogue_plug_in_hybrid_sl",
-"curb_weight_lb",
-4650,
-"not yet researched for this trim"
-],
-[
-"nissan_rogue_plug_in_hybrid_sl",
 "front_curb_lb",
-2604,
+2617,
 "front share 56% for this class / layout"
 ],
 [
 "nissan_rogue_plug_in_hybrid_sl",
 "rear_curb_lb",
-2046,
+2057,
 ""
 ],
 [
@@ -29321,9 +29232,9 @@
 ],
 [
 "nissan_rogue_plug_in_hybrid_sl",
-"tank_gal",
-14.8,
-""
+"battery_lb",
+260,
+"20 kWh pack x ~13 lb/kWh (pack-level ~170 Wh/kg, typical)"
 ],
 [
 "nissan_rogue_plug_in_hybrid_sl",
@@ -29333,20 +29244,14 @@
 ],
 [
 "nissan_rogue_plug_in_hybrid_plat",
-"curb_weight_lb",
-4650,
-"not yet researched for this trim"
-],
-[
-"nissan_rogue_plug_in_hybrid_plat",
 "front_curb_lb",
-2604,
+2661,
 "front share 56% for this class / layout"
 ],
 [
 "nissan_rogue_plug_in_hybrid_plat",
 "rear_curb_lb",
-2046,
+2090,
 ""
 ],
 [
@@ -29375,9 +29280,9 @@
 ],
 [
 "nissan_rogue_plug_in_hybrid_plat",
-"tank_gal",
-14.8,
-""
+"battery_lb",
+260,
+"20 kWh pack x ~13 lb/kWh (pack-level ~170 Wh/kg, typical)"
 ],
 [
 "nissan_rogue_plug_in_hybrid_plat",
@@ -29388,19 +29293,19 @@
 [
 "nissan_sentra_s",
 "curb_weight_lb",
-2980,
-"not yet researched for this trim"
+3097,
+"2027 not published"
 ],
 [
 "nissan_sentra_s",
 "front_curb_lb",
-1788,
+1858,
 "front share 60% for this class / layout"
 ],
 [
 "nissan_sentra_s",
 "rear_curb_lb",
-1192,
+1239,
 ""
 ],
 [
@@ -29431,30 +29336,30 @@
 "nissan_sentra_s",
 "tank_gal",
 12.4,
-""
+"2027 not published"
 ],
 [
 "nissan_sentra_s",
 "cg_height_in",
-21.0,
+21.1,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "nissan_sentra_sv",
 "curb_weight_lb",
-2980,
-"not yet researched for this trim"
+3097,
+"2027 not published"
 ],
 [
 "nissan_sentra_sv",
 "front_curb_lb",
-1788,
+1858,
 "front share 60% for this class / layout"
 ],
 [
 "nissan_sentra_sv",
 "rear_curb_lb",
-1192,
+1239,
 ""
 ],
 [
@@ -29485,30 +29390,30 @@
 "nissan_sentra_sv",
 "tank_gal",
 12.4,
-""
+"2027 not published"
 ],
 [
 "nissan_sentra_sv",
 "cg_height_in",
-21.0,
+21.1,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "nissan_sentra_sr",
 "curb_weight_lb",
-2980,
-"not yet researched for this trim"
+3153,
+"2027 not published"
 ],
 [
 "nissan_sentra_sr",
 "front_curb_lb",
-1788,
+1892,
 "front share 60% for this class / layout"
 ],
 [
 "nissan_sentra_sr",
 "rear_curb_lb",
-1192,
+1261,
 ""
 ],
 [
@@ -29539,12 +29444,12 @@
 "nissan_sentra_sr",
 "tank_gal",
 12.4,
-""
+"2027 not published"
 ],
 [
 "nissan_sentra_sr",
 "cg_height_in",
-21.0,
+21.2,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
@@ -44975,20 +44880,14 @@
 ],
 [
 "altima_s",
-"curb_weight_lb",
-3220,
-"not yet researched for this trim"
-],
-[
-"altima_s",
 "front_curb_lb",
-1996,
+1988,
 "front share 62% for this class / layout"
 ],
 [
 "altima_s",
 "rear_curb_lb",
-1224,
+1219,
 ""
 ],
 [
@@ -45017,32 +44916,20 @@
 ],
 [
 "altima_s",
-"tank_gal",
-16.1,
-""
-],
-[
-"altima_s",
 "cg_height_in",
 21.1,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "altima_sv",
-"curb_weight_lb",
-3260,
-"not yet researched for this trim"
-],
-[
-"altima_sv",
 "front_curb_lb",
-2021,
+2012,
 "front share 62% for this class / layout"
 ],
 [
 "altima_sv",
 "rear_curb_lb",
-1239,
+1233,
 ""
 ],
 [
@@ -45071,32 +44958,20 @@
 ],
 [
 "altima_sv",
-"tank_gal",
-16.1,
-""
-],
-[
-"altima_sv",
 "cg_height_in",
 21.1,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "altima_sr",
-"curb_weight_lb",
-3370,
-"not yet researched for this trim"
-],
-[
-"altima_sr",
 "front_curb_lb",
-2089,
+2123,
 "front share 62% for this class / layout"
 ],
 [
 "altima_sr",
 "rear_curb_lb",
-1281,
+1302,
 ""
 ],
 [
@@ -45122,12 +44997,6 @@
 "gcwr_lb",
 5320,
 "GVWR + tow rating (typical relation)"
-],
-[
-"altima_sr",
-"tank_gal",
-16.1,
-""
 ],
 [
 "altima_sr",
@@ -49278,19 +49147,19 @@
 [
 "inf_qx60_pure",
 "curb_weight_lb",
-4430,
-"not yet researched for this trim"
+4669,
+"2027 not published"
 ],
 [
 "inf_qx60_pure",
 "front_curb_lb",
-2481,
+2615,
 "front share 56% for this class / layout"
 ],
 [
 "inf_qx60_pure",
 "rear_curb_lb",
-1949,
+2054,
 ""
 ],
 [
@@ -49326,25 +49195,25 @@
 [
 "inf_qx60_pure",
 "cg_height_in",
-25.2,
+25.3,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "inf_qx60_luxe",
 "curb_weight_lb",
-4480,
-"not yet researched for this trim"
+4698,
+"2027 not published"
 ],
 [
 "inf_qx60_luxe",
 "front_curb_lb",
-2509,
+2631,
 "front share 56% for this class / layout"
 ],
 [
 "inf_qx60_luxe",
 "rear_curb_lb",
-1971,
+2067,
 ""
 ],
 [
@@ -49380,25 +49249,25 @@
 [
 "inf_qx60_luxe",
 "cg_height_in",
-25.2,
+25.3,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "inf_qx60_sport",
 "curb_weight_lb",
-4630,
-"not yet researched for this trim"
+4720,
+"not found for the SPORT"
 ],
 [
 "inf_qx60_sport",
 "front_curb_lb",
-2593,
+2643,
 "front share 56% for this class / layout"
 ],
 [
 "inf_qx60_sport",
 "rear_curb_lb",
-2037,
+2077,
 ""
 ],
 [
@@ -49440,19 +49309,19 @@
 [
 "inf_qx60_auto",
 "curb_weight_lb",
-4670,
-"not yet researched for this trim"
+4742,
+"2027 not published"
 ],
 [
 "inf_qx60_auto",
 "front_curb_lb",
-2615,
+2655,
 "front share 56% for this class / layout"
 ],
 [
 "inf_qx60_auto",
 "rear_curb_lb",
-2055,
+2087,
 ""
 ],
 [
@@ -49493,20 +49362,14 @@
 ],
 [
 "inf_qx65_luxe",
-"curb_weight_lb",
-4590,
-"not yet researched for this trim"
-],
-[
-"inf_qx65_luxe",
 "front_curb_lb",
-2570,
+2611,
 "front share 56% for this class / layout"
 ],
 [
 "inf_qx65_luxe",
 "rear_curb_lb",
-2020,
+2052,
 ""
 ],
 [
@@ -49547,20 +49410,14 @@
 ],
 [
 "inf_qx65_sport",
-"curb_weight_lb",
-4620,
-"not yet researched for this trim"
-],
-[
-"inf_qx65_sport",
 "front_curb_lb",
-2587,
+2621,
 "front share 56% for this class / layout"
 ],
 [
 "inf_qx65_sport",
 "rear_curb_lb",
-2033,
+2060,
 ""
 ],
 [
@@ -49601,20 +49458,14 @@
 ],
 [
 "inf_qx65_auto",
-"curb_weight_lb",
-4650,
-"not yet researched for this trim"
-],
-[
-"inf_qx65_auto",
 "front_curb_lb",
-2604,
+2640,
 "front share 56% for this class / layout"
 ],
 [
 "inf_qx65_auto",
 "rear_curb_lb",
-2046,
+2075,
 ""
 ],
 [
@@ -49656,19 +49507,19 @@
 [
 "inf_qx80_pure",
 "curb_weight_lb",
-5800,
-"not yet researched for this trim"
+6006,
+"2027 not published"
 ],
 [
 "inf_qx80_pure",
 "front_curb_lb",
-3248,
+3363,
 "front share 56% for this class / layout"
 ],
 [
 "inf_qx80_pure",
 "rear_curb_lb",
-2552,
+2643,
 ""
 ],
 [
@@ -49691,6 +49542,12 @@
 ],
 [
 "inf_qx80_pure",
+"tow_lb",
+8500,
+"2027 not published"
+],
+[
+"inf_qx80_pure",
 "gcwr_lb",
 15500,
 "GVWR + tow rating (typical relation)"
@@ -49698,31 +49555,31 @@
 [
 "inf_qx80_pure",
 "tank_gal",
-25.9,
-""
+23.6,
+"2027 not published"
 ],
 [
 "inf_qx80_pure",
 "cg_height_in",
-27.7,
+27.8,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "inf_qx80_luxe",
 "curb_weight_lb",
-6060,
-"not yet researched for this trim"
+6094,
+"2027 not published"
 ],
 [
 "inf_qx80_luxe",
 "front_curb_lb",
-3394,
+3413,
 "front share 56% for this class / layout"
 ],
 [
 "inf_qx80_luxe",
 "rear_curb_lb",
-2666,
+2681,
 ""
 ],
 [
@@ -49745,6 +49602,12 @@
 ],
 [
 "inf_qx80_luxe",
+"tow_lb",
+8500,
+"2027 not published"
+],
+[
+"inf_qx80_luxe",
 "gcwr_lb",
 15760,
 "GVWR + tow rating (typical relation)"
@@ -49752,8 +49615,8 @@
 [
 "inf_qx80_luxe",
 "tank_gal",
-25.9,
-""
+23.6,
+"2027 not published"
 ],
 [
 "inf_qx80_luxe",
@@ -49764,19 +49627,19 @@
 [
 "inf_qx80_sport",
 "curb_weight_lb",
-6080,
-"not yet researched for this trim"
+6127,
+"2027 not published"
 ],
 [
 "inf_qx80_sport",
 "front_curb_lb",
-3405,
+3431,
 "front share 56% for this class / layout"
 ],
 [
 "inf_qx80_sport",
 "rear_curb_lb",
-2675,
+2696,
 ""
 ],
 [
@@ -49799,6 +49662,12 @@
 ],
 [
 "inf_qx80_sport",
+"tow_lb",
+8500,
+"2027 not published"
+],
+[
+"inf_qx80_sport",
 "gcwr_lb",
 15780,
 "GVWR + tow rating (typical relation)"
@@ -49806,8 +49675,8 @@
 [
 "inf_qx80_sport",
 "tank_gal",
-25.9,
-""
+23.6,
+"2027 not published"
 ],
 [
 "inf_qx80_sport",
@@ -49818,19 +49687,19 @@
 [
 "inf_qx80_auto",
 "curb_weight_lb",
-6130,
-"not yet researched for this trim"
+6205,
+"2027 not published"
 ],
 [
 "inf_qx80_auto",
 "front_curb_lb",
-3433,
+3475,
 "front share 56% for this class / layout"
 ],
 [
 "inf_qx80_auto",
 "rear_curb_lb",
-2697,
+2730,
 ""
 ],
 [
@@ -49853,6 +49722,12 @@
 ],
 [
 "inf_qx80_auto",
+"tow_lb",
+8500,
+"2027 not published"
+],
+[
+"inf_qx80_auto",
 "gcwr_lb",
 15830,
 "GVWR + tow rating (typical relation)"
@@ -49860,8 +49735,8 @@
 [
 "inf_qx80_auto",
 "tank_gal",
-25.9,
-""
+23.6,
+"2027 not published"
 ],
 [
 "inf_qx80_auto",

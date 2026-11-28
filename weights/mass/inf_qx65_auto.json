@@ -3,21 +3,21 @@
  "trim": "2027 Infiniti QX65 Autograph",
  "class": "suv",
  "curb_weight_lb": {
-  "value": 4650,
-  "tag": "estimated for this class",
-  "source": "game data (model-level mass)",
-  "url": "",
-  "note": "not yet researched for this trim"
+  "value": 4715,
+  "tag": "from third-party source",
+  "source": "KBB",
+  "url": "https://www.kbb.com/infiniti/qx65/2027/specs/",
+  "note": "2027 QX65 AUTOGRAPH"
  },
  "front_curb_lb": {
-  "value": 2604,
+  "value": 2640,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
   "note": "front share 56% for this class / layout"
  },
  "rear_curb_lb": {
-  "value": 2046,
+  "value": 2075,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -52,11 +52,11 @@
   "note": "typical suv payload"
  },
  "tow_lb": {
-  "value": 3500,
-  "tag": "typical",
-  "source": "",
-  "url": "",
-  "note": "typical suv tow rating"
+  "value": 6000,
+  "tag": "from third-party source",
+  "source": "KBB",
+  "url": "https://www.kbb.com/infiniti/qx65/2027/specs/",
+  "note": "2027 QX65 AUTOGRAPH"
  },
  "gcwr_lb": {
   "value": 9350,
@@ -102,7 +102,7 @@
  },
  "breakdown": {
   "body_and_frame_lb": {
-   "value": 2689,
+   "value": 2742,
    "tag": "typical",
    "note": "body and frame = curb weight minus every other part"
   },
@@ -127,7 +127,7 @@
    "note": "typical for the class and powertrain"
   },
   "interior_lb": {
-   "value": 581,
+   "value": 589,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
@@ -142,13 +142,13 @@
    "note": "typical for the class and powertrain"
   },
   "suspension_and_steering_lb": {
-   "value": 326,
+   "value": 330,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   }
  },
  "unsprung_front_corner_lb": {
-  "value": 110,
+  "value": 111,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
@@ -158,22 +158,22 @@
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "sprung_lb": {
-  "value": 4216,
+  "value": 4279,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "inertia_yaw_lb_ft2": {
-  "value": 128767,
+  "value": 130567,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_pitch_lb_ft2": {
-  "value": 110210,
+  "value": 111751,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_roll_lb_ft2": {
-  "value": 22970,
+  "value": 23291,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },

@@ -3,21 +3,21 @@
  "trim": "2027 Nissan Rogue SV",
  "class": "suv",
  "curb_weight_lb": {
-  "value": 3660,
+  "value": 3492,
   "tag": "estimated for this class",
-  "source": "game data (model-level mass)",
-  "url": "",
-  "note": "not yet researched for this trim"
+  "source": "sibling: 2026.5 Rogue SV FWD (Cars.com 3,492 lb)",
+  "url": "https://www.cars.com/research/nissan-rogue-2026/specs/482080/",
+  "note": "2027 not published"
  },
  "front_curb_lb": {
-  "value": 2050,
+  "value": 1956,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
   "note": "front share 56% for this class / layout"
  },
  "rear_curb_lb": {
-  "value": 1610,
+  "value": 1536,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -52,11 +52,11 @@
   "note": "typical suv payload"
  },
  "tow_lb": {
-  "value": 3500,
-  "tag": "typical",
-  "source": "",
-  "url": "",
-  "note": "typical suv tow rating"
+  "value": 1500,
+  "tag": "estimated for this class",
+  "source": "sibling: 2026.5 Rogue SV FWD (Cars.com 3,492 lb)",
+  "url": "https://www.cars.com/research/nissan-rogue-2026/specs/482080/",
+  "note": "2027 not published"
  },
  "gcwr_lb": {
   "value": 8360,
@@ -66,18 +66,18 @@
   "note": "GVWR + tow rating (typical relation)"
  },
  "tongue_lb": {
-  "value": 350,
-  "tag": "typical",
-  "source": "",
-  "url": "",
-  "note": "10% of the tow rating (typical tongue limit)"
+  "value": 150,
+  "tag": "estimated for this class",
+  "source": "sibling: 2026.5 Rogue SV FWD (Cars.com 3,492 lb)",
+  "url": "https://www.cars.com/research/nissan-rogue-2026/specs/482080/",
+  "note": "2027 not published"
  },
  "tank_gal": {
-  "value": 14.5,
+  "value": 15,
   "tag": "estimated for this class",
-  "source": "game data",
-  "url": "",
-  "note": ""
+  "source": "sibling: 2026.5 Rogue SV FWD (Cars.com 3,492 lb)",
+  "url": "https://www.cars.com/research/nissan-rogue-2026/specs/482080/",
+  "note": "2027 not published"
  },
  "battery_lb": {
   "value": 0,
@@ -87,7 +87,7 @@
   "note": "about 13 lb per kWh for a pack (pack-level energy density ~170 Wh/kg); hybrid packs ~70-110 lb"
  },
  "cg_height_in": {
-  "value": 24.6,
+  "value": 24.5,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -102,7 +102,7 @@
  },
  "breakdown": {
   "body_and_frame_lb": {
-   "value": 1917,
+   "value": 1779,
    "tag": "typical",
    "note": "body and frame = curb weight minus every other part"
   },
@@ -122,12 +122,12 @@
    "note": "typical for the class and powertrain"
   },
   "fuel_and_fluids_lb": {
-   "value": 120,
+   "value": 124,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
   "interior_lb": {
-   "value": 458,
+   "value": 436,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
@@ -142,13 +142,13 @@
    "note": "typical for the class and powertrain"
   },
   "suspension_and_steering_lb": {
-   "value": 256,
+   "value": 244,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   }
  },
  "unsprung_front_corner_lb": {
-  "value": 104,
+  "value": 103,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
@@ -158,22 +158,22 @@
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "sprung_lb": {
-  "value": 3250,
+  "value": 3084,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "inertia_yaw_lb_ft2": {
-  "value": 87014,
+  "value": 83020,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_pitch_lb_ft2": {
-  "value": 74954,
+  "value": 71514,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_roll_lb_ft2": {
-  "value": 16054,
+  "value": 15317,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },

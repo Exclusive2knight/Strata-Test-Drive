@@ -3,21 +3,21 @@
  "trim": "2027 Nissan Rogue SV e-POWER",
  "class": "suv",
  "curb_weight_lb": {
-  "value": 4070,
+  "value": 3880,
   "tag": "estimated for this class",
-  "source": "game data (model-level mass)",
-  "url": "",
-  "note": "not yet researched for this trim"
+  "source": "sibling: 2026.5 Rogue SV FWD (Cars.com 3,492 lb) plus the e-POWER series-hybrid system (~390 lb: generator, motor, battery)",
+  "url": "https://www.cars.com/research/nissan-rogue-2026/specs/482080/",
+  "note": "not found: the Rogue e-POWER isn't on sale yet"
  },
  "front_curb_lb": {
-  "value": 2320,
+  "value": 2212,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
   "note": "front share 57% for this class / layout"
  },
  "rear_curb_lb": {
-  "value": 1750,
+  "value": 1668,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -75,9 +75,9 @@
  "tank_gal": {
   "value": 14.5,
   "tag": "estimated for this class",
-  "source": "game data",
-  "url": "",
-  "note": ""
+  "source": "sibling: 2026.5 Rogue SV FWD (Cars.com 3,492 lb) plus the e-POWER series-hybrid system (~390 lb: generator, motor, battery)",
+  "url": "https://www.cars.com/research/nissan-rogue-2026/specs/482080/",
+  "note": "not found: the Rogue e-POWER isn't on sale yet"
  },
  "battery_lb": {
   "value": 95,
@@ -87,7 +87,7 @@
   "note": "about 13 lb per kWh for a pack (pack-level energy density ~170 Wh/kg); hybrid packs ~70-110 lb"
  },
  "cg_height_in": {
-  "value": 24.5,
+  "value": 24.4,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -102,7 +102,7 @@
  },
  "breakdown": {
   "body_and_frame_lb": {
-   "value": 2132,
+   "value": 1979,
    "tag": "typical",
    "note": "body and frame = curb weight minus every other part"
   },
@@ -127,7 +127,7 @@
    "note": "typical for the class and powertrain"
   },
   "interior_lb": {
-   "value": 509,
+   "value": 485,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
@@ -142,38 +142,38 @@
    "note": "typical for the class and powertrain"
   },
   "suspension_and_steering_lb": {
-   "value": 285,
+   "value": 272,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   }
  },
  "unsprung_front_corner_lb": {
-  "value": 107,
+  "value": 105,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "unsprung_rear_corner_lb": {
-  "value": 104,
+  "value": 103,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "sprung_lb": {
-  "value": 3648,
+  "value": 3464,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "inertia_yaw_lb_ft2": {
-  "value": 96762,
+  "value": 92244,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_pitch_lb_ft2": {
-  "value": 83351,
+  "value": 79460,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_roll_lb_ft2": {
-  "value": 17853,
+  "value": 17019,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },

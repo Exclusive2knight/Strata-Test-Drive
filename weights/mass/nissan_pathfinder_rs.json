@@ -3,21 +3,21 @@
  "trim": "2026 Nissan Pathfinder Rock Creek",
  "class": "suv",
  "curb_weight_lb": {
-  "value": 4520,
-  "tag": "estimated for this class",
-  "source": "game data (model-level mass)",
-  "url": "",
-  "note": "not yet researched for this trim"
+  "value": 4579,
+  "tag": "from third-party source",
+  "source": "KBB",
+  "url": "https://www.kbb.com/nissan/pathfinder/2026/specs",
+  "note": "2026 Pathfinder Rock Creek"
  },
  "front_curb_lb": {
-  "value": 2531,
+  "value": 2564,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
   "note": "front share 56% for this class / layout"
  },
  "rear_curb_lb": {
-  "value": 1989,
+  "value": 2015,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -52,11 +52,11 @@
   "note": "typical suv payload"
  },
  "tow_lb": {
-  "value": 3500,
-  "tag": "typical",
-  "source": "",
-  "url": "",
-  "note": "typical suv tow rating"
+  "value": 6000,
+  "tag": "from third-party source",
+  "source": "KBB",
+  "url": "https://www.kbb.com/nissan/pathfinder/2026/specs",
+  "note": "2026 Pathfinder Rock Creek"
  },
  "gcwr_lb": {
   "value": 9220,
@@ -73,11 +73,11 @@
   "note": "10% of the tow rating (typical tongue limit)"
  },
  "tank_gal": {
-  "value": 19.5,
-  "tag": "estimated for this class",
-  "source": "game data",
-  "url": "",
-  "note": ""
+  "value": 18.5,
+  "tag": "from third-party source",
+  "source": "KBB",
+  "url": "https://www.kbb.com/nissan/pathfinder/2026/specs",
+  "note": "2026 Pathfinder Rock Creek"
  },
  "battery_lb": {
   "value": 0,
@@ -102,7 +102,7 @@
  },
  "breakdown": {
   "body_and_frame_lb": {
-   "value": 2579,
+   "value": 2632,
    "tag": "typical",
    "note": "body and frame = curb weight minus every other part"
   },
@@ -122,12 +122,12 @@
    "note": "typical for the class and powertrain"
   },
   "fuel_and_fluids_lb": {
-   "value": 151,
+   "value": 145,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
   "interior_lb": {
-   "value": 565,
+   "value": 572,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
@@ -142,38 +142,38 @@
    "note": "typical for the class and powertrain"
   },
   "suspension_and_steering_lb": {
-   "value": 316,
+   "value": 321,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   }
  },
  "unsprung_front_corner_lb": {
-  "value": 109,
+  "value": 110,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "unsprung_rear_corner_lb": {
-  "value": 106,
+  "value": 107,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "sprung_lb": {
-  "value": 4090,
+  "value": 4145,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "inertia_yaw_lb_ft2": {
-  "value": 123615,
+  "value": 125229,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_pitch_lb_ft2": {
-  "value": 106185,
+  "value": 107571,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_roll_lb_ft2": {
-  "value": 22440,
+  "value": 22733,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
