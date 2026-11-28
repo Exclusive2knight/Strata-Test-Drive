@@ -14,6 +14,7 @@ for m, d, t, src, url, note in json.load(sys.stdin):
     elif "fr" in d and c: fl = round(c * d["fr"] / 100); F["front_curb_lb"] = v(fl, f"{d['fr']}% front"); F["rear_curb_lb"] = v(c - fl, f"{100 - d['fr']}% rear")
     for k, n in (("tank", "tank_gal"), ("gvwr", "gvwr_lb"), ("payload", "payload_lb"), ("tow", "tow_lb"), ("gcwr", "gcwr_lb"), ("gawrf", "front_gawr_lb"), ("gawrr", "rear_gawr_lb"), ("tongue", "tongue_lb"), ("tire", "tire"), ("kwh", "battery_kwh")):
         if k in d: F[n] = v(d[k])
+    if "conflict" in d: F["conflict"] = d["conflict"]
     out.append({"match": m, "fields": F})
 json.dump(out, open(f, "w"), indent=0)
 print(len(out), "entries in", f)

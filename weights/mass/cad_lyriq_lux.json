@@ -3,21 +3,21 @@
  "trim": "2027 Cadillac LYRIQ Luxury RWD",
  "class": "suv",
  "curb_weight_lb": {
-  "value": 5620,
+  "value": 5540,
   "tag": "estimated for this class",
-  "source": "game data (model-level mass)",
-  "url": "",
-  "note": "not yet researched for this trim"
+  "source": "sibling: 2026 LYRIQ AWD (KBB 5,838 lb) less ~300 lb for the front motor",
+  "url": "https://www.kbb.com/cadillac/lyriq/2026/specs",
+  "note": "2027 RWD not published"
  },
  "front_curb_lb": {
-  "value": 2810,
+  "value": 2770,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
   "note": "front share 50% for this class / layout"
  },
  "rear_curb_lb": {
-  "value": 2810,
+  "value": 2770,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -81,13 +81,13 @@
  },
  "battery_lb": {
   "value": 1326,
-  "tag": "typical",
-  "source": "",
-  "url": "",
-  "note": "about 13 lb per kWh for a pack (pack-level energy density ~170 Wh/kg); hybrid packs ~70-110 lb"
+  "tag": "estimated for this class",
+  "source": "sibling: 2026 LYRIQ AWD (KBB 5,838 lb) less ~300 lb for the front motor",
+  "url": "https://www.kbb.com/cadillac/lyriq/2026/specs",
+  "note": "102 kWh pack x ~13 lb/kWh (pack-level ~170 Wh/kg, typical)"
  },
  "cg_height_in": {
-  "value": 22.4,
+  "value": 22.3,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -100,9 +100,16 @@
   "url": "",
   "note": ""
  },
+ "battery_kwh": {
+  "value": 102,
+  "tag": "estimated for this class",
+  "source": "sibling: 2026 LYRIQ AWD (KBB 5,838 lb) less ~300 lb for the front motor",
+  "url": "https://www.kbb.com/cadillac/lyriq/2026/specs",
+  "note": "2027 RWD not published"
+ },
  "breakdown": {
   "body_and_frame_lb": {
-   "value": 2670,
+   "value": 2605,
    "tag": "typical",
    "note": "body and frame = curb weight minus every other part"
   },
@@ -127,7 +134,7 @@
    "note": "typical for the class and powertrain"
   },
   "interior_lb": {
-   "value": 702,
+   "value": 692,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
@@ -142,7 +149,7 @@
    "note": "typical for the class and powertrain"
   },
   "suspension_and_steering_lb": {
-   "value": 393,
+   "value": 388,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   }
@@ -158,22 +165,22 @@
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "sprung_lb": {
-  "value": 5164,
+  "value": 5084,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "inertia_yaw_lb_ft2": {
-  "value": 142223,
+  "value": 140199,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_pitch_lb_ft2": {
-  "value": 122181,
+  "value": 120441,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_roll_lb_ft2": {
-  "value": 24358,
+  "value": 24012,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },

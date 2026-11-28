@@ -1180,5 +1180,559 @@
 "2026 Corvette ZR1X"
 ]
 }
+},
+{
+"match": "^(escalade_pl|escalade)$",
+"fields": {
+"curb_weight_lb": [
+6067,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/cadillac/escalade/2026/specs/",
+"2026 Escalade Platinum Luxury / Sport 4WD"
+],
+"tank_gal": [
+24,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/cadillac/escalade/2026/specs/",
+"2026 Escalade Platinum Luxury / Sport 4WD"
+],
+"tow_lb": [
+7900,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/cadillac/escalade/2026/specs/",
+"2026 Escalade Platinum Luxury / Sport 4WD"
+]
+}
+},
+{
+"match": "^escaladeV$",
+"fields": {
+"curb_weight_lb": [
+6361,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/cadillac/escalade/2026/specs/",
+"2026 Escalade-V AWD"
+],
+"tank_gal": [
+24,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/cadillac/escalade/2026/specs/",
+"2026 Escalade-V AWD"
+],
+"tow_lb": [
+7200,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/cadillac/escalade/2026/specs/",
+"2026 Escalade-V AWD"
+]
+}
+},
+{
+"match": "^esv_(lux|sport|platsport)$",
+"fields": {
+"curb_weight_lb": [
+6241,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/cadillac/escalade-esv/2026/specs",
+"2026 Escalade ESV"
+],
+"tank_gal": [
+28,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/cadillac/escalade-esv/2026/specs",
+"2026 Escalade ESV"
+],
+"tow_lb": [
+7700,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/cadillac/escalade-esv/2026/specs",
+"2026 Escalade ESV"
+]
+}
+},
+{
+"match": "^esv_v$",
+"fields": {
+"curb_weight_lb": [
+6510,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/cadillac/escalade-esv/2026/specs",
+"2026 Escalade-V ESV"
+],
+"tank_gal": [
+28,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/cadillac/escalade-esv/2026/specs",
+"2026 Escalade-V ESV"
+],
+"tow_lb": [
+7000,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/cadillac/escalade-esv/2026/specs",
+"2026 Escalade-V ESV"
+]
+}
+},
+{
+"match": "^iq_(lux|plux)$",
+"fields": {
+"curb_weight_lb": [
+9127,
+"from third-party source",
+"iSeeCars (curb); KBB (battery, towing); Cars.com (GVWR)",
+"https://www.iseecars.com/car/2026-cadillac-escalade_iq-specs",
+"2026 Escalade IQ Luxury AWD"
+],
+"gvwr_lb": [
+10500,
+"from third-party source",
+"iSeeCars (curb); KBB (battery, towing); Cars.com (GVWR)",
+"https://www.iseecars.com/car/2026-cadillac-escalade_iq-specs",
+"2026 Escalade IQ Luxury AWD"
+],
+"tow_lb": [
+8000,
+"from third-party source",
+"iSeeCars (curb); KBB (battery, towing); Cars.com (GVWR)",
+"https://www.iseecars.com/car/2026-cadillac-escalade_iq-specs",
+"2026 Escalade IQ Luxury AWD"
+],
+"battery_kwh": [
+200,
+"from third-party source",
+"iSeeCars (curb); KBB (battery, towing); Cars.com (GVWR)",
+"https://www.iseecars.com/car/2026-cadillac-escalade_iq-specs",
+"2026 Escalade IQ Luxury AWD"
+]
+}
+},
+{
+"match": "^iq_(sport|psport)$",
+"fields": {
+"curb_weight_lb": [
+9193,
+"from third-party source",
+"iSeeCars (curb); KBB (battery, towing); Cars.com (GVWR)",
+"https://www.iseecars.com/car/2026-cadillac-escalade_iq-specs",
+"2026 Escalade IQ Sport AWD"
+],
+"gvwr_lb": [
+10500,
+"from third-party source",
+"iSeeCars (curb); KBB (battery, towing); Cars.com (GVWR)",
+"https://www.iseecars.com/car/2026-cadillac-escalade_iq-specs",
+"2026 Escalade IQ Sport AWD"
+],
+"tow_lb": [
+8000,
+"from third-party source",
+"iSeeCars (curb); KBB (battery, towing); Cars.com (GVWR)",
+"https://www.iseecars.com/car/2026-cadillac-escalade_iq-specs",
+"2026 Escalade IQ Sport AWD"
+],
+"battery_kwh": [
+200,
+"from third-party source",
+"iSeeCars (curb); KBB (battery, towing); Cars.com (GVWR)",
+"https://www.iseecars.com/car/2026-cadillac-escalade_iq-specs",
+"2026 Escalade IQ Sport AWD"
+]
+}
+},
+{
+"match": "^iql_(lux|sport)$",
+"fields": {
+"curb_weight_lb": [
+9450,
+"estimated for this class",
+"sibling: 2026 Escalade IQ (iSeeCars 9,127-9,193 lb) plus ~290 lb for the longer IQL body; battery and towing from KBB",
+"https://www.kbb.com/cadillac/escalade-iql/2026/specs/",
+"not found"
+],
+"tow_lb": [
+7500,
+"estimated for this class",
+"sibling: 2026 Escalade IQ (iSeeCars 9,127-9,193 lb) plus ~290 lb for the longer IQL body; battery and towing from KBB",
+"https://www.kbb.com/cadillac/escalade-iql/2026/specs/",
+"not found"
+],
+"battery_kwh": [
+200,
+"estimated for this class",
+"sibling: 2026 Escalade IQ (iSeeCars 9,127-9,193 lb) plus ~290 lb for the longer IQL body; battery and towing from KBB",
+"https://www.kbb.com/cadillac/escalade-iql/2026/specs/",
+"not found"
+]
+}
+},
+{
+"match": "^iql_(plux|psport)$",
+"fields": {
+"curb_weight_lb": [
+9480,
+"estimated for this class",
+"sibling: 2026 Escalade IQ plus ~290 lb for the longer IQL body",
+"https://www.kbb.com/cadillac/escalade-iql/2026/specs/",
+"not found"
+],
+"tow_lb": [
+7300,
+"estimated for this class",
+"sibling: 2026 Escalade IQ plus ~290 lb for the longer IQL body",
+"https://www.kbb.com/cadillac/escalade-iql/2026/specs/",
+"not found"
+],
+"battery_kwh": [
+200,
+"estimated for this class",
+"sibling: 2026 Escalade IQ plus ~290 lb for the longer IQL body",
+"https://www.kbb.com/cadillac/escalade-iql/2026/specs/",
+"not found"
+]
+}
+},
+{
+"match": "^xt5_lux$",
+"fields": {
+"curb_weight_lb": [
+3950,
+"estimated for this class",
+"sibling: 2026 XT5 Luxury AWD (KBB 4,127 lb) less ~175 lb for AWD",
+"https://www.kbb.com/cadillac/xt5/2026/specs",
+"not found for FWD"
+],
+"tank_gal": [
+22,
+"estimated for this class",
+"sibling: 2026 XT5 Luxury AWD (KBB 4,127 lb) less ~175 lb for AWD",
+"https://www.kbb.com/cadillac/xt5/2026/specs",
+"not found for FWD"
+],
+"tow_lb": [
+1000,
+"estimated for this class",
+"sibling: 2026 XT5 Luxury AWD (KBB 4,127 lb) less ~175 lb for AWD",
+"https://www.kbb.com/cadillac/xt5/2026/specs",
+"not found for FWD"
+]
+}
+},
+{
+"match": "^xt5_plux$",
+"fields": {
+"curb_weight_lb": [
+4206,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/cadillac/xt5/2026/specs",
+"2026 XT5 Premium Luxury AWD"
+],
+"tank_gal": [
+22,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/cadillac/xt5/2026/specs",
+"2026 XT5 Premium Luxury AWD"
+],
+"tow_lb": [
+3500,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/cadillac/xt5/2026/specs",
+"2026 XT5 Premium Luxury AWD"
+]
+}
+},
+{
+"match": "^xt5_sport$",
+"fields": {
+"curb_weight_lb": [
+4338,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/cadillac/xt5/2026/specs",
+"2026 XT5 Sport AWD"
+],
+"tank_gal": [
+22,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/cadillac/xt5/2026/specs",
+"2026 XT5 Sport AWD"
+],
+"tow_lb": [
+3500,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/cadillac/xt5/2026/specs",
+"2026 XT5 Sport AWD"
+]
+}
+},
+{
+"match": "^cad_lyriq_lux$",
+"fields": {
+"curb_weight_lb": [
+5540,
+"estimated for this class",
+"sibling: 2026 LYRIQ AWD (KBB 5,838 lb) less ~300 lb for the front motor",
+"https://www.kbb.com/cadillac/lyriq/2026/specs",
+"2027 RWD not published"
+],
+"battery_kwh": [
+102,
+"estimated for this class",
+"sibling: 2026 LYRIQ AWD (KBB 5,838 lb) less ~300 lb for the front motor",
+"https://www.kbb.com/cadillac/lyriq/2026/specs",
+"2027 RWD not published"
+]
+}
+},
+{
+"match": "^cad_lyriq_(lux2|sport)$",
+"fields": {
+"curb_weight_lb": [
+5838,
+"estimated for this class",
+"sibling: 2026 LYRIQ AWD (KBB 5,838 lb)",
+"https://www.kbb.com/cadillac/lyriq/2026/specs",
+"2027 not published"
+],
+"battery_kwh": [
+102,
+"estimated for this class",
+"sibling: 2026 LYRIQ AWD (KBB 5,838 lb)",
+"https://www.kbb.com/cadillac/lyriq/2026/specs",
+"2027 not published"
+]
+}
+},
+{
+"match": "^cad_lyriq_v$",
+"fields": {
+"curb_weight_lb": [
+5990,
+"estimated for this class",
+"sibling: 2026 LYRIQ-V (KBB 5,990 lb)",
+"https://www.kbb.com/cadillac/lyriq-v/2026/specs",
+"2027 not published"
+],
+"battery_kwh": [
+102,
+"estimated for this class",
+"sibling: 2026 LYRIQ-V (KBB 5,990 lb)",
+"https://www.kbb.com/cadillac/lyriq-v/2026/specs",
+"2027 not published"
+]
+}
+},
+{
+"match": "^cad_optiq_(lux|sport)$",
+"fields": {
+"curb_weight_lb": [
+5192,
+"estimated for this class",
+"sibling: 2026 OPTIQ AWD (KBB 5,192 lb)",
+"https://www.kbb.com/cadillac/optiq/2026/specs",
+"2027 not published"
+],
+"battery_kwh": [
+85,
+"estimated for this class",
+"sibling: 2026 OPTIQ AWD (KBB 5,192 lb)",
+"https://www.kbb.com/cadillac/optiq/2026/specs",
+"2027 not published"
+]
+}
+},
+{
+"match": "^cad_optiq_v$",
+"fields": {
+"curb_weight_lb": [
+5250,
+"estimated for this class",
+"sibling: 2026 OPTIQ AWD (KBB 5,192 lb) plus ~60 lb V-Series brakes and wheels",
+"https://www.kbb.com/cadillac/optiq/2026/specs",
+"not found"
+],
+"battery_kwh": [
+85,
+"estimated for this class",
+"sibling: 2026 OPTIQ AWD (KBB 5,192 lb) plus ~60 lb V-Series brakes and wheels",
+"https://www.kbb.com/cadillac/optiq/2026/specs",
+"not found"
+]
+}
+},
+{
+"match": "^cad_vistiq_(lux|sport|plat)$",
+"fields": {
+"curb_weight_lb": [
+6326,
+"estimated for this class",
+"sibling: 2026 VISTIQ (KBB 6,326 lb)",
+"https://www.kbb.com/cadillac/vistiq/2026/specs",
+"2027 not published"
+],
+"tow_lb": [
+5000,
+"estimated for this class",
+"sibling: 2026 VISTIQ (KBB 6,326 lb)",
+"https://www.kbb.com/cadillac/vistiq/2026/specs",
+"2027 not published"
+],
+"battery_kwh": [
+102,
+"estimated for this class",
+"sibling: 2026 VISTIQ (KBB 6,326 lb)",
+"https://www.kbb.com/cadillac/vistiq/2026/specs",
+"2027 not published"
+]
+}
+},
+{
+"match": "^cad_celestiq$",
+"fields": {
+"curb_weight_lb": [
+6839,
+"from third-party source",
+"iSeeCars",
+"https://www.iseecars.com/car/cadillac-celestiq-specs",
+"CELESTIQ AWD"
+],
+"tow_lb": [
+0,
+"from third-party source",
+"iSeeCars",
+"https://www.iseecars.com/car/cadillac-celestiq-specs",
+"CELESTIQ AWD"
+]
+}
+},
+{
+"match": "^buick_enclave_(pref|st|av)$",
+"fields": {
+"curb_weight_lb": [
+4733,
+"estimated for this class",
+"sibling: 2026 Enclave (KBB 4,733 lb, all trims)",
+"https://www.kbb.com/buick/enclave/2026/specs",
+"2027 not published"
+],
+"tank_gal": [
+21.7,
+"estimated for this class",
+"sibling: 2026 Enclave (KBB 4,733 lb, all trims)",
+"https://www.kbb.com/buick/enclave/2026/specs",
+"2027 not published"
+]
+}
+},
+{
+"match": "^buick_encore_gx_(pref|st|av)$",
+"fields": {
+"curb_weight_lb": [
+3255,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/buick/encore-gx/2026/specs",
+"2026 Encore GX"
+],
+"tank_gal": [
+13.2,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/buick/encore-gx/2026/specs",
+"2026 Encore GX"
+]
+}
+},
+{
+"match": "^buick_envision_pref$",
+"fields": {
+"curb_weight_lb": [
+3940,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/buick/envision/2026/specs",
+"2026 Envision Preferred"
+],
+"tank_gal": [
+16.1,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/buick/envision/2026/specs",
+"2026 Envision Preferred"
+]
+}
+},
+{
+"match": "^buick_envision_st$",
+"fields": {
+"curb_weight_lb": [
+3964,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/buick/envision/2026/specs",
+"2026 Envision Sport Touring"
+],
+"tank_gal": [
+16.1,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/buick/envision/2026/specs",
+"2026 Envision Sport Touring"
+]
+}
+},
+{
+"match": "^buick_envision_av$",
+"fields": {
+"curb_weight_lb": [
+4085,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/buick/envision/2026/specs",
+"2026 Envision Avenir"
+],
+"tank_gal": [
+16.1,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/buick/envision/2026/specs",
+"2026 Envision Avenir"
+]
+}
+},
+{
+"match": "^buick_envista_(pref|st|av)$",
+"fields": {
+"curb_weight_lb": [
+3137,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/buick/envista/2026/specs",
+"2026 Envista"
+],
+"tank_gal": [
+13.2,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/buick/envista/2026/specs",
+"2026 Envista"
+]
+}
 }
 ]

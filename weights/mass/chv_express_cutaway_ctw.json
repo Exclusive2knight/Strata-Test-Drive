@@ -3,21 +3,21 @@
  "trim": "2026 Chevrolet Express 3500 Cutaway",
  "class": "van",
  "curb_weight_lb": {
-  "value": 7050,
+  "value": 5100,
   "tag": "estimated for this class",
-  "source": "game data (model-level mass)",
-  "url": "",
-  "note": "not yet researched for this trim"
+  "source": "sibling: 2026 Express 3500 Cargo regular (KBB 5,266 lb) less the cargo body (~170 lb net)",
+  "url": "https://www.kbb.com/chevrolet/express/2026/specs",
+  "note": "not found for the cutaway"
  },
  "front_curb_lb": {
-  "value": 3948,
+  "value": 2856,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
   "note": "front share 56% for this class / layout"
  },
  "rear_curb_lb": {
-  "value": 3102,
+  "value": 2244,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -73,11 +73,11 @@
   "note": "10% of the tow rating (typical tongue limit)"
  },
  "tank_gal": {
-  "value": 54.9,
+  "value": 31,
   "tag": "estimated for this class",
-  "source": "game data",
-  "url": "",
-  "note": ""
+  "source": "sibling: 2026 Express 3500 Cargo regular (KBB 5,266 lb) less the cargo body (~170 lb net)",
+  "url": "https://www.kbb.com/chevrolet/express/2026/specs",
+  "note": "not found for the cutaway"
  },
  "battery_lb": {
   "value": 0,
@@ -87,7 +87,7 @@
   "note": "about 13 lb per kWh for a pack (pack-level energy density ~170 Wh/kg); hybrid packs ~70-110 lb"
  },
  "cg_height_in": {
-  "value": 28.4,
+  "value": 27.9,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -102,7 +102,7 @@
  },
  "breakdown": {
   "body_and_frame_lb": {
-   "value": 4216,
+   "value": 2754,
    "tag": "typical",
    "note": "body and frame = curb weight minus every other part"
   },
@@ -122,12 +122,12 @@
    "note": "typical for the class and powertrain"
   },
   "fuel_and_fluids_lb": {
-   "value": 390,
+   "value": 244,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
   "interior_lb": {
-   "value": 705,
+   "value": 510,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
@@ -142,38 +142,38 @@
    "note": "typical for the class and powertrain"
   },
   "suspension_and_steering_lb": {
-   "value": 529,
+   "value": 382,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   }
  },
  "unsprung_front_corner_lb": {
-  "value": 148,
+  "value": 134,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "unsprung_rear_corner_lb": {
-  "value": 142,
+  "value": 131,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "sprung_lb": {
-  "value": 6470,
+  "value": 4570,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "inertia_yaw_lb_ft2": {
-  "value": 282307,
+  "value": 204222,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_pitch_lb_ft2": {
-  "value": 252652,
+  "value": 182769,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_roll_lb_ft2": {
-  "value": 39965,
+  "value": 28911,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },

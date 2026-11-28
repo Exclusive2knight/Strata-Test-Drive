@@ -3,21 +3,21 @@
  "trim": "2027 GMC Acadia Elevation AWD",
  "class": "suv",
  "curb_weight_lb": {
-  "value": 4740,
+  "value": 4696,
   "tag": "estimated for this class",
-  "source": "game data (model-level mass)",
-  "url": "",
-  "note": "not yet researched for this trim"
+  "source": "sibling: 2026 Acadia Elevation / Denali AWD (KBB 4,696 lb)",
+  "url": "https://www.kbb.com/gmc/acadia/2026/specs",
+  "note": "2027 not published"
  },
  "front_curb_lb": {
-  "value": 2702,
+  "value": 2677,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
   "note": "front share 57% for this class / layout"
  },
  "rear_curb_lb": {
-  "value": 2038,
+  "value": 2019,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -73,11 +73,11 @@
   "note": "10% of the tow rating (typical tongue limit)"
  },
  "tank_gal": {
-  "value": 21.9,
+  "value": 21.7,
   "tag": "estimated for this class",
-  "source": "game data",
-  "url": "",
-  "note": ""
+  "source": "sibling: 2026 Acadia Elevation / Denali AWD (KBB 4,696 lb)",
+  "url": "https://www.kbb.com/gmc/acadia/2026/specs",
+  "note": "2027 not published"
  },
  "battery_lb": {
   "value": 0,
@@ -102,7 +102,7 @@
  },
  "breakdown": {
   "body_and_frame_lb": {
-   "value": 2741,
+   "value": 2707,
    "tag": "typical",
    "note": "body and frame = curb weight minus every other part"
   },
@@ -122,12 +122,12 @@
    "note": "typical for the class and powertrain"
   },
   "fuel_and_fluids_lb": {
-   "value": 166,
+   "value": 164,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
   "interior_lb": {
-   "value": 592,
+   "value": 587,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
@@ -142,7 +142,7 @@
    "note": "typical for the class and powertrain"
   },
   "suspension_and_steering_lb": {
-   "value": 332,
+   "value": 329,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   }
@@ -153,27 +153,27 @@
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "unsprung_rear_corner_lb": {
-  "value": 108,
+  "value": 107,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "sprung_lb": {
-  "value": 4302,
+  "value": 4260,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "inertia_yaw_lb_ft2": {
-  "value": 132076,
+  "value": 130850,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_pitch_lb_ft2": {
-  "value": 114588,
+  "value": 113524,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_roll_lb_ft2": {
-  "value": 23387,
+  "value": 23170,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },

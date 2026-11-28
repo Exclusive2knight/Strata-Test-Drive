@@ -3,21 +3,21 @@
  "trim": "2026 GMC Sierra 3500 HD Denali Ultimate Dually",
  "class": "hd_pickup",
  "curb_weight_lb": {
-  "value": 8490,
+  "value": 8850,
   "tag": "estimated for this class",
-  "source": "game data (model-level mass)",
-  "url": "",
-  "note": "not yet researched for this trim"
+  "source": "sibling: 2026 Sierra 2500 HD Denali Ultimate diesel (KBB 8,353 lb) plus ~500 lb for the 3500 dually",
+  "url": "https://www.kbb.com/gmc/sierra-2500-hd-crew-cab/2026/specs",
+  "note": "not found"
  },
  "front_curb_lb": {
-  "value": 4754,
+  "value": 4956,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
   "note": "front share 56% for this class / layout"
  },
  "rear_curb_lb": {
-  "value": 3736,
+  "value": 3894,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -73,11 +73,11 @@
   "note": "10% of the tow rating (typical tongue limit)"
  },
  "tank_gal": {
-  "value": 35.9,
+  "value": 36,
   "tag": "estimated for this class",
-  "source": "game data",
-  "url": "",
-  "note": ""
+  "source": "sibling: 2026 Sierra 2500 HD Denali Ultimate diesel (KBB 8,353 lb) plus ~500 lb for the 3500 dually",
+  "url": "https://www.kbb.com/gmc/sierra-2500-hd-crew-cab/2026/specs",
+  "note": "not found"
  },
  "battery_lb": {
   "value": 0,
@@ -87,7 +87,7 @@
   "note": "about 13 lb per kWh for a pack (pack-level energy density ~170 Wh/kg); hybrid packs ~70-110 lb"
  },
  "cg_height_in": {
-  "value": 32.4,
+  "value": 32.5,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -102,7 +102,7 @@
  },
  "breakdown": {
   "body_and_frame_lb": {
-   "value": 5044,
+   "value": 5340,
    "tag": "typical",
    "note": "body and frame = curb weight minus every other part"
   },
@@ -122,12 +122,12 @@
    "note": "typical for the class and powertrain"
   },
   "fuel_and_fluids_lb": {
-   "value": 274,
+   "value": 275,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
   "interior_lb": {
-   "value": 849,
+   "value": 885,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
@@ -142,13 +142,13 @@
    "note": "typical for the class and powertrain"
   },
   "suspension_and_steering_lb": {
-   "value": 637,
+   "value": 664,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   }
  },
  "unsprung_front_corner_lb": {
-  "value": 197,
+  "value": 200,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
@@ -158,22 +158,22 @@
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "sprung_lb": {
-  "value": 7606,
+  "value": 7960,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "inertia_yaw_lb_ft2": {
-  "value": 429195,
+  "value": 447395,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_pitch_lb_ft2": {
-  "value": 364762,
+  "value": 380229,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_roll_lb_ft2": {
-  "value": 68372,
+  "value": 71271,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },

@@ -3,21 +3,21 @@
  "trim": "2027 GMC Yukon XL Denali 4WD",
  "class": "full_suv",
  "curb_weight_lb": {
-  "value": 6170,
+  "value": 6107,
   "tag": "estimated for this class",
-  "source": "game data (model-level mass)",
-  "url": "",
-  "note": "not yet researched for this trim"
+  "source": "sibling: 2026 Yukon XL Denali (KBB 6,107 lb)",
+  "url": "https://www.kbb.com/gmc/yukon-xl/2026/specs/",
+  "note": "2027 not published"
  },
  "front_curb_lb": {
-  "value": 3455,
+  "value": 3420,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
   "note": "front share 56% for this class / layout"
  },
  "rear_curb_lb": {
-  "value": 2715,
+  "value": 2687,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -73,11 +73,11 @@
   "note": "10% of the tow rating (typical tongue limit)"
  },
  "tank_gal": {
-  "value": 28.0,
+  "value": 28,
   "tag": "estimated for this class",
-  "source": "game data",
-  "url": "",
-  "note": ""
+  "source": "sibling: 2026 Yukon XL Denali (KBB 6,107 lb)",
+  "url": "https://www.kbb.com/gmc/yukon-xl/2026/specs/",
+  "note": "2027 not published"
  },
  "battery_lb": {
   "value": 0,
@@ -102,7 +102,7 @@
  },
  "breakdown": {
   "body_and_frame_lb": {
-   "value": 3466,
+   "value": 3416,
    "tag": "typical",
    "note": "body and frame = curb weight minus every other part"
   },
@@ -127,7 +127,7 @@
    "note": "typical for the class and powertrain"
   },
   "interior_lb": {
-   "value": 771,
+   "value": 763,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
@@ -142,38 +142,38 @@
    "note": "typical for the class and powertrain"
   },
   "suspension_and_steering_lb": {
-   "value": 432,
+   "value": 427,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   }
  },
  "unsprung_front_corner_lb": {
-  "value": 141,
+  "value": 140,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "unsprung_rear_corner_lb": {
-  "value": 137,
+  "value": 136,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "sprung_lb": {
-  "value": 5614,
+  "value": 5555,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "inertia_yaw_lb_ft2": {
-  "value": 205918,
+  "value": 203815,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_pitch_lb_ft2": {
-  "value": 181280,
+  "value": 179429,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_roll_lb_ft2": {
-  "value": 32747,
+  "value": 32413,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },

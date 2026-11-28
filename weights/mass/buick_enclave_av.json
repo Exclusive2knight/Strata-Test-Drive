@@ -3,21 +3,21 @@
  "trim": "2027 Buick Enclave Avenir",
  "class": "suv",
  "curb_weight_lb": {
-  "value": 4740,
+  "value": 4733,
   "tag": "estimated for this class",
-  "source": "game data (model-level mass)",
-  "url": "",
-  "note": "not yet researched for this trim"
+  "source": "sibling: 2026 Enclave (KBB 4,733 lb, all trims)",
+  "url": "https://www.kbb.com/buick/enclave/2026/specs",
+  "note": "2027 not published"
  },
  "front_curb_lb": {
-  "value": 2654,
+  "value": 2650,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
   "note": "front share 56% for this class / layout"
  },
  "rear_curb_lb": {
-  "value": 2086,
+  "value": 2083,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -73,11 +73,11 @@
   "note": "10% of the tow rating (typical tongue limit)"
  },
  "tank_gal": {
-  "value": 20.9,
+  "value": 21.7,
   "tag": "estimated for this class",
-  "source": "game data",
-  "url": "",
-  "note": ""
+  "source": "sibling: 2026 Enclave (KBB 4,733 lb, all trims)",
+  "url": "https://www.kbb.com/buick/enclave/2026/specs",
+  "note": "2027 not published"
  },
  "battery_lb": {
   "value": 0,
@@ -102,7 +102,7 @@
  },
  "breakdown": {
   "body_and_frame_lb": {
-   "value": 2748,
+   "value": 2737,
    "tag": "typical",
    "note": "body and frame = curb weight minus every other part"
   },
@@ -122,7 +122,7 @@
    "note": "typical for the class and powertrain"
   },
   "fuel_and_fluids_lb": {
-   "value": 159,
+   "value": 164,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
@@ -142,7 +142,7 @@
    "note": "typical for the class and powertrain"
   },
   "suspension_and_steering_lb": {
-   "value": 332,
+   "value": 331,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   }
@@ -153,27 +153,27 @@
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "unsprung_rear_corner_lb": {
-  "value": 108,
+  "value": 107,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "sprung_lb": {
-  "value": 4302,
+  "value": 4297,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "inertia_yaw_lb_ft2": {
-  "value": 136164,
+  "value": 135963,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_pitch_lb_ft2": {
-  "value": 118349,
+  "value": 118174,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_roll_lb_ft2": {
-  "value": 23387,
+  "value": 23352,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },

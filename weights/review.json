@@ -21,6 +21,81 @@
 "not found: KBB lists no Sport 2.0T"
 ],
 [
+"iql_lux",
+"curb_weight_lb",
+"not found"
+],
+[
+"iql_lux",
+"tow_lb",
+"not found"
+],
+[
+"iql_lux",
+"battery_kwh",
+"not found"
+],
+[
+"iql_sport",
+"curb_weight_lb",
+"not found"
+],
+[
+"iql_sport",
+"tow_lb",
+"not found"
+],
+[
+"iql_sport",
+"battery_kwh",
+"not found"
+],
+[
+"iql_plux",
+"curb_weight_lb",
+"not found"
+],
+[
+"iql_plux",
+"tow_lb",
+"not found"
+],
+[
+"iql_plux",
+"battery_kwh",
+"not found"
+],
+[
+"iql_psport",
+"curb_weight_lb",
+"not found"
+],
+[
+"iql_psport",
+"tow_lb",
+"not found"
+],
+[
+"iql_psport",
+"battery_kwh",
+"not found"
+],
+[
+"xt5_lux",
+"curb_weight_lb",
+"not found for FWD"
+],
+[
+"xt5_lux",
+"tow_lb",
+"not found for FWD"
+],
+[
+"xt5_lux",
+"tank_gal",
+"not found for FWD"
+],
+[
 "f150_lariat",
 "curb_weight_lb",
 "not found for the Lariat 4x4"
@@ -234,6 +309,16 @@
 "honda_prologue_exl",
 "battery_kwh",
 "not found: Honda's 2026 page has no EX-L; between EX AWD and Touring AWD"
+],
+[
+"cad_optiq_v",
+"curb_weight_lb",
+"not found"
+],
+[
+"cad_optiq_v",
+"battery_kwh",
+"not found"
 ],
 [
 "chv_malibu_rs",
@@ -474,6 +559,16 @@
 "chv_equinox_ev_3rs",
 "battery_kwh",
 "not found"
+],
+[
+"chv_express_cutaway_ctw",
+"curb_weight_lb",
+"not found for the cutaway"
+],
+[
+"chv_express_cutaway_ctw",
+"tank_gal",
+"not found for the cutaway"
 ],
 [
 "chv_silverado_1500_dsl",
@@ -761,6 +856,26 @@
 "not found for the gas Limited"
 ],
 [
+"sierra3500",
+"curb_weight_lb",
+"not found"
+],
+[
+"sierra3500",
+"tank_gal",
+"not found"
+],
+[
+"savcut",
+"curb_weight_lb",
+"not found for the cutaway"
+],
+[
+"savcut",
+"tank_gal",
+"not found for the cutaway"
+],
+[
 "f150_plat",
 "curb_weight_lb",
 "not found for the Platinum"
@@ -865,6 +980,10 @@
 [
 "toy_rav4_26_lim",
 "curb_weight_lb: verified 3,920 (primary) / Cars.com 3,847 https://www.cars.com/research/toyota-rav4-2026/specs/481719 / KBB 3,800 https://www.kbb.com/toyota/rav4-hybrid/2026/specs"
+],
+[
+"sierra2500",
+"curb_weight_lb: estimate 7,660 (Denali gas 7,111 + diesel) vs KBB Denali Ultimate diesel 8,353 https://www.kbb.com/gmc/sierra-2500-hd-crew-cab/2026/specs"
 ]
 ],
 "estimates": [
@@ -2166,20 +2285,14 @@
 ],
 [
 "escalade_pl",
-"curb_weight_lb",
-6020,
-"not yet researched for this trim"
-],
-[
-"escalade_pl",
 "front_curb_lb",
-3130,
+3154,
 "front share 52% for this class / layout"
 ],
 [
 "escalade_pl",
 "rear_curb_lb",
-2890,
+2913,
 ""
 ],
 [
@@ -2208,32 +2321,20 @@
 ],
 [
 "escalade_pl",
-"tank_gal",
-24.0,
-""
-],
-[
-"escalade_pl",
 "cg_height_in",
 27.8,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "escalade",
-"curb_weight_lb",
-6060,
-"not yet researched for this trim"
-],
-[
-"escalade",
 "front_curb_lb",
-3151,
+3155,
 "front share 52% for this class / layout"
 ],
 [
 "escalade",
 "rear_curb_lb",
-2909,
+2912,
 ""
 ],
 [
@@ -2262,32 +2363,20 @@
 ],
 [
 "escalade",
-"tank_gal",
-24.0,
-""
-],
-[
-"escalade",
 "cg_height_in",
 27.8,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "escaladeV",
-"curb_weight_lb",
-6500,
-"not yet researched for this trim"
-],
-[
-"escaladeV",
 "front_curb_lb",
-3380,
+3308,
 "front share 52% for this class / layout"
 ],
 [
 "escaladeV",
 "rear_curb_lb",
-3120,
+3053,
 ""
 ],
 [
@@ -2316,14 +2405,8 @@
 ],
 [
 "escaladeV",
-"tank_gal",
-24.0,
-""
-],
-[
-"escaladeV",
 "cg_height_in",
-28.0,
+27.9,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
@@ -2766,14 +2849,8 @@
 ],
 [
 "esv_lux",
-"curb_weight_lb",
-6240,
-"not yet researched for this trim"
-],
-[
-"esv_lux",
 "front_curb_lb",
-3245,
+3246,
 "front share 52% for this class / layout"
 ],
 [
@@ -2808,32 +2885,20 @@
 ],
 [
 "esv_lux",
-"tank_gal",
-24.0,
-""
-],
-[
-"esv_lux",
 "cg_height_in",
-27.9,
+27.8,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "esv_sport",
-"curb_weight_lb",
-6260,
-"not yet researched for this trim"
-],
-[
-"esv_sport",
 "front_curb_lb",
-3255,
+3245,
 "front share 52% for this class / layout"
 ],
 [
 "esv_sport",
 "rear_curb_lb",
-3005,
+2996,
 ""
 ],
 [
@@ -2862,32 +2927,20 @@
 ],
 [
 "esv_sport",
-"tank_gal",
-24.0,
-""
-],
-[
-"esv_sport",
 "cg_height_in",
-27.9,
+27.8,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "esv_platsport",
-"curb_weight_lb",
-6310,
-"not yet researched for this trim"
-],
-[
-"esv_platsport",
 "front_curb_lb",
-3281,
+3245,
 "front share 52% for this class / layout"
 ],
 [
 "esv_platsport",
 "rear_curb_lb",
-3029,
+2996,
 ""
 ],
 [
@@ -2916,32 +2969,20 @@
 ],
 [
 "esv_platsport",
-"tank_gal",
-24.0,
-""
-],
-[
-"esv_platsport",
 "cg_height_in",
-27.9,
+27.8,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "esv_v",
-"curb_weight_lb",
-6700,
-"not yet researched for this trim"
-],
-[
-"esv_v",
 "front_curb_lb",
-3484,
+3385,
 "front share 52% for this class / layout"
 ],
 [
 "esv_v",
 "rear_curb_lb",
-3216,
+3125,
 ""
 ],
 [
@@ -2970,39 +3011,21 @@
 ],
 [
 "esv_v",
-"tank_gal",
-24.0,
-""
-],
-[
-"esv_v",
 "cg_height_in",
-28.0,
+27.9,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "iq_lux",
-"curb_weight_lb",
-9130,
-"not yet researched for this trim"
-],
-[
-"iq_lux",
 "front_curb_lb",
-4565,
+4564,
 "front share 50% for this class / layout"
 ],
 [
 "iq_lux",
 "rear_curb_lb",
-4565,
+4563,
 ""
-],
-[
-"iq_lux",
-"gvwr_lb",
-10830,
-"curb + 1700 lb typical full_suv payload"
 ],
 [
 "iq_lux",
@@ -3018,6 +3041,12 @@
 ],
 [
 "iq_lux",
+"payload_lb",
+1373,
+"GVWR - curb"
+],
+[
+"iq_lux",
 "gcwr_lb",
 18830,
 "GVWR + tow rating (typical relation)"
@@ -3030,33 +3059,27 @@
 ],
 [
 "iq_lux",
+"battery_lb",
+2600,
+"200 kWh pack x ~13 lb/kWh (pack-level ~170 Wh/kg, typical)"
+],
+[
+"iq_lux",
 "cg_height_in",
-24.2,
+24.3,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "iq_sport",
-"curb_weight_lb",
-9130,
-"not yet researched for this trim"
-],
-[
-"iq_sport",
 "front_curb_lb",
-4565,
+4596,
 "front share 50% for this class / layout"
 ],
 [
 "iq_sport",
 "rear_curb_lb",
-4565,
+4597,
 ""
-],
-[
-"iq_sport",
-"gvwr_lb",
-10830,
-"curb + 1700 lb typical full_suv payload"
 ],
 [
 "iq_sport",
@@ -3072,6 +3095,12 @@
 ],
 [
 "iq_sport",
+"payload_lb",
+1307,
+"GVWR - curb"
+],
+[
+"iq_sport",
 "gcwr_lb",
 18830,
 "GVWR + tow rating (typical relation)"
@@ -3084,33 +3113,27 @@
 ],
 [
 "iq_sport",
+"battery_lb",
+2600,
+"200 kWh pack x ~13 lb/kWh (pack-level ~170 Wh/kg, typical)"
+],
+[
+"iq_sport",
 "cg_height_in",
-24.2,
+24.3,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "iq_plux",
-"curb_weight_lb",
-9130,
-"not yet researched for this trim"
-],
-[
-"iq_plux",
 "front_curb_lb",
-4565,
+4564,
 "front share 50% for this class / layout"
 ],
 [
 "iq_plux",
 "rear_curb_lb",
-4565,
+4563,
 ""
-],
-[
-"iq_plux",
-"gvwr_lb",
-10830,
-"curb + 1700 lb typical full_suv payload"
 ],
 [
 "iq_plux",
@@ -3126,6 +3149,12 @@
 ],
 [
 "iq_plux",
+"payload_lb",
+1373,
+"GVWR - curb"
+],
+[
+"iq_plux",
 "gcwr_lb",
 18830,
 "GVWR + tow rating (typical relation)"
@@ -3138,33 +3167,27 @@
 ],
 [
 "iq_plux",
+"battery_lb",
+2600,
+"200 kWh pack x ~13 lb/kWh (pack-level ~170 Wh/kg, typical)"
+],
+[
+"iq_plux",
 "cg_height_in",
-24.2,
+24.3,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "iq_psport",
-"curb_weight_lb",
-9130,
-"not yet researched for this trim"
-],
-[
-"iq_psport",
 "front_curb_lb",
-4565,
+4596,
 "front share 50% for this class / layout"
 ],
 [
 "iq_psport",
 "rear_curb_lb",
-4565,
+4597,
 ""
-],
-[
-"iq_psport",
-"gvwr_lb",
-10830,
-"curb + 1700 lb typical full_suv payload"
 ],
 [
 "iq_psport",
@@ -3180,6 +3203,12 @@
 ],
 [
 "iq_psport",
+"payload_lb",
+1307,
+"GVWR - curb"
+],
+[
+"iq_psport",
 "gcwr_lb",
 18830,
 "GVWR + tow rating (typical relation)"
@@ -3192,26 +3221,32 @@
 ],
 [
 "iq_psport",
+"battery_lb",
+2600,
+"200 kWh pack x ~13 lb/kWh (pack-level ~170 Wh/kg, typical)"
+],
+[
+"iq_psport",
 "cg_height_in",
-24.2,
+24.3,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "iql_lux",
 "curb_weight_lb",
-9330,
-"not yet researched for this trim"
+9450,
+"not found"
 ],
 [
 "iql_lux",
 "front_curb_lb",
-4665,
+4725,
 "front share 50% for this class / layout"
 ],
 [
 "iql_lux",
 "rear_curb_lb",
-4665,
+4725,
 ""
 ],
 [
@@ -3234,6 +3269,12 @@
 ],
 [
 "iql_lux",
+"tow_lb",
+7500,
+"not found"
+],
+[
+"iql_lux",
 "gcwr_lb",
 19030,
 "GVWR + tow rating (typical relation)"
@@ -3246,26 +3287,38 @@
 ],
 [
 "iql_lux",
+"battery_lb",
+2600,
+"200 kWh pack x ~13 lb/kWh (pack-level ~170 Wh/kg, typical)"
+],
+[
+"iql_lux",
 "cg_height_in",
-24.3,
+24.5,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
+],
+[
+"iql_lux",
+"battery_kwh",
+200,
+"not found"
 ],
 [
 "iql_sport",
 "curb_weight_lb",
-9330,
-"not yet researched for this trim"
+9450,
+"not found"
 ],
 [
 "iql_sport",
 "front_curb_lb",
-4665,
+4725,
 "front share 50% for this class / layout"
 ],
 [
 "iql_sport",
 "rear_curb_lb",
-4665,
+4725,
 ""
 ],
 [
@@ -3288,6 +3341,12 @@
 ],
 [
 "iql_sport",
+"tow_lb",
+7500,
+"not found"
+],
+[
+"iql_sport",
 "gcwr_lb",
 19030,
 "GVWR + tow rating (typical relation)"
@@ -3300,26 +3359,38 @@
 ],
 [
 "iql_sport",
+"battery_lb",
+2600,
+"200 kWh pack x ~13 lb/kWh (pack-level ~170 Wh/kg, typical)"
+],
+[
+"iql_sport",
 "cg_height_in",
-24.3,
+24.5,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
+],
+[
+"iql_sport",
+"battery_kwh",
+200,
+"not found"
 ],
 [
 "iql_plux",
 "curb_weight_lb",
-9370,
-"not yet researched for this trim"
+9480,
+"not found"
 ],
 [
 "iql_plux",
 "front_curb_lb",
-4685,
+4740,
 "front share 50% for this class / layout"
 ],
 [
 "iql_plux",
 "rear_curb_lb",
-4685,
+4740,
 ""
 ],
 [
@@ -3342,6 +3413,12 @@
 ],
 [
 "iql_plux",
+"tow_lb",
+7300,
+"not found"
+],
+[
+"iql_plux",
 "gcwr_lb",
 19070,
 "GVWR + tow rating (typical relation)"
@@ -3354,26 +3431,38 @@
 ],
 [
 "iql_plux",
+"battery_lb",
+2600,
+"200 kWh pack x ~13 lb/kWh (pack-level ~170 Wh/kg, typical)"
+],
+[
+"iql_plux",
 "cg_height_in",
-24.3,
+24.5,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
+],
+[
+"iql_plux",
+"battery_kwh",
+200,
+"not found"
 ],
 [
 "iql_psport",
 "curb_weight_lb",
-9370,
-"not yet researched for this trim"
+9480,
+"not found"
 ],
 [
 "iql_psport",
 "front_curb_lb",
-4685,
+4740,
 "front share 50% for this class / layout"
 ],
 [
 "iql_psport",
 "rear_curb_lb",
-4685,
+4740,
 ""
 ],
 [
@@ -3396,6 +3485,12 @@
 ],
 [
 "iql_psport",
+"tow_lb",
+7300,
+"not found"
+],
+[
+"iql_psport",
 "gcwr_lb",
 19070,
 "GVWR + tow rating (typical relation)"
@@ -3408,26 +3503,38 @@
 ],
 [
 "iql_psport",
+"battery_lb",
+2600,
+"200 kWh pack x ~13 lb/kWh (pack-level ~170 Wh/kg, typical)"
+],
+[
+"iql_psport",
 "cg_height_in",
-24.3,
+24.5,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
+],
+[
+"iql_psport",
+"battery_kwh",
+200,
+"not found"
 ],
 [
 "xt5_lux",
 "curb_weight_lb",
-4110,
-"not yet researched for this trim"
+3950,
+"not found for FWD"
 ],
 [
 "xt5_lux",
 "front_curb_lb",
-2384,
+2291,
 "front share 58% for this class / layout"
 ],
 [
 "xt5_lux",
 "rear_curb_lb",
-1726,
+1659,
 ""
 ],
 [
@@ -3450,6 +3557,12 @@
 ],
 [
 "xt5_lux",
+"tow_lb",
+1000,
+"not found for FWD"
+],
+[
+"xt5_lux",
 "gcwr_lb",
 8810,
 "GVWR + tow rating (typical relation)"
@@ -3457,31 +3570,25 @@
 [
 "xt5_lux",
 "tank_gal",
-21.9,
-""
+22,
+"not found for FWD"
 ],
 [
 "xt5_lux",
 "cg_height_in",
-24.9,
+24.8,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "xt5_plux",
-"curb_weight_lb",
-4300,
-"not yet researched for this trim"
-],
-[
-"xt5_plux",
 "front_curb_lb",
-2494,
+2439,
 "front share 58% for this class / layout"
 ],
 [
 "xt5_plux",
 "rear_curb_lb",
-1806,
+1767,
 ""
 ],
 [
@@ -3510,32 +3617,20 @@
 ],
 [
 "xt5_plux",
-"tank_gal",
-21.9,
-""
-],
-[
-"xt5_plux",
 "cg_height_in",
-25.0,
+24.9,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "xt5_sport",
-"curb_weight_lb",
-4410,
-"not yet researched for this trim"
-],
-[
-"xt5_sport",
 "front_curb_lb",
-2558,
+2516,
 "front share 58% for this class / layout"
 ],
 [
 "xt5_sport",
 "rear_curb_lb",
-1852,
+1822,
 ""
 ],
 [
@@ -3561,12 +3656,6 @@
 "gcwr_lb",
 9110,
 "GVWR + tow rating (typical relation)"
-],
-[
-"xt5_sport",
-"tank_gal",
-21.9,
-""
 ],
 [
 "xt5_sport",
@@ -16368,20 +16457,14 @@
 ],
 [
 "cad_celestiq",
-"curb_weight_lb",
-6830,
-"not yet researched for this trim"
-],
-[
-"cad_celestiq",
 "front_curb_lb",
-3552,
+3557,
 "front share 52% for this class / layout"
 ],
 [
 "cad_celestiq",
 "rear_curb_lb",
-3278,
+3282,
 ""
 ],
 [
@@ -16423,19 +16506,19 @@
 [
 "cad_lyriq_lux",
 "curb_weight_lb",
-5620,
-"not yet researched for this trim"
+5540,
+"2027 RWD not published"
 ],
 [
 "cad_lyriq_lux",
 "front_curb_lb",
-2810,
+2770,
 "front share 50% for this class / layout"
 ],
 [
 "cad_lyriq_lux",
 "rear_curb_lb",
-2810,
+2770,
 ""
 ],
 [
@@ -16470,26 +16553,38 @@
 ],
 [
 "cad_lyriq_lux",
+"battery_lb",
+1326,
+"102 kWh pack x ~13 lb/kWh (pack-level ~170 Wh/kg, typical)"
+],
+[
+"cad_lyriq_lux",
 "cg_height_in",
-22.4,
+22.3,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
+],
+[
+"cad_lyriq_lux",
+"battery_kwh",
+102,
+"2027 RWD not published"
 ],
 [
 "cad_lyriq_lux2",
 "curb_weight_lb",
-5840,
-"not yet researched for this trim"
+5838,
+"2027 not published"
 ],
 [
 "cad_lyriq_lux2",
 "front_curb_lb",
-3037,
+3036,
 "front share 52% for this class / layout"
 ],
 [
 "cad_lyriq_lux2",
 "rear_curb_lb",
-2803,
+2802,
 ""
 ],
 [
@@ -16524,26 +16619,38 @@
 ],
 [
 "cad_lyriq_lux2",
+"battery_lb",
+1326,
+"102 kWh pack x ~13 lb/kWh (pack-level ~170 Wh/kg, typical)"
+],
+[
+"cad_lyriq_lux2",
 "cg_height_in",
 22.6,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
+"cad_lyriq_lux2",
+"battery_kwh",
+102,
+"2027 not published"
+],
+[
 "cad_lyriq_sport",
 "curb_weight_lb",
-5840,
-"not yet researched for this trim"
+5838,
+"2027 not published"
 ],
 [
 "cad_lyriq_sport",
 "front_curb_lb",
-3037,
+3036,
 "front share 52% for this class / layout"
 ],
 [
 "cad_lyriq_sport",
 "rear_curb_lb",
-2803,
+2802,
 ""
 ],
 [
@@ -16578,26 +16685,38 @@
 ],
 [
 "cad_lyriq_sport",
+"battery_lb",
+1326,
+"102 kWh pack x ~13 lb/kWh (pack-level ~170 Wh/kg, typical)"
+],
+[
+"cad_lyriq_sport",
 "cg_height_in",
 22.6,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
+"cad_lyriq_sport",
+"battery_kwh",
+102,
+"2027 not published"
+],
+[
 "cad_lyriq_v",
 "curb_weight_lb",
-5950,
-"not yet researched for this trim"
+5990,
+"2027 not published"
 ],
 [
 "cad_lyriq_v",
 "front_curb_lb",
-3094,
+3115,
 "front share 52% for this class / layout"
 ],
 [
 "cad_lyriq_v",
 "rear_curb_lb",
-2856,
+2875,
 ""
 ],
 [
@@ -16632,26 +16751,38 @@
 ],
 [
 "cad_lyriq_v",
+"battery_lb",
+1326,
+"102 kWh pack x ~13 lb/kWh (pack-level ~170 Wh/kg, typical)"
+],
+[
+"cad_lyriq_v",
 "cg_height_in",
 22.7,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
+"cad_lyriq_v",
+"battery_kwh",
+102,
+"2027 not published"
+],
+[
 "cad_optiq_lux",
 "curb_weight_lb",
-5180,
-"not yet researched for this trim"
+5192,
+"2027 not published"
 ],
 [
 "cad_optiq_lux",
 "front_curb_lb",
-2694,
+2700,
 "front share 52% for this class / layout"
 ],
 [
 "cad_optiq_lux",
 "rear_curb_lb",
-2486,
+2492,
 ""
 ],
 [
@@ -16686,26 +16817,38 @@
 ],
 [
 "cad_optiq_lux",
+"battery_lb",
+1105,
+"85 kWh pack x ~13 lb/kWh (pack-level ~170 Wh/kg, typical)"
+],
+[
+"cad_optiq_lux",
 "cg_height_in",
 22.7,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
+"cad_optiq_lux",
+"battery_kwh",
+85,
+"2027 not published"
+],
+[
 "cad_optiq_sport",
 "curb_weight_lb",
-5200,
-"not yet researched for this trim"
+5192,
+"2027 not published"
 ],
 [
 "cad_optiq_sport",
 "front_curb_lb",
-2704,
+2700,
 "front share 52% for this class / layout"
 ],
 [
 "cad_optiq_sport",
 "rear_curb_lb",
-2496,
+2492,
 ""
 ],
 [
@@ -16740,26 +16883,38 @@
 ],
 [
 "cad_optiq_sport",
+"battery_lb",
+1105,
+"85 kWh pack x ~13 lb/kWh (pack-level ~170 Wh/kg, typical)"
+],
+[
+"cad_optiq_sport",
 "cg_height_in",
 22.7,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
+"cad_optiq_sport",
+"battery_kwh",
+85,
+"2027 not published"
+],
+[
 "cad_optiq_v",
 "curb_weight_lb",
-5400,
-"not yet researched for this trim"
+5250,
+"not found"
 ],
 [
 "cad_optiq_v",
 "front_curb_lb",
-2808,
+2730,
 "front share 52% for this class / layout"
 ],
 [
 "cad_optiq_v",
 "rear_curb_lb",
-2592,
+2520,
 ""
 ],
 [
@@ -16794,26 +16949,38 @@
 ],
 [
 "cad_optiq_v",
+"battery_lb",
+1105,
+"85 kWh pack x ~13 lb/kWh (pack-level ~170 Wh/kg, typical)"
+],
+[
+"cad_optiq_v",
 "cg_height_in",
-22.8,
+22.6,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
+],
+[
+"cad_optiq_v",
+"battery_kwh",
+85,
+"not found"
 ],
 [
 "cad_vistiq_lux",
 "curb_weight_lb",
-6170,
-"not yet researched for this trim"
+6326,
+"2027 not published"
 ],
 [
 "cad_vistiq_lux",
 "front_curb_lb",
-3208,
+3289,
 "front share 52% for this class / layout"
 ],
 [
 "cad_vistiq_lux",
 "rear_curb_lb",
-2962,
+3037,
 ""
 ],
 [
@@ -16836,6 +17003,12 @@
 ],
 [
 "cad_vistiq_lux",
+"tow_lb",
+5000,
+"2027 not published"
+],
+[
+"cad_vistiq_lux",
 "gcwr_lb",
 10870,
 "GVWR + tow rating (typical relation)"
@@ -16848,9 +17021,21 @@
 ],
 [
 "cad_vistiq_lux",
+"battery_lb",
+1326,
+"102 kWh pack x ~13 lb/kWh (pack-level ~170 Wh/kg, typical)"
+],
+[
+"cad_vistiq_lux",
 "cg_height_in",
-22.8,
+22.9,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
+],
+[
+"cad_vistiq_lux",
+"battery_kwh",
+102,
+"2027 not published"
 ],
 [
 "gen_g70_25t",
@@ -19705,19 +19890,19 @@
 [
 "cad_vistiq_sport",
 "curb_weight_lb",
-6170,
-"not yet researched for this trim"
+6326,
+"2027 not published"
 ],
 [
 "cad_vistiq_sport",
 "front_curb_lb",
-3208,
+3289,
 "front share 52% for this class / layout"
 ],
 [
 "cad_vistiq_sport",
 "rear_curb_lb",
-2962,
+3037,
 ""
 ],
 [
@@ -19740,6 +19925,12 @@
 ],
 [
 "cad_vistiq_sport",
+"tow_lb",
+5000,
+"2027 not published"
+],
+[
+"cad_vistiq_sport",
 "gcwr_lb",
 10870,
 "GVWR + tow rating (typical relation)"
@@ -19752,26 +19943,38 @@
 ],
 [
 "cad_vistiq_sport",
+"battery_lb",
+1326,
+"102 kWh pack x ~13 lb/kWh (pack-level ~170 Wh/kg, typical)"
+],
+[
+"cad_vistiq_sport",
 "cg_height_in",
-22.8,
+22.9,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
+],
+[
+"cad_vistiq_sport",
+"battery_kwh",
+102,
+"2027 not published"
 ],
 [
 "cad_vistiq_plat",
 "curb_weight_lb",
-6220,
-"not yet researched for this trim"
+6326,
+"2027 not published"
 ],
 [
 "cad_vistiq_plat",
 "front_curb_lb",
-3234,
+3289,
 "front share 52% for this class / layout"
 ],
 [
 "cad_vistiq_plat",
 "rear_curb_lb",
-2986,
+3037,
 ""
 ],
 [
@@ -19794,6 +19997,12 @@
 ],
 [
 "cad_vistiq_plat",
+"tow_lb",
+5000,
+"2027 not published"
+],
+[
+"cad_vistiq_plat",
 "gcwr_lb",
 10920,
 "GVWR + tow rating (typical relation)"
@@ -19806,9 +20015,21 @@
 ],
 [
 "cad_vistiq_plat",
+"battery_lb",
+1326,
+"102 kWh pack x ~13 lb/kWh (pack-level ~170 Wh/kg, typical)"
+],
+[
+"cad_vistiq_plat",
 "cg_height_in",
-22.8,
+22.9,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
+],
+[
+"cad_vistiq_plat",
+"battery_kwh",
+102,
+"2027 not published"
 ],
 [
 "mz_3hb_ss",
@@ -29383,19 +29604,19 @@
 [
 "buick_enclave_pref",
 "curb_weight_lb",
-4740,
-"not yet researched for this trim"
+4733,
+"2027 not published"
 ],
 [
 "buick_enclave_pref",
 "front_curb_lb",
-2654,
+2650,
 "front share 56% for this class / layout"
 ],
 [
 "buick_enclave_pref",
 "rear_curb_lb",
-2086,
+2083,
 ""
 ],
 [
@@ -29425,8 +29646,8 @@
 [
 "buick_enclave_pref",
 "tank_gal",
-20.9,
-""
+21.7,
+"2027 not published"
 ],
 [
 "buick_enclave_pref",
@@ -29437,19 +29658,19 @@
 [
 "buick_enclave_st",
 "curb_weight_lb",
-4740,
-"not yet researched for this trim"
+4733,
+"2027 not published"
 ],
 [
 "buick_enclave_st",
 "front_curb_lb",
-2654,
+2650,
 "front share 56% for this class / layout"
 ],
 [
 "buick_enclave_st",
 "rear_curb_lb",
-2086,
+2083,
 ""
 ],
 [
@@ -29479,8 +29700,8 @@
 [
 "buick_enclave_st",
 "tank_gal",
-20.9,
-""
+21.7,
+"2027 not published"
 ],
 [
 "buick_enclave_st",
@@ -29491,19 +29712,19 @@
 [
 "buick_enclave_av",
 "curb_weight_lb",
-4740,
-"not yet researched for this trim"
+4733,
+"2027 not published"
 ],
 [
 "buick_enclave_av",
 "front_curb_lb",
-2654,
+2650,
 "front share 56% for this class / layout"
 ],
 [
 "buick_enclave_av",
 "rear_curb_lb",
-2086,
+2083,
 ""
 ],
 [
@@ -29533,8 +29754,8 @@
 [
 "buick_enclave_av",
 "tank_gal",
-20.9,
-""
+21.7,
+"2027 not published"
 ],
 [
 "buick_enclave_av",
@@ -29544,20 +29765,14 @@
 ],
 [
 "buick_encore_gx_pref",
-"curb_weight_lb",
-3260,
-"not yet researched for this trim"
-],
-[
-"buick_encore_gx_pref",
 "front_curb_lb",
-1956,
+1953,
 "front share 60% for this class / layout"
 ],
 [
 "buick_encore_gx_pref",
 "rear_curb_lb",
-1304,
+1302,
 ""
 ],
 [
@@ -29586,32 +29801,20 @@
 ],
 [
 "buick_encore_gx_pref",
-"tank_gal",
-13.5,
-""
-],
-[
-"buick_encore_gx_pref",
 "cg_height_in",
 24.3,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "buick_encore_gx_st",
-"curb_weight_lb",
-3260,
-"not yet researched for this trim"
-],
-[
-"buick_encore_gx_st",
 "front_curb_lb",
-1826,
+1823,
 "front share 56% for this class / layout"
 ],
 [
 "buick_encore_gx_st",
 "rear_curb_lb",
-1434,
+1432,
 ""
 ],
 [
@@ -29640,32 +29843,20 @@
 ],
 [
 "buick_encore_gx_st",
-"tank_gal",
-13.5,
-""
-],
-[
-"buick_encore_gx_st",
 "cg_height_in",
 24.3,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "buick_encore_gx_av",
-"curb_weight_lb",
-3260,
-"not yet researched for this trim"
-],
-[
-"buick_encore_gx_av",
 "front_curb_lb",
-1826,
+1823,
 "front share 56% for this class / layout"
 ],
 [
 "buick_encore_gx_av",
 "rear_curb_lb",
-1434,
+1432,
 ""
 ],
 [
@@ -29694,32 +29885,20 @@
 ],
 [
 "buick_encore_gx_av",
-"tank_gal",
-13.5,
-""
-],
-[
-"buick_encore_gx_av",
 "cg_height_in",
 24.3,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "buick_envision_pref",
-"curb_weight_lb",
-3970,
-"not yet researched for this trim"
-],
-[
-"buick_envision_pref",
 "front_curb_lb",
-2223,
+2206,
 "front share 56% for this class / layout"
 ],
 [
 "buick_envision_pref",
 "rear_curb_lb",
-1747,
+1734,
 ""
 ],
 [
@@ -29748,32 +29927,20 @@
 ],
 [
 "buick_envision_pref",
-"tank_gal",
-16.1,
-""
-],
-[
-"buick_envision_pref",
 "cg_height_in",
 24.9,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "buick_envision_st",
-"curb_weight_lb",
-3970,
-"not yet researched for this trim"
-],
-[
-"buick_envision_st",
 "front_curb_lb",
-2223,
+2220,
 "front share 56% for this class / layout"
 ],
 [
 "buick_envision_st",
 "rear_curb_lb",
-1747,
+1744,
 ""
 ],
 [
@@ -29802,32 +29969,20 @@
 ],
 [
 "buick_envision_st",
-"tank_gal",
-16.1,
-""
-],
-[
-"buick_envision_st",
 "cg_height_in",
 24.9,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "buick_envision_av",
-"curb_weight_lb",
-3970,
-"not yet researched for this trim"
-],
-[
-"buick_envision_av",
 "front_curb_lb",
-2223,
+2287,
 "front share 56% for this class / layout"
 ],
 [
 "buick_envision_av",
 "rear_curb_lb",
-1747,
+1798,
 ""
 ],
 [
@@ -29856,32 +30011,20 @@
 ],
 [
 "buick_envision_av",
-"tank_gal",
-16.1,
-""
-],
-[
-"buick_envision_av",
 "cg_height_in",
-24.9,
+25.0,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "buick_envista_pref",
-"curb_weight_lb",
-3090,
-"not yet researched for this trim"
-],
-[
-"buick_envista_pref",
 "front_curb_lb",
-1854,
+1882,
 "front share 60% for this class / layout"
 ],
 [
 "buick_envista_pref",
 "rear_curb_lb",
-1236,
+1255,
 ""
 ],
 [
@@ -29910,32 +30053,20 @@
 ],
 [
 "buick_envista_pref",
-"tank_gal",
-12.7,
-""
-],
-[
-"buick_envista_pref",
 "cg_height_in",
-24.2,
+24.3,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "buick_envista_st",
-"curb_weight_lb",
-3090,
-"not yet researched for this trim"
-],
-[
-"buick_envista_st",
 "front_curb_lb",
-1854,
+1882,
 "front share 60% for this class / layout"
 ],
 [
 "buick_envista_st",
 "rear_curb_lb",
-1236,
+1255,
 ""
 ],
 [
@@ -29964,32 +30095,20 @@
 ],
 [
 "buick_envista_st",
-"tank_gal",
-12.7,
-""
-],
-[
-"buick_envista_st",
 "cg_height_in",
-24.2,
+24.3,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "buick_envista_av",
-"curb_weight_lb",
-3090,
-"not yet researched for this trim"
-],
-[
-"buick_envista_av",
 "front_curb_lb",
-1854,
+1882,
 "front share 60% for this class / layout"
 ],
 [
 "buick_envista_av",
 "rear_curb_lb",
-1236,
+1255,
 ""
 ],
 [
@@ -30018,14 +30137,8 @@
 ],
 [
 "buick_envista_av",
-"tank_gal",
-12.7,
-""
-],
-[
-"buick_envista_av",
 "cg_height_in",
-24.2,
+24.3,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
@@ -30972,20 +31085,14 @@
 ],
 [
 "chv_express_cargo_wt",
-"curb_weight_lb",
-5840,
-"not yet researched for this trim"
-],
-[
-"chv_express_cargo_wt",
 "front_curb_lb",
-3270,
+2946,
 "front share 56% for this class / layout"
 ],
 [
 "chv_express_cargo_wt",
 "rear_curb_lb",
-2570,
+2315,
 ""
 ],
 [
@@ -31014,32 +31121,26 @@
 ],
 [
 "chv_express_cargo_wt",
-"tank_gal",
-30.9,
-""
-],
-[
-"chv_express_cargo_wt",
 "cg_height_in",
-28.2,
+28.0,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "chv_express_cutaway_ctw",
 "curb_weight_lb",
-7050,
-"not yet researched for this trim"
+5100,
+"not found for the cutaway"
 ],
 [
 "chv_express_cutaway_ctw",
 "front_curb_lb",
-3948,
+2856,
 "front share 56% for this class / layout"
 ],
 [
 "chv_express_cutaway_ctw",
 "rear_curb_lb",
-3102,
+2244,
 ""
 ],
 [
@@ -31069,31 +31170,25 @@
 [
 "chv_express_cutaway_ctw",
 "tank_gal",
-54.9,
-""
+31,
+"not found for the cutaway"
 ],
 [
 "chv_express_cutaway_ctw",
 "cg_height_in",
-28.4,
+27.9,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "chv_express_passenger_lt",
-"curb_weight_lb",
-6390,
-"not yet researched for this trim"
-],
-[
-"chv_express_passenger_lt",
 "front_curb_lb",
-3578,
+3360,
 "front share 56% for this class / layout"
 ],
 [
 "chv_express_passenger_lt",
 "rear_curb_lb",
-2812,
+2641,
 ""
 ],
 [
@@ -31122,14 +31217,8 @@
 ],
 [
 "chv_express_passenger_lt",
-"tank_gal",
-30.9,
-""
-],
-[
-"chv_express_passenger_lt",
 "cg_height_in",
-28.5,
+28.3,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
@@ -43537,19 +43626,19 @@
 [
 "terrain",
 "curb_weight_lb",
-3750,
-"not yet researched for this trim"
+3598,
+"2027 not published"
 ],
 [
 "terrain",
 "front_curb_lb",
-2250,
+2159,
 "front share 60% for this class / layout"
 ],
 [
 "terrain",
 "rear_curb_lb",
-1500,
+1439,
 ""
 ],
 [
@@ -43572,38 +43661,50 @@
 ],
 [
 "terrain",
+"tow_lb",
+1500,
+"2027 not published"
+],
+[
+"terrain",
 "gcwr_lb",
 8450,
 "GVWR + tow rating (typical relation)"
 ],
 [
 "terrain",
+"tongue_lb",
+150,
+"2027 not published"
+],
+[
+"terrain",
 "tank_gal",
-14.8,
-""
+16,
+"2027 not published"
 ],
 [
 "terrain",
 "cg_height_in",
-24.9,
+24.7,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "terrain_at4",
 "curb_weight_lb",
-3810,
-"not yet researched for this trim"
+3598,
+"2027 not published"
 ],
 [
 "terrain_at4",
 "front_curb_lb",
-2286,
+2159,
 "front share 60% for this class / layout"
 ],
 [
 "terrain_at4",
 "rear_curb_lb",
-1524,
+1439,
 ""
 ],
 [
@@ -43626,38 +43727,50 @@
 ],
 [
 "terrain_at4",
+"tow_lb",
+1500,
+"2027 not published"
+],
+[
+"terrain_at4",
 "gcwr_lb",
 8510,
 "GVWR + tow rating (typical relation)"
 ],
 [
 "terrain_at4",
+"tongue_lb",
+150,
+"2027 not published"
+],
+[
+"terrain_at4",
 "tank_gal",
-14.8,
-""
+16,
+"2027 not published"
 ],
 [
 "terrain_at4",
 "cg_height_in",
-24.9,
+24.7,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "acadia",
 "curb_weight_lb",
-4740,
-"not yet researched for this trim"
+4696,
+"2027 not published"
 ],
 [
 "acadia",
 "front_curb_lb",
-2702,
+2677,
 "front share 57% for this class / layout"
 ],
 [
 "acadia",
 "rear_curb_lb",
-2038,
+2019,
 ""
 ],
 [
@@ -43687,8 +43800,8 @@
 [
 "acadia",
 "tank_gal",
-21.9,
-""
+21.7,
+"2027 not published"
 ],
 [
 "acadia",
@@ -43699,19 +43812,19 @@
 [
 "acadia_den",
 "curb_weight_lb",
-4850,
-"not yet researched for this trim"
+4696,
+"2027 not published"
 ],
 [
 "acadia_den",
 "front_curb_lb",
-2764,
+2676,
 "front share 57% for this class / layout"
 ],
 [
 "acadia_den",
 "rear_curb_lb",
-2086,
+2020,
 ""
 ],
 [
@@ -43741,8 +43854,8 @@
 [
 "acadia_den",
 "tank_gal",
-21.9,
-""
+21.7,
+"2027 not published"
 ],
 [
 "acadia_den",
@@ -43752,27 +43865,21 @@
 ],
 [
 "canyon",
-"curb_weight_lb",
-4520,
-"not yet researched for this trim"
-],
-[
-"canyon",
 "front_curb_lb",
-2576,
+2627,
 "front share 57% for this class / layout"
 ],
 [
 "canyon",
 "rear_curb_lb",
-1944,
+1983,
 ""
 ],
 [
 "canyon",
 "gvwr_lb",
-5920,
-"curb + 1400 lb typical mid_pickup payload"
+6220,
+"curb + researched payload"
 ],
 [
 "canyon",
@@ -43794,39 +43901,27 @@
 ],
 [
 "canyon",
-"tank_gal",
-21.1,
-""
-],
-[
-"canyon",
 "cg_height_in",
 27.1,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "canyon_at4x",
-"curb_weight_lb",
-4850,
-"not yet researched for this trim"
-],
-[
-"canyon_at4x",
 "front_curb_lb",
-2764,
+2827,
 "front share 57% for this class / layout"
 ],
 [
 "canyon_at4x",
 "rear_curb_lb",
-2086,
+2133,
 ""
 ],
 [
 "canyon_at4x",
 "gvwr_lb",
-6250,
-"curb + 1400 lb typical mid_pickup payload"
+6220,
+"curb + researched payload"
 ],
 [
 "canyon_at4x",
@@ -43848,12 +43943,6 @@
 ],
 [
 "canyon_at4x",
-"tank_gal",
-21.1,
-""
-],
-[
-"canyon_at4x",
 "cg_height_in",
 27.3,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
@@ -43862,7 +43951,7 @@
 "sierra_elev",
 "curb_weight_lb",
 5030,
-"not yet researched for this trim"
+"2027 not published"
 ],
 [
 "sierra_elev",
@@ -43896,6 +43985,18 @@
 ],
 [
 "sierra_elev",
+"payload_lb",
+1930,
+"2027 not published"
+],
+[
+"sierra_elev",
+"tow_lb",
+13000,
+"2027 not published"
+],
+[
+"sierra_elev",
 "gcwr_lb",
 17730,
 "GVWR + tow rating (typical relation)"
@@ -43903,8 +44004,8 @@
 [
 "sierra_elev",
 "tank_gal",
-24.0,
-""
+24,
+"2027 not published"
 ],
 [
 "sierra_elev",
@@ -43915,19 +44016,19 @@
 [
 "sierra_at4",
 "curb_weight_lb",
-5400,
-"not yet researched for this trim"
+5450,
+"2027 not published"
 ],
 [
 "sierra_at4",
 "front_curb_lb",
-3024,
+3052,
 "front share 56% for this class / layout"
 ],
 [
 "sierra_at4",
 "rear_curb_lb",
-2376,
+2398,
 ""
 ],
 [
@@ -43950,6 +44051,18 @@
 ],
 [
 "sierra_at4",
+"payload_lb",
+1620,
+"2027 not published"
+],
+[
+"sierra_at4",
+"tow_lb",
+13000,
+"2027 not published"
+],
+[
+"sierra_at4",
 "gcwr_lb",
 18100,
 "GVWR + tow rating (typical relation)"
@@ -43957,31 +44070,31 @@
 [
 "sierra_at4",
 "tank_gal",
-24.0,
-""
+24,
+"2027 not published"
 ],
 [
 "sierra_at4",
 "cg_height_in",
-29.6,
+29.7,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "sierra_den",
 "curb_weight_lb",
-5640,
-"not yet researched for this trim"
+5350,
+"2027 not published"
 ],
 [
 "sierra_den",
 "front_curb_lb",
-3158,
+2996,
 "front share 56% for this class / layout"
 ],
 [
 "sierra_den",
 "rear_curb_lb",
-2482,
+2354,
 ""
 ],
 [
@@ -44004,6 +44117,18 @@
 ],
 [
 "sierra_den",
+"payload_lb",
+1710,
+"2027 not published"
+],
+[
+"sierra_den",
+"tow_lb",
+13100,
+"2027 not published"
+],
+[
+"sierra_den",
 "gcwr_lb",
 18340,
 "GVWR + tow rating (typical relation)"
@@ -44011,31 +44136,31 @@
 [
 "sierra_den",
 "tank_gal",
-24.0,
-""
+24,
+"2027 not published"
 ],
 [
 "sierra_den",
 "cg_height_in",
-29.7,
+29.5,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "sierra2500",
 "curb_weight_lb",
-7720,
-"not yet researched for this trim"
+7660,
+"KBB lists the diesel Denali Ultimate at 8,353 lb, which looks like a fully optioned figure"
 ],
 [
 "sierra2500",
 "front_curb_lb",
-4323,
+4289,
 "front share 56% for this class / layout"
 ],
 [
 "sierra2500",
 "rear_curb_lb",
-3397,
+3371,
 ""
 ],
 [
@@ -44058,6 +44183,12 @@
 ],
 [
 "sierra2500",
+"tow_lb",
+20000,
+"KBB lists the diesel Denali Ultimate at 8,353 lb, which looks like a fully optioned figure"
+],
+[
+"sierra2500",
 "gcwr_lb",
 29020,
 "GVWR + tow rating (typical relation)"
@@ -44065,8 +44196,8 @@
 [
 "sierra2500",
 "tank_gal",
-35.9,
-""
+36,
+"KBB lists the diesel Denali Ultimate at 8,353 lb, which looks like a fully optioned figure"
 ],
 [
 "sierra2500",
@@ -44077,19 +44208,19 @@
 [
 "sierra3500",
 "curb_weight_lb",
-8490,
-"not yet researched for this trim"
+8850,
+"not found"
 ],
 [
 "sierra3500",
 "front_curb_lb",
-4754,
+4956,
 "front share 56% for this class / layout"
 ],
 [
 "sierra3500",
 "rear_curb_lb",
-3736,
+3894,
 ""
 ],
 [
@@ -44119,31 +44250,31 @@
 [
 "sierra3500",
 "tank_gal",
-35.9,
-""
+36,
+"not found"
 ],
 [
 "sierra3500",
 "cg_height_in",
-32.4,
+32.5,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "yukon",
 "curb_weight_lb",
-5620,
-"not yet researched for this trim"
+5799,
+"2027 not published"
 ],
 [
 "yukon",
 "front_curb_lb",
-3147,
+3247,
 "front share 56% for this class / layout"
 ],
 [
 "yukon",
 "rear_curb_lb",
-2473,
+2552,
 ""
 ],
 [
@@ -44173,31 +44304,31 @@
 [
 "yukon",
 "tank_gal",
-24.0,
-""
+24,
+"2027 not published"
 ],
 [
 "yukon",
 "cg_height_in",
-27.7,
+27.8,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "yukon_den",
 "curb_weight_lb",
-5950,
-"not yet researched for this trim"
+5868,
+"2027 not published"
 ],
 [
 "yukon_den",
 "front_curb_lb",
-3332,
+3286,
 "front share 56% for this class / layout"
 ],
 [
 "yukon_den",
 "rear_curb_lb",
-2618,
+2582,
 ""
 ],
 [
@@ -44227,8 +44358,8 @@
 [
 "yukon_den",
 "tank_gal",
-24.0,
-""
+24,
+"2027 not published"
 ],
 [
 "yukon_den",
@@ -44239,19 +44370,19 @@
 [
 "yukonxl",
 "curb_weight_lb",
-6170,
-"not yet researched for this trim"
+6107,
+"2027 not published"
 ],
 [
 "yukonxl",
 "front_curb_lb",
-3455,
+3420,
 "front share 56% for this class / layout"
 ],
 [
 "yukonxl",
 "rear_curb_lb",
-2715,
+2687,
 ""
 ],
 [
@@ -44281,8 +44412,8 @@
 [
 "yukonxl",
 "tank_gal",
-28.0,
-""
+28,
+"2027 not published"
 ],
 [
 "yukonxl",
@@ -44292,20 +44423,14 @@
 ],
 [
 "sierraev_elev",
-"curb_weight_lb",
-8050,
-"not yet researched for this trim"
-],
-[
-"sierraev_elev",
 "front_curb_lb",
-4025,
+4078,
 "front share 50% for this class / layout"
 ],
 [
 "sierraev_elev",
 "rear_curb_lb",
-4025,
+4079,
 ""
 ],
 [
@@ -44341,25 +44466,19 @@
 [
 "sierraev_elev",
 "cg_height_in",
-26.1,
+26.2,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "sierraev_den",
-"curb_weight_lb",
-8820,
-"not yet researched for this trim"
-],
-[
-"sierraev_den",
 "front_curb_lb",
-4410,
+4434,
 "front share 50% for this class / layout"
 ],
 [
 "sierraev_den",
 "rear_curb_lb",
-4410,
+4433,
 ""
 ],
 [
@@ -44395,25 +44514,19 @@
 [
 "sierraev_den",
 "cg_height_in",
-25.7,
+25.8,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "hummerpu",
-"curb_weight_lb",
-9040,
-"not yet researched for this trim"
-],
-[
-"hummerpu",
 "front_curb_lb",
-4520,
+4532,
 "front share 50% for this class / layout"
 ],
 [
 "hummerpu",
 "rear_curb_lb",
-4520,
+4531,
 ""
 ],
 [
@@ -44448,26 +44561,26 @@
 ],
 [
 "hummerpu",
+"battery_lb",
+2588,
+"199.06 kWh pack x ~13 lb/kWh (pack-level ~170 Wh/kg, typical)"
+],
+[
+"hummerpu",
 "cg_height_in",
-25.9,
+26.1,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "hummersuv",
-"curb_weight_lb",
-8820,
-"not yet researched for this trim"
-],
-[
-"hummersuv",
 "front_curb_lb",
-4410,
+4330,
 "front share 50% for this class / layout"
 ],
 [
 "hummersuv",
 "rear_curb_lb",
-4410,
+4330,
 ""
 ],
 [
@@ -44502,26 +44615,32 @@
 ],
 [
 "hummersuv",
+"battery_lb",
+2588,
+"199.06 kWh pack x ~13 lb/kWh (pack-level ~170 Wh/kg, typical)"
+],
+[
+"hummersuv",
 "cg_height_in",
-24.8,
+24.0,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "savcargo",
 "curb_weight_lb",
-5950,
-"not yet researched for this trim"
+5261,
+"2027 not published"
 ],
 [
 "savcargo",
 "front_curb_lb",
-3273,
+2894,
 "front share 55% for this class / layout"
 ],
 [
 "savcargo",
 "rear_curb_lb",
-2677,
+2367,
 ""
 ],
 [
@@ -44551,31 +44670,31 @@
 [
 "savcargo",
 "tank_gal",
-30.9,
-""
+31,
+"2027 not published"
 ],
 [
 "savcargo",
 "cg_height_in",
-28.3,
+28.0,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "savpass",
 "curb_weight_lb",
-6830,
-"not yet researched for this trim"
+6001,
+"2027 not published"
 ],
 [
 "savpass",
 "front_curb_lb",
-3757,
+3301,
 "front share 55% for this class / layout"
 ],
 [
 "savpass",
 "rear_curb_lb",
-3073,
+2700,
 ""
 ],
 [
@@ -44605,31 +44724,31 @@
 [
 "savpass",
 "tank_gal",
-30.9,
-""
+31,
+"2027 not published"
 ],
 [
 "savpass",
 "cg_height_in",
-28.6,
+28.3,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
 "savcut",
 "curb_weight_lb",
-7280,
-"not yet researched for this trim"
+5100,
+"not found for the cutaway"
 ],
 [
 "savcut",
 "front_curb_lb",
-4004,
+2805,
 "front share 55% for this class / layout"
 ],
 [
 "savcut",
 "rear_curb_lb",
-3276,
+2295,
 ""
 ],
 [
@@ -44659,13 +44778,13 @@
 [
 "savcut",
 "tank_gal",
-30.9,
-""
+31,
+"not found for the cutaway"
 ],
 [
 "savcut",
 "cg_height_in",
-28.8,
+27.9,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [

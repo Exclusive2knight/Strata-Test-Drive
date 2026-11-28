@@ -3,21 +3,21 @@
  "trim": "2026 Cadillac XT5 Premium Luxury AWD",
  "class": "suv",
  "curb_weight_lb": {
-  "value": 4300,
-  "tag": "estimated for this class",
-  "source": "game data (model-level mass)",
-  "url": "",
-  "note": "not yet researched for this trim"
+  "value": 4206,
+  "tag": "from third-party source",
+  "source": "KBB",
+  "url": "https://www.kbb.com/cadillac/xt5/2026/specs",
+  "note": "2026 XT5 Premium Luxury AWD"
  },
  "front_curb_lb": {
-  "value": 2494,
+  "value": 2439,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
   "note": "front share 58% for this class / layout"
  },
  "rear_curb_lb": {
-  "value": 1806,
+  "value": 1767,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -53,10 +53,10 @@
  },
  "tow_lb": {
   "value": 3500,
-  "tag": "typical",
-  "source": "",
-  "url": "",
-  "note": "typical suv tow rating"
+  "tag": "from third-party source",
+  "source": "KBB",
+  "url": "https://www.kbb.com/cadillac/xt5/2026/specs",
+  "note": "2026 XT5 Premium Luxury AWD"
  },
  "gcwr_lb": {
   "value": 9000,
@@ -73,11 +73,11 @@
   "note": "10% of the tow rating (typical tongue limit)"
  },
  "tank_gal": {
-  "value": 21.9,
-  "tag": "estimated for this class",
-  "source": "game data",
-  "url": "",
-  "note": ""
+  "value": 22,
+  "tag": "from third-party source",
+  "source": "KBB",
+  "url": "https://www.kbb.com/cadillac/xt5/2026/specs",
+  "note": "2026 XT5 Premium Luxury AWD"
  },
  "battery_lb": {
   "value": 0,
@@ -87,7 +87,7 @@
   "note": "about 13 lb per kWh for a pack (pack-level energy density ~170 Wh/kg); hybrid packs ~70-110 lb"
  },
  "cg_height_in": {
-  "value": 25.0,
+  "value": 24.9,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -102,7 +102,7 @@
  },
  "breakdown": {
   "body_and_frame_lb": {
-   "value": 2386,
+   "value": 2311,
    "tag": "typical",
    "note": "body and frame = curb weight minus every other part"
   },
@@ -127,7 +127,7 @@
    "note": "typical for the class and powertrain"
   },
   "interior_lb": {
-   "value": 538,
+   "value": 526,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
@@ -142,13 +142,13 @@
    "note": "typical for the class and powertrain"
   },
   "suspension_and_steering_lb": {
-   "value": 301,
+   "value": 294,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   }
  },
  "unsprung_front_corner_lb": {
-  "value": 108,
+  "value": 107,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
@@ -158,22 +158,22 @@
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "sprung_lb": {
-  "value": 3874,
+  "value": 3782,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "inertia_yaw_lb_ft2": {
-  "value": 103964,
+  "value": 101692,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_pitch_lb_ft2": {
-  "value": 89951,
+  "value": 87985,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_roll_lb_ft2": {
-  "value": 18689,
+  "value": 18280,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
