@@ -11822,19 +11822,19 @@
 [
 "honda_cr_v_lx",
 "gvwr_lb",
-5270,
-"curb + 1700 lb typical full_suv payload"
+4770,
+"curb + 1200 lb typical suv payload"
 ],
 [
 "honda_cr_v_lx",
 "front_gawr_lb",
-3410,
+3090,
 "front share of GVWR + 8% margin (typical)"
 ],
 [
 "honda_cr_v_lx",
 "rear_gawr_lb",
-2850,
+2580,
 "rear share of GVWR + 8% margin, load sits rearward (typical)"
 ],
 [
@@ -11846,7 +11846,7 @@
 [
 "honda_cr_v_lx",
 "gcwr_lb",
-13270,
+8270,
 "GVWR + tow rating (typical relation)"
 ],
 [
@@ -11858,7 +11858,7 @@
 [
 "honda_cr_v_lx",
 "cg_height_in",
-26.2,
+24.7,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
@@ -11866,6 +11866,12 @@
 "tire",
 "235/65R17 104H",
 "2027 not published; same generation as 2026"
+],
+[
+"honda_cr_v_lx",
+"tire_load_index",
+104,
+"from the tire size 235/65R17 104H"
 ],
 [
 "honda_cr_v_ex",
@@ -11934,6 +11940,12 @@
 "2027 not published; same generation as 2026"
 ],
 [
+"honda_cr_v_ex",
+"tire_load_index",
+103,
+"from the tire size 235/60R18 103H"
+],
+[
 "honda_cr_v_tsl",
 "curb_weight_lb",
 3900,
@@ -11998,6 +12010,12 @@
 "tire",
 "235/60R18 107V",
 "2027 not published; same generation as 2026"
+],
+[
+"honda_cr_v_tsl",
+"tire_load_index",
+107,
+"from the tire size 235/60R18 107V"
 ],
 [
 "honda_cr_v_hybrid_sp",
@@ -12244,6 +12262,12 @@
 "tire",
 "235/55R19 101H",
 "2027 not published"
+],
+[
+"honda_cr_v_hybrid_st",
+"tire_load_index",
+101,
+"from the tire size 235/55R19 101H"
 ],
 [
 "honda_cr_v_efcev_fc",
@@ -12638,25 +12662,25 @@
 [
 "honda_hr_v_lx",
 "gvwr_lb",
-5050,
-"curb + 1700 lb typical full_suv payload"
+4550,
+"curb + 1200 lb typical suv payload"
 ],
 [
 "honda_hr_v_lx",
 "front_gawr_lb",
-3270,
+2950,
 "front share of GVWR + 8% margin (typical)"
 ],
 [
 "honda_hr_v_lx",
 "rear_gawr_lb",
-2730,
+2460,
 "rear share of GVWR + 8% margin, load sits rearward (typical)"
 ],
 [
 "honda_hr_v_lx",
 "gcwr_lb",
-13050,
+8050,
 "GVWR + tow rating (typical relation)"
 ],
 [
@@ -12668,7 +12692,7 @@
 [
 "honda_hr_v_lx",
 "cg_height_in",
-25.9,
+24.4,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
@@ -12844,6 +12868,12 @@
 "tire",
 "235/60R18 103H",
 "2027 not published"
+],
+[
+"honda_odyssey_exl",
+"tire_load_index",
+103,
+"from the tire size 235/60R18 103H"
 ],
 [
 "honda_odyssey_tsp",
@@ -13504,6 +13534,12 @@
 "tire",
 "235/40R19 96V",
 "2027 not published; same car"
+],
+[
+"honda_prelude_hybrid_pr",
+"tire_load_index",
+96,
+"from the tire size 235/40R19 96V"
 ],
 [
 "honda_prologue_ex",
@@ -24560,19 +24596,19 @@
 [
 "sport07_lx",
 "gvwr_lb",
-5010,
-"curb + 1700 lb typical full_suv payload"
+4510,
+"curb + 1200 lb typical suv payload"
 ],
 [
 "sport07_lx",
 "front_gawr_lb",
-3140,
+2830,
 "front share of GVWR + 8% margin (typical)"
 ],
 [
 "sport07_lx",
 "rear_gawr_lb",
-2710,
+2440,
 "rear share of GVWR + 8% margin, load sits rearward (typical)"
 ],
 [
@@ -24584,7 +24620,7 @@
 [
 "sport07_lx",
 "gcwr_lb",
-13010,
+8010,
 "GVWR + tow rating (typical relation)"
 ],
 [
@@ -24596,7 +24632,7 @@
 [
 "sport07_lx",
 "cg_height_in",
-25.8,
+24.3,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
@@ -24614,31 +24650,31 @@
 [
 "sport07_lxv6",
 "gvwr_lb",
-5320,
-"curb + 1700 lb typical full_suv payload"
+4820,
+"curb + 1200 lb typical suv payload"
 ],
 [
 "sport07_lxv6",
 "front_gawr_lb",
-3330,
+3020,
 "front share of GVWR + 8% margin (typical)"
 ],
 [
 "sport07_lxv6",
 "rear_gawr_lb",
-2870,
+2600,
 "rear share of GVWR + 8% margin, load sits rearward (typical)"
 ],
 [
 "sport07_lxv6",
 "gcwr_lb",
-13320,
+8320,
 "GVWR + tow rating (typical relation)"
 ],
 [
 "sport07_lxv6",
 "cg_height_in",
-26.0,
+24.5,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
@@ -35492,25 +35528,25 @@
 [
 "kia_seltos_lx",
 "gvwr_lb",
-5120,
-"curb + 1700 lb typical full_suv payload"
+4620,
+"curb + 1200 lb typical suv payload"
 ],
 [
 "kia_seltos_lx",
 "front_gawr_lb",
-3100,
+2790,
 "front share of GVWR + 8% margin (typical)"
 ],
 [
 "kia_seltos_lx",
 "rear_gawr_lb",
-2880,
+2590,
 "rear share of GVWR + 8% margin, load sits rearward (typical)"
 ],
 [
 "kia_seltos_lx",
 "gcwr_lb",
-13120,
+8120,
 "GVWR + tow rating (typical relation)"
 ],
 [
@@ -35522,7 +35558,7 @@
 [
 "kia_seltos_lx",
 "cg_height_in",
-25.6,
+24.3,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
@@ -35708,25 +35744,25 @@
 [
 "kia_sorento_lx",
 "gvwr_lb",
-5890,
-"curb + 1700 lb typical full_suv payload"
+5390,
+"curb + 1200 lb typical suv payload"
 ],
 [
 "kia_sorento_lx",
 "front_gawr_lb",
-3820,
+3490,
 "front share of GVWR + 8% margin (typical)"
 ],
 [
 "kia_sorento_lx",
 "rear_gawr_lb",
-3180,
+2910,
 "rear share of GVWR + 8% margin, load sits rearward (typical)"
 ],
 [
 "kia_sorento_lx",
 "gcwr_lb",
-13890,
+8890,
 "GVWR + tow rating (typical relation)"
 ],
 [
@@ -35738,7 +35774,7 @@
 [
 "kia_sorento_lx",
 "cg_height_in",
-26.5,
+24.8,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
@@ -35978,25 +36014,25 @@
 [
 "kia_sportage_lx",
 "gvwr_lb",
-5670,
-"curb + 1700 lb typical full_suv payload"
+5170,
+"curb + 1200 lb typical suv payload"
 ],
 [
 "kia_sportage_lx",
 "front_gawr_lb",
-3430,
+3130,
 "front share of GVWR + 8% margin (typical)"
 ],
 [
 "kia_sportage_lx",
 "rear_gawr_lb",
-3180,
+2900,
 "rear share of GVWR + 8% margin, load sits rearward (typical)"
 ],
 [
 "kia_sportage_lx",
 "gcwr_lb",
-13670,
+8670,
 "GVWR + tow rating (typical relation)"
 ],
 [
@@ -36008,7 +36044,7 @@
 [
 "kia_sportage_lx",
 "cg_height_in",
-26.2,
+24.7,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
@@ -36254,31 +36290,31 @@
 [
 "kia_telluride_lx",
 "gvwr_lb",
-6220,
-"curb + 1700 lb typical full_suv payload"
+5720,
+"curb + 1200 lb typical suv payload"
 ],
 [
 "kia_telluride_lx",
 "front_gawr_lb",
-4030,
+3710,
 "front share of GVWR + 8% margin (typical)"
 ],
 [
 "kia_telluride_lx",
 "rear_gawr_lb",
-3360,
+3090,
 "rear share of GVWR + 8% margin, load sits rearward (typical)"
 ],
 [
 "kia_telluride_lx",
 "gcwr_lb",
-14220,
+9220,
 "GVWR + tow rating (typical relation)"
 ],
 [
 "kia_telluride_lx",
 "cg_height_in",
-27.0,
+25.2,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
@@ -52712,25 +52748,25 @@
 [
 "honda_crv19_lx",
 "gvwr_lb",
-5010,
-"curb + 1700 lb typical full_suv payload"
+4510,
+"curb + 1200 lb typical suv payload"
 ],
 [
 "honda_crv19_lx",
 "front_gawr_lb",
-3250,
+2920,
 "front share of GVWR + 8% margin (typical)"
 ],
 [
 "honda_crv19_lx",
 "rear_gawr_lb",
-2710,
+2440,
 "rear share of GVWR + 8% margin, load sits rearward (typical)"
 ],
 [
 "honda_crv19_lx",
 "gcwr_lb",
-13010,
+8010,
 "GVWR + tow rating (typical relation)"
 ],
 [
@@ -52742,7 +52778,7 @@
 [
 "honda_crv19_lx",
 "cg_height_in",
-26.0,
+24.6,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [
@@ -53438,31 +53474,31 @@
 [
 "honda_crv19_lxa",
 "gvwr_lb",
-5140,
-"curb + 1700 lb typical full_suv payload"
+4640,
+"curb + 1200 lb typical suv payload"
 ],
 [
 "honda_crv19_lxa",
 "front_gawr_lb",
-3330,
+3010,
 "front share of GVWR + 8% margin (typical)"
 ],
 [
 "honda_crv19_lxa",
 "rear_gawr_lb",
-2780,
+2510,
 "rear share of GVWR + 8% margin, load sits rearward (typical)"
 ],
 [
 "honda_crv19_lxa",
 "gcwr_lb",
-13140,
+8140,
 "GVWR + tow rating (typical relation)"
 ],
 [
 "honda_crv19_lxa",
 "cg_height_in",
-26.2,
+24.6,
 "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
 ],
 [

@@ -107,6 +107,27 @@
   "url": "https://www.hondainfocenter.com/2026/Civic-Hatchback/Feature-Guide/Civic-Hatchback-Specifications/",
   "note": "2026 Civic Hatchback Sport Touring Hybrid"
  },
+ "tire_load_index": {
+  "value": 91,
+  "tag": "from manufacturer",
+  "source": "Honda Information Center (American Honda)",
+  "url": "https://www.hondainfocenter.com/2026/Civic-Hatchback/Feature-Guide/Civic-Hatchback-Specifications/",
+  "note": "from the tire size 235/40R18 91W"
+ },
+ "tire_max_load_lb": {
+  "value": 1356,
+  "tag": "from third-party source",
+  "source": "Tire & Rim Association load index table",
+  "url": "",
+  "note": "load index 91"
+ },
+ "tire_ref_psi": {
+  "value": 35,
+  "tag": "typical",
+  "source": "",
+  "url": "",
+  "note": "the pressure the max load is rated at: standard-load P-metric 35 psi"
+ },
  "breakdown": {
   "body_and_frame_lb": {
    "value": 1633,

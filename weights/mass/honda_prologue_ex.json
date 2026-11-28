@@ -114,6 +114,27 @@
   "url": "https://www.hondainfocenter.com/2026/Prologue/Feature-Guide/Specifications/",
   "note": "2026 Prologue EX FWD"
  },
+ "tire_load_index": {
+  "value": 109,
+  "tag": "from manufacturer",
+  "source": "Honda Information Center (American Honda)",
+  "url": "https://www.hondainfocenter.com/2026/Prologue/Feature-Guide/Specifications/",
+  "note": "from the tire size 255/60R19 109H"
+ },
+ "tire_max_load_lb": {
+  "value": 2271,
+  "tag": "from third-party source",
+  "source": "Tire & Rim Association load index table",
+  "url": "",
+  "note": "load index 109"
+ },
+ "tire_ref_psi": {
+  "value": 35,
+  "tag": "typical",
+  "source": "",
+  "url": "",
+  "note": "the pressure the max load is rated at: standard-load P-metric 35 psi"
+ },
  "breakdown": {
   "body_and_frame_lb": {
    "value": 2387,

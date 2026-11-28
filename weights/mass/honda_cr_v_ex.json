@@ -107,6 +107,27 @@
   "url": "https://automobiles.honda.com/2026/cr-v/specs-features-trim-comparison",
   "note": "2027 not published; same generation as 2026"
  },
+ "tire_load_index": {
+  "value": 103,
+  "tag": "estimated for this class",
+  "source": "sibling: 2026 CR-V EX AWD (Honda: 3,616 lb)",
+  "url": "https://automobiles.honda.com/2026/cr-v/specs-features-trim-comparison",
+  "note": "from the tire size 235/60R18 103H"
+ },
+ "tire_max_load_lb": {
+  "value": 1929,
+  "tag": "from third-party source",
+  "source": "Tire & Rim Association load index table",
+  "url": "",
+  "note": "load index 103"
+ },
+ "tire_ref_psi": {
+  "value": 35,
+  "tag": "typical",
+  "source": "",
+  "url": "",
+  "note": "the pressure the max load is rated at: standard-load P-metric 35 psi"
+ },
  "breakdown": {
   "body_and_frame_lb": {
    "value": 1885,

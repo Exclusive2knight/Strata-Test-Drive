@@ -1,7 +1,7 @@
 {
  "id": "honda_crv19_lxa",
  "trim": "2019 Honda CR-V LX AWD",
- "class": "full_suv",
+ "class": "suv",
  "curb_weight_lb": {
   "value": 3421,
   "tag": "from third-party source",
@@ -24,49 +24,49 @@
   "note": ""
  },
  "gvwr_lb": {
-  "value": 5140,
+  "value": 4640,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
-  "note": "curb + 1700 lb typical full_suv payload"
+  "note": "curb + 1200 lb typical suv payload"
  },
  "front_gawr_lb": {
-  "value": 3330,
+  "value": 3010,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
   "note": "front share of GVWR + 8% margin (typical)"
  },
  "rear_gawr_lb": {
-  "value": 2780,
+  "value": 2510,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
   "note": "rear share of GVWR + 8% margin, load sits rearward (typical)"
  },
  "payload_lb": {
-  "value": 1700,
+  "value": 1200,
   "tag": "typical",
   "source": "",
   "url": "",
-  "note": "typical full_suv payload"
+  "note": "typical suv payload"
  },
  "tow_lb": {
-  "value": 8000,
+  "value": 3500,
   "tag": "typical",
   "source": "",
   "url": "",
-  "note": "typical full_suv tow rating"
+  "note": "typical suv tow rating"
  },
  "gcwr_lb": {
-  "value": 13140,
+  "value": 8140,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
   "note": "GVWR + tow rating (typical relation)"
  },
  "tongue_lb": {
-  "value": 800,
+  "value": 350,
   "tag": "typical",
   "source": "",
   "url": "",
@@ -87,7 +87,7 @@
   "note": "about 13 lb per kWh for a pack (pack-level energy density ~170 Wh/kg); hybrid packs ~70-110 lb"
  },
  "cg_height_in": {
-  "value": 26.2,
+  "value": 24.6,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -100,19 +100,40 @@
   "url": "",
   "note": ""
  },
+ "tire_load_index": {
+  "value": 104,
+  "tag": "typical",
+  "source": "",
+  "url": "",
+  "note": "typical original-equipment load index for the class"
+ },
+ "tire_max_load_lb": {
+  "value": 1984,
+  "tag": "typical",
+  "source": "Tire & Rim Association load index table",
+  "url": "",
+  "note": "load index 104"
+ },
+ "tire_ref_psi": {
+  "value": 35,
+  "tag": "typical",
+  "source": "",
+  "url": "",
+  "note": "the pressure the max load is rated at: standard-load P-metric 35 psi"
+ },
  "breakdown": {
   "body_and_frame_lb": {
-   "value": 1419,
+   "value": 1728,
    "tag": "typical",
    "note": "body and frame = curb weight minus every other part"
   },
   "engine_lb": {
-   "value": 520,
+   "value": 340,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
   "transmission_or_motors_lb": {
-   "value": 255,
+   "value": 210,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
@@ -132,12 +153,12 @@
    "note": "typical for the class and powertrain"
   },
   "wheels_and_tires_lb": {
-   "value": 288,
+   "value": 232,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
   "brakes_lb": {
-   "value": 120,
+   "value": 92,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
@@ -148,17 +169,17 @@
   }
  },
  "unsprung_front_corner_lb": {
-  "value": 124,
+  "value": 103,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "unsprung_rear_corner_lb": {
-  "value": 121,
+  "value": 100,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "sprung_lb": {
-  "value": 2931,
+  "value": 3015,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },

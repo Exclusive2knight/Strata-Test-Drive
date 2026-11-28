@@ -100,6 +100,27 @@
   "url": "",
   "note": ""
  },
+ "tire_load_index": {
+  "value": 126,
+  "tag": "typical",
+  "source": "",
+  "url": "",
+  "note": "typical original-equipment load index for the class"
+ },
+ "tire_max_load_lb": {
+  "value": 3748,
+  "tag": "typical",
+  "source": "Tire & Rim Association load index table",
+  "url": "",
+  "note": "load index 126"
+ },
+ "tire_ref_psi": {
+  "value": 80,
+  "tag": "typical",
+  "source": "",
+  "url": "",
+  "note": "the pressure the max load is rated at: LT load range E 80 psi"
+ },
  "breakdown": {
   "body_and_frame_lb": {
    "value": 4350,

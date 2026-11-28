@@ -4582,7 +4582,7 @@ let WR=0.36, IW=3.0, HCGB=0.52, KP=0.11, AP=0.13;
    feels, so a load sags the springs it sits over and shifts the axle loads, the CG and the inertias */
 const WTS=/*WEIGHTS*/{};const LBKG=0.45359237,FUEL_LBG={gasoline:6.1,diesel:7.1,electric:0};
 function wtProf(k){const r=WTS[k];if(!r)return null;if(r.kg)return r.kg;
-  return r.kg={curb:r[0]*LBKG,fwd:r[1]/r[0],gvwr:r[3]*LBKG,gawrF:r[4]*LBKG,gawrR:r[5]*LBKG,payload:r[6]*LBKG,tow:r[7]*LBKG,gcwr:r[8]*LBKG,tongue:r[9]*LBKG,tankGal:r[10],bat:r[11]*LBKG,cgH:r[12]*0.0254,cls:r[13],fuel:r[14],tag:r[15],lbGal:FUEL_LBG[r[14]]??6.1}}
+  return r.kg={curb:r[0]*LBKG,fwd:r[1]/r[0],gvwr:r[3]*LBKG,gawrF:r[4]*LBKG,gawrR:r[5]*LBKG,payload:r[6]*LBKG,tow:r[7]*LBKG,gcwr:r[8]*LBKG,tongue:r[9]*LBKG,tankGal:r[10],bat:r[11]*LBKG,cgH:r[12]*0.0254,cls:r[13],fuel:r[14],tag:r[15],lbGal:FUEL_LBG[r[14]]??6.1,tireKg:(r[19]||1500)*LBKG,tirePsi:r[20]||35,dual:r[21]||1}}
 function wtApply(){for(const k of ORDER){const T=TRIMS[k],P=wtProf(k);if(!T||!P)continue;T.mass=P.curb;T.fwd=P.fwd;T.cgH=P.cgH}}
 const WT={curb:1700,M:1700,Lm:0,Fz:0,My:0,mh:0,Iyl:0,Ixl:0,Lf:0,Lr:0,h:0.53,xcg:1.4,ycg:0,Iz:3600,front:0,rear:0,gross:0,gcw:0,tongueKg:0,fuelKg:0,paxKg:0,cargoKg:0,roofKg:0,ssf:1.5,warn:0,
   m:new Float64Array(14),x:new Float64Array(14),y:new Float64Array(14),z:new Float64Array(14),n:0};
@@ -4591,13 +4591,13 @@ function wtAdd(m,x,y,z){if(!m||WT.n>=14)return;const i=WT.n++;WT.m[i]=m;WT.x[i]=
 function wtBed(){const P=wtProf(st.trim);return !!(P&&/pickup|chassis/.test(P.cls))}
 function wtCargoX(){const w=WB,at=st.cargoAt||"auto";return at==="seat"?0.8*w:at==="bed"||(at==="auto"&&wtBed())?w*0.98:at==="hitch"?w+(VEH&&VEH.tail?VEH.tail[2]-A:1)+0.2:w+0.45}   // trunk / cargo floor: behind the rear axle
 // every load on the car this frame (no allocation): x = metres behind the front axle, y = left, z = height of its own CG
-function wtTick(){const T=TRIMS[st.trim],P=wtProf(st.trim),H=car.hyb||{},w=WB,c=T.mass||1700,h0=T.cgH||0.53,g=9.81;WT.n=0;WT.curb=c;WT.P=P;
+function wtTick(){const T=TRIMS[st.trim],P=wtProf(st.trim),H=car.hyb||{},w=WB,c=T.mass||1700,h0=(T.cgH||0.53)+(WTP.trim===st.trim?WTP.lift:0),g=9.81;WT.n=0;WT.curb=c;WT.P=P;
   const nRow=(VEH&&VEH.seats?VEH.seats.length:5)>5?7:4;
   let pax=0;if(!st.walk){wtAdd(st.driverKg||81.6,0.40*w,0.37,h0+0.05);pax+=st.driverKg||81.6}
-  for(let i=0;i<Math.min(st.dummies||0,nRow);i++){const s=WT_SEATS[i],k=st.dummyKg||81.6;wtAdd(k,s[0]*w,s[1],h0+0.05);pax+=k}
+  for(let i=0;i<Math.min(st.dummies||0,nRow,WTP.trim===st.trim?WTP.seats:9);i++){const s=WT_SEATS[i],k=st.dummyKg||81.6;wtAdd(k,s[0]*w,s[1],h0+0.05);pax+=k}
   const cgo=car.cargo||0,cx=wtCargoX();wtAdd(cgo,cx,0,wtBed()?h0+0.22:h0*0.95);
   const roof=st.roofKg||0;wtAdd(roof,0.5*w,0,h0*2.75);
-  eqLoadsAdd(w);   // salt, gravel, trash, a car on the rollback
+  eqLoadsAdd(w);wtPartsAdd(w,h0);wtAdd(WTX.mudKg,0.5*w,0,h0*0.6);wtAdd(WTX.snowKg,0.45*w,0,h0*2.6);   // salt, gravel, trash, a car on the rollback
   let fk=0;if(P&&P.lbGal&&H.tank>0){fk=(clamp(H.fuel/H.tank,0,1)-1)*P.tankGal*P.lbGal*LBKG;wtAdd(fk,wtBed()?0.62*w:0.74*w,0,0.35)}   // curb weight is with a full tank: what's burned off comes out here
   const tN=car.tongueW||0,tX=car.tongueX||-B-1.1;
   let Lm=0,Mx=0,My=0,Mz=0;for(let i=0;i<WT.n;i++){const m=WT.m[i];Lm+=m;Mx+=m*WT.x[i];My+=m*WT.y[i];Mz+=m*WT.z[i]}
@@ -4608,7 +4608,7 @@ function wtTick(){const T=TRIMS[st.trim],P=wtProf(st.trim),H=car.hyb||{},w=WB,c=
   WT.xcg=xcg;WT.ycg=My/M;WT.h=hcg;WT.tongueKg=tN/g;WT.fuelKg=fk;WT.paxKg=pax;WT.cargoKg=cgo;WT.roofKg=roof;
   const tx=A-tX,fr=c*(T.fwd||0.5)+(Lm*w-Mx)/w+WT.tongueKg*(w-tx)/w;WT.front=fr;WT.rear=M+WT.tongueKg-fr;
   WT.Lf=(fr-c*(T.fwd||0.5))*g;WT.Lr=(WT.rear-c*(1-(T.fwd||0.5)))*g;WT.gross=M+WT.tongueKg;WT.gcw=M+(TRL.on?TRL.mass||0:0);WT.ssf=TRACK/(2*hcg);
-  let wn=0;if(P){if(WT.gross>P.gvwr*1.005)wn|=1;if(fr>P.gawrF*1.005)wn|=2;if(WT.rear>P.gawrR*1.005)wn|=4;if(TRL.on&&P.tongue&&WT.tongueKg>P.tongue*1.005)wn|=8;if(TRL.on&&(TRL.mass||0)>P.tow*1.005+1)wn|=16;if(TRL.on&&P.gcwr&&WT.gcw>P.gcwr*1.005)wn|=32}WT.warn=wn;
+  let wn=0;if(P){if(WT.gross>P.gvwr*1.005)wn|=1;if(fr>P.gawrF*1.005)wn|=2;if(WT.rear>P.gawrR*1.005)wn|=4;if(TRL.on&&P.tongue&&WT.tongueKg>P.tongue*1.005)wn|=8;if(TRL.on&&(TRL.mass||0)>P.tow*1.005+1)wn|=16;if(TRL.on&&P.gcwr&&WT.gcw>P.gcwr*1.005)wn|=32;if(WTX.worst>1.005)wn|=64}WT.warn=wn;
   return M}
 /* stat bars for the loading screen: a quick physical estimate at the current load (not the full physics, which the drive itself uses).
    0-60: tractive force limited by grip on the driven wheels (their share of the real axle loads) and by power, minus drag and rolling
@@ -4622,7 +4622,46 @@ function wtPerf(extraKg,extraX){const T=TRIMS[st.trim],P=wtProf(st.trim),g=9.81,
   const cap=P?P.gvwr*g*1.0:M*g*1.1,dec=Math.min(mu*g*0.95,cap/M),stop=26.82*0.25+26.82*26.82/(2*dec);
   const dm=(M-WT.curb-(st.walk?0:81.6))/WT.curb,eff=1/(1+0.55*dm);
   return {t60:t,stop:stop*3.281,mpg:T.mpg?T.mpg*eff:0,eff,towLeft:P?Math.max(0,Math.min(P.tow-(TRL.on?TRL.mass:0),P.gcwr?P.gcwr-WT.gcw:P.tow)):0,front:fr,rear:rr,M}}
-const WT_WARN=[[1,"Over GVWR"],[2,"Front axle over GAWR"],[4,"Rear axle over GAWR"],[8,"Tongue weight over the hitch limit"],[16,"Trailer over the tow rating"],[32,"Over GCWR"]];
+/* v41 weight effects that run once a frame for the driven car (sfTick):
+   tires: each tire's rated load at its pressure (the load index's max load, derated about as pressure^0.7 below the reference, the shape of the
+   Tire & Rim Association load-inflation tables); a tire over its rating grips less, heats and wears faster, and with low pressure can blow out.
+   wear: tire and brake wear run faster with weight (brake work ~ mass, tire wear ~ load^1.5).
+   mud and snow add a little weight to the body; GCWR exceeded on a climb overheats the transmission. */
+/* v41 part weights (lb; negative = lighter), where they sit (x: share of the wheelbase behind the front axle, z: height in m, null = the car's CG height)
+   and who can fit them. Typical aftermarket weights: forged wheels save 6-10 lb a corner, a steel bumper with winch is 150-200 lb, crossbars 40-50 lb,
+   a 2.5 in lift with 33 in tires adds 120-160 lb, a lithium 12 V battery saves 25-30 lb. */
+const WT_PARTS={lw:{n:"Forged lightweight wheels",lb:-32,x:0.5,z:0.33,p:2600,fit:()=>true,d:"−8 lb at each corner: lighter to turn and stop"},
+  rack:{n:"Roof rack and crossbars",lb:45,x:0.5,z:"roof",p:420,fit:()=>true,d:"+45 lb up high: a little more lean in corners"},
+  bumper:{n:"Steel front bumper with winch",lb:165,x:-0.2,z:0.55,p:2100,fit:T=>isTruckT(T)||/suv/.test((wtProf(st.trim)||{}).cls||""),d:"+165 lb ahead of the front axle: the nose dives more"},
+  lift:{n:"2.5 in lift kit, 33 in all-terrain tires",lb:140,x:0.5,z:0.4,p:3800,fit:T=>isTruckT(T)||/suv/.test((wtProf(st.trim)||{}).cls||""),d:"+140 lb and the CG 2.5 in higher: more roll, slower"},
+  lbat:{n:"Lithium 12 V battery",lb:-28,x:-0.1,z:0.7,p:450,fit:T=>!!T.ice,d:"−28 lb over the nose"},
+  wr1:{n:"Weight reduction · stage 1",lb:-70,x:1.05,z:0.5,p:300,fit:()=>true,d:"Spare, jack and trunk trim out: −70 lb · the cabin gets louder"},
+  wr2:{n:"Weight reduction · stage 2",lb:-210,x:0.75,z:0.45,p:1800,fit:T=>!isTruckT(T),d:"Rear seats, carpet and sound deadening out: −210 lb · much louder, front seats only"}};
+const WTP={trim:"",t:0,list:[],lift:0,loud:1,seats:9};
+function wtPartsRefresh(){let t={};try{t=tuneCur()||{}}catch(e){}const P=t.wp||{},T=TRIMS[st.trim];WTP.trim=st.trim;WTP.list=[];WTP.lift=0;WTP.loud=1;WTP.seats=9;
+  for(const k in P){const q=WT_PARTS[k];if(!P[k]||!q||!T||!q.fit(T))continue;WTP.list.push(q);if(k==="lift")WTP.lift=0.064;if(k==="wr1")WTP.loud=Math.max(WTP.loud,1.4);if(k==="wr2"){WTP.loud=2.2;WTP.seats=1}}}
+function wtPartsAdd(w,h0){if(WTP.trim!==st.trim)wtPartsRefresh();for(const q of WTP.list)wtAdd(q.lb*LBKG,q.x*w,0,q.z==="roof"?h0*2.75:q.z)}
+const WTX={cap:[0,0,0,0],over:[0,0,0,0],worst:0,mudKg:0,snowKg:0,transC:0,wearT:0,blown:-1};
+function wtTireCap(i){const P=WT.P;if(!P)return 1e9;const tp=(SAFE.tp&&SAFE.tp[i])||35,ref=35;   // the game's tire pressure is relative to the door-placard pressure
+  return P.tireKg*(i>=2?P.dual:1)*Math.pow(clamp(tp/ref,0.05,1),0.7)}
+function wtFxTick(dt){if(!st.started||st.walk)return;const P=WT.P,v=Math.abs(car.vx),g=9.81;if(!P)return;if((WTP.t+=dt)>2){WTP.t=0;wtPartsRefresh()}
+  // static corner loads against each tire's rating
+  let worst=0;for(let i=0;i<4;i++){const c=wtTireCap(i),ld=(i<2?WT.front:WT.rear)/2;WTX.cap[i]=c;WTX.over[i]=ld/c;worst=Math.max(worst,ld/c)}WTX.worst=worst;
+  // blowout: only past the rating, faster, and on a tire run low (about once in 25 min at 30% over, 70 mph and 28 psi)
+  for(let i=0;i<4;i++){const o=WTX.over[i];if(o>1.05&&v>18){const tp=(SAFE.tp&&SAFE.tp[i])||35,rate=0.0015*(o-1.05)*Math.pow(v/30,2)*(1+Math.max(0,35-tp)/10);
+    if(Math.random()<rate*dt){const F=faultOf();if(F&&F.flat<0){F.flat=i;if(car.dmg&&car.dmg.wheel)car.dmg.wheel[i]=Math.max(car.dmg.wheel[i]||0,0.5);try{faultSave()}catch(e){}WTX.blown=i;try{crashFx(3,"a tire blowout")}catch(e){}
+      toast(`💥 Blowout: the ${["front left","front right","rear left","rear right"][i]} tire was ${Math.round((o-1)*100)}% over its load rating`)}}}}
+  // wear: extra miles on the tire and brake clocks, in proportion to how much heavier than curb + driver the car is
+  WTX.wearT+=v*dt/1609.34;if(WTX.wearT>0.05){const G=garageCur&&garageCur();if(G&&G.svc){const r=WT.M/Math.max(1,WT.curb+81.6),mi=WTX.wearT;G.svc.tyreMi-=mi*Math.max(0,Math.pow(r,1.5)*Math.max(1,worst)-1);G.svc.brakeMi-=mi*Math.max(0,r-1)}WTX.wearT=0}
+  // mud from the dirt on the body (up to 0.6% of curb, at most 150 lb), snow on the roof and hood while it snows and you're slow; wind and warmth take it off
+  WTX.mudKg=clamp(((DIRT&&DIRT.m[st.trim])||0)*WT.curb*0.006,0,150*LBKG);
+  const snowing=WX.cur==="snow"&&WX.w>0.2;WTX.snowKg=clamp(WTX.snowKg+(snowing&&v<12?0.01*WX.w:0)*dt-(v>20?WTX.snowKg*0.02:0)*dt-(snowing?0:0.002)*dt,0,140*LBKG);
+  // a combination over its GCWR pulling up a grade at high power heats the transmission: a warning, then the power comes down
+  const over=TRL.on&&P.gcwr&&WT.gcw>P.gcwr*1.005,grade=Math.sin(car.th||0);WTX.transC=clamp(WTX.transC+(over&&inp.thr>0.6&&grade<-0.02&&v>5?dt/90:-dt/300),0,1);
+  if(WTX.transC>0.7&&!(WTX.transW>performance.now())){WTX.transW=performance.now()+30000;carMsg("🌡 Transmission hot: you're over the GCWR on a climb. Ease off")}}
+/* the tyre call's grip factor for an overloaded tire: grip falls about 12% per 10% over its rating (on top of the normal load sensitivity) */
+function wtTireK(i){const o=WTX.over[i];return o>1?Math.max(0.55,1-1.2*(o-1)):1}   // judged on the static load (ratings are static): cornering peaks are normal
+const WT_WARN=[[64,"A tire is over its load rating"],[1,"Over GVWR"],[2,"Front axle over GAWR"],[4,"Rear axle over GAWR"],[8,"Tongue weight over the hitch limit"],[16,"Trailer over the tow rating"],[32,"Over GCWR"]];
 const WPOS=[[A,TRACK/2],[A,-TRACK/2],[-B,TRACK/2],[-B,-TRACK/2]];       // FL FR RL RR: x forward, y left
 const GEARS8=[4.69,3.31,2.13,1.67,1.29,1.0,0.84,0.67];
 const GEARS10=[4.70,2.99,2.15,1.80,1.52,1.28,1.00,0.85,0.69,0.64];
@@ -5993,7 +6032,7 @@ function physics(dt){if(TOWH.ride){towRide(dt);return}
     const vxw=car.vx-car.r*y, vyw=car.vy+car.r*x, vl=vxw*cd+vyw*sd, vs=-vxw*sd+vyw*cd;
     const aT=Math.atan2(vs,Math.abs(vl)+0.3); car.alpha[i]+=(aT-car.alpha[i])*Math.min(1,(Math.abs(vl)+0.8)*dt/0.35);
     const vref=Math.max(Math.abs(vl),4), kap=clamp((car.w[i]*WR-vl)/vref,-1.5,1.5); car.kap[i]=kap;
-    const TY=TYRES[st.tyre||"allseason"].k,tmu=tireMu(i),kd_=car.gnd[i].kind,loose_=kd_==="grass"||kd_==="dirt"||kd_==="mud"||kd_==="sand",TMn=terrNow(),modeK=kd_==="rock"?(/Rock/i.test(TMn)?1.15:/Off.?Road|Trail|Baja|Mogul/i.test(TMn)?1.08:1):kd_==="mud"?(/Mud/i.test(TMn)?1.22:/Off.?Road|Trail|Baja/i.test(TMn)?1.08:1):kd_==="sand"?(/Sand/i.test(TMn)?1.18:/Off.?Road|Baja/i.test(TMn)?1.08:1):kd_==="snow"?(/Snow|Slippery/i.test(TMn)?1.2:1):1,muW=tmu*(car.wxMu?car.wxMu[i]:1)*camberGrip(i,car.alpha[i],kap)*camDyn(i)*offSurf(i,kd_,kap,dt)*modeK*(WEAR.grip||1)*(TY[kd_==="snow"?"snow":loose_?"grass":(st.surface||"dry")]||1)*(st.tyre==="sport"&&T.gripK?T.gripK:1)*(car.gnd[i].mu||1.15)*(car.gnd[i].kind==="dirt"&&st.surface!=="dry"?0.85:SF)*(loose_?(T.offGrip||1)*(T.terrain&&!T.terrSync&&/Mud|Rock/.test(st.terrainM||"")?1.15:1)*(st.lockers&&T.lockers?1.15:1):1)*(st.surface==="snow"&&T.terrain&&!T.terrSync&&st.terrainM==="Snow"?1.12:1), f=tyre(kap,car.alpha[i],fz[i],muW), f2=tyre(kap+0.002,car.alpha[i],fz[i],muW);
+    const TY=TYRES[st.tyre||"allseason"].k,tmu=tireMu(i),kd_=car.gnd[i].kind,loose_=kd_==="grass"||kd_==="dirt"||kd_==="mud"||kd_==="sand",TMn=terrNow(),modeK=kd_==="rock"?(/Rock/i.test(TMn)?1.15:/Off.?Road|Trail|Baja|Mogul/i.test(TMn)?1.08:1):kd_==="mud"?(/Mud/i.test(TMn)?1.22:/Off.?Road|Trail|Baja/i.test(TMn)?1.08:1):kd_==="sand"?(/Sand/i.test(TMn)?1.18:/Off.?Road|Baja/i.test(TMn)?1.08:1):kd_==="snow"?(/Snow|Slippery/i.test(TMn)?1.2:1):1,muW=tmu*wtTireK(i)*(car.wxMu?car.wxMu[i]:1)*camberGrip(i,car.alpha[i],kap)*camDyn(i)*offSurf(i,kd_,kap,dt)*modeK*(WEAR.grip||1)*(TY[kd_==="snow"?"snow":loose_?"grass":(st.surface||"dry")]||1)*(st.tyre==="sport"&&T.gripK?T.gripK:1)*(car.gnd[i].mu||1.15)*(car.gnd[i].kind==="dirt"&&st.surface!=="dry"?0.85:SF)*(loose_?(T.offGrip||1)*(T.terrain&&!T.terrSync&&/Mud|Rock/.test(st.terrainM||"")?1.15:1)*(st.lockers&&T.lockers?1.15:1):1)*(st.surface==="snow"&&T.terrain&&!T.terrSync&&st.terrainM==="Snow"?1.12:1), f=tyre(kap,car.alpha[i],fz[i],muW), f2=tyre(kap+0.002,car.alpha[i],fz[i],muW);
     // motor torque with a 30 ms response, then the wheel spin equation (semi-implicit so it stays stable)
     const tgt=ice?want[i]*(want[i]>0?car.tcsF[i]:1)*escCut*(dirG<0&&want[i]*dirG>0?clamp((11-sp)/2.5,0,1):1)/* reverse (engine): full torque through the reverse gear, tops out around 20-25 mph */:thr*want[i]*car.tcsF[i]*tvMul[i]*escCut*dirG*revK - (driven[i]?(regen/nDriven+blendT)*Math.sign(car.w[i]):0);
     car.tq[i]+=(tgt-car.tq[i])*Math.min(1,dt/0.03);
@@ -7254,7 +7293,7 @@ function wxNoise(c,sec){const b=c.createBuffer(1,c.sampleRate*sec,c.sampleRate),
 function wxThunder(){if(!au.ctx)return;const c=au.ctx,s=c.createBufferSource();s.buffer=wxNoise(c,4);const f=c.createBiquadFilter();f.type="lowpass";f.frequency.value=180+Math.random()*120;const g=c.createGain(),t=c.currentTime,v=(st.cam===1?0.5:0.8)*(0.5+Math.random()*0.5);
   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+0.08);g.gain.exponentialRampToValueAtTime(v*0.4,t+0.9);g.gain.exponentialRampToValueAtTime(0.001,t+3.8);s.connect(f);f.connect(g);g.connect(au.master);s.start()}
 function wxWindSound(){if(!au.ctx)return;const c=au.ctx;if(!au.wind){const s=c.createBufferSource();s.buffer=wxNoise(c,3);s.loop=true;const f=c.createBiquadFilter();f.type="bandpass";f.frequency.value=420;f.Q.value=0.6;const g=c.createGain();g.gain.value=0;s.connect(f);f.connect(g);g.connect(au.master);s.start();au.wind={g,f}}
-  const v=clamp((WXR.spd-4)/22,0,1)*(st.cam===1?0.05:0.12);au.wind.g.gain.setTargetAtTime(v,c.currentTime,0.5);au.wind.f.frequency.setTargetAtTime(300+WXR.spd*22,c.currentTime,0.6)}
+  const v=clamp((WXR.spd-4)/22,0,1)*(st.cam===1?0.05*(WTP.loud||1):0.12);au.wind.g.gain.setTargetAtTime(v,c.currentTime,0.5);au.wind.f.frequency.setTargetAtTime(300+WXR.spd*22,c.currentTime,0.6)}
 // ---- 3D grass: tufts of blades on the grass near you, swaying in the wind (Settings › World › Weather effects › Grass)
 const GRS={cells:new Map(),mesh:null,key:"",busy:0};
 function grassOn(){return false}
@@ -12051,6 +12090,7 @@ function shopItems(R){if(R.type!=="tire")return SHOP_ITEMS[R.type].map(([n,d,p,k
     if(!ev)L.push(t.exh?{n:"🔧 Tune · Stock exhaust back on",d:"Sport exhaust fitted now",p:150,on:true,need:true,fn:TV(t=>t.exh=0)}:{n:"🔧 Tune · Sport exhaust",d:"Cat-back system: much louder and deeper",p:Math.round(1200*mult),need:true,fn:TV(t=>t.exh=1)});
     for(const [v,n,d,pr] of [[1,"Window tint · 35%","Darker side and rear glass",280],[2,"Window tint · 5% limo","Almost black",380]])L.push({n:"🎨 "+n,d:t.tint===v?"On your car now":d,p:pr,on:t.tint===v,need:true,fn:TV(t=>t.tint=t.tint===v?0:v)});
     for(const [k,[n,hx]] of Object.entries(WRAPS))L.push({n:`🎨 Wrap · ${n}`,d:t.wrap===k?"On your car now · tap to peel it off":"Full vinyl wrap over your paint",p:t.wrap===k?600:k==="chrome"?3800:2900,on:t.wrap===k,need:true,fn:TV(t=>t.wrap=t.wrap===k?null:k)});
+    t.wp=t.wp||{};for(const [k,q] of Object.entries(WT_PARTS)){if(!q.fit(T))continue;const on=!!t.wp[k];L.push({n:`⚖️ ${q.n} (${q.lb>0?"+":"−"}${Math.abs(q.lb)} lb)`,d:on?"On your car now · tap to take it off":q.d,p:on?Math.round(q.p*0.1):Math.round(q.p*mult),on,need:true,fn:TV(t=>{t.wp=t.wp||{};t.wp[k]=on?0:1;WTP.trim=""})})}
     for(const [k,[n]] of Object.entries(RIMS))L.push({n:`🎨 Wheels refinished · ${n}`,d:t.rim===k?"On your car now · tap to go back to stock":"Powder-coated, all four",p:t.rim===k?250:k==="chrome"?1900:1600,on:t.rim===k,need:true,fn:TV(t=>t.rim=t.rim===k?null:k)})}
   // EV battery check and replacement
   if(GW&&TRIMS[GW.trim]&&TRIMS[GW.trim].kWh){const bh=battHealthOf(GW);L.push({n:"🔋 Battery pack replacement",d:`Battery health ${Math.round(bh*100)}% · range down ${Math.round((1-bh)*100)}%`,p:bh>0.97?0:Math.round(TRIMS[GW.trim].kWh*130),need:true,fn:()=>SV(()=>{GW.svc.packMi=WW.mi})})}
@@ -20775,6 +20815,8 @@ function wtLive(){const P=wtProf(st.trim),T=TRIMS[st.trim];if(!P)return `<p clas
   const sb=(n,v,v0,u,lo)=>{const d=v-v0,bad=lo?d>0.01:d<-0.01;return `<div class="wtS"><span>${n}</span><b>${v.toFixed(u==="s"?1:0)} ${u}</b><small class="${Math.abs(d)<0.01*Math.max(1,Math.abs(v0))?"":bad?"bad":"good"}">${Math.abs(d)<0.01*Math.max(1,Math.abs(v0))?"same as empty":(d>0?"+":"")+d.toFixed(u==="s"?1:0)+" "+u+" vs empty"}</small></div>`};
   h+=`<div class="wtSs">${sb("0-60 mph",p.t60,b0.t60,"s",true)}${sb("60-0 mph",p.stop,b0.stop,"ft",true)}${T.mpg?sb("Fuel economy",p.mpg,b0.mpg,"mpg"):sb("Energy use",100/p.eff,100/b0.eff,"%",true)}${sb("Tow capacity left",p.towLeft/LBKG,b0.towLeft/LBKG,"lb")}</div>`;
   const w=WT_WARN.filter(x=>WT.warn&x[0]).map(x=>x[1]);h+=w.length?`<div class="wtW">⚠️ ${w.join(" · ")}. The springs, brakes and tires are working past their ratings: it will squat, stop longer and wear faster.</div>`:"";
+  {try{wtFxTick(0)}catch(e){}const tw=Math.max(...WTX.over),lb=Math.round(P.tireKg/LBKG),ex=[];if(WTX.mudKg>0.5)ex.push(`mud ${LBF(WTX.mudKg)} lb`);if(WTX.snowKg>0.5)ex.push(`snow ${LBF(WTX.snowKg)} lb`);for(const q of WTP.list)ex.push(`${q.n} ${q.lb>0?"+":"−"}${Math.abs(q.lb)} lb`);
+   h+=`<div class="wtS"><span>Tires</span><b>${Math.round(tw*100)}%</b><small class="${tw>1?"bad":""}">of the rating on the most loaded tire (${lb.toLocaleString("en-US")} lb each${P.dual>1?", dual rear":""} at the placard pressure)</small></div>${ex.length?`<p class="note">Also on the car: ${ex.join(" · ")}</p>`:""}`}
   h+=`<p class="note">Estimates at this load (the drive itself uses the full physics). CG ${(WT.h*39.37).toFixed(1)} in high, ${Math.round(100*(1-WT.xcg/WB))}% front · rollover threshold about ${WT.ssf.toFixed(2)} g (static stability factor)</p>`;return h}
 function wtBase(){const sv=[car.cargo,st.dummies,st.roofKg,TRL.on,car.hyb.fuel];car.cargo=0;st.dummies=0;st.roofKg=0;const tr=TRL.on;TRL.on=null;car.hyb.fuel=car.hyb.tank;const b=wtPerf();car.cargo=sv[0];st.dummies=sv[1];st.roofKg=sv[2];TRL.on=tr;car.hyb.fuel=sv[4];wtTick();return b}
 function wtRefresh(){const el=document.getElementById("wtLive");if(el)el.innerHTML=wtLive()}
@@ -20800,6 +20842,7 @@ TABS.weights=()=>{const P=wtProf(st.trim),T=TRIMS[st.trim],r=WTS[st.trim];if(!P)
    <div><b>${r[3].toLocaleString("en-US")} lb</b><small>GVWR</small></div><div><b>${(r[3]-r[0]).toLocaleString("en-US")} lb</b><small>payload (used now ${LBF(Math.max(0,WT.gross-WT.curb))})</small></div><div><b>${r[7]?r[7].toLocaleString("en-US")+" lb":"not rated"}</b><small>towing</small></div><div><b>${r[9]?r[9].toLocaleString("en-US")+" lb":"—"}</b><small>tongue limit</small></div></div>
    <div class="wtStack">${parts.map((v,i)=>`<i style="flex:${v};background:${cl[i]}" title="${nm[i]} ${v} lb"></i>`).join("")}</div><div class="wtLeg">${parts.map((v,i)=>`<span><i style="background:${cl[i]}"></i>${nm[i]} ${v.toLocaleString("en-US")} lb (${Math.round(v/sum*100)}%)</span>`).join("")}</div>
    <p class="note">Front axle rating ${r[4].toLocaleString("en-US")} lb · rear ${r[5].toLocaleString("en-US")} lb · GCWR ${r[8]?r[8].toLocaleString("en-US")+" lb":"—"} · tank ${r[10]} gal${r[11]?" · battery pack "+r[11].toLocaleString("en-US")+" lb":""} · CG ${r[12]} in high.<br>Unsprung weight per corner: front ${r[17]} lb, rear ${r[18]} lb. The breakdown is typical for this kind of vehicle (the body takes what's left of the curb weight). Every number and its source is in weights/vehicle_weights.csv.</p>
+   <p class="note">Tires: load index ${r[22]||"—"} · ${(r[19]||0).toLocaleString("en-US")} lb each at ${r[20]} psi${r[21]>1?" (dual rear wheels)":""}.${(()=>{wtPartsRefresh();return WTP.list.length?" Parts on the car: "+WTP.list.map(q=>`${q.n} ${q.lb>0?"+":"−"}${Math.abs(q.lb)} lb`).join(", ")+".":" Lighter wheels, a roof rack, bumpers, lift kits and weight reduction are at the Tread Center."})()}</p>
    ${WT.warn?`<div class="wtW">⚠️ ${WT_WARN.filter(x=>WT.warn&x[0]).map(x=>x[1]).join(" · ")}</div>`:""}<div class="grid2"><button class="opt" data-tabgo="load"><b>Load the car</b><small>People, cargo, roof, fuel and a trailer</small></button></div>`}
 document.addEventListener("input",e=>{const el=e.target;if(!el||!el.dataset||!el.dataset.wl)return;const k=el.dataset.wl,v=+el.value;
   if(k==="driverLb")st.driverKg=v*LBKG;else if(k==="paxLb")st.dummyKg=v*LBKG;else if(k==="cargoLb"){st.cargoKg=v*LBKG;car.cargo=st.cargoKg}else if(k==="roofLb")st.roofKg=v*LBKG;
@@ -23209,7 +23252,9 @@ function trlSet(kind,quiet,towCar){TRL.parked=null;if(!kind){if(TRL.towed){const
 function trlTick(dt){const K=TRL.on;if(!K||st.walk)return;if(K.semi)trlSemiGeo(K);const H=trlHitch(),Lt=K.Lt||(K.len*0.75+K.tongue);let dx=H[0]-TRL.ax,dy=H[1]-TRL.ay,d=Math.hypot(dx,dy)||1;
   TRL.ax=H[0]-dx/d*Lt;TRL.ay=H[1]-dy/d*Lt;TRL.h=Math.atan2(dy,dx);if(TRL.towed){const c=TRL.towed,cx=TRL.ax+Math.cos(TRL.h)*K.len*0.3,cy=TRL.ay+Math.sin(TRL.h)*K.len*0.3;c.wx=cx;c.wy=cy;c.wh=TRL.h;c.wp=-0.06;GREF=car.zb||0;c.wz=(groundAt(cx,cy).h||0)+0.15;c.v=Math.abs(car.vx);c.spin+=car.vx*dt/0.36}const ang=Math.abs(wrapPi(TRL.h-car.psi));
   if(ang>1.35&&!TRL.jk){TRL.jk=true;toast("⚠️ Jackknifed! Pull forward to straighten out");crashFx(2.2,"your trailer")}if(ang<0.8)TRL.jk=false;if(TRL.jk&&car.vx<0)car.vx*=0.9;
-  const v=Math.abs(car.vx);if(v>29&&K.mass>1000){const sk=trlSwayK(v);car.r+=Math.sin(performance.now()/260)*(v-29)*0.006*dt*60*(K.mass/2000)*sk;if(sk<1)return;if(!TRL.swT||performance.now()-TRL.swT>9000){TRL.swT=performance.now();toast("〰️ Trailer sway: slow down")}}}
+  /* v41: sway starts lower and grows faster with too little tongue weight (under 10% of the trailer: the classic cause), and with a trailer heavy for the truck */
+  const tp=TRL.tp||0.12,vOn=clamp(29-Math.max(0,0.10-tp)*150+Math.max(0,tp-0.12)*30,18,32),mT=TRL.mass||K.mass,swK=(tp<0.10?1+(0.10-tp)*20:1)*clamp(mT/Math.max(800,WT.M||2000),0.4,2.2);
+  const v=Math.abs(car.vx);if(v>vOn&&mT>700){const sk=trlSwayK(v);car.r+=Math.sin(performance.now()/260)*(v-vOn)*0.006*dt*60*(mT/2000)*swK*sk;if(sk<1)return;if(!TRL.swT||performance.now()-TRL.swT>9000){TRL.swT=performance.now();toast("〰️ Trailer sway: slow down")}}}
 // ======================================================================= SAFETY+ : more driver-assistance and safety systems, each one only on the cars
 // that really have it, under the maker's own name. sfName(key) returns that name, or "" when this car doesn't have it.
 const GM_B=/^(Chevrolet|GMC|Buick|Cadillac)$/,STEL_B=/^(Jeep|Ram|Dodge|Chrysler)$/;
@@ -23506,7 +23551,7 @@ function safeExitCheck(){if(!sfOn("safeExit"))return true;const c=Math.cos(car.p
   if(block&&!(SAFE.exitOv>performance.now())){SAFE.exitOv=performance.now()+2500;carMsg(`🚪 ${nm}: ${hit.kind==="bike"?"a cyclist":"a car"} is coming. The door stays locked: press again to open anyway`);return false}
   carMsg(`🚪 ${nm}: ${hit.kind==="bike"?"cyclist":"vehicle"} approaching on your side!`);return true}
 // ---- the main safety tick (once a frame, after the driver assists)
-function sfTick(dt){sys.steerOv=null;if(!st.started)return;try{ownTick(dt)}catch(e){console.error(e)}const T=TRIMS[st.trim],sp=Math.abs(car.vx),mph=sp*2.237;try{tpmsTick(dt);tireTick(dt);tripTick(dt)}catch(e){}try{wipTick(dt)}catch(e){}try{emvTick(dt)}catch(e){}try{emvRunTick(dt)}catch(e){console.error(e)}try{towTick(dt)}catch(e){console.error(e)}
+function sfTick(dt){sys.steerOv=null;if(!st.started)return;try{wtFxTick(dt)}catch(e){}try{ownTick(dt)}catch(e){console.error(e)}const T=TRIMS[st.trim],sp=Math.abs(car.vx),mph=sp*2.237;try{tpmsTick(dt);tireTick(dt);tripTick(dt)}catch(e){}try{wipTick(dt)}catch(e){}try{emvTick(dt)}catch(e){}try{emvRunTick(dt)}catch(e){console.error(e)}try{towTick(dt)}catch(e){console.error(e)}
   if(SAFE.call){SAFE.call.t-=dt;const e=$("sfCallT");if(e)e.textContent=Math.max(0,Math.ceil(SAFE.call.t));if(SAFE.call.t<=0)sfCallEnd(true)}
   if(st.walk)return;const M=me();
   // driver input: anything on the wheel or pedals counts
