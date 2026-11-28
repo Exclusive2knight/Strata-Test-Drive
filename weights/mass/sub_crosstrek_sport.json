@@ -3,21 +3,21 @@
  "trim": "2026 Subaru Crosstrek Sport",
  "class": "suv",
  "curb_weight_lb": {
-  "value": 3370,
-  "tag": "estimated for this class",
-  "source": "game data (model-level mass)",
-  "url": "",
-  "note": "not yet researched for this trim"
+  "value": 3332,
+  "tag": "from third-party source",
+  "source": "KBB",
+  "url": "https://www.kbb.com/subaru/crosstrek/2026/specs/",
+  "note": "2026 Crosstrek Sport"
  },
  "front_curb_lb": {
-  "value": 1887,
+  "value": 1866,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
   "note": "front share 56% for this class / layout"
  },
  "rear_curb_lb": {
-  "value": 1483,
+  "value": 1466,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -74,10 +74,10 @@
  },
  "tank_gal": {
   "value": 16.6,
-  "tag": "estimated for this class",
-  "source": "game data",
-  "url": "",
-  "note": ""
+  "tag": "from third-party source",
+  "source": "KBB",
+  "url": "https://www.kbb.com/subaru/crosstrek/2026/specs/",
+  "note": "2026 Crosstrek Sport"
  },
  "battery_lb": {
   "value": 0,
@@ -102,7 +102,7 @@
  },
  "breakdown": {
   "body_and_frame_lb": {
-   "value": 1671,
+   "value": 1641,
    "tag": "typical",
    "note": "body and frame = curb weight minus every other part"
   },
@@ -127,7 +127,7 @@
    "note": "typical for the class and powertrain"
   },
   "interior_lb": {
-   "value": 421,
+   "value": 416,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
@@ -142,7 +142,7 @@
    "note": "typical for the class and powertrain"
   },
   "suspension_and_steering_lb": {
-   "value": 236,
+   "value": 233,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   }
@@ -158,22 +158,22 @@
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "sprung_lb": {
-  "value": 2966,
+  "value": 2928,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "inertia_yaw_lb_ft2": {
-  "value": 73390,
+  "value": 72563,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_pitch_lb_ft2": {
-  "value": 64208,
+  "value": 63484,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_roll_lb_ft2": {
-  "value": 13119,
+  "value": 12971,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },

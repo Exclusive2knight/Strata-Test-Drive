@@ -3,21 +3,21 @@
  "trim": "2026 Mazda CX-70 3.3 Turbo S Premium",
  "class": "suv",
  "curb_weight_lb": {
-  "value": 4430,
-  "tag": "estimated for this class",
-  "source": "game data (model-level mass)",
-  "url": "",
-  "note": "not yet researched for this trim"
+  "value": 4863,
+  "tag": "from third-party source",
+  "source": "KBB",
+  "url": "https://www.kbb.com/mazda/cx-70/2026/specs",
+  "note": "2026 CX-70 3.3 Turbo S"
  },
  "front_curb_lb": {
-  "value": 2481,
+  "value": 2723,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
   "note": "front share 56% for this class / layout"
  },
  "rear_curb_lb": {
-  "value": 1949,
+  "value": 2140,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -73,11 +73,11 @@
   "note": "10% of the tow rating (typical tongue limit)"
  },
  "tank_gal": {
-  "value": 19.5,
-  "tag": "estimated for this class",
-  "source": "game data",
-  "url": "",
-  "note": ""
+  "value": 19.6,
+  "tag": "from third-party source",
+  "source": "KBB",
+  "url": "https://www.kbb.com/mazda/cx-70/2026/specs",
+  "note": "2026 CX-70 3.3 Turbo S"
  },
  "battery_lb": {
   "value": 0,
@@ -87,7 +87,7 @@
   "note": "about 13 lb per kWh for a pack (pack-level energy density ~170 Wh/kg); hybrid packs ~70-110 lb"
  },
  "cg_height_in": {
-  "value": 25.3,
+  "value": 25.4,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -102,7 +102,7 @@
  },
  "breakdown": {
   "body_and_frame_lb": {
-   "value": 2506,
+   "value": 2854,
    "tag": "typical",
    "note": "body and frame = curb weight minus every other part"
   },
@@ -122,12 +122,12 @@
    "note": "typical for the class and powertrain"
   },
   "fuel_and_fluids_lb": {
-   "value": 151,
+   "value": 152,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
   "interior_lb": {
-   "value": 554,
+   "value": 608,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
@@ -142,38 +142,38 @@
    "note": "typical for the class and powertrain"
   },
   "suspension_and_steering_lb": {
-   "value": 310,
+   "value": 340,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   }
  },
  "unsprung_front_corner_lb": {
-  "value": 109,
+  "value": 112,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "unsprung_rear_corner_lb": {
-  "value": 106,
+  "value": 108,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "sprung_lb": {
-  "value": 4000,
+  "value": 4423,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "inertia_yaw_lb_ft2": {
-  "value": 125247,
+  "value": 137489,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_pitch_lb_ft2": {
-  "value": 109377,
+  "value": 120068,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_roll_lb_ft2": {
-  "value": 20619,
+  "value": 22635,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },

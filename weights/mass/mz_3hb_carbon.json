@@ -3,14 +3,14 @@
  "trim": "2026 Mazda3 2.5 S Carbon Edition Hatchback",
  "class": "car",
  "curb_weight_lb": {
-  "value": 3110,
+  "value": 3111,
   "tag": "estimated for this class",
-  "source": "game data (model-level mass)",
-  "url": "",
-  "note": "not yet researched for this trim"
+  "source": "sibling: 2026 Mazda3 2.5 S FWD (KBB 3,111 lb)",
+  "url": "https://www.kbb.com/mazda/mazda3/2026/specs",
+  "note": "KBB lists the Carbon Edition as AWD at 3,283 lb; the game's Carbon Edition is FWD"
  },
  "front_curb_lb": {
-  "value": 1742,
+  "value": 1743,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -73,11 +73,11 @@
   "note": "10% of the tow rating (typical tongue limit)"
  },
  "tank_gal": {
-  "value": 13.5,
+  "value": 13.2,
   "tag": "estimated for this class",
-  "source": "game data",
-  "url": "",
-  "note": ""
+  "source": "sibling: 2026 Mazda3 2.5 S FWD (KBB 3,111 lb)",
+  "url": "https://www.kbb.com/mazda/mazda3/2026/specs",
+  "note": "KBB lists the Carbon Edition as AWD at 3,283 lb; the game's Carbon Edition is FWD"
  },
  "battery_lb": {
   "value": 0,
@@ -102,7 +102,7 @@
  },
  "breakdown": {
   "body_and_frame_lb": {
-   "value": 1586,
+   "value": 1588,
    "tag": "typical",
    "note": "body and frame = curb weight minus every other part"
   },
@@ -122,7 +122,7 @@
    "note": "typical for the class and powertrain"
   },
   "fuel_and_fluids_lb": {
-   "value": 114,
+   "value": 113,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
@@ -158,22 +158,22 @@
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "sprung_lb": {
-  "value": 2768,
+  "value": 2769,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "inertia_yaw_lb_ft2": {
-  "value": 68429,
+  "value": 68451,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_pitch_lb_ft2": {
-  "value": 58850,
+  "value": 58869,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_roll_lb_ft2": {
-  "value": 10863,
+  "value": 10866,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },

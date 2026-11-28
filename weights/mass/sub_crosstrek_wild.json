@@ -3,14 +3,14 @@
  "trim": "2026 Subaru Crosstrek Wilderness",
  "class": "suv",
  "curb_weight_lb": {
-  "value": 3370,
-  "tag": "estimated for this class",
-  "source": "game data (model-level mass)",
-  "url": "",
-  "note": "not yet researched for this trim"
+  "value": 3369,
+  "tag": "from third-party source",
+  "source": "KBB",
+  "url": "https://www.kbb.com/subaru/crosstrek/2026/specs/",
+  "note": "2026 Crosstrek Wilderness"
  },
  "front_curb_lb": {
-  "value": 1887,
+  "value": 1886,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -74,10 +74,10 @@
  },
  "tank_gal": {
   "value": 16.6,
-  "tag": "estimated for this class",
-  "source": "game data",
-  "url": "",
-  "note": ""
+  "tag": "from third-party source",
+  "source": "KBB",
+  "url": "https://www.kbb.com/subaru/crosstrek/2026/specs/",
+  "note": "2026 Crosstrek Wilderness"
  },
  "battery_lb": {
   "value": 0,
@@ -102,7 +102,7 @@
  },
  "breakdown": {
   "body_and_frame_lb": {
-   "value": 1671,
+   "value": 1670,
    "tag": "typical",
    "note": "body and frame = curb weight minus every other part"
   },
@@ -158,22 +158,22 @@
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "sprung_lb": {
-  "value": 2966,
+  "value": 2965,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "inertia_yaw_lb_ft2": {
-  "value": 73390,
+  "value": 73369,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_pitch_lb_ft2": {
-  "value": 64208,
+  "value": 64189,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_roll_lb_ft2": {
-  "value": 13119,
+  "value": 13115,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },

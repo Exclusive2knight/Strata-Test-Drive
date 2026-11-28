@@ -3,21 +3,21 @@
  "trim": "2026 Subaru Forester Touring",
  "class": "suv",
  "curb_weight_lb": {
-  "value": 3660,
-  "tag": "estimated for this class",
-  "source": "game data (model-level mass)",
-  "url": "",
-  "note": "not yet researched for this trim"
+  "value": 3664,
+  "tag": "from third-party source",
+  "source": "KBB",
+  "url": "https://www.kbb.com/subaru/forester/2026/specs",
+  "note": "2026 Forester Touring"
  },
  "front_curb_lb": {
-  "value": 2050,
+  "value": 2052,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
   "note": "front share 56% for this class / layout"
  },
  "rear_curb_lb": {
-  "value": 1610,
+  "value": 1612,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -74,10 +74,10 @@
  },
  "tank_gal": {
   "value": 16.6,
-  "tag": "estimated for this class",
-  "source": "game data",
-  "url": "",
-  "note": ""
+  "tag": "from third-party source",
+  "source": "KBB",
+  "url": "https://www.kbb.com/subaru/forester/2026/specs",
+  "note": "2026 Forester Touring"
  },
  "battery_lb": {
   "value": 0,
@@ -102,7 +102,7 @@
  },
  "breakdown": {
   "body_and_frame_lb": {
-   "value": 1904,
+   "value": 1908,
    "tag": "typical",
    "note": "body and frame = curb weight minus every other part"
   },
@@ -158,22 +158,22 @@
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "sprung_lb": {
-  "value": 3250,
+  "value": 3254,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "inertia_yaw_lb_ft2": {
-  "value": 85422,
+  "value": 85516,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_pitch_lb_ft2": {
-  "value": 75468,
+  "value": 75550,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_roll_lb_ft2": {
-  "value": 15400,
+  "value": 15417,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },

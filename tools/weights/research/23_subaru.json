@@ -1,0 +1,553 @@
+[
+{
+"match": "^sub_outback_prem$",
+"fields": {
+"curb_weight_lb": [
+3741,
+"from manufacturer",
+"Subaru of America media site spec sheet",
+"https://s3.amazonaws.com/subarumedia.iconicweb.com/mediasite/attachments/2026_Subaru_Outback_Specs_-_FINAL_v2.pdf",
+"2026 Outback Premium"
+],
+"tank_gal": [
+18,
+"from manufacturer",
+"Subaru of America media site spec sheet",
+"https://s3.amazonaws.com/subarumedia.iconicweb.com/mediasite/attachments/2026_Subaru_Outback_Specs_-_FINAL_v2.pdf",
+"2026 Outback Premium"
+]
+}
+},
+{
+"match": "^sub_outback_lim$",
+"fields": {
+"curb_weight_lb": [
+3799,
+"from manufacturer",
+"Subaru of America media site spec sheet",
+"https://s3.amazonaws.com/subarumedia.iconicweb.com/mediasite/attachments/2026_Subaru_Outback_Specs_-_FINAL_v2.pdf",
+"2026 Outback Limited"
+],
+"tank_gal": [
+18,
+"from manufacturer",
+"Subaru of America media site spec sheet",
+"https://s3.amazonaws.com/subarumedia.iconicweb.com/mediasite/attachments/2026_Subaru_Outback_Specs_-_FINAL_v2.pdf",
+"2026 Outback Limited"
+]
+}
+},
+{
+"match": "^sub_outback_tourxt$",
+"fields": {
+"curb_weight_lb": [
+3982,
+"from manufacturer",
+"Subaru of America media site spec sheet",
+"https://s3.amazonaws.com/subarumedia.iconicweb.com/mediasite/attachments/2026_Subaru_Outback_Specs_-_FINAL_v2.pdf",
+"2026 Outback Touring XT"
+],
+"tank_gal": [
+18,
+"from manufacturer",
+"Subaru of America media site spec sheet",
+"https://s3.amazonaws.com/subarumedia.iconicweb.com/mediasite/attachments/2026_Subaru_Outback_Specs_-_FINAL_v2.pdf",
+"2026 Outback Touring XT"
+]
+}
+},
+{
+"match": "^sub_outback_wild$",
+"fields": {
+"curb_weight_lb": [
+3973,
+"from manufacturer",
+"Subaru of America media site spec sheet",
+"https://s3.amazonaws.com/subarumedia.iconicweb.com/mediasite/attachments/2026_Subaru_Outback_Specs_-_FINAL_v2.pdf",
+"2026 Outback Wilderness"
+],
+"tank_gal": [
+18,
+"from manufacturer",
+"Subaru of America media site spec sheet",
+"https://s3.amazonaws.com/subarumedia.iconicweb.com/mediasite/attachments/2026_Subaru_Outback_Specs_-_FINAL_v2.pdf",
+"2026 Outback Wilderness"
+]
+}
+},
+{
+"match": "^sub_ascent_prem$",
+"fields": {
+"curb_weight_lb": [
+4449,
+"estimated for this class",
+"sibling: 2026 Ascent Premium (Subaru 4,449 lb)",
+"https://s3.amazonaws.com/subarumedia.iconicweb.com/mediasite/attachments/2026_Subaru_Ascent_Specs_-_FINAL.pdf",
+"2027 not published"
+],
+"tank_gal": [
+19.3,
+"estimated for this class",
+"sibling: 2026 Ascent Premium (Subaru 4,449 lb)",
+"https://s3.amazonaws.com/subarumedia.iconicweb.com/mediasite/attachments/2026_Subaru_Ascent_Specs_-_FINAL.pdf",
+"2027 not published"
+]
+}
+},
+{
+"match": "^sub_ascent_onyx$",
+"fields": {
+"curb_weight_lb": [
+4533,
+"estimated for this class",
+"sibling: 2026 Ascent Onyx Edition (Subaru 4,533 lb)",
+"https://s3.amazonaws.com/subarumedia.iconicweb.com/mediasite/attachments/2026_Subaru_Ascent_Specs_-_FINAL.pdf",
+"2027 not published"
+],
+"tank_gal": [
+19.3,
+"estimated for this class",
+"sibling: 2026 Ascent Onyx Edition (Subaru 4,533 lb)",
+"https://s3.amazonaws.com/subarumedia.iconicweb.com/mediasite/attachments/2026_Subaru_Ascent_Specs_-_FINAL.pdf",
+"2027 not published"
+]
+}
+},
+{
+"match": "^sub_ascent_tour$",
+"fields": {
+"curb_weight_lb": [
+4590,
+"estimated for this class",
+"sibling: 2026 Ascent Touring (Subaru 4,590 lb)",
+"https://s3.amazonaws.com/subarumedia.iconicweb.com/mediasite/attachments/2026_Subaru_Ascent_Specs_-_FINAL.pdf",
+"2027 not published"
+],
+"tank_gal": [
+19.3,
+"estimated for this class",
+"sibling: 2026 Ascent Touring (Subaru 4,590 lb)",
+"https://s3.amazonaws.com/subarumedia.iconicweb.com/mediasite/attachments/2026_Subaru_Ascent_Specs_-_FINAL.pdf",
+"2027 not published"
+]
+}
+},
+{
+"match": "^sub_forester_base$",
+"fields": {
+"curb_weight_lb": [
+3510,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/subaru/forester/2026/specs",
+"2026 Forester"
+],
+"tank_gal": [
+16.6,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/subaru/forester/2026/specs",
+"2026 Forester"
+]
+}
+},
+{
+"match": "^sub_forester_prem$",
+"fields": {
+"curb_weight_lb": [
+3569,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/subaru/forester/2026/specs",
+"2026 Forester Premium"
+],
+"tank_gal": [
+16.6,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/subaru/forester/2026/specs",
+"2026 Forester Premium"
+]
+}
+},
+{
+"match": "^sub_forester_sport$",
+"fields": {
+"curb_weight_lb": [
+3611,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/subaru/forester/2026/specs",
+"2026 Forester Sport"
+],
+"tank_gal": [
+16.6,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/subaru/forester/2026/specs",
+"2026 Forester Sport"
+]
+}
+},
+{
+"match": "^sub_forester_wild$",
+"fields": {
+"curb_weight_lb": [
+3675,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/subaru/forester/2026/specs",
+"2026 Forester Wilderness"
+],
+"tank_gal": [
+16.6,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/subaru/forester/2026/specs",
+"2026 Forester Wilderness"
+]
+}
+},
+{
+"match": "^sub_forester_tour$",
+"fields": {
+"curb_weight_lb": [
+3664,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/subaru/forester/2026/specs",
+"2026 Forester Touring"
+],
+"tank_gal": [
+16.6,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/subaru/forester/2026/specs",
+"2026 Forester Touring"
+]
+}
+},
+{
+"match": "^sub_forester_hyb$",
+"fields": {
+"curb_weight_lb": [
+3913,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/subaru/forester-hybrid/2026/specs/",
+"2026 Forester Sport Hybrid"
+],
+"tank_gal": [
+16.6,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/subaru/forester-hybrid/2026/specs/",
+"2026 Forester Sport Hybrid"
+]
+}
+},
+{
+"match": "^sub_crosstrek_base$",
+"fields": {
+"curb_weight_lb": [
+3296,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/subaru/crosstrek/2026/specs/",
+"2026 Crosstrek"
+],
+"tank_gal": [
+16.6,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/subaru/crosstrek/2026/specs/",
+"2026 Crosstrek"
+]
+}
+},
+{
+"match": "^sub_crosstrek_prem$",
+"fields": {
+"curb_weight_lb": [
+3304,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/subaru/crosstrek/2026/specs/",
+"2026 Crosstrek Premium"
+],
+"tank_gal": [
+16.6,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/subaru/crosstrek/2026/specs/",
+"2026 Crosstrek Premium"
+]
+}
+},
+{
+"match": "^sub_crosstrek_sport$",
+"fields": {
+"curb_weight_lb": [
+3332,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/subaru/crosstrek/2026/specs/",
+"2026 Crosstrek Sport"
+],
+"tank_gal": [
+16.6,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/subaru/crosstrek/2026/specs/",
+"2026 Crosstrek Sport"
+]
+}
+},
+{
+"match": "^sub_crosstrek_wild$",
+"fields": {
+"curb_weight_lb": [
+3369,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/subaru/crosstrek/2026/specs/",
+"2026 Crosstrek Wilderness"
+],
+"tank_gal": [
+16.6,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/subaru/crosstrek/2026/specs/",
+"2026 Crosstrek Wilderness"
+]
+}
+},
+{
+"match": "^sub_crosstrek_hyb$",
+"fields": {
+"curb_weight_lb": [
+3677,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/subaru/crosstrek-hybrid/2026/specs",
+"2026 Crosstrek Sport Hybrid"
+],
+"tank_gal": [
+16.6,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/subaru/crosstrek-hybrid/2026/specs",
+"2026 Crosstrek Sport Hybrid"
+]
+}
+},
+{
+"match": "^sub_impreza_sport$",
+"fields": {
+"curb_weight_lb": [
+3249,
+"from manufacturer",
+"Subaru of America media site spec sheet",
+"https://s3.amazonaws.com/subarumedia.iconicweb.com/mediasite/attachments/2026_Subaru_Impreza_Specs_-_FINAL.pdf",
+"2026 Impreza Sport"
+],
+"tank_gal": [
+16.6,
+"from manufacturer",
+"Subaru of America media site spec sheet",
+"https://s3.amazonaws.com/subarumedia.iconicweb.com/mediasite/attachments/2026_Subaru_Impreza_Specs_-_FINAL.pdf",
+"2026 Impreza Sport"
+]
+}
+},
+{
+"match": "^sub_impreza_rs$",
+"fields": {
+"curb_weight_lb": [
+3275,
+"from manufacturer",
+"Subaru of America media site spec sheet",
+"https://s3.amazonaws.com/subarumedia.iconicweb.com/mediasite/attachments/2026_Subaru_Impreza_Specs_-_FINAL.pdf",
+"2026 Impreza RS"
+],
+"tank_gal": [
+16.6,
+"from manufacturer",
+"Subaru of America media site spec sheet",
+"https://s3.amazonaws.com/subarumedia.iconicweb.com/mediasite/attachments/2026_Subaru_Impreza_Specs_-_FINAL.pdf",
+"2026 Impreza RS"
+]
+}
+},
+{
+"match": "^sub_solterra_prem$",
+"fields": {
+"curb_weight_lb": [
+4395,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/subaru/solterra/2026/specs",
+"2026 Solterra Premium"
+],
+"battery_kwh": [
+74.7,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/subaru/solterra/2026/specs",
+"2026 Solterra Premium"
+]
+}
+},
+{
+"match": "^sub_solterra_lim$",
+"fields": {
+"curb_weight_lb": [
+4475,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/subaru/solterra/2026/specs",
+"2026 Solterra Limited"
+],
+"battery_kwh": [
+74.7,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/subaru/solterra/2026/specs",
+"2026 Solterra Limited"
+]
+}
+},
+{
+"match": "^sub_solterra_xt$",
+"fields": {
+"curb_weight_lb": [
+4510,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/subaru/solterra/2026/specs",
+"2026 Solterra Touring XT"
+],
+"battery_kwh": [
+74.7,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/subaru/solterra/2026/specs",
+"2026 Solterra Touring XT"
+]
+}
+},
+{
+"match": "^sub_trailseeker_prem$",
+"fields": {
+"curb_weight_lb": [
+4395,
+"from manufacturer",
+"Subaru of America media site spec sheet",
+"https://s3.amazonaws.com/subarumedia.iconicweb.com/mediasite/attachments/2027_Subaru_Trailseeker_Specs_AAG.pdf",
+"2027 Trailseeker Premium"
+],
+"battery_kwh": [
+74.7,
+"from manufacturer",
+"Subaru of America media site spec sheet",
+"https://s3.amazonaws.com/subarumedia.iconicweb.com/mediasite/attachments/2027_Subaru_Trailseeker_Specs_AAG.pdf",
+"2027 Trailseeker Premium"
+]
+}
+},
+{
+"match": "^sub_trailseeker_lim$",
+"fields": {
+"curb_weight_lb": [
+4475,
+"from manufacturer",
+"Subaru of America media site spec sheet",
+"https://s3.amazonaws.com/subarumedia.iconicweb.com/mediasite/attachments/2027_Subaru_Trailseeker_Specs_AAG.pdf",
+"2027 Trailseeker Limited"
+],
+"battery_kwh": [
+74.7,
+"from manufacturer",
+"Subaru of America media site spec sheet",
+"https://s3.amazonaws.com/subarumedia.iconicweb.com/mediasite/attachments/2027_Subaru_Trailseeker_Specs_AAG.pdf",
+"2027 Trailseeker Limited"
+]
+}
+},
+{
+"match": "^sub_trailseeker_tour$",
+"fields": {
+"curb_weight_lb": [
+4510,
+"from manufacturer",
+"Subaru of America media site spec sheet",
+"https://s3.amazonaws.com/subarumedia.iconicweb.com/mediasite/attachments/2027_Subaru_Trailseeker_Specs_AAG.pdf",
+"2027 Trailseeker Touring"
+],
+"battery_kwh": [
+74.7,
+"from manufacturer",
+"Subaru of America media site spec sheet",
+"https://s3.amazonaws.com/subarumedia.iconicweb.com/mediasite/attachments/2027_Subaru_Trailseeker_Specs_AAG.pdf",
+"2027 Trailseeker Touring"
+]
+}
+},
+{
+"match": "^sub_uncharted_prem$",
+"fields": {
+"curb_weight_lb": [
+4145,
+"from manufacturer",
+"Subaru of America media site spec sheet",
+"https://s3.amazonaws.com/subarumedia.iconicweb.com/mediasite/attachments/2027_Subaru_Uncharted_Specs-AAG_FINAL.pdf",
+"2027 Uncharted Premium FWD"
+],
+"battery_kwh": [
+74.7,
+"from manufacturer",
+"Subaru of America media site spec sheet",
+"https://s3.amazonaws.com/subarumedia.iconicweb.com/mediasite/attachments/2027_Subaru_Uncharted_Specs-AAG_FINAL.pdf",
+"2027 Uncharted Premium FWD"
+]
+}
+},
+{
+"match": "^sub_uncharted_sport$",
+"fields": {
+"curb_weight_lb": [
+4430,
+"from manufacturer",
+"Subaru of America media site spec sheet",
+"https://s3.amazonaws.com/subarumedia.iconicweb.com/mediasite/attachments/2027_Subaru_Uncharted_Specs-AAG_FINAL.pdf",
+"2027 Uncharted Sport AWD"
+],
+"battery_kwh": [
+74.7,
+"from manufacturer",
+"Subaru of America media site spec sheet",
+"https://s3.amazonaws.com/subarumedia.iconicweb.com/mediasite/attachments/2027_Subaru_Uncharted_Specs-AAG_FINAL.pdf",
+"2027 Uncharted Sport AWD"
+]
+}
+},
+{
+"match": "^sub_uncharted_gt$",
+"fields": {
+"curb_weight_lb": [
+4480,
+"from manufacturer",
+"Subaru of America media site spec sheet",
+"https://s3.amazonaws.com/subarumedia.iconicweb.com/mediasite/attachments/2027_Subaru_Uncharted_Specs-AAG_FINAL.pdf",
+"2027 Uncharted GT AWD"
+],
+"battery_kwh": [
+74.7,
+"from manufacturer",
+"Subaru of America media site spec sheet",
+"https://s3.amazonaws.com/subarumedia.iconicweb.com/mediasite/attachments/2027_Subaru_Uncharted_Specs-AAG_FINAL.pdf",
+"2027 Uncharted GT AWD"
+]
+}
+}
+]

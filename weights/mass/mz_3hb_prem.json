@@ -3,21 +3,21 @@
  "trim": "2026 Mazda3 2.5 S Premium AWD Hatchback",
  "class": "car",
  "curb_weight_lb": {
-  "value": 3310,
-  "tag": "estimated for this class",
-  "source": "game data (model-level mass)",
-  "url": "",
-  "note": "not yet researched for this trim"
+  "value": 3283,
+  "tag": "from third-party source",
+  "source": "KBB",
+  "url": "https://www.kbb.com/mazda/mazda3/2026/specs",
+  "note": "2026 Mazda3 2.5 S AWD"
  },
  "front_curb_lb": {
-  "value": 1854,
+  "value": 1839,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
   "note": "front share 56% for this class / layout"
  },
  "rear_curb_lb": {
-  "value": 1456,
+  "value": 1444,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -73,11 +73,11 @@
   "note": "10% of the tow rating (typical tongue limit)"
  },
  "tank_gal": {
-  "value": 13.5,
-  "tag": "estimated for this class",
-  "source": "game data",
-  "url": "",
-  "note": ""
+  "value": 12.7,
+  "tag": "from third-party source",
+  "source": "KBB",
+  "url": "https://www.kbb.com/mazda/mazda3/2026/specs",
+  "note": "2026 Mazda3 2.5 S AWD"
  },
  "battery_lb": {
   "value": 0,
@@ -102,7 +102,7 @@
  },
  "breakdown": {
   "body_and_frame_lb": {
-   "value": 1747,
+   "value": 1731,
    "tag": "typical",
    "note": "body and frame = curb weight minus every other part"
   },
@@ -122,12 +122,12 @@
    "note": "typical for the class and powertrain"
   },
   "fuel_and_fluids_lb": {
-   "value": 114,
+   "value": 109,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
   "interior_lb": {
-   "value": 414,
+   "value": 410,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
@@ -142,7 +142,7 @@
    "note": "typical for the class and powertrain"
   },
   "suspension_and_steering_lb": {
-   "value": 232,
+   "value": 230,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   }
@@ -153,27 +153,27 @@
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "unsprung_rear_corner_lb": {
-  "value": 86,
+  "value": 85,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "sprung_lb": {
-  "value": 2962,
+  "value": 2937,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "inertia_yaw_lb_ft2": {
-  "value": 72830,
+  "value": 72236,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_pitch_lb_ft2": {
-  "value": 62634,
+  "value": 62123,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_roll_lb_ft2": {
-  "value": 11561,
+  "value": 11467,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
