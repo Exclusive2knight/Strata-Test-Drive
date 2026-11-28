@@ -3,21 +3,21 @@
  "trim": "2027 Infiniti QX80 Autograph",
  "class": "full_suv",
  "curb_weight_lb": {
-  "value": 6130,
+  "value": 6205,
   "tag": "estimated for this class",
-  "source": "game data (model-level mass)",
-  "url": "",
-  "note": "not yet researched for this trim"
+  "source": "sibling: 2026 QX80 AUTOGRAPH (KBB 6,205 lb)",
+  "url": "https://www.kbb.com/infiniti/qx80/2026/specs/",
+  "note": "2027 not published"
  },
  "front_curb_lb": {
-  "value": 3433,
+  "value": 3475,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
   "note": "front share 56% for this class / layout"
  },
  "rear_curb_lb": {
-  "value": 2697,
+  "value": 2730,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -52,11 +52,11 @@
   "note": "typical full_suv payload"
  },
  "tow_lb": {
-  "value": 8000,
-  "tag": "typical",
-  "source": "",
-  "url": "",
-  "note": "typical full_suv tow rating"
+  "value": 8500,
+  "tag": "estimated for this class",
+  "source": "sibling: 2026 QX80 AUTOGRAPH (KBB 6,205 lb)",
+  "url": "https://www.kbb.com/infiniti/qx80/2026/specs/",
+  "note": "2027 not published"
  },
  "gcwr_lb": {
   "value": 15830,
@@ -73,11 +73,11 @@
   "note": "10% of the tow rating (typical tongue limit)"
  },
  "tank_gal": {
-  "value": 25.9,
+  "value": 23.6,
   "tag": "estimated for this class",
-  "source": "game data",
-  "url": "",
-  "note": ""
+  "source": "sibling: 2026 QX80 AUTOGRAPH (KBB 6,205 lb)",
+  "url": "https://www.kbb.com/infiniti/qx80/2026/specs/",
+  "note": "2027 not published"
  },
  "battery_lb": {
   "value": 0,
@@ -100,9 +100,30 @@
   "url": "",
   "note": ""
  },
+ "tire_load_index": {
+  "value": 116,
+  "tag": "typical",
+  "source": "",
+  "url": "",
+  "note": "typical original-equipment load index for the class"
+ },
+ "tire_max_load_lb": {
+  "value": 2756,
+  "tag": "typical",
+  "source": "Tire & Rim Association load index table",
+  "url": "",
+  "note": "load index 116"
+ },
+ "tire_ref_psi": {
+  "value": 35,
+  "tag": "typical",
+  "source": "",
+  "url": "",
+  "note": "the pressure the max load is rated at: standard-load P-metric 35 psi"
+ },
  "breakdown": {
   "body_and_frame_lb": {
-   "value": 3447,
+   "value": 3521,
    "tag": "typical",
    "note": "body and frame = curb weight minus every other part"
   },
@@ -122,12 +143,12 @@
    "note": "typical for the class and powertrain"
   },
   "fuel_and_fluids_lb": {
-   "value": 190,
+   "value": 176,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
   "interior_lb": {
-   "value": 766,
+   "value": 776,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
@@ -142,7 +163,7 @@
    "note": "typical for the class and powertrain"
   },
   "suspension_and_steering_lb": {
-   "value": 429,
+   "value": 434,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   }
@@ -153,27 +174,27 @@
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "unsprung_rear_corner_lb": {
-  "value": 136,
+  "value": 137,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "sprung_lb": {
-  "value": 5576,
+  "value": 5649,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "inertia_yaw_lb_ft2": {
-  "value": 188415,
+  "value": 190720,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_pitch_lb_ft2": {
-  "value": 163806,
+  "value": 165810,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_roll_lb_ft2": {
-  "value": 33769,
+  "value": 34182,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },

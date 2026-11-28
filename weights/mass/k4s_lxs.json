@@ -3,21 +3,21 @@
  "trim": "2026 Kia K4 LXS",
  "class": "car",
  "curb_weight_lb": {
-  "value": 2900,
-  "tag": "estimated for this class",
-  "source": "game data (model-level mass)",
-  "url": "",
-  "note": "not yet researched for this trim"
+  "value": 2932,
+  "tag": "from third-party source",
+  "source": "KBB",
+  "url": "https://www.kbb.com/kia/k4/2026/specs",
+  "note": "2026 K4 LX / LXS"
  },
  "front_curb_lb": {
-  "value": 1769,
+  "value": 1789,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
   "note": "front share 61% for this class / layout"
  },
  "rear_curb_lb": {
-  "value": 1131,
+  "value": 1143,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -74,10 +74,10 @@
  },
  "tank_gal": {
   "value": 12.4,
-  "tag": "estimated for this class",
-  "source": "game data",
-  "url": "",
-  "note": ""
+  "tag": "from third-party source",
+  "source": "KBB",
+  "url": "https://www.kbb.com/kia/k4/2026/specs",
+  "note": "2026 K4 LX / LXS"
  },
  "battery_lb": {
   "value": 0,
@@ -100,9 +100,30 @@
   "url": "",
   "note": ""
  },
+ "tire_load_index": {
+  "value": 94,
+  "tag": "typical",
+  "source": "",
+  "url": "",
+  "note": "typical original-equipment load index for the class"
+ },
+ "tire_max_load_lb": {
+  "value": 1477,
+  "tag": "typical",
+  "source": "Tire & Rim Association load index table",
+  "url": "",
+  "note": "load index 94"
+ },
+ "tire_ref_psi": {
+  "value": 35,
+  "tag": "typical",
+  "source": "",
+  "url": "",
+  "note": "the pressure the max load is rated at: standard-load P-metric 35 psi"
+ },
  "breakdown": {
   "body_and_frame_lb": {
-   "value": 1424,
+   "value": 1450,
    "tag": "typical",
    "note": "body and frame = curb weight minus every other part"
   },
@@ -127,7 +148,7 @@
    "note": "typical for the class and powertrain"
   },
   "interior_lb": {
-   "value": 362,
+   "value": 366,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
@@ -142,7 +163,7 @@
    "note": "typical for the class and powertrain"
   },
   "suspension_and_steering_lb": {
-   "value": 203,
+   "value": 205,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   }
@@ -158,22 +179,22 @@
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "sprung_lb": {
-  "value": 2564,
+  "value": 2596,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "inertia_yaw_lb_ft2": {
-  "value": 69362,
+  "value": 70128,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_pitch_lb_ft2": {
-  "value": 59596,
+  "value": 60253,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_roll_lb_ft2": {
-  "value": 10486,
+  "value": 10602,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },

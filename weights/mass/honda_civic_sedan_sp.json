@@ -3,25 +3,25 @@
  "trim": "2026 Honda Civic Sport",
  "class": "car",
  "curb_weight_lb": {
-  "value": 2910,
-  "tag": "estimated for this class",
-  "source": "game data (model-level mass)",
-  "url": "",
-  "note": "not yet researched for this trim"
+  "value": 2926,
+  "tag": "from manufacturer",
+  "source": "Honda Information Center (American Honda)",
+  "url": "https://www.hondainfocenter.com/2026/Civic-Sedan/Feature-Guide/Civic-Sedan-Specifications/",
+  "note": "2026 Civic Sedan Sport"
  },
  "front_curb_lb": {
-  "value": 1746,
-  "tag": "estimated for this class",
-  "source": "",
-  "url": "",
-  "note": "front share 60% for this class / layout"
+  "value": 1785,
+  "tag": "from manufacturer",
+  "source": "Honda Information Center (American Honda)",
+  "url": "https://www.hondainfocenter.com/2026/Civic-Sedan/Feature-Guide/Civic-Sedan-Specifications/",
+  "note": "61% front"
  },
  "rear_curb_lb": {
-  "value": 1164,
-  "tag": "estimated for this class",
-  "source": "",
-  "url": "",
-  "note": ""
+  "value": 1141,
+  "tag": "from manufacturer",
+  "source": "Honda Information Center (American Honda)",
+  "url": "https://www.hondainfocenter.com/2026/Civic-Sedan/Feature-Guide/Civic-Sedan-Specifications/",
+  "note": "39% rear"
  },
  "gvwr_lb": {
   "value": 3860,
@@ -74,10 +74,10 @@
  },
  "tank_gal": {
   "value": 12.4,
-  "tag": "estimated for this class",
-  "source": "game data",
-  "url": "",
-  "note": ""
+  "tag": "from manufacturer",
+  "source": "Honda Information Center (American Honda)",
+  "url": "https://www.hondainfocenter.com/2026/Civic-Sedan/Feature-Guide/Civic-Sedan-Specifications/",
+  "note": "2026 Civic Sedan Sport"
  },
  "battery_lb": {
   "value": 0,
@@ -100,9 +100,37 @@
   "url": "",
   "note": ""
  },
+ "tire": {
+  "value": "235/40R18 91W",
+  "tag": "from manufacturer",
+  "source": "Honda Information Center (American Honda)",
+  "url": "https://www.hondainfocenter.com/2026/Civic-Sedan/Feature-Guide/Civic-Sedan-Specifications/",
+  "note": "2026 Civic Sedan Sport"
+ },
+ "tire_load_index": {
+  "value": 91,
+  "tag": "from manufacturer",
+  "source": "Honda Information Center (American Honda)",
+  "url": "https://www.hondainfocenter.com/2026/Civic-Sedan/Feature-Guide/Civic-Sedan-Specifications/",
+  "note": "from the tire size 235/40R18 91W"
+ },
+ "tire_max_load_lb": {
+  "value": 1356,
+  "tag": "from third-party source",
+  "source": "Tire & Rim Association load index table",
+  "url": "",
+  "note": "load index 91"
+ },
+ "tire_ref_psi": {
+  "value": 35,
+  "tag": "typical",
+  "source": "",
+  "url": "",
+  "note": "the pressure the max load is rated at: standard-load P-metric 35 psi"
+ },
  "breakdown": {
   "body_and_frame_lb": {
-   "value": 1431,
+   "value": 1444,
    "tag": "typical",
    "note": "body and frame = curb weight minus every other part"
   },
@@ -127,7 +155,7 @@
    "note": "typical for the class and powertrain"
   },
   "interior_lb": {
-   "value": 364,
+   "value": 366,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
@@ -142,7 +170,7 @@
    "note": "typical for the class and powertrain"
   },
   "suspension_and_steering_lb": {
-   "value": 204,
+   "value": 205,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   }
@@ -158,22 +186,22 @@
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "sprung_lb": {
-  "value": 2574,
+  "value": 2590,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "inertia_yaw_lb_ft2": {
-  "value": 69162,
+  "value": 69542,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_pitch_lb_ft2": {
-  "value": 58722,
+  "value": 59045,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_roll_lb_ft2": {
-  "value": 11140,
+  "value": 11201,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },

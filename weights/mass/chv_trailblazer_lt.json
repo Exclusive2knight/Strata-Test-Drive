@@ -3,21 +3,21 @@
  "trim": "2026 Chevrolet Trailblazer LT FWD",
  "class": "suv",
  "curb_weight_lb": {
-  "value": 3260,
+  "value": 3110,
   "tag": "estimated for this class",
-  "source": "game data (model-level mass)",
-  "url": "",
-  "note": "not yet researched for this trim"
+  "source": "sibling: 2026 Trailblazer AWD (KBB 3,252 lb) less ~140 lb for AWD",
+  "url": "https://www.kbb.com/chevrolet/trailblazer/2026/specs",
+  "note": "not found for FWD"
  },
  "front_curb_lb": {
-  "value": 1956,
+  "value": 1866,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
   "note": "front share 60% for this class / layout"
  },
  "rear_curb_lb": {
-  "value": 1304,
+  "value": 1244,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -75,9 +75,9 @@
  "tank_gal": {
   "value": 13.2,
   "tag": "estimated for this class",
-  "source": "game data",
-  "url": "",
-  "note": ""
+  "source": "sibling: 2026 Trailblazer AWD (KBB 3,252 lb) less ~140 lb for AWD",
+  "url": "https://www.kbb.com/chevrolet/trailblazer/2026/specs",
+  "note": "not found for FWD"
  },
  "battery_lb": {
   "value": 0,
@@ -87,7 +87,7 @@
   "note": "about 13 lb per kWh for a pack (pack-level energy density ~170 Wh/kg); hybrid packs ~70-110 lb"
  },
  "cg_height_in": {
-  "value": 24.3,
+  "value": 24.2,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -100,9 +100,30 @@
   "url": "",
   "note": ""
  },
+ "tire_load_index": {
+  "value": 104,
+  "tag": "typical",
+  "source": "",
+  "url": "",
+  "note": "typical original-equipment load index for the class"
+ },
+ "tire_max_load_lb": {
+  "value": 1984,
+  "tag": "typical",
+  "source": "Tire & Rim Association load index table",
+  "url": "",
+  "note": "load index 104"
+ },
+ "tire_ref_psi": {
+  "value": 35,
+  "tag": "typical",
+  "source": "",
+  "url": "",
+  "note": "the pressure the max load is rated at: standard-load P-metric 35 psi"
+ },
  "breakdown": {
   "body_and_frame_lb": {
-   "value": 1602,
+   "value": 1481,
    "tag": "typical",
    "note": "body and frame = curb weight minus every other part"
   },
@@ -127,7 +148,7 @@
    "note": "typical for the class and powertrain"
   },
   "interior_lb": {
-   "value": 408,
+   "value": 389,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
@@ -142,38 +163,38 @@
    "note": "typical for the class and powertrain"
   },
   "suspension_and_steering_lb": {
-   "value": 228,
+   "value": 218,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   }
  },
  "unsprung_front_corner_lb": {
-  "value": 102,
+  "value": 101,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "unsprung_rear_corner_lb": {
-  "value": 99,
+  "value": 98,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "sprung_lb": {
-  "value": 2858,
+  "value": 2712,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "inertia_yaw_lb_ft2": {
-  "value": 66622,
+  "value": 63557,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_pitch_lb_ft2": {
-  "value": 57634,
+  "value": 54982,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_roll_lb_ft2": {
-  "value": 13131,
+  "value": 12527,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },

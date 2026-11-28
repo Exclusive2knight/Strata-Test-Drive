@@ -1,0 +1,1215 @@
+[
+{
+"match": "^kia_telluride_lx$",
+"fields": {
+"curb_weight_lb": [
+4381,
+"from third-party source",
+"Cars.com",
+"https://www.cars.com/research/kia-telluride-2027/specs",
+"2027 Telluride LX FWD 2.5T"
+],
+"tank_gal": [
+19,
+"from third-party source",
+"Cars.com",
+"https://www.cars.com/research/kia-telluride-2027/specs",
+"2027 Telluride LX FWD 2.5T"
+],
+"tow_lb": [
+5000,
+"from third-party source",
+"Cars.com",
+"https://www.cars.com/research/kia-telluride-2027/specs",
+"2027 Telluride LX FWD 2.5T"
+],
+"tongue_lb": [
+500,
+"from third-party source",
+"Cars.com",
+"https://www.cars.com/research/kia-telluride-2027/specs",
+"2027 Telluride LX FWD 2.5T"
+]
+}
+},
+{
+"match": "^kia_telluride_s$",
+"fields": {
+"curb_weight_lb": [
+4540,
+"estimated for this class",
+"sibling: 2027 Telluride LX FWD (Cars.com 4,381 lb) plus ~160 lb for AWD",
+"https://www.kbb.com/kia/telluride/2027/specs",
+"not found for the S AWD"
+],
+"tank_gal": [
+18.8,
+"estimated for this class",
+"sibling: 2027 Telluride LX FWD (Cars.com 4,381 lb) plus ~160 lb for AWD",
+"https://www.kbb.com/kia/telluride/2027/specs",
+"not found for the S AWD"
+],
+"tow_lb": [
+5000,
+"estimated for this class",
+"sibling: 2027 Telluride LX FWD (Cars.com 4,381 lb) plus ~160 lb for AWD",
+"https://www.kbb.com/kia/telluride/2027/specs",
+"not found for the S AWD"
+]
+}
+},
+{
+"match": "^kia_telluride_ex$",
+"fields": {
+"curb_weight_lb": [
+4570,
+"estimated for this class",
+"sibling: 2027 Telluride LX FWD (Cars.com 4,381 lb) plus ~160 lb AWD and ~30 lb EX equipment",
+"https://www.kbb.com/kia/telluride/2027/specs",
+"not found"
+],
+"tank_gal": [
+18.8,
+"estimated for this class",
+"sibling: 2027 Telluride LX FWD (Cars.com 4,381 lb) plus ~160 lb AWD and ~30 lb EX equipment",
+"https://www.kbb.com/kia/telluride/2027/specs",
+"not found"
+],
+"tow_lb": [
+5000,
+"estimated for this class",
+"sibling: 2027 Telluride LX FWD (Cars.com 4,381 lb) plus ~160 lb AWD and ~30 lb EX equipment",
+"https://www.kbb.com/kia/telluride/2027/specs",
+"not found"
+]
+}
+},
+{
+"match": "^kia_telluride_xp$",
+"fields": {
+"curb_weight_lb": [
+4650,
+"estimated for this class",
+"sibling: 2027 Telluride LX FWD (Cars.com 4,381 lb) plus AWD and X-Pro all-terrain tires and equipment (~270 lb)",
+"https://www.kbb.com/kia/telluride/2027/specs",
+"not found"
+],
+"tank_gal": [
+18.8,
+"estimated for this class",
+"sibling: 2027 Telluride LX FWD (Cars.com 4,381 lb) plus AWD and X-Pro all-terrain tires and equipment (~270 lb)",
+"https://www.kbb.com/kia/telluride/2027/specs",
+"not found"
+],
+"tow_lb": [
+5500,
+"estimated for this class",
+"sibling: 2027 Telluride LX FWD (Cars.com 4,381 lb) plus AWD and X-Pro all-terrain tires and equipment (~270 lb)",
+"https://www.kbb.com/kia/telluride/2027/specs",
+"not found"
+]
+}
+},
+{
+"match": "^kia_telluride_sxp$",
+"fields": {
+"curb_weight_lb": [
+4620,
+"estimated for this class",
+"sibling: 2027 Telluride LX FWD (Cars.com 4,381 lb) plus AWD and SX Prestige equipment (~240 lb)",
+"https://www.kbb.com/kia/telluride/2027/specs",
+"not found"
+],
+"tank_gal": [
+18.8,
+"estimated for this class",
+"sibling: 2027 Telluride LX FWD (Cars.com 4,381 lb) plus AWD and SX Prestige equipment (~240 lb)",
+"https://www.kbb.com/kia/telluride/2027/specs",
+"not found"
+],
+"tow_lb": [
+5000,
+"estimated for this class",
+"sibling: 2027 Telluride LX FWD (Cars.com 4,381 lb) plus AWD and SX Prestige equipment (~240 lb)",
+"https://www.kbb.com/kia/telluride/2027/specs",
+"not found"
+]
+}
+},
+{
+"match": "^kia_telluride_hev$",
+"fields": {
+"curb_weight_lb": [
+4560,
+"estimated for this class",
+"sibling: 2027 Telluride Hybrid EX FWD (Cars.com 4,381 lb base) plus ~180 lb for SX equipment and AWD",
+"https://www.cars.com/research/kia-telluride_hybrid-2027/specs",
+"not found for the Hybrid SX"
+],
+"tank_gal": [
+18,
+"estimated for this class",
+"sibling: 2027 Telluride Hybrid EX FWD (Cars.com 4,381 lb base) plus ~180 lb for SX equipment and AWD",
+"https://www.cars.com/research/kia-telluride_hybrid-2027/specs",
+"not found for the Hybrid SX"
+],
+"tow_lb": [
+4500,
+"estimated for this class",
+"sibling: 2027 Telluride Hybrid EX FWD (Cars.com 4,381 lb base) plus ~180 lb for SX equipment and AWD",
+"https://www.cars.com/research/kia-telluride_hybrid-2027/specs",
+"not found for the Hybrid SX"
+]
+}
+},
+{
+"match": "^kia_sorento_lx$",
+"fields": {
+"curb_weight_lb": [
+3814,
+"estimated for this class",
+"sibling: 2026 Sorento LX FWD (KBB 3,814 lb)",
+"https://www.kbb.com/kia/sorento/2026/specs",
+"2027 not published"
+],
+"tank_gal": [
+17.7,
+"estimated for this class",
+"sibling: 2026 Sorento LX FWD (KBB 3,814 lb)",
+"https://www.kbb.com/kia/sorento/2026/specs",
+"2027 not published"
+]
+}
+},
+{
+"match": "^kia_sorento_(ex|xl)$",
+"fields": {
+"curb_weight_lb": [
+4211,
+"estimated for this class",
+"sibling: 2026 Sorento EX / X-Line SX Prestige AWD (KBB 4,211 lb)",
+"https://www.kbb.com/kia/sorento/2026/specs",
+"2027 not published"
+],
+"tank_gal": [
+17.7,
+"estimated for this class",
+"sibling: 2026 Sorento EX / X-Line SX Prestige AWD (KBB 4,211 lb)",
+"https://www.kbb.com/kia/sorento/2026/specs",
+"2027 not published"
+]
+}
+},
+{
+"match": "^kia_sorento_hev$",
+"fields": {
+"curb_weight_lb": [
+4345,
+"estimated for this class",
+"sibling: 2026 Sorento Hybrid EX (KBB 4,345 lb)",
+"https://www.kbb.com/kia/sorento-hybrid/2026/specs",
+"2027 not published"
+],
+"tank_gal": [
+17.7,
+"estimated for this class",
+"sibling: 2026 Sorento Hybrid EX (KBB 4,345 lb)",
+"https://www.kbb.com/kia/sorento-hybrid/2026/specs",
+"2027 not published"
+]
+}
+},
+{
+"match": "^kia_sorento_phev$",
+"fields": {
+"curb_weight_lb": [
+4560,
+"estimated for this class",
+"sibling: 2026 Sorento Hybrid EX (KBB 4,345 lb) plus ~215 lb for the plug-in pack and charger",
+"https://www.kbb.com/kia/sorento-hybrid/2026/specs",
+"not found"
+],
+"tank_gal": [
+17.7,
+"estimated for this class",
+"sibling: 2026 Sorento Hybrid EX (KBB 4,345 lb) plus ~215 lb for the plug-in pack and charger",
+"https://www.kbb.com/kia/sorento-hybrid/2026/specs",
+"not found"
+]
+}
+},
+{
+"match": "^kia_sportage_lx$",
+"fields": {
+"curb_weight_lb": [
+3566,
+"estimated for this class",
+"sibling: 2026 Sportage LX (KBB 3,566 lb)",
+"https://www.kbb.com/kia/sportage/2026/specs",
+"2027 not published"
+],
+"tank_gal": [
+14.3,
+"estimated for this class",
+"sibling: 2026 Sportage LX (KBB 3,566 lb)",
+"https://www.kbb.com/kia/sportage/2026/specs",
+"2027 not published"
+]
+}
+},
+{
+"match": "^kia_sportage_xp$",
+"fields": {
+"curb_weight_lb": [
+3700,
+"estimated for this class",
+"sibling: 2026 Sportage X-Pro Prestige (KBB 3,700 lb)",
+"https://www.kbb.com/kia/sportage/2026/specs",
+"2027 not published"
+],
+"tank_gal": [
+14.3,
+"estimated for this class",
+"sibling: 2026 Sportage X-Pro Prestige (KBB 3,700 lb)",
+"https://www.kbb.com/kia/sportage/2026/specs",
+"2027 not published"
+]
+}
+},
+{
+"match": "^kia_sportage_ex$",
+"fields": {
+"curb_weight_lb": [
+3994,
+"estimated for this class",
+"sibling: 2026 Sportage Hybrid EX (KBB 3,994 lb)",
+"https://www.kbb.com/kia/sportage-hybrid/2026/specs",
+"2027 not published"
+],
+"tank_gal": [
+13.7,
+"estimated for this class",
+"sibling: 2026 Sportage Hybrid EX (KBB 3,994 lb)",
+"https://www.kbb.com/kia/sportage-hybrid/2026/specs",
+"2027 not published"
+]
+}
+},
+{
+"match": "^kia_sportage_sxp$",
+"fields": {
+"curb_weight_lb": [
+3935,
+"estimated for this class",
+"sibling: 2026 Sportage Hybrid SX-Prestige (KBB 3,935 lb)",
+"https://www.kbb.com/kia/sportage-hybrid/2026/specs",
+"2027 not published"
+],
+"tank_gal": [
+13.7,
+"estimated for this class",
+"sibling: 2026 Sportage Hybrid SX-Prestige (KBB 3,935 lb)",
+"https://www.kbb.com/kia/sportage-hybrid/2026/specs",
+"2027 not published"
+]
+}
+},
+{
+"match": "^kia_sportage_phev$",
+"fields": {
+"curb_weight_lb": [
+4215,
+"estimated for this class",
+"sibling: 2026 Sportage Plug-in Hybrid X-Line Prestige (KBB 4,215 lb)",
+"https://www.kbb.com/kia/sportage-plug-in-hybrid/2026/specs",
+"2027 not published"
+],
+"tank_gal": [
+13.7,
+"estimated for this class",
+"sibling: 2026 Sportage Plug-in Hybrid X-Line Prestige (KBB 4,215 lb)",
+"https://www.kbb.com/kia/sportage-plug-in-hybrid/2026/specs",
+"2027 not published"
+],
+"battery_kwh": [
+13.8,
+"estimated for this class",
+"sibling: 2026 Sportage Plug-in Hybrid X-Line Prestige (KBB 4,215 lb)",
+"https://www.kbb.com/kia/sportage-plug-in-hybrid/2026/specs",
+"2027 not published"
+]
+}
+},
+{
+"match": "^kia_carnival_lx$",
+"fields": {
+"curb_weight_lb": [
+4555,
+"estimated for this class",
+"sibling: 2026 Carnival LX (KBB 4,555 lb)",
+"https://www.kbb.com/kia/carnival/2026/specs/",
+"2027 not published"
+],
+"tank_gal": [
+19,
+"estimated for this class",
+"sibling: 2026 Carnival LX (KBB 4,555 lb)",
+"https://www.kbb.com/kia/carnival/2026/specs/",
+"2027 not published"
+],
+"tow_lb": [
+3500,
+"estimated for this class",
+"sibling: 2026 Carnival LX (KBB 4,555 lb)",
+"https://www.kbb.com/kia/carnival/2026/specs/",
+"2027 not published"
+]
+}
+},
+{
+"match": "^kia_carnival_(ex|sxp)$",
+"fields": {
+"curb_weight_lb": [
+4852,
+"estimated for this class",
+"sibling: 2026 Carnival Hybrid (KBB 4,852 lb, every trim)",
+"https://www.kbb.com/kia/carnival-hybrid/2026/specs",
+"2027 not published"
+],
+"tank_gal": [
+19,
+"estimated for this class",
+"sibling: 2026 Carnival Hybrid (KBB 4,852 lb, every trim)",
+"https://www.kbb.com/kia/carnival-hybrid/2026/specs",
+"2027 not published"
+]
+}
+},
+{
+"match": "^kia_ev9_light$",
+"fields": {
+"curb_weight_lb": [
+5106,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/kia/ev9/2026/specs",
+"2026 EV9 Light RWD"
+],
+"tow_lb": [
+2000,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/kia/ev9/2026/specs",
+"2026 EV9 Light RWD"
+],
+"battery_kwh": [
+76.1,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/kia/ev9/2026/specs",
+"2026 EV9 Light RWD"
+]
+}
+},
+{
+"match": "^kia_ev9_wind$",
+"fields": {
+"curb_weight_lb": [
+5714,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/kia/ev9/2026/specs",
+"2026 EV9 Wind AWD"
+],
+"tow_lb": [
+3500,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/kia/ev9/2026/specs",
+"2026 EV9 Wind AWD"
+],
+"battery_kwh": [
+99.8,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/kia/ev9/2026/specs",
+"2026 EV9 Wind AWD"
+]
+}
+},
+{
+"match": "^kia_ev9_land$",
+"fields": {
+"curb_weight_lb": [
+5776,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/kia/ev9/2026/specs",
+"2026 EV9 Land AWD"
+],
+"tow_lb": [
+5000,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/kia/ev9/2026/specs",
+"2026 EV9 Land AWD"
+],
+"battery_kwh": [
+99.8,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/kia/ev9/2026/specs",
+"2026 EV9 Land AWD"
+]
+}
+},
+{
+"match": "^kia_ev9_gtl$",
+"fields": {
+"curb_weight_lb": [
+5811,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/kia/ev9/2026/specs",
+"2026 EV9 GT-Line AWD"
+],
+"tow_lb": [
+5000,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/kia/ev9/2026/specs",
+"2026 EV9 GT-Line AWD"
+],
+"battery_kwh": [
+99.8,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/kia/ev9/2026/specs",
+"2026 EV9 GT-Line AWD"
+]
+}
+},
+{
+"match": "^kia_ev9_gt$",
+"fields": {
+"curb_weight_lb": [
+5910,
+"estimated for this class",
+"sibling: 2026 EV9 GT-Line AWD (KBB 5,811 lb) plus ~100 lb GT brakes, wheels and dampers",
+"https://www.kbb.com/kia/ev9/2026/specs",
+"not found for the GT"
+],
+"tow_lb": [
+5000,
+"estimated for this class",
+"sibling: 2026 EV9 GT-Line AWD (KBB 5,811 lb) plus ~100 lb GT brakes, wheels and dampers",
+"https://www.kbb.com/kia/ev9/2026/specs",
+"not found for the GT"
+],
+"battery_kwh": [
+99.8,
+"estimated for this class",
+"sibling: 2026 EV9 GT-Line AWD (KBB 5,811 lb) plus ~100 lb GT brakes, wheels and dampers",
+"https://www.kbb.com/kia/ev9/2026/specs",
+"not found for the GT"
+]
+}
+},
+{
+"match": "^kia_ev6_light$",
+"fields": {
+"curb_weight_lb": [
+4132,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/kia/ev6/2026/specs/",
+"2026 EV6 Light RWD"
+],
+"battery_kwh": [
+62.9,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/kia/ev6/2026/specs/",
+"2026 EV6 Light RWD"
+]
+}
+},
+{
+"match": "^kia_ev6_(wind|gtl)$",
+"fields": {
+"curb_weight_lb": [
+4630,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/kia/ev6/2026/specs/",
+"2026 EV6 Wind / GT-Line AWD"
+],
+"battery_kwh": [
+84,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/kia/ev6/2026/specs/",
+"2026 EV6 Wind / GT-Line AWD"
+]
+}
+},
+{
+"match": "^kia_ev6_gt$",
+"fields": {
+"curb_weight_lb": [
+4795,
+"estimated for this class",
+"sibling: 2026 EV6 GT-Line AWD (KBB 4,630 lb) plus ~165 lb for the GT motors, brakes and wheels",
+"https://www.kbb.com/kia/ev6/2026/specs/",
+"not found for the GT"
+],
+"battery_kwh": [
+84,
+"estimated for this class",
+"sibling: 2026 EV6 GT-Line AWD (KBB 4,630 lb) plus ~165 lb for the GT motors, brakes and wheels",
+"https://www.kbb.com/kia/ev6/2026/specs/",
+"not found for the GT"
+]
+}
+},
+{
+"match": "^kia_ev3_light$",
+"fields": {
+"curb_weight_lb": [
+3836,
+"from manufacturer",
+"Kia America",
+"https://www.kia.com/us/en/ev3/specs",
+"EV3 Light FWD (3,836-4,008 lb); model year on Kia's page"
+],
+"battery_kwh": [
+58.3,
+"from manufacturer",
+"Kia America",
+"https://www.kia.com/us/en/ev3/specs",
+"EV3 Light FWD (3,836-4,008 lb); model year on Kia's page"
+]
+}
+},
+{
+"match": "^kia_ev3_wind$",
+"fields": {
+"curb_weight_lb": [
+4048,
+"from manufacturer",
+"Kia America",
+"https://www.kia.com/us/en/ev3/specs",
+"EV3 Wind FWD (4,048-4,195 lb)"
+],
+"battery_kwh": [
+81.4,
+"from manufacturer",
+"Kia America",
+"https://www.kia.com/us/en/ev3/specs",
+"EV3 Wind FWD (4,048-4,195 lb)"
+]
+}
+},
+{
+"match": "^kia_ev3_gtl$",
+"fields": {
+"curb_weight_lb": [
+4332,
+"from manufacturer",
+"Kia America",
+"https://www.kia.com/us/en/ev3/specs",
+"EV3 GT-Line AWD (4,332-4,453 lb)"
+],
+"battery_kwh": [
+81.4,
+"from manufacturer",
+"Kia America",
+"https://www.kia.com/us/en/ev3/specs",
+"EV3 GT-Line AWD (4,332-4,453 lb)"
+]
+}
+},
+{
+"match": "^k4s_(lx|lxs)$",
+"fields": {
+"curb_weight_lb": [
+2932,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/kia/k4/2026/specs",
+"2026 K4 LX / LXS"
+],
+"tank_gal": [
+12.4,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/kia/k4/2026/specs",
+"2026 K4 LX / LXS"
+]
+}
+},
+{
+"match": "^k4s_ex$",
+"fields": {
+"curb_weight_lb": [
+3000,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/kia/k4/2026/specs",
+"2026 K4 EX"
+],
+"tank_gal": [
+12.4,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/kia/k4/2026/specs",
+"2026 K4 EX"
+]
+}
+},
+{
+"match": "^k4s_gtl$",
+"fields": {
+"curb_weight_lb": [
+3080,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/kia/k4/2026/specs",
+"2026 K4 GT-Line"
+],
+"tank_gal": [
+12.4,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/kia/k4/2026/specs",
+"2026 K4 GT-Line"
+]
+}
+},
+{
+"match": "^k4s_gtlt$",
+"fields": {
+"curb_weight_lb": [
+3265,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/kia/k4/2026/specs",
+"2026 K4 GT-Line Turbo"
+],
+"tank_gal": [
+12.4,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/kia/k4/2026/specs",
+"2026 K4 GT-Line Turbo"
+]
+}
+},
+{
+"match": "^kia_k4_hatchback_ex_ex$",
+"fields": {
+"curb_weight_lb": [
+3080,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/kia/k4-hatchback/2026/specs",
+"2026 K4 Hatchback EX"
+],
+"tank_gal": [
+12.4,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/kia/k4-hatchback/2026/specs",
+"2026 K4 Hatchback EX"
+]
+}
+},
+{
+"match": "^kia_k4_hatchback_ex_gtl$",
+"fields": {
+"curb_weight_lb": [
+3338,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/kia/k4-hatchback/2026/specs",
+"2026 K4 Hatchback GT-Line Turbo"
+],
+"tank_gal": [
+12.4,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/kia/k4-hatchback/2026/specs",
+"2026 K4 Hatchback GT-Line Turbo"
+]
+}
+},
+{
+"match": "^k5_lxs$",
+"fields": {
+"curb_weight_lb": [
+3230,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/kia/k5/2026/specs",
+"2026 K5 LXS FWD"
+],
+"tank_gal": [
+15.8,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/kia/k5/2026/specs",
+"2026 K5 LXS FWD"
+]
+}
+},
+{
+"match": "^k5_gtl$",
+"fields": {
+"curb_weight_lb": [
+3300,
+"estimated for this class",
+"sibling: 2026 K5 GT-Line AWD (KBB 3,463 lb) less ~160 lb for AWD",
+"https://www.kbb.com/kia/k5/2026/specs",
+"not found for FWD"
+],
+"tank_gal": [
+15.8,
+"estimated for this class",
+"sibling: 2026 K5 GT-Line AWD (KBB 3,463 lb) less ~160 lb for AWD",
+"https://www.kbb.com/kia/k5/2026/specs",
+"not found for FWD"
+]
+}
+},
+{
+"match": "^k5_gtl_awd$",
+"fields": {
+"curb_weight_lb": [
+3463,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/kia/k5/2026/specs",
+"2026 K5 GT-Line AWD"
+],
+"tank_gal": [
+15.8,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/kia/k5/2026/specs",
+"2026 K5 GT-Line AWD"
+]
+}
+},
+{
+"match": "^k5_gt$",
+"fields": {
+"curb_weight_lb": [
+3596,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/kia/k5/2026/specs",
+"2026 K5 GT"
+],
+"tank_gal": [
+15.8,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/kia/k5/2026/specs",
+"2026 K5 GT"
+]
+}
+},
+{
+"match": "^k5_ex$",
+"fields": {
+"curb_weight_lb": [
+3395,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/kia/k5/2026/specs",
+"2026 K5 EX"
+],
+"tank_gal": [
+15.8,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/kia/k5/2026/specs",
+"2026 K5 EX"
+]
+}
+},
+{
+"match": "^kia_seltos_(lx|s)$",
+"fields": {
+"curb_weight_lb": [
+3109,
+"estimated for this class",
+"sibling: 2026 Seltos LX / S AWD (KBB 3,109 lb)",
+"https://www.kbb.com/kia/seltos/2026/specs",
+"2027 not published"
+],
+"tank_gal": [
+13.2,
+"estimated for this class",
+"sibling: 2026 Seltos LX / S AWD (KBB 3,109 lb)",
+"https://www.kbb.com/kia/seltos/2026/specs",
+"2027 not published"
+]
+}
+},
+{
+"match": "^kia_seltos_xl$",
+"fields": {
+"curb_weight_lb": [
+3180,
+"estimated for this class",
+"siblings: 2026 Seltos EX (3,109 lb) and SX (3,248 lb), KBB",
+"https://www.kbb.com/kia/seltos/2026/specs",
+"not found for the X-Line"
+],
+"tank_gal": [
+13.2,
+"estimated for this class",
+"siblings: 2026 Seltos EX (3,109 lb) and SX (3,248 lb), KBB",
+"https://www.kbb.com/kia/seltos/2026/specs",
+"not found for the X-Line"
+]
+}
+},
+{
+"match": "^kia_seltos_sx$",
+"fields": {
+"curb_weight_lb": [
+3248,
+"estimated for this class",
+"sibling: 2026 Seltos SX AWD (KBB 3,248 lb)",
+"https://www.kbb.com/kia/seltos/2026/specs",
+"2027 not published"
+],
+"tank_gal": [
+13.2,
+"estimated for this class",
+"sibling: 2026 Seltos SX AWD (KBB 3,248 lb)",
+"https://www.kbb.com/kia/seltos/2026/specs",
+"2027 not published"
+]
+}
+},
+{
+"match": "^kia_niro_hybrid_(lx|ex|sx)$",
+"fields": {
+"curb_weight_lb": [
+3247,
+"estimated for this class",
+"sibling: 2026 Niro (KBB 3,247 lb, all trims)",
+"https://www.kbb.com/kia/niro/2026/specs",
+"2027 not published"
+],
+"tank_gal": [
+11.1,
+"estimated for this class",
+"sibling: 2026 Niro (KBB 3,247 lb, all trims)",
+"https://www.kbb.com/kia/niro/2026/specs",
+"2027 not published"
+]
+}
+},
+{
+"match": "^kia_niro_ev_(wind|wave)$",
+"fields": {
+"curb_weight_lb": [
+3803,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/kia/niro-ev/2026/specs",
+"2026 Niro EV"
+],
+"battery_kwh": [
+64.8,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/kia/niro-ev/2026/specs",
+"2026 Niro EV"
+]
+}
+},
+{
+"match": "^soul_lx$",
+"fields": {
+"curb_weight_lb": [
+2888,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/kia/soul/2023/specs/",
+"2023 Soul LX"
+],
+"tank_gal": [
+14.3,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/kia/soul/2023/specs/",
+"2023 Soul LX"
+]
+}
+},
+{
+"match": "^soul_ex$",
+"fields": {
+"curb_weight_lb": [
+2987,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/kia/soul/2023/specs/",
+"2023 Soul EX"
+],
+"tank_gal": [
+14.3,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/kia/soul/2023/specs/",
+"2023 Soul EX"
+]
+}
+},
+{
+"match": "^optima_lx$",
+"fields": {
+"curb_weight_lb": [
+3230,
+"from manufacturer",
+"Kia Media (Kia America press site)",
+"https://www.kiamedia.com/us/es/models/optima/2019/specifications",
+"2019 Optima LX 2.4"
+],
+"front_curb_lb": [
+1970,
+"from manufacturer",
+"Kia Media (Kia America press site)",
+"https://www.kiamedia.com/us/es/models/optima/2019/specifications",
+"61% front"
+],
+"rear_curb_lb": [
+1260,
+"from manufacturer",
+"Kia Media (Kia America press site)",
+"https://www.kiamedia.com/us/es/models/optima/2019/specifications",
+"39% rear"
+],
+"tank_gal": [
+18.5,
+"from manufacturer",
+"Kia Media (Kia America press site)",
+"https://www.kiamedia.com/us/es/models/optima/2019/specifications",
+"2019 Optima LX 2.4"
+]
+}
+},
+{
+"match": "^optima_sx$",
+"fields": {
+"curb_weight_lb": [
+3558,
+"from manufacturer",
+"Kia Media (Kia America press site)",
+"https://www.kiamedia.com/us/es/models/optima/2019/specifications",
+"2019 Optima SX 2.0T"
+],
+"front_curb_lb": [
+2170,
+"from manufacturer",
+"Kia Media (Kia America press site)",
+"https://www.kiamedia.com/us/es/models/optima/2019/specifications",
+"61% front"
+],
+"rear_curb_lb": [
+1388,
+"from manufacturer",
+"Kia Media (Kia America press site)",
+"https://www.kiamedia.com/us/es/models/optima/2019/specifications",
+"39% rear"
+],
+"tank_gal": [
+18.5,
+"from manufacturer",
+"Kia Media (Kia America press site)",
+"https://www.kiamedia.com/us/es/models/optima/2019/specifications",
+"2019 Optima SX 2.0T"
+]
+}
+},
+{
+"match": "^sport07_(lxv6|ex)$",
+"fields": {
+"curb_weight_lb": [
+3527,
+"from third-party source",
+"Cars.com",
+"https://www.cars.com/research/kia-sportage-2007/specs/287183/",
+"2007 Sportage V6 4WD"
+],
+"tank_gal": [
+17,
+"from third-party source",
+"Cars.com",
+"https://www.cars.com/research/kia-sportage-2007/specs/287183/",
+"2007 Sportage V6 4WD"
+],
+"tow_lb": [
+2000,
+"from third-party source",
+"Cars.com",
+"https://www.cars.com/research/kia-sportage-2007/specs/287183/",
+"2007 Sportage V6 4WD"
+],
+"tongue_lb": [
+200,
+"from third-party source",
+"Cars.com",
+"https://www.cars.com/research/kia-sportage-2007/specs/287183/",
+"2007 Sportage V6 4WD"
+]
+}
+},
+{
+"match": "^sport07_lx$",
+"fields": {
+"curb_weight_lb": [
+3280,
+"estimated for this class",
+"sibling: 2007 Sportage LX V6 4WD (Cars.com 3,527 lb) less ~110 lb for the 2.0 I4 and ~140 lb for 2WD",
+"https://www.cars.com/research/kia-sportage-2007/specs/287182/",
+"not found for the 2.0 2WD"
+],
+"tank_gal": [
+17,
+"estimated for this class",
+"sibling: 2007 Sportage LX V6 4WD (Cars.com 3,527 lb) less ~110 lb for the 2.0 I4 and ~140 lb for 2WD",
+"https://www.cars.com/research/kia-sportage-2007/specs/287182/",
+"not found for the 2.0 2WD"
+],
+"tow_lb": [
+1000,
+"estimated for this class",
+"sibling: 2007 Sportage LX V6 4WD (Cars.com 3,527 lb) less ~110 lb for the 2.0 I4 and ~140 lb for 2WD",
+"https://www.cars.com/research/kia-sportage-2007/specs/287182/",
+"not found for the 2.0 2WD"
+]
+}
+},
+{
+"match": "^hy_palisade_(sel|cal)$",
+"fields": {
+"curb_weight_lb": [
+4872,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/hyundai/palisade/2026/specs",
+"2026 Palisade AWD"
+],
+"tank_gal": [
+19,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/hyundai/palisade/2026/specs",
+"2026 Palisade AWD"
+],
+"tow_lb": [
+5000,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/hyundai/palisade/2026/specs",
+"2026 Palisade AWD"
+]
+}
+},
+{
+"match": "^hy_palisade_se$",
+"fields": {
+"curb_weight_lb": [
+4720,
+"estimated for this class",
+"sibling: 2026 Palisade SE AWD (KBB 4,872 lb) less ~150 lb for AWD",
+"https://www.kbb.com/hyundai/palisade/2026/specs",
+"not found for FWD"
+],
+"tank_gal": [
+19,
+"estimated for this class",
+"sibling: 2026 Palisade SE AWD (KBB 4,872 lb) less ~150 lb for AWD",
+"https://www.kbb.com/hyundai/palisade/2026/specs",
+"not found for FWD"
+],
+"tow_lb": [
+5000,
+"estimated for this class",
+"sibling: 2026 Palisade SE AWD (KBB 4,872 lb) less ~150 lb for AWD",
+"https://www.kbb.com/hyundai/palisade/2026/specs",
+"not found for FWD"
+]
+}
+},
+{
+"match": "^hy_palisade_xrt$",
+"fields": {
+"curb_weight_lb": [
+4575,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/hyundai/palisade/2026/specs",
+"2026 Palisade XRT PRO (KBB figure, lower than the other trims)"
+],
+"tank_gal": [
+19,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/hyundai/palisade/2026/specs",
+"2026 Palisade XRT PRO (KBB figure, lower than the other trims)"
+],
+"tow_lb": [
+5000,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/hyundai/palisade/2026/specs",
+"2026 Palisade XRT PRO (KBB figure, lower than the other trims)"
+]
+}
+},
+{
+"match": "^hy_palisade_hev_sel$",
+"fields": {
+"curb_weight_lb": [
+4795,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/hyundai/palisade-hybrid/2026/specs",
+"2026 Palisade Hybrid SEL Premium"
+],
+"tank_gal": [
+18.2,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/hyundai/palisade-hybrid/2026/specs",
+"2026 Palisade Hybrid SEL Premium"
+]
+}
+},
+{
+"match": "^hy_palisade_hev_(lim|cal)$",
+"fields": {
+"curb_weight_lb": [
+5016,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/hyundai/palisade-hybrid/2026/specs",
+"2026 Palisade Hybrid Limited / Calligraphy"
+],
+"tank_gal": [
+18.2,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/hyundai/palisade-hybrid/2026/specs",
+"2026 Palisade Hybrid Limited / Calligraphy"
+]
+}
+}
+]

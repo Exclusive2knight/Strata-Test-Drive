@@ -3,21 +3,21 @@
  "trim": "2027 Rivian R1S Quad",
  "class": "suv",
  "curb_weight_lb": {
-  "value": 7190,
+  "value": 7250,
   "tag": "estimated for this class",
-  "source": "game data (model-level mass)",
-  "url": "",
-  "note": "not yet researched for this trim"
+  "source": "sibling: 2026 R1S Dual Motor Standard Pack (Cars.com 6,671 lb) plus Max pack and two more motors",
+  "url": "https://www.cars.com/research/rivian-r1s-2026/specs/479097/",
+  "note": "2027 not published"
  },
  "front_curb_lb": {
-  "value": 3523,
+  "value": 3552,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
   "note": "front share 49% for this class / layout"
  },
  "rear_curb_lb": {
-  "value": 3667,
+  "value": 3698,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -52,11 +52,11 @@
   "note": "typical suv payload"
  },
  "tow_lb": {
-  "value": 3500,
-  "tag": "typical",
-  "source": "",
-  "url": "",
-  "note": "typical suv tow rating"
+  "value": 7700,
+  "tag": "estimated for this class",
+  "source": "sibling: 2026 R1S Dual Motor Standard Pack (Cars.com 6,671 lb) plus Max pack and two more motors",
+  "url": "https://www.cars.com/research/rivian-r1s-2026/specs/479097/",
+  "note": "2027 not published"
  },
  "gcwr_lb": {
   "value": 11890,
@@ -66,11 +66,11 @@
   "note": "GVWR + tow rating (typical relation)"
  },
  "tongue_lb": {
-  "value": 350,
-  "tag": "typical",
-  "source": "",
-  "url": "",
-  "note": "10% of the tow rating (typical tongue limit)"
+  "value": 770,
+  "tag": "estimated for this class",
+  "source": "sibling: 2026 R1S Dual Motor Standard Pack (Cars.com 6,671 lb) plus Max pack and two more motors",
+  "url": "https://www.cars.com/research/rivian-r1s-2026/specs/479097/",
+  "note": "2027 not published"
  },
  "tank_gal": {
   "value": 0,
@@ -100,9 +100,30 @@
   "url": "",
   "note": ""
  },
+ "tire_load_index": {
+  "value": 104,
+  "tag": "typical",
+  "source": "",
+  "url": "",
+  "note": "typical original-equipment load index for the class"
+ },
+ "tire_max_load_lb": {
+  "value": 1984,
+  "tag": "typical",
+  "source": "Tire & Rim Association load index table",
+  "url": "",
+  "note": "load index 104"
+ },
+ "tire_ref_psi": {
+  "value": 35,
+  "tag": "typical",
+  "source": "",
+  "url": "",
+  "note": "the pressure the max load is rated at: standard-load P-metric 35 psi"
+ },
  "breakdown": {
   "body_and_frame_lb": {
-   "value": 3439,
+   "value": 3487,
    "tag": "typical",
    "note": "body and frame = curb weight minus every other part"
   },
@@ -127,7 +148,7 @@
    "note": "typical for the class and powertrain"
   },
   "interior_lb": {
-   "value": 899,
+   "value": 906,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
@@ -142,38 +163,38 @@
    "note": "typical for the class and powertrain"
   },
   "suspension_and_steering_lb": {
-   "value": 503,
+   "value": 508,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   }
  },
  "unsprung_front_corner_lb": {
-  "value": 126,
+  "value": 127,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "unsprung_rear_corner_lb": {
-  "value": 121,
+  "value": 122,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "sprung_lb": {
-  "value": 6696,
+  "value": 6752,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "inertia_yaw_lb_ft2": {
-  "value": 202220,
+  "value": 203907,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_pitch_lb_ft2": {
-  "value": 177480,
+  "value": 178961,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_roll_lb_ft2": {
-  "value": 35501,
+  "value": 35798,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },

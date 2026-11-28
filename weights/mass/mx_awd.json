@@ -3,21 +3,21 @@
  "trim": "2026 Tesla Model X All-Wheel Drive",
  "class": "suv",
  "curb_weight_lb": {
-  "value": 5180,
-  "tag": "estimated for this class",
-  "source": "game data (model-level mass)",
-  "url": "",
-  "note": "not yet researched for this trim"
+  "value": 5152,
+  "tag": "from third-party source",
+  "source": "KBB",
+  "url": "https://www.kbb.com/tesla/model-x/2026/specs",
+  "note": "2026 Model X AWD"
  },
  "front_curb_lb": {
-  "value": 2538,
+  "value": 2524,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
   "note": "front share 49% for this class / layout"
  },
  "rear_curb_lb": {
-  "value": 2642,
+  "value": 2628,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -52,11 +52,11 @@
   "note": "typical suv payload"
  },
  "tow_lb": {
-  "value": 3500,
-  "tag": "typical",
-  "source": "",
-  "url": "",
-  "note": "typical suv tow rating"
+  "value": 5000,
+  "tag": "from third-party source",
+  "source": "KBB",
+  "url": "https://www.kbb.com/tesla/model-x/2026/specs",
+  "note": "2026 Model X AWD"
  },
  "gcwr_lb": {
   "value": 9880,
@@ -81,10 +81,10 @@
  },
  "battery_lb": {
   "value": 1300,
-  "tag": "typical",
-  "source": "",
-  "url": "",
-  "note": "about 13 lb per kWh for a pack (pack-level energy density ~170 Wh/kg); hybrid packs ~70-110 lb"
+  "tag": "estimated for this class",
+  "source": "KBB",
+  "url": "https://www.kbb.com/tesla/model-x/2026/specs",
+  "note": "100 kWh pack x ~13 lb/kWh (pack-level ~170 Wh/kg, typical)"
  },
  "cg_height_in": {
   "value": 22.0,
@@ -100,9 +100,37 @@
   "url": "",
   "note": ""
  },
+ "battery_kwh": {
+  "value": 100,
+  "tag": "from third-party source",
+  "source": "KBB",
+  "url": "https://www.kbb.com/tesla/model-x/2026/specs",
+  "note": "2026 Model X AWD"
+ },
+ "tire_load_index": {
+  "value": 104,
+  "tag": "typical",
+  "source": "",
+  "url": "",
+  "note": "typical original-equipment load index for the class"
+ },
+ "tire_max_load_lb": {
+  "value": 1984,
+  "tag": "typical",
+  "source": "Tire & Rim Association load index table",
+  "url": "",
+  "note": "load index 104"
+ },
+ "tire_ref_psi": {
+  "value": 35,
+  "tag": "typical",
+  "source": "",
+  "url": "",
+  "note": "the pressure the max load is rated at: standard-load P-metric 35 psi"
+ },
  "breakdown": {
   "body_and_frame_lb": {
-   "value": 2340,
+   "value": 2318,
    "tag": "typical",
    "note": "body and frame = curb weight minus every other part"
   },
@@ -127,7 +155,7 @@
    "note": "typical for the class and powertrain"
   },
   "interior_lb": {
-   "value": 648,
+   "value": 644,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
@@ -142,13 +170,13 @@
    "note": "typical for the class and powertrain"
   },
   "suspension_and_steering_lb": {
-   "value": 363,
+   "value": 361,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   }
  },
  "unsprung_front_corner_lb": {
-  "value": 114,
+  "value": 113,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
@@ -158,22 +186,22 @@
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "sprung_lb": {
-  "value": 4732,
+  "value": 4706,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "inertia_yaw_lb_ft2": {
-  "value": 144347,
+  "value": 143567,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_pitch_lb_ft2": {
-  "value": 122726,
+  "value": 122063,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_roll_lb_ft2": {
-  "value": 25862,
+  "value": 25723,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },

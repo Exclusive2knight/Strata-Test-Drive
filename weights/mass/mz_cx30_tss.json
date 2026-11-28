@@ -3,21 +3,21 @@
  "trim": "2026 Mazda CX-30 2.5 Turbo Select Sport",
  "class": "suv",
  "curb_weight_lb": {
-  "value": 3530,
-  "tag": "estimated for this class",
-  "source": "game data (model-level mass)",
-  "url": "",
-  "note": "not yet researched for this trim"
+  "value": 3527,
+  "tag": "from third-party source",
+  "source": "KBB",
+  "url": "https://www.kbb.com/mazda/cx-30/2026/specs",
+  "note": "2026 CX-30 2.5 Turbo"
  },
  "front_curb_lb": {
-  "value": 1977,
+  "value": 1975,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
   "note": "front share 56% for this class / layout"
  },
  "rear_curb_lb": {
-  "value": 1553,
+  "value": 1552,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -74,10 +74,10 @@
  },
  "tank_gal": {
   "value": 12.7,
-  "tag": "estimated for this class",
-  "source": "game data",
-  "url": "",
-  "note": ""
+  "tag": "from third-party source",
+  "source": "KBB",
+  "url": "https://www.kbb.com/mazda/cx-30/2026/specs",
+  "note": "2026 CX-30 2.5 Turbo"
  },
  "battery_lb": {
   "value": 0,
@@ -100,9 +100,30 @@
   "url": "",
   "note": ""
  },
+ "tire_load_index": {
+  "value": 104,
+  "tag": "typical",
+  "source": "",
+  "url": "",
+  "note": "typical original-equipment load index for the class"
+ },
+ "tire_max_load_lb": {
+  "value": 1984,
+  "tag": "typical",
+  "source": "Tire & Rim Association load index table",
+  "url": "",
+  "note": "load index 104"
+ },
+ "tire_ref_psi": {
+  "value": 35,
+  "tag": "typical",
+  "source": "",
+  "url": "",
+  "note": "the pressure the max load is rated at: standard-load P-metric 35 psi"
+ },
  "breakdown": {
   "body_and_frame_lb": {
-   "value": 1824,
+   "value": 1821,
    "tag": "typical",
    "note": "body and frame = curb weight minus every other part"
   },
@@ -158,22 +179,22 @@
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "sprung_lb": {
-  "value": 3122,
+  "value": 3119,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "inertia_yaw_lb_ft2": {
-  "value": 75763,
+  "value": 75698,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_pitch_lb_ft2": {
-  "value": 65796,
+  "value": 65741,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_roll_lb_ft2": {
-  "value": 13150,
+  "value": 13139,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },

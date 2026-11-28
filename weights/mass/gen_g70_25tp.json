@@ -3,21 +3,21 @@
  "trim": "2027 Genesis G70 2.5T Prestige AWD",
  "class": "car",
  "curb_weight_lb": {
-  "value": 3830,
+  "value": 3836,
   "tag": "estimated for this class",
-  "source": "game data (model-level mass)",
-  "url": "",
-  "note": "not yet researched for this trim"
+  "source": "sibling: 2026 G70 2.5T AWD (KBB 3,836 lb)",
+  "url": "https://www.kbb.com/genesis/g70/2026/specs/",
+  "note": "2027 not published"
  },
  "front_curb_lb": {
-  "value": 2145,
+  "value": 2148,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
   "note": "front share 56% for this class / layout"
  },
  "rear_curb_lb": {
-  "value": 1685,
+  "value": 1688,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -73,11 +73,11 @@
   "note": "10% of the tow rating (typical tongue limit)"
  },
  "tank_gal": {
-  "value": 15.9,
+  "value": 15.8,
   "tag": "estimated for this class",
-  "source": "game data",
-  "url": "",
-  "note": ""
+  "source": "sibling: 2026 G70 2.5T AWD (KBB 3,836 lb)",
+  "url": "https://www.kbb.com/genesis/g70/2026/specs/",
+  "note": "2027 not published"
  },
  "battery_lb": {
   "value": 0,
@@ -100,9 +100,30 @@
   "url": "",
   "note": ""
  },
+ "tire_load_index": {
+  "value": 94,
+  "tag": "typical",
+  "source": "",
+  "url": "",
+  "note": "typical original-equipment load index for the class"
+ },
+ "tire_max_load_lb": {
+  "value": 1477,
+  "tag": "typical",
+  "source": "Tire & Rim Association load index table",
+  "url": "",
+  "note": "load index 94"
+ },
+ "tire_ref_psi": {
+  "value": 35,
+  "tag": "typical",
+  "source": "",
+  "url": "",
+  "note": "the pressure the max load is rated at: standard-load P-metric 35 psi"
+ },
  "breakdown": {
   "body_and_frame_lb": {
-   "value": 2151,
+   "value": 2156,
    "tag": "typical",
    "note": "body and frame = curb weight minus every other part"
   },
@@ -122,12 +143,12 @@
    "note": "typical for the class and powertrain"
   },
   "fuel_and_fluids_lb": {
-   "value": 129,
+   "value": 128,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
   "interior_lb": {
-   "value": 479,
+   "value": 480,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
@@ -142,7 +163,7 @@
    "note": "typical for the class and powertrain"
   },
   "suspension_and_steering_lb": {
-   "value": 268,
+   "value": 269,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   }
@@ -153,27 +174,27 @@
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "unsprung_rear_corner_lb": {
-  "value": 88,
+  "value": 89,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "sprung_lb": {
-  "value": 3472,
+  "value": 3476,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "inertia_yaw_lb_ft2": {
-  "value": 90414,
+  "value": 90556,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_pitch_lb_ft2": {
-  "value": 77440,
+  "value": 77562,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_roll_lb_ft2": {
-  "value": 13816,
+  "value": 13838,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },

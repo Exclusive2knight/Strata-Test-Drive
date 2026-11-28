@@ -3,21 +3,21 @@
  "trim": "2020 Ford Explorer Limited RWD",
  "class": "suv",
  "curb_weight_lb": {
-  "value": 4510,
-  "tag": "estimated for this class",
-  "source": "game data (model-level mass)",
-  "url": "",
-  "note": "not yet researched for this trim"
+  "value": 4345,
+  "tag": "from manufacturer",
+  "source": "Ford 2020 Explorer tech specs",
+  "url": "https://www.fromtheroad.ford.com/content/dam/fordmediasite/us/en/library/2020/specs/2020-Explorer-Tech-Specs.pdf",
+  "note": "2.3 EcoBoost RWD (Base, XLT and Limited share one figure)"
  },
  "front_curb_lb": {
-  "value": 2390,
+  "value": 2303,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
   "note": "front share 53% for this class / layout"
  },
  "rear_curb_lb": {
-  "value": 2120,
+  "value": 2042,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -73,11 +73,11 @@
   "note": "10% of the tow rating (typical tongue limit)"
  },
  "tank_gal": {
-  "value": 18.0,
-  "tag": "estimated for this class",
-  "source": "game data",
-  "url": "",
-  "note": ""
+  "value": 17.9,
+  "tag": "from manufacturer",
+  "source": "Ford 2020 Explorer tech specs",
+  "url": "https://www.fromtheroad.ford.com/content/dam/fordmediasite/us/en/library/2020/specs/2020-Explorer-Tech-Specs.pdf",
+  "note": "2.3 EcoBoost RWD (Base, XLT and Limited share one figure)"
  },
  "battery_lb": {
   "value": 0,
@@ -87,7 +87,7 @@
   "note": "about 13 lb per kWh for a pack (pack-level energy density ~170 Wh/kg); hybrid packs ~70-110 lb"
  },
  "cg_height_in": {
-  "value": 25.4,
+  "value": 25.3,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -100,9 +100,30 @@
   "url": "",
   "note": ""
  },
+ "tire_load_index": {
+  "value": 104,
+  "tag": "typical",
+  "source": "",
+  "url": "",
+  "note": "typical original-equipment load index for the class"
+ },
+ "tire_max_load_lb": {
+  "value": 1984,
+  "tag": "typical",
+  "source": "Tire & Rim Association load index table",
+  "url": "",
+  "note": "load index 104"
+ },
+ "tire_ref_psi": {
+  "value": 35,
+  "tag": "typical",
+  "source": "",
+  "url": "",
+  "note": "the pressure the max load is rated at: standard-load P-metric 35 psi"
+ },
  "breakdown": {
   "body_and_frame_lb": {
-   "value": 2579,
+   "value": 2448,
    "tag": "typical",
    "note": "body and frame = curb weight minus every other part"
   },
@@ -122,12 +143,12 @@
    "note": "typical for the class and powertrain"
   },
   "fuel_and_fluids_lb": {
-   "value": 142,
+   "value": 141,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
   "interior_lb": {
-   "value": 564,
+   "value": 543,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
@@ -142,38 +163,38 @@
    "note": "typical for the class and powertrain"
   },
   "suspension_and_steering_lb": {
-   "value": 316,
+   "value": 304,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   }
  },
  "unsprung_front_corner_lb": {
-  "value": 109,
+  "value": 108,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "unsprung_rear_corner_lb": {
-  "value": 106,
+  "value": 105,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "sprung_lb": {
-  "value": 4080,
+  "value": 3919,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "inertia_yaw_lb_ft2": {
-  "value": 129517,
+  "value": 124779,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_pitch_lb_ft2": {
-  "value": 110681,
+  "value": 106632,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_roll_lb_ft2": {
-  "value": 25094,
+  "value": 24176,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },

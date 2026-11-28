@@ -3,21 +3,21 @@
  "trim": "2026 Lucid Air Touring AWD",
  "class": "car",
  "curb_weight_lb": {
-  "value": 4960,
-  "tag": "estimated for this class",
-  "source": "game data (model-level mass)",
-  "url": "",
-  "note": "not yet researched for this trim"
+  "value": 5009,
+  "tag": "from third-party source",
+  "source": "KBB",
+  "url": "https://www.kbb.com/lucid/air/2026/specs",
+  "note": "2026 Air Touring"
  },
  "front_curb_lb": {
-  "value": 2480,
+  "value": 2504,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
   "note": "front share 50% for this class / layout"
  },
  "rear_curb_lb": {
-  "value": 2480,
+  "value": 2505,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -81,10 +81,10 @@
  },
  "battery_lb": {
   "value": 1196,
-  "tag": "typical",
-  "source": "",
-  "url": "",
-  "note": "about 13 lb per kWh for a pack (pack-level energy density ~170 Wh/kg); hybrid packs ~70-110 lb"
+  "tag": "estimated for this class",
+  "source": "KBB",
+  "url": "https://www.kbb.com/lucid/air/2026/specs",
+  "note": "92 kWh pack x ~13 lb/kWh (pack-level ~170 Wh/kg, typical)"
  },
  "cg_height_in": {
   "value": 19.0,
@@ -100,9 +100,37 @@
   "url": "",
   "note": ""
  },
+ "battery_kwh": {
+  "value": 92,
+  "tag": "from third-party source",
+  "source": "KBB",
+  "url": "https://www.kbb.com/lucid/air/2026/specs",
+  "note": "2026 Air Touring"
+ },
+ "tire_load_index": {
+  "value": 94,
+  "tag": "typical",
+  "source": "",
+  "url": "",
+  "note": "typical original-equipment load index for the class"
+ },
+ "tire_max_load_lb": {
+  "value": 1477,
+  "tag": "typical",
+  "source": "Tire & Rim Association load index table",
+  "url": "",
+  "note": "load index 94"
+ },
+ "tire_ref_psi": {
+  "value": 35,
+  "tag": "typical",
+  "source": "",
+  "url": "",
+  "note": "the pressure the max load is rated at: standard-load P-metric 35 psi"
+ },
  "breakdown": {
   "body_and_frame_lb": {
-   "value": 2324,
+   "value": 2363,
    "tag": "typical",
    "note": "body and frame = curb weight minus every other part"
   },
@@ -127,7 +155,7 @@
    "note": "typical for the class and powertrain"
   },
   "interior_lb": {
-   "value": 620,
+   "value": 626,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
@@ -142,13 +170,13 @@
    "note": "typical for the class and powertrain"
   },
   "suspension_and_steering_lb": {
-   "value": 347,
+   "value": 351,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   }
  },
  "unsprung_front_corner_lb": {
-  "value": 98,
+  "value": 99,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
@@ -158,22 +186,22 @@
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "sprung_lb": {
-  "value": 4574,
+  "value": 4621,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "inertia_yaw_lb_ft2": {
-  "value": 130011,
+  "value": 131295,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_pitch_lb_ft2": {
-  "value": 111177,
+  "value": 112275,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_roll_lb_ft2": {
-  "value": 19118,
+  "value": 19307,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },

@@ -1,0 +1,1042 @@
+[
+{
+"match": "^nissan_armada_sv$",
+"fields": {
+"curb_weight_lb": [
+5870,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/nissan/armada/2026/specs",
+"2026 Armada SV"
+],
+"tank_gal": [
+23.6,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/nissan/armada/2026/specs",
+"2026 Armada SV"
+]
+}
+},
+{
+"match": "^nissan_armada_sl$",
+"fields": {
+"curb_weight_lb": [
+5965,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/nissan/armada/2026/specs",
+"2026 Armada SL"
+],
+"tank_gal": [
+23.6,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/nissan/armada/2026/specs",
+"2026 Armada SL"
+]
+}
+},
+{
+"match": "^nissan_armada_(pro4x|plat)$",
+"fields": {
+"curb_weight_lb": [
+6055,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/nissan/armada/2026/specs",
+"2026 Armada PRO-4X / Platinum"
+],
+"tank_gal": [
+23.6,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/nissan/armada/2026/specs",
+"2026 Armada PRO-4X / Platinum"
+]
+}
+},
+{
+"match": "^nissan_frontier_s$",
+"fields": {
+"curb_weight_lb": [
+4626,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/nissan/frontier-crew-cab/2026/specs",
+"2026 Frontier Crew Cab S 4WD"
+],
+"tank_gal": [
+21,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/nissan/frontier-crew-cab/2026/specs",
+"2026 Frontier Crew Cab S 4WD"
+],
+"payload_lb": [
+1330,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/nissan/frontier-crew-cab/2026/specs",
+"2026 Frontier Crew Cab S 4WD"
+],
+"tow_lb": [
+6960,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/nissan/frontier-crew-cab/2026/specs",
+"2026 Frontier Crew Cab S 4WD"
+]
+}
+},
+{
+"match": "^nissan_frontier_sv$",
+"fields": {
+"curb_weight_lb": [
+4758,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/nissan/frontier-crew-cab/2026/specs",
+"2026 Frontier Crew Cab SV 4WD"
+],
+"tank_gal": [
+21,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/nissan/frontier-crew-cab/2026/specs",
+"2026 Frontier Crew Cab SV 4WD"
+],
+"payload_lb": [
+1200,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/nissan/frontier-crew-cab/2026/specs",
+"2026 Frontier Crew Cab SV 4WD"
+],
+"tow_lb": [
+6760,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/nissan/frontier-crew-cab/2026/specs",
+"2026 Frontier Crew Cab SV 4WD"
+]
+}
+},
+{
+"match": "^nissan_frontier_prox$",
+"fields": {
+"curb_weight_lb": [
+4561,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/nissan/frontier-crew-cab/2026/specs",
+"2026 Frontier Crew Cab PRO-X 2WD"
+],
+"tank_gal": [
+21,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/nissan/frontier-crew-cab/2026/specs",
+"2026 Frontier Crew Cab PRO-X 2WD"
+],
+"payload_lb": [
+1430,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/nissan/frontier-crew-cab/2026/specs",
+"2026 Frontier Crew Cab PRO-X 2WD"
+],
+"tow_lb": [
+6900,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/nissan/frontier-crew-cab/2026/specs",
+"2026 Frontier Crew Cab PRO-X 2WD"
+]
+}
+},
+{
+"match": "^nissan_frontier_pro4x$",
+"fields": {
+"curb_weight_lb": [
+4865,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/nissan/frontier-crew-cab/2026/specs",
+"2026 Frontier Crew Cab PRO-4X"
+],
+"tank_gal": [
+21,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/nissan/frontier-crew-cab/2026/specs",
+"2026 Frontier Crew Cab PRO-4X"
+],
+"payload_lb": [
+1100,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/nissan/frontier-crew-cab/2026/specs",
+"2026 Frontier Crew Cab PRO-4X"
+],
+"tow_lb": [
+6310,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/nissan/frontier-crew-cab/2026/specs",
+"2026 Frontier Crew Cab PRO-4X"
+]
+}
+},
+{
+"match": "^nissan_pathfinder_s$",
+"fields": {
+"curb_weight_lb": [
+4482,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/nissan/pathfinder/2026/specs",
+"2026 Pathfinder S 4WD"
+],
+"tank_gal": [
+18.5,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/nissan/pathfinder/2026/specs",
+"2026 Pathfinder S 4WD"
+],
+"tow_lb": [
+3500,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/nissan/pathfinder/2026/specs",
+"2026 Pathfinder S 4WD"
+]
+}
+},
+{
+"match": "^nissan_pathfinder_sv$",
+"fields": {
+"curb_weight_lb": [
+4495,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/nissan/pathfinder/2026/specs",
+"2026 Pathfinder SV 4WD"
+],
+"tank_gal": [
+18.5,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/nissan/pathfinder/2026/specs",
+"2026 Pathfinder SV 4WD"
+],
+"tow_lb": [
+6000,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/nissan/pathfinder/2026/specs",
+"2026 Pathfinder SV 4WD"
+]
+}
+},
+{
+"match": "^nissan_pathfinder_sl$",
+"fields": {
+"curb_weight_lb": [
+4506,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/nissan/pathfinder/2026/specs",
+"2026 Pathfinder SL 4WD"
+],
+"tank_gal": [
+18.5,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/nissan/pathfinder/2026/specs",
+"2026 Pathfinder SL 4WD"
+],
+"tow_lb": [
+6000,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/nissan/pathfinder/2026/specs",
+"2026 Pathfinder SL 4WD"
+]
+}
+},
+{
+"match": "^nissan_pathfinder_rs$",
+"fields": {
+"curb_weight_lb": [
+4579,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/nissan/pathfinder/2026/specs",
+"2026 Pathfinder Rock Creek"
+],
+"tank_gal": [
+18.5,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/nissan/pathfinder/2026/specs",
+"2026 Pathfinder Rock Creek"
+],
+"tow_lb": [
+6000,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/nissan/pathfinder/2026/specs",
+"2026 Pathfinder Rock Creek"
+]
+}
+},
+{
+"match": "^nissan_pathfinder_plat$",
+"fields": {
+"curb_weight_lb": [
+4641,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/nissan/pathfinder/2026/specs",
+"2026 Pathfinder Platinum"
+],
+"tank_gal": [
+18.5,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/nissan/pathfinder/2026/specs",
+"2026 Pathfinder Platinum"
+],
+"tow_lb": [
+6000,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/nissan/pathfinder/2026/specs",
+"2026 Pathfinder Platinum"
+]
+}
+},
+{
+"match": "^nissan_rogue_plug_in_hybrid_sl$",
+"fields": {
+"curb_weight_lb": [
+4674,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/nissan/rogue-plug-in-hybrid/2026/specs/",
+"2026 Rogue Plug-in Hybrid SL"
+],
+"tank_gal": [
+14.8,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/nissan/rogue-plug-in-hybrid/2026/specs/",
+"2026 Rogue Plug-in Hybrid SL"
+],
+"battery_kwh": [
+20,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/nissan/rogue-plug-in-hybrid/2026/specs/",
+"2026 Rogue Plug-in Hybrid SL"
+]
+}
+},
+{
+"match": "^nissan_rogue_plug_in_hybrid_plat$",
+"fields": {
+"curb_weight_lb": [
+4751,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/nissan/rogue-plug-in-hybrid/2026/specs/",
+"2026 Rogue Plug-in Hybrid Platinum"
+],
+"tank_gal": [
+14.8,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/nissan/rogue-plug-in-hybrid/2026/specs/",
+"2026 Rogue Plug-in Hybrid Platinum"
+],
+"battery_kwh": [
+20,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/nissan/rogue-plug-in-hybrid/2026/specs/",
+"2026 Rogue Plug-in Hybrid Platinum"
+]
+}
+},
+{
+"match": "^nissan_rogue_(s|sv)$",
+"fields": {
+"curb_weight_lb": [
+3492,
+"estimated for this class",
+"sibling: 2026.5 Rogue SV FWD (Cars.com 3,492 lb)",
+"https://www.cars.com/research/nissan-rogue-2026/specs/482080/",
+"2027 not published"
+],
+"tank_gal": [
+15,
+"estimated for this class",
+"sibling: 2026.5 Rogue SV FWD (Cars.com 3,492 lb)",
+"https://www.cars.com/research/nissan-rogue-2026/specs/482080/",
+"2027 not published"
+],
+"tow_lb": [
+1500,
+"estimated for this class",
+"sibling: 2026.5 Rogue SV FWD (Cars.com 3,492 lb)",
+"https://www.cars.com/research/nissan-rogue-2026/specs/482080/",
+"2027 not published"
+],
+"tongue_lb": [
+150,
+"estimated for this class",
+"sibling: 2026.5 Rogue SV FWD (Cars.com 3,492 lb)",
+"https://www.cars.com/research/nissan-rogue-2026/specs/482080/",
+"2027 not published"
+]
+}
+},
+{
+"match": "^nissan_rogue_(rs|sl|plat)$",
+"fields": {
+"curb_weight_lb": [
+3680,
+"estimated for this class",
+"sibling: 2026.5 Rogue SV FWD (Cars.com 3,492 lb) plus ~150 lb for AWD and ~40 lb equipment",
+"https://www.cars.com/research/nissan-rogue-2026/specs/482080/",
+"2027 not published"
+],
+"tank_gal": [
+15,
+"estimated for this class",
+"sibling: 2026.5 Rogue SV FWD (Cars.com 3,492 lb) plus ~150 lb for AWD and ~40 lb equipment",
+"https://www.cars.com/research/nissan-rogue-2026/specs/482080/",
+"2027 not published"
+],
+"tow_lb": [
+1500,
+"estimated for this class",
+"sibling: 2026.5 Rogue SV FWD (Cars.com 3,492 lb) plus ~150 lb for AWD and ~40 lb equipment",
+"https://www.cars.com/research/nissan-rogue-2026/specs/482080/",
+"2027 not published"
+]
+}
+},
+{
+"match": "^nissan_rogue_ep_(sv|sr|plat)$",
+"fields": {
+"curb_weight_lb": [
+3880,
+"estimated for this class",
+"sibling: 2026.5 Rogue SV FWD (Cars.com 3,492 lb) plus the e-POWER series-hybrid system (~390 lb: generator, motor, battery)",
+"https://www.cars.com/research/nissan-rogue-2026/specs/482080/",
+"not found: the Rogue e-POWER isn't on sale yet"
+],
+"tank_gal": [
+14.5,
+"estimated for this class",
+"sibling: 2026.5 Rogue SV FWD (Cars.com 3,492 lb) plus the e-POWER series-hybrid system (~390 lb: generator, motor, battery)",
+"https://www.cars.com/research/nissan-rogue-2026/specs/482080/",
+"not found: the Rogue e-POWER isn't on sale yet"
+]
+}
+},
+{
+"match": "^nissan_murano_sv$",
+"fields": {
+"curb_weight_lb": [
+4290,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/nissan/murano/2026/specs",
+"2026 Murano SV"
+],
+"tank_gal": [
+18.7,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/nissan/murano/2026/specs",
+"2026 Murano SV"
+],
+"tow_lb": [
+1500,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/nissan/murano/2026/specs",
+"2026 Murano SV"
+]
+}
+},
+{
+"match": "^nissan_murano_sl$",
+"fields": {
+"curb_weight_lb": [
+4355,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/nissan/murano/2026/specs",
+"2026 Murano SL"
+],
+"tank_gal": [
+18.7,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/nissan/murano/2026/specs",
+"2026 Murano SL"
+],
+"tow_lb": [
+1500,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/nissan/murano/2026/specs",
+"2026 Murano SL"
+]
+}
+},
+{
+"match": "^nissan_murano_plat$",
+"fields": {
+"curb_weight_lb": [
+4386,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/nissan/murano/2026/specs",
+"2026 Murano Platinum"
+],
+"tank_gal": [
+18.7,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/nissan/murano/2026/specs",
+"2026 Murano Platinum"
+],
+"tow_lb": [
+1500,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/nissan/murano/2026/specs",
+"2026 Murano Platinum"
+]
+}
+},
+{
+"match": "^nissan_kicks_s$",
+"fields": {
+"curb_weight_lb": [
+3060,
+"estimated for this class",
+"sibling: 2026 Kicks S (KBB 3,196 lb, listed AWD) less ~135 lb for AWD",
+"https://www.kbb.com/nissan/kicks/2026/specs",
+"2027 FWD not published"
+],
+"tank_gal": [
+12.4,
+"estimated for this class",
+"sibling: 2026 Kicks S (KBB 3,196 lb, listed AWD) less ~135 lb for AWD",
+"https://www.kbb.com/nissan/kicks/2026/specs",
+"2027 FWD not published"
+]
+}
+},
+{
+"match": "^nissan_kicks_sv$",
+"fields": {
+"curb_weight_lb": [
+3233,
+"estimated for this class",
+"sibling: 2026 Kicks SV AWD (KBB 3,233 lb)",
+"https://www.kbb.com/nissan/kicks/2026/specs",
+"2027 not published"
+],
+"tank_gal": [
+12.4,
+"estimated for this class",
+"sibling: 2026 Kicks SV AWD (KBB 3,233 lb)",
+"https://www.kbb.com/nissan/kicks/2026/specs",
+"2027 not published"
+]
+}
+},
+{
+"match": "^nissan_kicks_sr$",
+"fields": {
+"curb_weight_lb": [
+3253,
+"estimated for this class",
+"sibling: 2026 Kicks SR AWD (KBB 3,253 lb)",
+"https://www.kbb.com/nissan/kicks/2026/specs",
+"2027 not published"
+],
+"tank_gal": [
+12.4,
+"estimated for this class",
+"sibling: 2026 Kicks SR AWD (KBB 3,253 lb)",
+"https://www.kbb.com/nissan/kicks/2026/specs",
+"2027 not published"
+]
+}
+},
+{
+"match": "^nissan_kicks_ep_(sv|sr)$",
+"fields": {
+"curb_weight_lb": [
+3330,
+"estimated for this class",
+"sibling: 2026 Kicks SV FWD (est. 3,100 lb) plus the e-POWER system (~230 lb)",
+"https://www.kbb.com/nissan/kicks/2026/specs",
+"not found: the Kicks e-POWER is not sold in the US"
+],
+"tank_gal": [
+11,
+"estimated for this class",
+"sibling: 2026 Kicks SV FWD (est. 3,100 lb) plus the e-POWER system (~230 lb)",
+"https://www.kbb.com/nissan/kicks/2026/specs",
+"not found: the Kicks e-POWER is not sold in the US"
+]
+}
+},
+{
+"match": "^nissan_leaf_s$",
+"fields": {
+"curb_weight_lb": [
+4187,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/nissan/leaf/2026/specs",
+"2026 LEAF S+ (closest listed trim)"
+],
+"battery_kwh": [
+52,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/nissan/leaf/2026/specs",
+"2026 LEAF S+ (closest listed trim)"
+]
+}
+},
+{
+"match": "^nissan_leaf_sv$",
+"fields": {
+"curb_weight_lb": [
+4231,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/nissan/leaf/2026/specs",
+"2026 LEAF SV+"
+],
+"battery_kwh": [
+75,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/nissan/leaf/2026/specs",
+"2026 LEAF SV+"
+]
+}
+},
+{
+"match": "^nissan_leaf_plat$",
+"fields": {
+"curb_weight_lb": [
+4369,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/nissan/leaf/2026/specs",
+"2026 LEAF Platinum+"
+],
+"battery_kwh": [
+75,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/nissan/leaf/2026/specs",
+"2026 LEAF Platinum+"
+]
+}
+},
+{
+"match": "^nissan_altima27_sv$",
+"fields": {
+"curb_weight_lb": [
+3253,
+"estimated for this class",
+"sibling: 2026 Altima 2.5 SV (KBB 3,253 lb)",
+"https://www.kbb.com/nissan/altima/2026/specs",
+"2027 not published"
+],
+"tank_gal": [
+16,
+"estimated for this class",
+"sibling: 2026 Altima 2.5 SV (KBB 3,253 lb)",
+"https://www.kbb.com/nissan/altima/2026/specs",
+"2027 not published"
+]
+}
+},
+{
+"match": "^nissan_altima27_sr$",
+"fields": {
+"curb_weight_lb": [
+3300,
+"estimated for this class",
+"sibling: 2026 Altima 2.5 SR AWD (KBB 3,442 lb) less ~140 lb for AWD",
+"https://www.kbb.com/nissan/altima/2026/specs",
+"2027 not published"
+],
+"tank_gal": [
+16,
+"estimated for this class",
+"sibling: 2026 Altima 2.5 SR AWD (KBB 3,442 lb) less ~140 lb for AWD",
+"https://www.kbb.com/nissan/altima/2026/specs",
+"2027 not published"
+]
+}
+},
+{
+"match": "^nissan_altima27_sra$",
+"fields": {
+"curb_weight_lb": [
+3442,
+"estimated for this class",
+"sibling: 2026 Altima 2.5 SR AWD (KBB 3,442 lb)",
+"https://www.kbb.com/nissan/altima/2026/specs",
+"2027 not published"
+],
+"tank_gal": [
+16,
+"estimated for this class",
+"sibling: 2026 Altima 2.5 SR AWD (KBB 3,442 lb)",
+"https://www.kbb.com/nissan/altima/2026/specs",
+"2027 not published"
+]
+}
+},
+{
+"match": "^nissan_sentra_(s|sv)$",
+"fields": {
+"curb_weight_lb": [
+3097,
+"estimated for this class",
+"sibling: 2026 Sentra S / SV (KBB 3,097 lb)",
+"https://www.kbb.com/nissan/sentra/2026/specs",
+"2027 not published"
+],
+"tank_gal": [
+12.4,
+"estimated for this class",
+"sibling: 2026 Sentra S / SV (KBB 3,097 lb)",
+"https://www.kbb.com/nissan/sentra/2026/specs",
+"2027 not published"
+]
+}
+},
+{
+"match": "^nissan_sentra_sr$",
+"fields": {
+"curb_weight_lb": [
+3153,
+"estimated for this class",
+"sibling: 2026 Sentra SR (KBB 3,153 lb)",
+"https://www.kbb.com/nissan/sentra/2026/specs",
+"2027 not published"
+],
+"tank_gal": [
+12.4,
+"estimated for this class",
+"sibling: 2026 Sentra SR (KBB 3,153 lb)",
+"https://www.kbb.com/nissan/sentra/2026/specs",
+"2027 not published"
+]
+}
+},
+{
+"match": "^altima_s$",
+"fields": {
+"curb_weight_lb": [
+3207,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/nissan/altima/2021/specs",
+"2021 Altima 2.5 S"
+],
+"tank_gal": [
+16.2,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/nissan/altima/2021/specs",
+"2021 Altima 2.5 S"
+]
+}
+},
+{
+"match": "^altima_sv$",
+"fields": {
+"curb_weight_lb": [
+3245,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/nissan/altima/2021/specs",
+"2021 Altima 2.5 SV"
+],
+"tank_gal": [
+16.2,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/nissan/altima/2021/specs",
+"2021 Altima 2.5 SV"
+]
+}
+},
+{
+"match": "^altima_sr$",
+"fields": {
+"curb_weight_lb": [
+3425,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/nissan/altima/2021/specs",
+"2021 Altima 2.0 SR VC-Turbo"
+],
+"tank_gal": [
+16.2,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/nissan/altima/2021/specs",
+"2021 Altima 2.0 SR VC-Turbo"
+]
+}
+},
+{
+"match": "^inf_qx60_pure$",
+"fields": {
+"curb_weight_lb": [
+4669,
+"estimated for this class",
+"sibling: 2026 QX60 PURE (KBB 4,669 lb)",
+"https://www.kbb.com/infiniti/qx60/2026/specs/",
+"2027 not published"
+]
+}
+},
+{
+"match": "^inf_qx60_luxe$",
+"fields": {
+"curb_weight_lb": [
+4698,
+"estimated for this class",
+"sibling: 2026 QX60 LUXE (KBB 4,698 lb)",
+"https://www.kbb.com/infiniti/qx60/2026/specs/",
+"2027 not published"
+]
+}
+},
+{
+"match": "^inf_qx60_sport$",
+"fields": {
+"curb_weight_lb": [
+4720,
+"estimated for this class",
+"siblings: 2026 QX60 LUXE 4,698 lb and AUTOGRAPH 4,742 lb (KBB)",
+"https://www.kbb.com/infiniti/qx60/2026/specs/",
+"not found for the SPORT"
+]
+}
+},
+{
+"match": "^inf_qx60_auto$",
+"fields": {
+"curb_weight_lb": [
+4742,
+"estimated for this class",
+"sibling: 2026 QX60 AUTOGRAPH (KBB 4,742 lb)",
+"https://www.kbb.com/infiniti/qx60/2026/specs/",
+"2027 not published"
+]
+}
+},
+{
+"match": "^inf_qx65_luxe$",
+"fields": {
+"curb_weight_lb": [
+4663,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/infiniti/qx65/2027/specs/",
+"2027 QX65 LUXE"
+],
+"tow_lb": [
+6000,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/infiniti/qx65/2027/specs/",
+"2027 QX65 LUXE"
+]
+}
+},
+{
+"match": "^inf_qx65_sport$",
+"fields": {
+"curb_weight_lb": [
+4681,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/infiniti/qx65/2027/specs/",
+"2027 QX65 SPORT"
+],
+"tow_lb": [
+6000,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/infiniti/qx65/2027/specs/",
+"2027 QX65 SPORT"
+]
+}
+},
+{
+"match": "^inf_qx65_auto$",
+"fields": {
+"curb_weight_lb": [
+4715,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/infiniti/qx65/2027/specs/",
+"2027 QX65 AUTOGRAPH"
+],
+"tow_lb": [
+6000,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/infiniti/qx65/2027/specs/",
+"2027 QX65 AUTOGRAPH"
+]
+}
+},
+{
+"match": "^inf_qx80_pure$",
+"fields": {
+"curb_weight_lb": [
+6006,
+"estimated for this class",
+"sibling: 2026 QX80 PURE (KBB 6,006 lb)",
+"https://www.kbb.com/infiniti/qx80/2026/specs/",
+"2027 not published"
+],
+"tank_gal": [
+23.6,
+"estimated for this class",
+"sibling: 2026 QX80 PURE (KBB 6,006 lb)",
+"https://www.kbb.com/infiniti/qx80/2026/specs/",
+"2027 not published"
+],
+"tow_lb": [
+8500,
+"estimated for this class",
+"sibling: 2026 QX80 PURE (KBB 6,006 lb)",
+"https://www.kbb.com/infiniti/qx80/2026/specs/",
+"2027 not published"
+]
+}
+},
+{
+"match": "^inf_qx80_luxe$",
+"fields": {
+"curb_weight_lb": [
+6094,
+"estimated for this class",
+"sibling: 2026 QX80 LUXE (KBB 6,094 lb)",
+"https://www.kbb.com/infiniti/qx80/2026/specs/",
+"2027 not published"
+],
+"tank_gal": [
+23.6,
+"estimated for this class",
+"sibling: 2026 QX80 LUXE (KBB 6,094 lb)",
+"https://www.kbb.com/infiniti/qx80/2026/specs/",
+"2027 not published"
+],
+"tow_lb": [
+8500,
+"estimated for this class",
+"sibling: 2026 QX80 LUXE (KBB 6,094 lb)",
+"https://www.kbb.com/infiniti/qx80/2026/specs/",
+"2027 not published"
+]
+}
+},
+{
+"match": "^inf_qx80_sport$",
+"fields": {
+"curb_weight_lb": [
+6127,
+"estimated for this class",
+"sibling: 2026 QX80 SPORT (KBB 6,127 lb)",
+"https://www.kbb.com/infiniti/qx80/2026/specs/",
+"2027 not published"
+],
+"tank_gal": [
+23.6,
+"estimated for this class",
+"sibling: 2026 QX80 SPORT (KBB 6,127 lb)",
+"https://www.kbb.com/infiniti/qx80/2026/specs/",
+"2027 not published"
+],
+"tow_lb": [
+8500,
+"estimated for this class",
+"sibling: 2026 QX80 SPORT (KBB 6,127 lb)",
+"https://www.kbb.com/infiniti/qx80/2026/specs/",
+"2027 not published"
+]
+}
+},
+{
+"match": "^inf_qx80_auto$",
+"fields": {
+"curb_weight_lb": [
+6205,
+"estimated for this class",
+"sibling: 2026 QX80 AUTOGRAPH (KBB 6,205 lb)",
+"https://www.kbb.com/infiniti/qx80/2026/specs/",
+"2027 not published"
+],
+"tank_gal": [
+23.6,
+"estimated for this class",
+"sibling: 2026 QX80 AUTOGRAPH (KBB 6,205 lb)",
+"https://www.kbb.com/infiniti/qx80/2026/specs/",
+"2027 not published"
+],
+"tow_lb": [
+8500,
+"estimated for this class",
+"sibling: 2026 QX80 AUTOGRAPH (KBB 6,205 lb)",
+"https://www.kbb.com/infiniti/qx80/2026/specs/",
+"2027 not published"
+]
+}
+},
+{
+"match": "^qx_(sens|auto)$",
+"fields": {
+"curb_weight_lb": [
+4700,
+"estimated for this class",
+"sibling: 2027 QX65 (KBB 4,663-4,715 lb); the QX55 Concept is the game's own concept on that platform",
+"https://www.kbb.com/infiniti/qx65/2027/specs/",
+"concept, not a real car"
+],
+"tow_lb": [
+6000,
+"estimated for this class",
+"sibling: 2027 QX65 (KBB 4,663-4,715 lb); the QX55 Concept is the game's own concept on that platform",
+"https://www.kbb.com/infiniti/qx65/2027/specs/",
+"concept, not a real car"
+]
+}
+}
+]

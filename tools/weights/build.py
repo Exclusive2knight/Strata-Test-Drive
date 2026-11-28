@@ -24,7 +24,7 @@ def klass(t):
     if re.search(r"sienna|odyssey|pacifica|carnival|id\. buzz", g): return "minivan"
     if re.search(r"corvette|911|cayman|boxster|roadster|prelude|mustang|charger|type r", g): return "sports"
     if re.search(r"camry|civic|accord|corolla|altima|sentra|sonata|k4|k5|optima|malibu|fusion|jetta|impreza|mazda3|integra|model 3|model s|panamera|taycan|lucid air|g70|g80|g90|5 series|7 series|celestiq|town car|prius|sx4|a6|v60|golf|soul|leaf|bolt|venue|kicks|trax|hornet|niro|ex30|velora|solace", g): return "car"
-    if re.search(r"tahoe|suburban|yukon|escalade|expedition|navigator|sequoia|armada|qx80|grand wagoneer|land cruiser|lx|g-class|gls|x7|range rover\b|hummer", g): return "full_suv"
+    if re.search(r"tahoe|suburban|yukon|escalade|expedition|navigator|sequoia|armada|qx80|grand wagoneer|land cruiser|lexus lx|lx 600|lx 700|g-class|gls|x7|range rover\b|hummer", g): return "full_suv"
     return "suv"
 TYP = {   # class: payload, tow, cg height (in), body share of curb for the breakdown; values are "typical" for the class (US spec sheets)
     "car": dict(payload=950, tow=1000, cg=21.0, gvwr_k=None), "sports": dict(payload=700, tow=0, cg=18.5), "suv": dict(payload=1200, tow=3500, cg=25.0),
@@ -100,6 +100,14 @@ def breakdown(t, k, F):
                                  "inertia_yaw_lb_ft2": round(yaw), "inertia_pitch_lb_ft2": round(pitch), "inertia_roll_lb_ft2": round(roll),
                                  "length_in": round(M["length"] * 39.37, 1), "track_in": round(M["track"] * 39.37, 1), "wheelbase_in": round(M["wb"] * 39.37, 1)}
 
+LI_CLASS = {"car": 94, "sports": 95, "suv": 104, "full_suv": 116, "minivan": 104, "van": 120, "mid_pickup": 112, "pickup": 116, "hd_pickup": 126, "chassis": 121}
+LI_KG = [(75, 387), (80, 450), (85, 515), (90, 600), (91, 615), (93, 650), (94, 670), (95, 690), (96, 710), (100, 800), (101, 825), (103, 875), (104, 900), (105, 925), (107, 975), (109, 1030),
+         (110, 1060), (112, 1120), (113, 1150), (115, 1215), (116, 1250), (118, 1320), (120, 1400), (121, 1450), (123, 1550), (125, 1650), (126, 1700), (128, 1800), (130, 1900)]
+def li_lb(li):
+    for (a, ka), (b, kb) in zip(LI_KG, LI_KG[1:]):
+        if a <= li <= b: return (ka * (kb / ka) ** ((li - a) / (b - a))) / 0.45359237
+    return LI_KG[-1][1] / 0.45359237 if li > 130 else LI_KG[0][1] / 0.45359237
+
 def research():
     R = []
     for f in sorted(glob.glob(os.path.join(HERE, "research", "*.json"))): R += json.load(open(f))
@@ -128,6 +136,13 @@ def main():
             F["payload_lb"] = tagged(F["gvwr_lb"][0] - c, "estimated for this class", "", "", "GVWR - curb")
         if "battery_kwh" in F and F["battery_lb"][1] == "typical":
             F["battery_lb"] = tagged(round(F["battery_kwh"][0] * 13), "estimated for this class", F["battery_kwh"][2], F["battery_kwh"][3], f"{F['battery_kwh'][0]} kWh pack x ~13 lb/kWh (pack-level ~170 Wh/kg, typical)")
+        # tire load rating: the load index from the researched tire size when there is one, else the class's typical OE index (Tire & Rim Association table)
+        tz = F.get("tire"); m = re.search(r"(\d{2,3})(?:/(\d{2,3}))?\s*[A-Z]{1,2}\s*$", str(tz[0])) if tz else None
+        if m: F["tire_load_index"] = tagged(int(m.group(1)), tz[1], tz[2], tz[3], f"from the tire size {tz[0]}")
+        else: F["tire_load_index"] = tagged(LI_CLASS[k], "typical", "", "", "typical original-equipment load index for the class")
+        li = F["tire_load_index"][0]; lt = k in ("van", "hd_pickup", "chassis")
+        F["tire_max_load_lb"] = tagged(round(li_lb(li)), "from third-party source" if m else "typical", "Tire & Rim Association load index table", "", f"load index {li}" + (" (dual rear wheels carry twice this per corner)" if k == "chassis" else ""))
+        F["tire_ref_psi"] = tagged(80 if lt else 35, "typical", "", "", "the pressure the max load is rated at: LT load range E 80 psi" if lt else "the pressure the max load is rated at: standard-load P-metric 35 psi")
         parts, cgb, geo = breakdown(t, k, F)
         if F["cg_height_in"][1] == "typical":
             F["cg_height_in"] = tagged(cgb, "estimated for this class", "", "", "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)")
@@ -143,13 +158,32 @@ def main():
         BRK[t["key"]] = parts
         json.dump(J, open(os.path.join(ROOT, "weights", "mass", t["key"] + ".json"), "w"), indent=1)
         # the game's copy (US units; converted once at load): curb, front, gvwr, gawrF, gawrR, payload, tow, gcwr, tongue, tank, battery, cg, class, fuel, tag of curb
-        prof[t["key"]] = [F[f][0] for f in FIELDS[:13]] + [k, F["fuel_type"][0], F["curb_weight_lb"][1][:4], [parts[p] for p in PARTS], geo["unsprung_front_corner_lb"], geo["unsprung_rear_corner_lb"]]
+        prof[t["key"]] = [F[f][0] for f in FIELDS[:13]] + [k, F["fuel_type"][0], F["curb_weight_lb"][1][:4], [parts[p] for p in PARTS], geo["unsprung_front_corner_lb"], geo["unsprung_rear_corner_lb"], F["tire_max_load_lb"][0], F["tire_ref_psi"][0], 2 if k == "chassis" else 1, F["tire_load_index"][0]]
     with open(os.path.join(ROOT, "weights", "vehicle_weights.csv"), "w", newline="") as fh:
         w = csv.writer(fh); w.writerow(["id", "trim"] + FIELDS[:12] + ["source", "source_url", "confidence", "notes"]); w.writerows(rows)
     json.dump(prof, open(os.path.join(ROOT, "props", "weights.json"), "w"), separators=(",", ":"))
     json.dump(BRK, open(os.path.join(HERE, "breakdown.json"), "w"))
     json.dump(review, open(os.path.join(ROOT, "weights", "review.json"), "w"), indent=0)
+    review_md(review, rows)
     n = len(rows); rs = sum(1 for r in rows if r[-2] != "low")
     print(f"{n} trims, {rs} with a researched curb weight; {len(review['estimates'])} estimated values, {len(review['conflicts'])} conflicts, {len(review['not found'])} not found")
+
+def review_md(R, rows):
+    """weights/REVIEW.md: the conflicts, the not-found values and the estimates, for a person to read."""
+    import collections
+    tags = collections.Counter(r[-2] for r in rows)
+    out = ["# Weights review lists", "", f"Generated by `python3 tools/weights/build.py` from the research files. {len(rows)} trims.", "",
+           "Curb weight confidence: " + ", ".join(f"{k} {v}" for k, v in tags.most_common()) + " (high = from the maker's page, medium = a named third-party source, low = estimated from a sibling or the class)", "",
+           "## Conflicts (sources disagree; the primary is first)", ""]
+    out += [f"- `{k}`: {v}" for k, v in R["conflicts"]]
+    out += ["", "## Not found (blank in every source checked; the value used is an estimate from the named sibling)", ""]
+    by = collections.defaultdict(list)
+    for k, f, n in R["not found"]: by[n].append(f"`{k}`.{f}")
+    for n, l in sorted(by.items(), key=lambda x: -len(x[1])): out.append(f"- {n}: " + ", ".join(l[:40]) + (f" … and {len(l) - 40} more" if len(l) > 40 else ""))
+    out += ["", "## Estimates (tag \"estimated for this class\"), counted by field", "",
+            "Every estimated value with its reasoning is in `weights/review.json` (\"estimates\": trim, field, value, note) and in each trim's `weights/mass/<id>.json`.", "",
+            "| field | estimated trims |", "|---|---|"]
+    out += [f"| {f} | {n} |" for f, n in collections.Counter(f for k, f, v, n in R["estimates"]).most_common()]
+    open(os.path.join(ROOT, "weights", "REVIEW.md"), "w").write("\n".join(out) + "\n")
 
 if __name__ == "__main__": main()

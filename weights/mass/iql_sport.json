@@ -3,21 +3,21 @@
  "trim": "2026 Cadillac Escalade IQL Sport",
  "class": "full_suv",
  "curb_weight_lb": {
-  "value": 9330,
+  "value": 9450,
   "tag": "estimated for this class",
-  "source": "game data (model-level mass)",
-  "url": "",
-  "note": "not yet researched for this trim"
+  "source": "sibling: 2026 Escalade IQ (iSeeCars 9,127-9,193 lb) plus ~290 lb for the longer IQL body; battery and towing from KBB",
+  "url": "https://www.kbb.com/cadillac/escalade-iql/2026/specs/",
+  "note": "not found"
  },
  "front_curb_lb": {
-  "value": 4665,
+  "value": 4725,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
   "note": "front share 50% for this class / layout"
  },
  "rear_curb_lb": {
-  "value": 4665,
+  "value": 4725,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -52,11 +52,11 @@
   "note": "typical full_suv payload"
  },
  "tow_lb": {
-  "value": 8000,
-  "tag": "typical",
-  "source": "",
-  "url": "",
-  "note": "typical full_suv tow rating"
+  "value": 7500,
+  "tag": "estimated for this class",
+  "source": "sibling: 2026 Escalade IQ (iSeeCars 9,127-9,193 lb) plus ~290 lb for the longer IQL body; battery and towing from KBB",
+  "url": "https://www.kbb.com/cadillac/escalade-iql/2026/specs/",
+  "note": "not found"
  },
  "gcwr_lb": {
   "value": 19030,
@@ -80,14 +80,14 @@
   "note": ""
  },
  "battery_lb": {
-  "value": 2665,
-  "tag": "typical",
-  "source": "",
-  "url": "",
-  "note": "about 13 lb per kWh for a pack (pack-level energy density ~170 Wh/kg); hybrid packs ~70-110 lb"
+  "value": 2600,
+  "tag": "estimated for this class",
+  "source": "sibling: 2026 Escalade IQ (iSeeCars 9,127-9,193 lb) plus ~290 lb for the longer IQL body; battery and towing from KBB",
+  "url": "https://www.kbb.com/cadillac/escalade-iql/2026/specs/",
+  "note": "200 kWh pack x ~13 lb/kWh (pack-level ~170 Wh/kg, typical)"
  },
  "cg_height_in": {
-  "value": 24.3,
+  "value": 24.5,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -100,9 +100,37 @@
   "url": "",
   "note": ""
  },
+ "battery_kwh": {
+  "value": 200,
+  "tag": "estimated for this class",
+  "source": "sibling: 2026 Escalade IQ (iSeeCars 9,127-9,193 lb) plus ~290 lb for the longer IQL body; battery and towing from KBB",
+  "url": "https://www.kbb.com/cadillac/escalade-iql/2026/specs/",
+  "note": "not found"
+ },
+ "tire_load_index": {
+  "value": 116,
+  "tag": "typical",
+  "source": "",
+  "url": "",
+  "note": "typical original-equipment load index for the class"
+ },
+ "tire_max_load_lb": {
+  "value": 2756,
+  "tag": "typical",
+  "source": "Tire & Rim Association load index table",
+  "url": "",
+  "note": "load index 116"
+ },
+ "tire_ref_psi": {
+  "value": 35,
+  "tag": "typical",
+  "source": "",
+  "url": "",
+  "note": "the pressure the max load is rated at: standard-load P-metric 35 psi"
+ },
  "breakdown": {
   "body_and_frame_lb": {
-   "value": 4233,
+   "value": 4394,
    "tag": "typical",
    "note": "body and frame = curb weight minus every other part"
   },
@@ -117,7 +145,7 @@
    "note": "typical for the class and powertrain"
   },
   "battery_lb": {
-   "value": 2700,
+   "value": 2635,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
@@ -127,7 +155,7 @@
    "note": "typical for the class and powertrain"
   },
   "interior_lb": {
-   "value": 1166,
+   "value": 1181,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
@@ -142,38 +170,38 @@
    "note": "typical for the class and powertrain"
   },
   "suspension_and_steering_lb": {
-   "value": 653,
+   "value": 662,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   }
  },
  "unsprung_front_corner_lb": {
-  "value": 161,
+  "value": 162,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "unsprung_rear_corner_lb": {
-  "value": 154,
+  "value": 155,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "sprung_lb": {
-  "value": 8700,
+  "value": 8816,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "inertia_yaw_lb_ft2": {
-  "value": 316058,
+  "value": 320123,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_pitch_lb_ft2": {
-  "value": 275307,
+  "value": 278848,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_roll_lb_ft2": {
-  "value": 51994,
+  "value": 52663,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },

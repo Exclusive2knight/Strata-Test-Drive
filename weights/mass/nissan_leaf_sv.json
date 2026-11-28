@@ -3,21 +3,21 @@
  "trim": "2026 Nissan LEAF SV+",
  "class": "car",
  "curb_weight_lb": {
-  "value": 4170,
-  "tag": "estimated for this class",
-  "source": "game data (model-level mass)",
-  "url": "",
-  "note": "not yet researched for this trim"
+  "value": 4231,
+  "tag": "from third-party source",
+  "source": "KBB",
+  "url": "https://www.kbb.com/nissan/leaf/2026/specs",
+  "note": "2026 LEAF SV+"
  },
  "front_curb_lb": {
-  "value": 2168,
+  "value": 2200,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
   "note": "front share 52% for this class / layout"
  },
  "rear_curb_lb": {
-  "value": 2002,
+  "value": 2031,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -81,10 +81,10 @@
  },
  "battery_lb": {
   "value": 975,
-  "tag": "typical",
-  "source": "",
-  "url": "",
-  "note": "about 13 lb per kWh for a pack (pack-level energy density ~170 Wh/kg); hybrid packs ~70-110 lb"
+  "tag": "estimated for this class",
+  "source": "KBB",
+  "url": "https://www.kbb.com/nissan/leaf/2026/specs",
+  "note": "75 kWh pack x ~13 lb/kWh (pack-level ~170 Wh/kg, typical)"
  },
  "cg_height_in": {
   "value": 19.0,
@@ -100,9 +100,37 @@
   "url": "",
   "note": ""
  },
+ "battery_kwh": {
+  "value": 75,
+  "tag": "from third-party source",
+  "source": "KBB",
+  "url": "https://www.kbb.com/nissan/leaf/2026/specs",
+  "note": "2026 LEAF SV+"
+ },
+ "tire_load_index": {
+  "value": 94,
+  "tag": "typical",
+  "source": "",
+  "url": "",
+  "note": "typical original-equipment load index for the class"
+ },
+ "tire_max_load_lb": {
+  "value": 1477,
+  "tag": "typical",
+  "source": "Tire & Rim Association load index table",
+  "url": "",
+  "note": "load index 94"
+ },
+ "tire_ref_psi": {
+  "value": 35,
+  "tag": "typical",
+  "source": "",
+  "url": "",
+  "note": "the pressure the max load is rated at: standard-load P-metric 35 psi"
+ },
  "breakdown": {
   "body_and_frame_lb": {
-   "value": 1959,
+   "value": 2008,
    "tag": "typical",
    "note": "body and frame = curb weight minus every other part"
   },
@@ -127,7 +155,7 @@
    "note": "typical for the class and powertrain"
   },
   "interior_lb": {
-   "value": 521,
+   "value": 529,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
@@ -142,38 +170,38 @@
    "note": "typical for the class and powertrain"
   },
   "suspension_and_steering_lb": {
-   "value": 292,
+   "value": 296,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   }
  },
  "unsprung_front_corner_lb": {
-  "value": 93,
+  "value": 94,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "unsprung_rear_corner_lb": {
-  "value": 90,
+  "value": 91,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "sprung_lb": {
-  "value": 3804,
+  "value": 3861,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "inertia_yaw_lb_ft2": {
-  "value": 88624,
+  "value": 89921,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_pitch_lb_ft2": {
-  "value": 75188,
+  "value": 76288,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_roll_lb_ft2": {
-  "value": 16956,
+  "value": 17204,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },

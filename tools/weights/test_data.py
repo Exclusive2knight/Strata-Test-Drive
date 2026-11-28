@@ -15,7 +15,7 @@ for f in glob.glob(os.path.join(ROOT, "weights", "mass", "*.json")):
     for k, v in J.items():
         if isinstance(v, dict) and "value" in v:
             if v.get("tag") not in TAGS: untag.append((J["id"], k))
-            if not re.search(r"_(lb|in|gal|ft|lb_ft2|kwh)$|^fuel_type$|^tire$|^battery_kwh$", k): lint.append((J["id"], k))
+            if not re.search(r"_(lb|in|gal|ft|lb_ft2|kwh|psi)$|^fuel_type$|^tire$|^battery_kwh$|^tire_load_index$", k): lint.append((J["id"], k))
             if v.get("tag") == "from manufacturer" and not v.get("url"): untag.append((J["id"], k, "maker tag without the maker's page"))
         if k == "breakdown":
             for p, q in v.items():

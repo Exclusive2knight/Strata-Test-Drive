@@ -3,32 +3,32 @@
  "trim": "2026 Chevrolet Silverado HD High Country",
  "class": "hd_pickup",
  "curb_weight_lb": {
-  "value": 7500,
-  "tag": "estimated for this class",
-  "source": "game data (model-level mass)",
-  "url": "",
-  "note": "not yet researched for this trim"
+  "value": 7578,
+  "tag": "from third-party source",
+  "source": "KBB",
+  "url": "https://www.kbb.com/chevrolet/silverado-2500-hd-crew-cab/2026/specs",
+  "note": "2026 Silverado 2500 HD High Country"
  },
  "front_curb_lb": {
-  "value": 4200,
+  "value": 4244,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
   "note": "front share 56% for this class / layout"
  },
  "rear_curb_lb": {
-  "value": 3300,
+  "value": 3334,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
   "note": ""
  },
  "gvwr_lb": {
-  "value": 10800,
+  "value": 11012,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
-  "note": "curb + 3300 lb typical hd_pickup payload"
+  "note": "curb + researched payload"
  },
  "front_gawr_lb": {
   "value": 6530,
@@ -45,18 +45,18 @@
   "note": "rear share of GVWR + 8% margin, load sits rearward (typical)"
  },
  "payload_lb": {
-  "value": 3300,
-  "tag": "typical",
-  "source": "",
-  "url": "",
-  "note": "typical hd_pickup payload"
+  "value": 3434,
+  "tag": "from third-party source",
+  "source": "KBB",
+  "url": "https://www.kbb.com/chevrolet/silverado-2500-hd-crew-cab/2026/specs",
+  "note": "2026 Silverado 2500 HD High Country"
  },
  "tow_lb": {
-  "value": 18000,
-  "tag": "typical",
-  "source": "",
-  "url": "",
-  "note": "typical hd_pickup tow rating"
+  "value": 18700,
+  "tag": "from third-party source",
+  "source": "KBB",
+  "url": "https://www.kbb.com/chevrolet/silverado-2500-hd-crew-cab/2026/specs",
+  "note": "2026 Silverado 2500 HD High Country"
  },
  "gcwr_lb": {
   "value": 28800,
@@ -73,11 +73,11 @@
   "note": "10% of the tow rating (typical tongue limit)"
  },
  "tank_gal": {
-  "value": 35.9,
-  "tag": "estimated for this class",
-  "source": "game data",
-  "url": "",
-  "note": ""
+  "value": 36,
+  "tag": "from third-party source",
+  "source": "KBB",
+  "url": "https://www.kbb.com/chevrolet/silverado-2500-hd-crew-cab/2026/specs",
+  "note": "2026 Silverado 2500 HD High Country"
  },
  "battery_lb": {
   "value": 0,
@@ -100,9 +100,30 @@
   "url": "",
   "note": ""
  },
+ "tire_load_index": {
+  "value": 126,
+  "tag": "typical",
+  "source": "",
+  "url": "",
+  "note": "typical original-equipment load index for the class"
+ },
+ "tire_max_load_lb": {
+  "value": 3748,
+  "tag": "typical",
+  "source": "Tire & Rim Association load index table",
+  "url": "",
+  "note": "load index 126"
+ },
+ "tire_ref_psi": {
+  "value": 80,
+  "tag": "typical",
+  "source": "",
+  "url": "",
+  "note": "the pressure the max load is rated at: LT load range E 80 psi"
+ },
  "breakdown": {
   "body_and_frame_lb": {
-   "value": 4424,
+   "value": 4487,
    "tag": "typical",
    "note": "body and frame = curb weight minus every other part"
   },
@@ -122,12 +143,12 @@
    "note": "typical for the class and powertrain"
   },
   "fuel_and_fluids_lb": {
-   "value": 274,
+   "value": 275,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
   "interior_lb": {
-   "value": 750,
+   "value": 758,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
@@ -142,7 +163,7 @@
    "note": "typical for the class and powertrain"
   },
   "suspension_and_steering_lb": {
-   "value": 562,
+   "value": 568,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   }
@@ -158,22 +179,22 @@
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "sprung_lb": {
-  "value": 6628,
+  "value": 6706,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "inertia_yaw_lb_ft2": {
-  "value": 330527,
+  "value": 333964,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_pitch_lb_ft2": {
-  "value": 287338,
+  "value": 290327,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_roll_lb_ft2": {
-  "value": 49394,
+  "value": 49908,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },

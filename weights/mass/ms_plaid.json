@@ -3,21 +3,21 @@
  "trim": "2026 Tesla Model S Plaid",
  "class": "car",
  "curb_weight_lb": {
-  "value": 4760,
-  "tag": "estimated for this class",
-  "source": "game data (model-level mass)",
-  "url": "",
-  "note": "not yet researched for this trim"
+  "value": 4776,
+  "tag": "from third-party source",
+  "source": "KBB",
+  "url": "https://www.kbb.com/tesla/model-s/2026/specs",
+  "note": "2026 Model S Plaid"
  },
  "front_curb_lb": {
-  "value": 2285,
+  "value": 2293,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
   "note": "front share 48% for this class / layout"
  },
  "rear_curb_lb": {
-  "value": 2475,
+  "value": 2483,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -81,10 +81,10 @@
  },
  "battery_lb": {
   "value": 1300,
-  "tag": "typical",
-  "source": "",
-  "url": "",
-  "note": "about 13 lb per kWh for a pack (pack-level energy density ~170 Wh/kg); hybrid packs ~70-110 lb"
+  "tag": "estimated for this class",
+  "source": "KBB",
+  "url": "https://www.kbb.com/tesla/model-s/2026/specs",
+  "note": "100 kWh pack x ~13 lb/kWh (pack-level ~170 Wh/kg, typical)"
  },
  "cg_height_in": {
   "value": 18.6,
@@ -100,9 +100,37 @@
   "url": "",
   "note": ""
  },
+ "battery_kwh": {
+  "value": 100,
+  "tag": "from third-party source",
+  "source": "KBB",
+  "url": "https://www.kbb.com/tesla/model-s/2026/specs",
+  "note": "2026 Model S Plaid"
+ },
+ "tire_load_index": {
+  "value": 94,
+  "tag": "typical",
+  "source": "",
+  "url": "",
+  "note": "typical original-equipment load index for the class"
+ },
+ "tire_max_load_lb": {
+  "value": 1477,
+  "tag": "typical",
+  "source": "Tire & Rim Association load index table",
+  "url": "",
+  "note": "load index 94"
+ },
+ "tire_ref_psi": {
+  "value": 35,
+  "tag": "typical",
+  "source": "",
+  "url": "",
+  "note": "the pressure the max load is rated at: standard-load P-metric 35 psi"
+ },
  "breakdown": {
   "body_and_frame_lb": {
-   "value": 2059,
+   "value": 2072,
    "tag": "typical",
    "note": "body and frame = curb weight minus every other part"
   },
@@ -127,7 +155,7 @@
    "note": "typical for the class and powertrain"
   },
   "interior_lb": {
-   "value": 595,
+   "value": 597,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
@@ -142,7 +170,7 @@
    "note": "typical for the class and powertrain"
   },
   "suspension_and_steering_lb": {
-   "value": 333,
+   "value": 334,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   }
@@ -158,22 +186,22 @@
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "sprung_lb": {
-  "value": 4378,
+  "value": 4394,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "inertia_yaw_lb_ft2": {
-  "value": 130904,
+  "value": 131344,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_pitch_lb_ft2": {
-  "value": 109526,
+  "value": 109894,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_roll_lb_ft2": {
-  "value": 21595,
+  "value": 21667,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },

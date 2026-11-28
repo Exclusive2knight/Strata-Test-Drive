@@ -3,32 +3,32 @@
  "trim": "2026 Toyota Sequoia SR5 4x4",
  "class": "full_suv",
  "curb_weight_lb": {
-  "value": 6130,
+  "value": 5760,
   "tag": "estimated for this class",
-  "source": "game data (model-level mass)",
-  "url": "",
-  "note": "not yet researched for this trim"
+  "source": "sibling: 2026 Sequoia SR5 RWD (Cars.com 5,620 lb) plus ~140 lb for 4WD",
+  "url": "https://www.cars.com/research/toyota-sequoia-2026/specs/475781/",
+  "note": "not found for the SR5 4x4"
  },
  "front_curb_lb": {
-  "value": 3433,
+  "value": 3226,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
   "note": "front share 56% for this class / layout"
  },
  "rear_curb_lb": {
-  "value": 2697,
+  "value": 2534,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
   "note": ""
  },
  "gvwr_lb": {
-  "value": 7830,
+  "value": 7350,
   "tag": "estimated for this class",
-  "source": "",
-  "url": "",
-  "note": "curb + 1700 lb typical full_suv payload"
+  "source": "sibling: 2026 Sequoia SR5 RWD (Cars.com 5,620 lb) plus ~140 lb for 4WD",
+  "url": "https://www.cars.com/research/toyota-sequoia-2026/specs/475781/",
+  "note": "not found for the SR5 4x4"
  },
  "front_gawr_lb": {
   "value": 4740,
@@ -52,11 +52,11 @@
   "note": "typical full_suv payload"
  },
  "tow_lb": {
-  "value": 8000,
-  "tag": "typical",
-  "source": "",
-  "url": "",
-  "note": "typical full_suv tow rating"
+  "value": 9520,
+  "tag": "estimated for this class",
+  "source": "sibling: 2026 Sequoia SR5 RWD (Cars.com 5,620 lb) plus ~140 lb for 4WD",
+  "url": "https://www.cars.com/research/toyota-sequoia-2026/specs/475781/",
+  "note": "not found for the SR5 4x4"
  },
  "gcwr_lb": {
   "value": 15830,
@@ -73,11 +73,11 @@
   "note": "10% of the tow rating (typical tongue limit)"
  },
  "tank_gal": {
-  "value": 22.5,
+  "value": 23,
   "tag": "estimated for this class",
-  "source": "game data",
-  "url": "",
-  "note": ""
+  "source": "sibling: 2026 Sequoia SR5 RWD (Cars.com 5,620 lb) plus ~140 lb for 4WD",
+  "url": "https://www.cars.com/research/toyota-sequoia-2026/specs/475781/",
+  "note": "Cars.com lists about 23 gal"
  },
  "battery_lb": {
   "value": 95,
@@ -87,7 +87,7 @@
   "note": "about 13 lb per kWh for a pack (pack-level energy density ~170 Wh/kg); hybrid packs ~70-110 lb"
  },
  "cg_height_in": {
-  "value": 27.6,
+  "value": 27.4,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -100,9 +100,30 @@
   "url": "",
   "note": ""
  },
+ "tire_load_index": {
+  "value": 116,
+  "tag": "typical",
+  "source": "",
+  "url": "",
+  "note": "typical original-equipment load index for the class"
+ },
+ "tire_max_load_lb": {
+  "value": 2756,
+  "tag": "typical",
+  "source": "Tire & Rim Association load index table",
+  "url": "",
+  "note": "load index 116"
+ },
+ "tire_ref_psi": {
+  "value": 35,
+  "tag": "typical",
+  "source": "",
+  "url": "",
+  "note": "the pressure the max load is rated at: standard-load P-metric 35 psi"
+ },
  "breakdown": {
   "body_and_frame_lb": {
-   "value": 3353,
+   "value": 3052,
    "tag": "typical",
    "note": "body and frame = curb weight minus every other part"
   },
@@ -122,12 +143,12 @@
    "note": "typical for the class and powertrain"
   },
   "fuel_and_fluids_lb": {
-   "value": 169,
+   "value": 172,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
   "interior_lb": {
-   "value": 766,
+   "value": 720,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
@@ -142,38 +163,38 @@
    "note": "typical for the class and powertrain"
   },
   "suspension_and_steering_lb": {
-   "value": 429,
+   "value": 403,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   }
  },
  "unsprung_front_corner_lb": {
-  "value": 141,
+  "value": 138,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "unsprung_rear_corner_lb": {
-  "value": 136,
+  "value": 134,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "sprung_lb": {
-  "value": 5576,
+  "value": 5216,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "inertia_yaw_lb_ft2": {
-  "value": 176094,
+  "value": 165465,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_pitch_lb_ft2": {
-  "value": 153967,
+  "value": 144674,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_roll_lb_ft2": {
-  "value": 31237,
+  "value": 29351,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },

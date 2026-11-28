@@ -3,21 +3,21 @@
  "trim": "2025 Hyundai Sonata SE",
  "class": "car",
  "curb_weight_lb": {
-  "value": 3170,
+  "value": 3380,
   "tag": "estimated for this class",
-  "source": "game data (model-level mass)",
-  "url": "",
-  "note": "not yet researched for this trim"
+  "source": "sibling: 2025 Sonata SEL Convenience FWD (KBB 3,413 lb) less ~30 lb",
+  "url": "https://www.kbb.com/hyundai/sonata/2025/specs/",
+  "note": "not found for the SE"
  },
  "front_curb_lb": {
-  "value": 1902,
+  "value": 2028,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
   "note": "front share 60% for this class / layout"
  },
  "rear_curb_lb": {
-  "value": 1268,
+  "value": 1352,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -75,9 +75,9 @@
  "tank_gal": {
   "value": 15.9,
   "tag": "estimated for this class",
-  "source": "game data",
-  "url": "",
-  "note": ""
+  "source": "sibling: 2025 Sonata SEL Convenience FWD (KBB 3,413 lb) less ~30 lb",
+  "url": "https://www.kbb.com/hyundai/sonata/2025/specs/",
+  "note": "not found for the SE"
  },
  "battery_lb": {
   "value": 0,
@@ -87,7 +87,7 @@
   "note": "about 13 lb per kWh for a pack (pack-level energy density ~170 Wh/kg); hybrid packs ~70-110 lb"
  },
  "cg_height_in": {
-  "value": 21.1,
+  "value": 21.2,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -100,9 +100,30 @@
   "url": "",
   "note": ""
  },
+ "tire_load_index": {
+  "value": 94,
+  "tag": "typical",
+  "source": "",
+  "url": "",
+  "note": "typical original-equipment load index for the class"
+ },
+ "tire_max_load_lb": {
+  "value": 1477,
+  "tag": "typical",
+  "source": "Tire & Rim Association load index table",
+  "url": "",
+  "note": "load index 94"
+ },
+ "tire_ref_psi": {
+  "value": 35,
+  "tag": "typical",
+  "source": "",
+  "url": "",
+  "note": "the pressure the max load is rated at: standard-load P-metric 35 psi"
+ },
  "breakdown": {
   "body_and_frame_lb": {
-   "value": 1620,
+   "value": 1789,
    "tag": "typical",
    "note": "body and frame = curb weight minus every other part"
   },
@@ -127,7 +148,7 @@
    "note": "typical for the class and powertrain"
   },
   "interior_lb": {
-   "value": 396,
+   "value": 422,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
@@ -142,38 +163,38 @@
    "note": "typical for the class and powertrain"
   },
   "suspension_and_steering_lb": {
-   "value": 222,
+   "value": 237,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   }
  },
  "unsprung_front_corner_lb": {
-  "value": 87,
+  "value": 88,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "unsprung_rear_corner_lb": {
-  "value": 85,
+  "value": 86,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "sprung_lb": {
-  "value": 2826,
+  "value": 3032,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "inertia_yaw_lb_ft2": {
-  "value": 81285,
+  "value": 86670,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_pitch_lb_ft2": {
-  "value": 69039,
+  "value": 73612,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_roll_lb_ft2": {
-  "value": 12886,
+  "value": 13740,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },

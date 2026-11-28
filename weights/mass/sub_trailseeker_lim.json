@@ -3,21 +3,21 @@
  "trim": "2027 Subaru Trailseeker Limited",
  "class": "suv",
  "curb_weight_lb": {
-  "value": 4650,
-  "tag": "estimated for this class",
-  "source": "game data (model-level mass)",
-  "url": "",
-  "note": "not yet researched for this trim"
+  "value": 4475,
+  "tag": "from manufacturer",
+  "source": "Subaru of America media site spec sheet",
+  "url": "https://s3.amazonaws.com/subarumedia.iconicweb.com/mediasite/attachments/2027_Subaru_Trailseeker_Specs_AAG.pdf",
+  "note": "2027 Trailseeker Limited"
  },
  "front_curb_lb": {
-  "value": 2418,
+  "value": 2327,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
   "note": "front share 52% for this class / layout"
  },
  "rear_curb_lb": {
-  "value": 2232,
+  "value": 2148,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -81,13 +81,13 @@
  },
  "battery_lb": {
   "value": 971,
-  "tag": "typical",
-  "source": "",
-  "url": "",
-  "note": "about 13 lb per kWh for a pack (pack-level energy density ~170 Wh/kg); hybrid packs ~70-110 lb"
+  "tag": "estimated for this class",
+  "source": "Subaru of America media site spec sheet",
+  "url": "https://s3.amazonaws.com/subarumedia.iconicweb.com/mediasite/attachments/2027_Subaru_Trailseeker_Specs_AAG.pdf",
+  "note": "74.7 kWh pack x ~13 lb/kWh (pack-level ~170 Wh/kg, typical)"
  },
  "cg_height_in": {
-  "value": 22.4,
+  "value": 22.3,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -100,9 +100,37 @@
   "url": "",
   "note": ""
  },
+ "battery_kwh": {
+  "value": 74.7,
+  "tag": "from manufacturer",
+  "source": "Subaru of America media site spec sheet",
+  "url": "https://s3.amazonaws.com/subarumedia.iconicweb.com/mediasite/attachments/2027_Subaru_Trailseeker_Specs_AAG.pdf",
+  "note": "2027 Trailseeker Limited"
+ },
+ "tire_load_index": {
+  "value": 104,
+  "tag": "typical",
+  "source": "",
+  "url": "",
+  "note": "typical original-equipment load index for the class"
+ },
+ "tire_max_load_lb": {
+  "value": 1984,
+  "tag": "typical",
+  "source": "Tire & Rim Association load index table",
+  "url": "",
+  "note": "load index 104"
+ },
+ "tire_ref_psi": {
+  "value": 35,
+  "tag": "typical",
+  "source": "",
+  "url": "",
+  "note": "the pressure the max load is rated at: standard-load P-metric 35 psi"
+ },
  "breakdown": {
   "body_and_frame_lb": {
-   "value": 2243,
+   "value": 2103,
    "tag": "typical",
    "note": "body and frame = curb weight minus every other part"
   },
@@ -127,7 +155,7 @@
    "note": "typical for the class and powertrain"
   },
   "interior_lb": {
-   "value": 581,
+   "value": 559,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
@@ -142,38 +170,38 @@
    "note": "typical for the class and powertrain"
   },
   "suspension_and_steering_lb": {
-   "value": 326,
+   "value": 313,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   }
  },
  "unsprung_front_corner_lb": {
-  "value": 110,
+  "value": 109,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "unsprung_rear_corner_lb": {
-  "value": 107,
+  "value": 106,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "sprung_lb": {
-  "value": 4216,
+  "value": 4045,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "inertia_yaw_lb_ft2": {
-  "value": 116607,
+  "value": 112218,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_pitch_lb_ft2": {
-  "value": 102539,
+  "value": 98680,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_roll_lb_ft2": {
-  "value": 19491,
+  "value": 18757,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },

@@ -3,25 +3,25 @@
  "trim": "2027 Honda Odyssey Sport-L",
  "class": "minivan",
  "curb_weight_lb": {
-  "value": 4450,
+  "value": 4535,
   "tag": "estimated for this class",
-  "source": "game data (model-level mass)",
-  "url": "",
-  "note": "not yet researched for this trim"
+  "source": "sibling: 2026 Odyssey Sport-L (Honda Information Center 4,535 lb)",
+  "url": "https://www.hondainfocenter.com/2026/Odyssey/Feature-Guide/Specifications/",
+  "note": "2027 not published"
  },
  "front_curb_lb": {
-  "value": 2670,
+  "value": 2517,
   "tag": "estimated for this class",
-  "source": "",
-  "url": "",
-  "note": "front share 60% for this class / layout"
+  "source": "sibling: 2026 Odyssey Sport-L (Honda Information Center 4,535 lb)",
+  "url": "https://www.hondainfocenter.com/2026/Odyssey/Feature-Guide/Specifications/",
+  "note": "55.5% front"
  },
  "rear_curb_lb": {
-  "value": 1780,
+  "value": 2018,
   "tag": "estimated for this class",
-  "source": "",
-  "url": "",
-  "note": ""
+  "source": "sibling: 2026 Odyssey Sport-L (Honda Information Center 4,535 lb)",
+  "url": "https://www.hondainfocenter.com/2026/Odyssey/Feature-Guide/Specifications/",
+  "note": "44.5% rear"
  },
  "gvwr_lb": {
   "value": 5750,
@@ -53,10 +53,10 @@
  },
  "tow_lb": {
   "value": 3500,
-  "tag": "typical",
-  "source": "",
-  "url": "",
-  "note": "typical minivan tow rating"
+  "tag": "estimated for this class",
+  "source": "sibling: 2026 Odyssey Sport-L (Honda Information Center 4,535 lb)",
+  "url": "https://www.hondainfocenter.com/2026/Odyssey/Feature-Guide/Specifications/",
+  "note": "2027 not published"
  },
  "gcwr_lb": {
   "value": 9250,
@@ -75,9 +75,9 @@
  "tank_gal": {
   "value": 19.5,
   "tag": "estimated for this class",
-  "source": "game data",
-  "url": "",
-  "note": ""
+  "source": "sibling: 2026 Odyssey Sport-L (Honda Information Center 4,535 lb)",
+  "url": "https://www.hondainfocenter.com/2026/Odyssey/Feature-Guide/Specifications/",
+  "note": "2027 not published"
  },
  "battery_lb": {
   "value": 0,
@@ -100,9 +100,30 @@
   "url": "",
   "note": ""
  },
+ "tire_load_index": {
+  "value": 104,
+  "tag": "typical",
+  "source": "",
+  "url": "",
+  "note": "typical original-equipment load index for the class"
+ },
+ "tire_max_load_lb": {
+  "value": 1984,
+  "tag": "typical",
+  "source": "Tire & Rim Association load index table",
+  "url": "",
+  "note": "load index 104"
+ },
+ "tire_ref_psi": {
+  "value": 35,
+  "tag": "typical",
+  "source": "",
+  "url": "",
+  "note": "the pressure the max load is rated at: standard-load P-metric 35 psi"
+ },
  "breakdown": {
   "body_and_frame_lb": {
-   "value": 2514,
+   "value": 2583,
    "tag": "typical",
    "note": "body and frame = curb weight minus every other part"
   },
@@ -127,7 +148,7 @@
    "note": "typical for the class and powertrain"
   },
   "interior_lb": {
-   "value": 556,
+   "value": 567,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
@@ -142,13 +163,13 @@
    "note": "typical for the class and powertrain"
   },
   "suspension_and_steering_lb": {
-   "value": 312,
+   "value": 317,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   }
  },
  "unsprung_front_corner_lb": {
-  "value": 106,
+  "value": 107,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
@@ -158,22 +179,22 @@
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "sprung_lb": {
-  "value": 4032,
+  "value": 4115,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "inertia_yaw_lb_ft2": {
-  "value": 131375,
+  "value": 133884,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_pitch_lb_ft2": {
-  "value": 113314,
+  "value": 115478,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_roll_lb_ft2": {
-  "value": 22245,
+  "value": 22670,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },

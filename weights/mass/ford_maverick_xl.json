@@ -3,32 +3,32 @@
  "trim": "2026 Ford Maverick XL Hybrid",
  "class": "mid_pickup",
  "curb_weight_lb": {
-  "value": 3620,
-  "tag": "estimated for this class",
-  "source": "game data (model-level mass)",
-  "url": "",
-  "note": "not yet researched for this trim"
+  "value": 3667,
+  "tag": "from manufacturer",
+  "source": "Ford 2026 Maverick spec sheet",
+  "url": "https://www.fromtheroad.ford.com/content/dam/fordmediasite/us/en/library/2026/specs/2026_Ford_Maverick_Specs.pdf",
+  "note": "Hybrid FWD"
  },
  "front_curb_lb": {
-  "value": 2172,
+  "value": 2200,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
   "note": "front share 60% for this class / layout"
  },
  "rear_curb_lb": {
-  "value": 1448,
+  "value": 1467,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
   "note": ""
  },
  "gvwr_lb": {
-  "value": 5020,
-  "tag": "estimated for this class",
-  "source": "",
-  "url": "",
-  "note": "curb + 1400 lb typical mid_pickup payload"
+  "value": 5230,
+  "tag": "from manufacturer",
+  "source": "Ford 2026 Maverick spec sheet",
+  "url": "https://www.fromtheroad.ford.com/content/dam/fordmediasite/us/en/library/2026/specs/2026_Ford_Maverick_Specs.pdf",
+  "note": "Hybrid FWD"
  },
  "front_gawr_lb": {
   "value": 3250,
@@ -45,18 +45,18 @@
   "note": "rear share of GVWR + 8% margin, load sits rearward (typical)"
  },
  "payload_lb": {
-  "value": 1400,
-  "tag": "typical",
-  "source": "",
-  "url": "",
-  "note": "typical mid_pickup payload"
+  "value": 1500,
+  "tag": "from manufacturer",
+  "source": "Ford 2026 Maverick spec sheet",
+  "url": "https://www.fromtheroad.ford.com/content/dam/fordmediasite/us/en/library/2026/specs/2026_Ford_Maverick_Specs.pdf",
+  "note": "Hybrid FWD"
  },
  "tow_lb": {
-  "value": 6500,
-  "tag": "typical",
-  "source": "",
-  "url": "",
-  "note": "typical mid_pickup tow rating"
+  "value": 2000,
+  "tag": "from manufacturer",
+  "source": "Ford 2026 Maverick spec sheet",
+  "url": "https://www.fromtheroad.ford.com/content/dam/fordmediasite/us/en/library/2026/specs/2026_Ford_Maverick_Specs.pdf",
+  "note": "Hybrid FWD"
  },
  "gcwr_lb": {
   "value": 11520,
@@ -73,11 +73,11 @@
   "note": "10% of the tow rating (typical tongue limit)"
  },
  "tank_gal": {
-  "value": 13.7,
-  "tag": "estimated for this class",
-  "source": "game data",
-  "url": "",
-  "note": ""
+  "value": 13.8,
+  "tag": "from manufacturer",
+  "source": "Ford 2026 Maverick spec sheet",
+  "url": "https://www.fromtheroad.ford.com/content/dam/fordmediasite/us/en/library/2026/specs/2026_Ford_Maverick_Specs.pdf",
+  "note": "Hybrid FWD"
  },
  "battery_lb": {
   "value": 95,
@@ -100,9 +100,30 @@
   "url": "",
   "note": ""
  },
+ "tire_load_index": {
+  "value": 112,
+  "tag": "typical",
+  "source": "",
+  "url": "",
+  "note": "typical original-equipment load index for the class"
+ },
+ "tire_max_load_lb": {
+  "value": 2469,
+  "tag": "typical",
+  "source": "Tire & Rim Association load index table",
+  "url": "",
+  "note": "load index 112"
+ },
+ "tire_ref_psi": {
+  "value": 35,
+  "tag": "typical",
+  "source": "",
+  "url": "",
+  "note": "the pressure the max load is rated at: standard-load P-metric 35 psi"
+ },
  "breakdown": {
   "body_and_frame_lb": {
-   "value": 1646,
+   "value": 1685,
    "tag": "typical",
    "note": "body and frame = curb weight minus every other part"
   },
@@ -127,7 +148,7 @@
    "note": "typical for the class and powertrain"
   },
   "interior_lb": {
-   "value": 362,
+   "value": 367,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
@@ -142,13 +163,13 @@
    "note": "typical for the class and powertrain"
   },
   "suspension_and_steering_lb": {
-   "value": 272,
+   "value": 275,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   }
  },
  "unsprung_front_corner_lb": {
-  "value": 118,
+  "value": 119,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
@@ -158,22 +179,22 @@
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "sprung_lb": {
-  "value": 3056,
+  "value": 3101,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "inertia_yaw_lb_ft2": {
-  "value": 99440,
+  "value": 100731,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_pitch_lb_ft2": {
-  "value": 87872,
+  "value": 89013,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_roll_lb_ft2": {
-  "value": 15051,
+  "value": 15246,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },

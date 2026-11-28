@@ -1,0 +1,1082 @@
+[
+{
+"match": "^ram_1500_tr$",
+"fields": {
+"curb_weight_lb": [
+5167,
+"from third-party source",
+"Cars.com",
+"https://www.cars.com/research/ram-1500-2026/specs/473206",
+"2026 Ram 1500 Tradesman 4x2 Crew Cab 6'4\" 3.0 I6"
+],
+"front_curb_lb": [
+3015,
+"from third-party source",
+"Cars.com",
+"https://www.cars.com/research/ram-1500-2026/specs/473206",
+"2026 Ram 1500 Tradesman 4x2 Crew Cab 6'4\" 3.0 I6"
+],
+"rear_curb_lb": [
+2152,
+"from third-party source",
+"Cars.com",
+"https://www.cars.com/research/ram-1500-2026/specs/473206",
+"2026 Ram 1500 Tradesman 4x2 Crew Cab 6'4\" 3.0 I6"
+],
+"tank_gal": [
+33,
+"from third-party source",
+"Cars.com",
+"https://www.cars.com/research/ram-1500-2026/specs/473206",
+"2026 Ram 1500 Tradesman 4x2 Crew Cab 6'4\" 3.0 I6"
+],
+"gvwr_lb": [
+6900,
+"from third-party source",
+"Cars.com",
+"https://www.cars.com/research/ram-1500-2026/specs/473206",
+"2026 Ram 1500 Tradesman 4x2 Crew Cab 6'4\" 3.0 I6"
+],
+"payload_lb": [
+1733,
+"from third-party source",
+"Cars.com",
+"https://www.cars.com/research/ram-1500-2026/specs/473206",
+"2026 Ram 1500 Tradesman 4x2 Crew Cab 6'4\" 3.0 I6"
+],
+"tow_lb": [
+8320,
+"from third-party source",
+"Cars.com",
+"https://www.cars.com/research/ram-1500-2026/specs/473206",
+"2026 Ram 1500 Tradesman 4x2 Crew Cab 6'4\" 3.0 I6"
+],
+"gcwr_lb": [
+13900,
+"from third-party source",
+"Cars.com",
+"https://www.cars.com/research/ram-1500-2026/specs/473206",
+"2026 Ram 1500 Tradesman 4x2 Crew Cab 6'4\" 3.0 I6"
+]
+}
+},
+{
+"match": "^ram_1500_(bh|lar)$",
+"fields": {
+"curb_weight_lb": [
+5450,
+"estimated for this class",
+"siblings: 2026 Ram 1500 Tradesman 4x2 Crew 5,167 lb and Limited 4x4 Crew 5,708 lb (Cars.com)",
+"https://www.cars.com/research/ram-1500-2026/specs/473214",
+"not found"
+],
+"tank_gal": [
+33,
+"estimated for this class",
+"siblings: 2026 Ram 1500 Tradesman 4x2 Crew 5,167 lb and Limited 4x4 Crew 5,708 lb (Cars.com)",
+"https://www.cars.com/research/ram-1500-2026/specs/473214",
+"not found"
+]
+}
+},
+{
+"match": "^ram_1500_(lim|ten)$",
+"fields": {
+"curb_weight_lb": [
+5708,
+"from third-party source",
+"Cars.com",
+"https://www.cars.com/research/ram-1500-2026/specs/473214",
+"2026 Ram 1500 Limited 4x4 Crew Cab 6'4\" High Output I6"
+],
+"front_curb_lb": [
+3338,
+"from third-party source",
+"Cars.com",
+"https://www.cars.com/research/ram-1500-2026/specs/473214",
+"2026 Ram 1500 Limited 4x4 Crew Cab 6'4\" High Output I6"
+],
+"rear_curb_lb": [
+2370,
+"from third-party source",
+"Cars.com",
+"https://www.cars.com/research/ram-1500-2026/specs/473214",
+"2026 Ram 1500 Limited 4x4 Crew Cab 6'4\" High Output I6"
+],
+"tank_gal": [
+33,
+"from third-party source",
+"Cars.com",
+"https://www.cars.com/research/ram-1500-2026/specs/473214",
+"2026 Ram 1500 Limited 4x4 Crew Cab 6'4\" High Output I6"
+],
+"gvwr_lb": [
+7100,
+"from third-party source",
+"Cars.com",
+"https://www.cars.com/research/ram-1500-2026/specs/473214",
+"2026 Ram 1500 Limited 4x4 Crew Cab 6'4\" High Output I6"
+],
+"payload_lb": [
+1392,
+"from third-party source",
+"Cars.com",
+"https://www.cars.com/research/ram-1500-2026/specs/473214",
+"2026 Ram 1500 Limited 4x4 Crew Cab 6'4\" High Output I6"
+],
+"tow_lb": [
+10000,
+"from third-party source",
+"Cars.com",
+"https://www.cars.com/research/ram-1500-2026/specs/473214",
+"2026 Ram 1500 Limited 4x4 Crew Cab 6'4\" High Output I6"
+],
+"gcwr_lb": [
+16216,
+"from third-party source",
+"Cars.com",
+"https://www.cars.com/research/ram-1500-2026/specs/473214",
+"2026 Ram 1500 Limited 4x4 Crew Cab 6'4\" High Output I6"
+]
+}
+},
+{
+"match": "^ram_1500_rho_rho$",
+"fields": {
+"curb_weight_lb": [
+5900,
+"estimated for this class",
+"sibling: 2026 Ram 1500 Limited 4x4 (Cars.com 5,708 lb) plus ~190 lb RHO suspension, tires and skid plates",
+"https://www.cars.com/research/ram-1500-2026/specs/473214",
+"not found"
+],
+"tank_gal": [
+33,
+"estimated for this class",
+"sibling: 2026 Ram 1500 Limited 4x4 (Cars.com 5,708 lb) plus ~190 lb RHO suspension, tires and skid plates",
+"https://www.cars.com/research/ram-1500-2026/specs/473214",
+"not found"
+]
+}
+},
+{
+"match": "^ram_1500_trx_srt_trx$",
+"fields": {
+"curb_weight_lb": [
+6400,
+"estimated for this class",
+"sibling: 2026 Ram 1500 Limited 4x4 (Cars.com 5,708 lb) plus the supercharged 6.2 V8 and TRX chassis (~700 lb)",
+"https://www.cars.com/research/ram-1500-2026/specs/473214",
+"not found"
+],
+"tank_gal": [
+33,
+"estimated for this class",
+"sibling: 2026 Ram 1500 Limited 4x4 (Cars.com 5,708 lb) plus the supercharged 6.2 V8 and TRX chassis (~700 lb)",
+"https://www.cars.com/research/ram-1500-2026/specs/473214",
+"not found"
+]
+}
+},
+{
+"match": "^ram_3500_dually_(tr|lar|lim)$",
+"fields": {
+"curb_weight_lb": [
+7400,
+"estimated for this class",
+"sibling: 2026 Ram 3500 Crew Cab (KBB 6,920 lb) plus ~480 lb for the dual-rear-wheel axle",
+"https://www.kbb.com/ram/3500-crew-cab/2026/specs",
+"not found"
+],
+"tank_gal": [
+32,
+"estimated for this class",
+"sibling: 2026 Ram 3500 Crew Cab (KBB 6,920 lb) plus ~480 lb for the dual-rear-wheel axle",
+"https://www.kbb.com/ram/3500-crew-cab/2026/specs",
+"not found"
+]
+}
+},
+{
+"match": "^ram_2500_tr$",
+"fields": {
+"curb_weight_lb": [
+6700,
+"estimated for this class",
+"sibling: 2026 Ram 3500 Crew Cab (KBB 6,920 lb) less ~220 lb (lighter springs and axle; 6.4 HEMI)",
+"https://www.kbb.com/ram/3500-crew-cab/2026/specs",
+"not found"
+],
+"tank_gal": [
+32,
+"estimated for this class",
+"sibling: 2026 Ram 3500 Crew Cab (KBB 6,920 lb) less ~220 lb (lighter springs and axle; 6.4 HEMI)",
+"https://www.kbb.com/ram/3500-crew-cab/2026/specs",
+"not found"
+]
+}
+},
+{
+"match": "^ram_2500_(bh|lar|lim)$",
+"fields": {
+"curb_weight_lb": [
+7300,
+"estimated for this class",
+"sibling: 2026 Ram 3500 Crew Cab (KBB 6,920 lb) plus ~380 lb for the Cummins less ~0 for 2500 springs",
+"https://www.kbb.com/ram/3500-crew-cab/2026/specs",
+"not found"
+],
+"tank_gal": [
+32,
+"estimated for this class",
+"sibling: 2026 Ram 3500 Crew Cab (KBB 6,920 lb) plus ~380 lb for the Cummins less ~0 for 2500 springs",
+"https://www.kbb.com/ram/3500-crew-cab/2026/specs",
+"not found"
+]
+}
+},
+{
+"match": "^ram_2500_pw$",
+"fields": {
+"curb_weight_lb": [
+7000,
+"estimated for this class",
+"sibling: 2026 Ram 3500 Crew Cab (KBB 6,920 lb) plus Power Wagon winch, lockers and tires (~80 lb)",
+"https://www.kbb.com/ram/3500-crew-cab/2026/specs",
+"not found"
+],
+"tank_gal": [
+32,
+"estimated for this class",
+"sibling: 2026 Ram 3500 Crew Cab (KBB 6,920 lb) plus Power Wagon winch, lockers and tires (~80 lb)",
+"https://www.kbb.com/ram/3500-crew-cab/2026/specs",
+"not found"
+]
+}
+},
+{
+"match": "^ram_3500_chassis_cab_(tr|slt)$",
+"fields": {
+"curb_weight_lb": [
+6000,
+"from manufacturer",
+"Ram Trucks chassis cab FAQ",
+"https://www.ramtrucks.com/ram-chassis-cab/faq.html",
+"Ram says about 6,000 lb for the lighter 3500 chassis cabs"
+]
+}
+},
+{
+"match": "^ram_4500_chassis_cab_(tr|slt)$",
+"fields": {
+"curb_weight_lb": [
+7300,
+"estimated for this class",
+"between Ram's ~6,000 lb (3500) and over 8,000 lb (5500) chassis-cab figures, closer to the 5500 (same Cummins and frame)",
+"https://www.ramtrucks.com/ram-chassis-cab/faq.html",
+"not found for the 4500"
+]
+}
+},
+{
+"match": "^ram_5500_chassis_cab_(tr|slt)$",
+"fields": {
+"curb_weight_lb": [
+8100,
+"from manufacturer",
+"Ram Trucks chassis cab FAQ",
+"https://www.ramtrucks.com/ram-chassis-cab/faq.html",
+"Ram says over 8,000 lb for heavier 5500 configurations; 34,540 lb towing with the 6.7L Cummins"
+],
+"tow_lb": [
+34540,
+"from manufacturer",
+"Ram Trucks chassis cab FAQ",
+"https://www.ramtrucks.com/ram-chassis-cab/faq.html",
+"Ram says over 8,000 lb for heavier 5500 configurations; 34,540 lb towing with the 6.7L Cummins"
+]
+}
+},
+{
+"match": "^ram_promaster_1500$",
+"fields": {
+"curb_weight_lb": [
+4679,
+"from third-party source",
+"Cars.com",
+"https://www.cars.com/research/ram-promaster_1500-2026/specs/478371/",
+"2026 ProMaster 1500 Tradesman 136 in (base curb; the page shows a high-roof spec)"
+],
+"gvwr_lb": [
+8550,
+"from third-party source",
+"Cars.com",
+"https://www.cars.com/research/ram-promaster_1500-2026/specs/478371/",
+"2026 ProMaster 1500 Tradesman 136 in (base curb; the page shows a high-roof spec)"
+],
+"payload_lb": [
+3803,
+"from third-party source",
+"Cars.com",
+"https://www.cars.com/research/ram-promaster_1500-2026/specs/478371/",
+"2026 ProMaster 1500 Tradesman 136 in (base curb; the page shows a high-roof spec)"
+]
+}
+},
+{
+"match": "^ram_promaster_2500$",
+"fields": {
+"curb_weight_lb": [
+4746,
+"from third-party source",
+"Cars.com",
+"https://www.cars.com/research/ram-promaster_2500-2026/specs/478375/",
+"2026 ProMaster 2500 High Roof 136 in"
+],
+"gvwr_lb": [
+8900,
+"from third-party source",
+"Cars.com",
+"https://www.cars.com/research/ram-promaster_2500-2026/specs/478375/",
+"2026 ProMaster 2500 High Roof 136 in"
+],
+"payload_lb": [
+4154,
+"from third-party source",
+"Cars.com",
+"https://www.cars.com/research/ram-promaster_2500-2026/specs/478375/",
+"2026 ProMaster 2500 High Roof 136 in"
+]
+}
+},
+{
+"match": "^ram_promaster_3500$",
+"fields": {
+"curb_weight_lb": [
+5092,
+"from third-party source",
+"Cars.com",
+"https://www.cars.com/research/ram-promaster_3500-2026/specs/478404",
+"2026 ProMaster 3500 Super High Roof Extended 159 in"
+],
+"gvwr_lb": [
+9350,
+"from third-party source",
+"Cars.com",
+"https://www.cars.com/research/ram-promaster_3500-2026/specs/478404",
+"2026 ProMaster 3500 Super High Roof Extended 159 in"
+],
+"payload_lb": [
+4299,
+"from third-party source",
+"Cars.com",
+"https://www.cars.com/research/ram-promaster_3500-2026/specs/478404",
+"2026 ProMaster 3500 Super High Roof Extended 159 in"
+]
+}
+},
+{
+"match": "^ram_promaster_ev_ev$",
+"fields": {
+"curb_weight_lb": [
+6200,
+"estimated for this class",
+"sibling: 2026 ProMaster 3500 High Roof (Cars.com 5,092 lb) less the diesel/gas drivetrain plus the 110 kWh pack (~1,100 lb net)",
+"https://www.cars.com/research/ram-promaster_3500-2026/specs/478404",
+"not found for the ProMaster EV"
+],
+"gvwr_lb": [
+9350,
+"estimated for this class",
+"sibling: 2026 ProMaster 3500 High Roof (Cars.com 5,092 lb) less the diesel/gas drivetrain plus the 110 kWh pack (~1,100 lb net)",
+"https://www.cars.com/research/ram-promaster_3500-2026/specs/478404",
+"not found for the ProMaster EV"
+]
+}
+},
+{
+"match": "^jeep_gladiator_sp$",
+"fields": {
+"curb_weight_lb": [
+4695,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/jeep/gladiator/2026/specs",
+"2026 Gladiator Sport"
+],
+"tank_gal": [
+22,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/jeep/gladiator/2026/specs",
+"2026 Gladiator Sport"
+]
+}
+},
+{
+"match": "^jeep_gladiator_ms$",
+"fields": {
+"curb_weight_lb": [
+5042,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/jeep/gladiator/2026/specs",
+"2026 Gladiator Mojave X"
+],
+"tank_gal": [
+22,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/jeep/gladiator/2026/specs",
+"2026 Gladiator Mojave X"
+]
+}
+},
+{
+"match": "^jeep_gladiator_(rub|rubx)$",
+"fields": {
+"curb_weight_lb": [
+5069,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/jeep/gladiator/2026/specs",
+"2026 Gladiator Rubicon / Rubicon X"
+],
+"tank_gal": [
+22,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/jeep/gladiator/2026/specs",
+"2026 Gladiator Rubicon / Rubicon X"
+]
+}
+},
+{
+"match": "^gcl_laredo$",
+"fields": {
+"curb_weight_lb": [
+4480,
+"estimated for this class",
+"sibling: 2026 Grand Cherokee L Laredo 4WD (KBB 4,658 lb) less ~180 lb for 4x2",
+"https://www.kbb.com/jeep/grand-cherokee-l/2026/specs/",
+"not found for 4x2"
+],
+"tank_gal": [
+23,
+"estimated for this class",
+"sibling: 2026 Grand Cherokee L Laredo 4WD (KBB 4,658 lb) less ~180 lb for 4x2",
+"https://www.kbb.com/jeep/grand-cherokee-l/2026/specs/",
+"not found for 4x2"
+]
+}
+},
+{
+"match": "^gcl_limited$",
+"fields": {
+"curb_weight_lb": [
+4692,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/jeep/grand-cherokee-l/2026/specs/",
+"2026 Grand Cherokee L Limited 4WD"
+],
+"tank_gal": [
+23,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/jeep/grand-cherokee-l/2026/specs/",
+"2026 Grand Cherokee L Limited 4WD"
+]
+}
+},
+{
+"match": "^gcl_reserve$",
+"fields": {
+"curb_weight_lb": [
+4692,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/jeep/grand-cherokee-l/2026/specs/",
+"2026 Grand Cherokee L Limited Reserve 4WD"
+],
+"tank_gal": [
+23,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/jeep/grand-cherokee-l/2026/specs/",
+"2026 Grand Cherokee L Limited Reserve 4WD"
+]
+}
+},
+{
+"match": "^gcl_summit$",
+"fields": {
+"curb_weight_lb": [
+5068,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/jeep/grand-cherokee-l/2026/specs/",
+"2026 Grand Cherokee L Summit 4WD"
+],
+"tank_gal": [
+23,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/jeep/grand-cherokee-l/2026/specs/",
+"2026 Grand Cherokee L Summit 4WD"
+]
+}
+},
+{
+"match": "^jeep_grand_wagoneer_s1$",
+"fields": {
+"curb_weight_lb": [
+5940,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/jeep/grand-wagoneer/2026/specs",
+"2026 Grand Wagoneer (base; Series I)"
+],
+"tank_gal": [
+26.5,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/jeep/grand-wagoneer/2026/specs",
+"2026 Grand Wagoneer (base; Series I)"
+],
+"tow_lb": [
+10000,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/jeep/grand-wagoneer/2026/specs",
+"2026 Grand Wagoneer (base; Series I)"
+]
+}
+},
+{
+"match": "^jeep_grand_wagoneer_s2$",
+"fields": {
+"curb_weight_lb": [
+6004,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/jeep/grand-wagoneer/2026/specs",
+"2026 Grand Wagoneer Limited (Series II)"
+],
+"tank_gal": [
+26.5,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/jeep/grand-wagoneer/2026/specs",
+"2026 Grand Wagoneer Limited (Series II)"
+],
+"tow_lb": [
+10000,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/jeep/grand-wagoneer/2026/specs",
+"2026 Grand Wagoneer Limited (Series II)"
+]
+}
+},
+{
+"match": "^jeep_grand_wagoneer_(ob|s3)$",
+"fields": {
+"curb_weight_lb": [
+6175,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/jeep/grand-wagoneer/2026/specs",
+"2026 Grand Wagoneer Summit Obsidian / Summit Reserve (Series III)"
+],
+"tank_gal": [
+26.5,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/jeep/grand-wagoneer/2026/specs",
+"2026 Grand Wagoneer Summit Obsidian / Summit Reserve (Series III)"
+],
+"tow_lb": [
+10000,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/jeep/grand-wagoneer/2026/specs",
+"2026 Grand Wagoneer Summit Obsidian / Summit Reserve (Series III)"
+]
+}
+},
+{
+"match": "^gwl_base$",
+"fields": {
+"curb_weight_lb": [
+6185,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/jeep/grand-wagoneer-l/2026/specs",
+"2026 Grand Wagoneer L"
+],
+"tank_gal": [
+30.5,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/jeep/grand-wagoneer-l/2026/specs",
+"2026 Grand Wagoneer L"
+],
+"tow_lb": [
+9860,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/jeep/grand-wagoneer-l/2026/specs",
+"2026 Grand Wagoneer L"
+]
+}
+},
+{
+"match": "^gwl_limited$",
+"fields": {
+"curb_weight_lb": [
+6285,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/jeep/grand-wagoneer-l/2026/specs",
+"2026 Grand Wagoneer L Limited"
+],
+"tank_gal": [
+30.5,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/jeep/grand-wagoneer-l/2026/specs",
+"2026 Grand Wagoneer L Limited"
+],
+"tow_lb": [
+9860,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/jeep/grand-wagoneer-l/2026/specs",
+"2026 Grand Wagoneer L Limited"
+]
+}
+},
+{
+"match": "^gwl_summit$",
+"fields": {
+"curb_weight_lb": [
+6444,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/jeep/grand-wagoneer-l/2026/specs",
+"2026 Grand Wagoneer L Summit Reserve"
+],
+"tank_gal": [
+30.5,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/jeep/grand-wagoneer-l/2026/specs",
+"2026 Grand Wagoneer L Summit Reserve"
+],
+"tow_lb": [
+9860,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/jeep/grand-wagoneer-l/2026/specs",
+"2026 Grand Wagoneer L Summit Reserve"
+]
+}
+},
+{
+"match": "^jeep_cherokee_(base|lar|lim|ovl)$",
+"fields": {
+"curb_weight_lb": [
+4295,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/jeep/cherokee/2026/specs",
+"2026 Cherokee (all trims 4,295 lb)"
+],
+"tank_gal": [
+13.7,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/jeep/cherokee/2026/specs",
+"2026 Cherokee (all trims 4,295 lb)"
+]
+}
+},
+{
+"match": "^jeep_compass_(sp|lat|lim|th)$",
+"fields": {
+"curb_weight_lb": [
+3620,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/jeep/compass/2026/specs",
+"2026 Compass (all trims 3,620 lb)"
+],
+"tank_gal": [
+13.5,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/jeep/compass/2026/specs",
+"2026 Compass (all trims 3,620 lb)"
+]
+}
+},
+{
+"match": "^jeep_wagoneer_s_lim$",
+"fields": {
+"curb_weight_lb": [
+5667,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/jeep/wagoneer-s/2026/specs",
+"2026 Wagoneer S Limited 4WD"
+],
+"battery_kwh": [
+100.5,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/jeep/wagoneer-s/2026/specs",
+"2026 Wagoneer S Limited 4WD"
+]
+}
+},
+{
+"match": "^jeep_wagoneer_s_lim2$",
+"fields": {
+"curb_weight_lb": [
+5420,
+"estimated for this class",
+"sibling: 2026 Wagoneer S Limited 4WD (KBB 5,667 lb) less ~250 lb for the front motor",
+"https://www.kbb.com/jeep/wagoneer-s/2026/specs",
+"not found for RWD"
+],
+"battery_kwh": [
+100.5,
+"estimated for this class",
+"sibling: 2026 Wagoneer S Limited 4WD (KBB 5,667 lb) less ~250 lb for the front motor",
+"https://www.kbb.com/jeep/wagoneer-s/2026/specs",
+"not found for RWD"
+]
+}
+},
+{
+"match": "^jeep_wagoneer_s_trail$",
+"fields": {
+"curb_weight_lb": [
+5750,
+"estimated for this class",
+"sibling: 2026 Wagoneer S Limited 4WD (KBB 5,667 lb) plus ~80 lb Trailhawk equipment",
+"https://www.kbb.com/jeep/wagoneer-s/2026/specs",
+"not found for the Trailhawk"
+],
+"battery_kwh": [
+100.5,
+"estimated for this class",
+"sibling: 2026 Wagoneer S Limited 4WD (KBB 5,667 lb) plus ~80 lb Trailhawk equipment",
+"https://www.kbb.com/jeep/wagoneer-s/2026/specs",
+"not found for the Trailhawk"
+]
+}
+},
+{
+"match": "^jeep_recon_moab$",
+"fields": {
+"curb_weight_lb": [
+6112,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/jeep/recon/2026/specs",
+"2026 Recon Moab"
+],
+"battery_kwh": [
+100.5,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/jeep/recon/2026/specs",
+"2026 Recon Moab"
+]
+}
+},
+{
+"match": "^gc_laredo$",
+"fields": {
+"curb_weight_lb": [
+4365,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/jeep/grand-cherokee/2024/specs",
+"2024 Grand Cherokee Laredo X 4x4"
+],
+"tank_gal": [
+23,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/jeep/grand-cherokee/2024/specs",
+"2024 Grand Cherokee Laredo X 4x4"
+],
+"tow_lb": [
+6200,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/jeep/grand-cherokee/2024/specs",
+"2024 Grand Cherokee Laredo X 4x4"
+]
+}
+},
+{
+"match": "^gc_lim$",
+"fields": {
+"curb_weight_lb": [
+4413,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/jeep/grand-cherokee/2024/specs",
+"2024 Grand Cherokee Limited 4x4"
+],
+"tank_gal": [
+23,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/jeep/grand-cherokee/2024/specs",
+"2024 Grand Cherokee Limited 4x4"
+],
+"tow_lb": [
+6200,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/jeep/grand-cherokee/2024/specs",
+"2024 Grand Cherokee Limited 4x4"
+]
+}
+},
+{
+"match": "^gc_(th|sr)$",
+"fields": {
+"curb_weight_lb": [
+5368,
+"from third-party source",
+"Cars.com",
+"https://www.cars.com/research/jeep-grand_cherokee_4xe-2024/specs/443152",
+"2024 Grand Cherokee 4xe (base curb weight; Cars.com doesn't split trims)"
+],
+"tank_gal": [
+19,
+"from third-party source",
+"Cars.com",
+"https://www.cars.com/research/jeep-grand_cherokee_4xe-2024/specs/443152",
+"2024 Grand Cherokee 4xe (base curb weight; Cars.com doesn't split trims)"
+],
+"tow_lb": [
+3500,
+"from third-party source",
+"Cars.com",
+"https://www.cars.com/research/jeep-grand_cherokee_4xe-2024/specs/443152",
+"2024 Grand Cherokee 4xe (base curb weight; Cars.com doesn't split trims)"
+],
+"tongue_lb": [
+350,
+"from third-party source",
+"Cars.com",
+"https://www.cars.com/research/jeep-grand_cherokee_4xe-2024/specs/443152",
+"2024 Grand Cherokee 4xe (base curb weight; Cars.com doesn't split trims)"
+]
+}
+},
+{
+"match": "^dodge_durango_gt$",
+"fields": {
+"curb_weight_lb": [
+5313,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/dodge/durango/2026/specs",
+"2026 Durango GT AWD"
+],
+"tank_gal": [
+24.6,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/dodge/durango/2026/specs",
+"2026 Durango GT AWD"
+]
+}
+},
+{
+"match": "^dodge_durango_rt$",
+"fields": {
+"curb_weight_lb": [
+5400,
+"estimated for this class",
+"siblings: 2026 Durango GT AWD 5,313 lb and SRT Hellcat 5,575 lb (KBB); the 5.7 HEMI adds ~90 lb over the V6",
+"https://www.kbb.com/dodge/durango/2026/specs",
+"not found for the R/T"
+],
+"tank_gal": [
+24.6,
+"estimated for this class",
+"siblings: 2026 Durango GT AWD 5,313 lb and SRT Hellcat 5,575 lb (KBB); the 5.7 HEMI adds ~90 lb over the V6",
+"https://www.kbb.com/dodge/durango/2026/specs",
+"not found for the R/T"
+]
+}
+},
+{
+"match": "^dodge_durango_srt392$",
+"fields": {
+"curb_weight_lb": [
+5500,
+"estimated for this class",
+"sibling: 2026 Durango SRT Hellcat (KBB 5,575 lb) less ~75 lb for the naturally aspirated 6.4",
+"https://www.kbb.com/dodge/durango/2026/specs",
+"not found"
+],
+"tank_gal": [
+24.6,
+"estimated for this class",
+"sibling: 2026 Durango SRT Hellcat (KBB 5,575 lb) less ~75 lb for the naturally aspirated 6.4",
+"https://www.kbb.com/dodge/durango/2026/specs",
+"not found"
+]
+}
+},
+{
+"match": "^dodge_durango_hc$",
+"fields": {
+"curb_weight_lb": [
+5575,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/dodge/durango/2026/specs",
+"2026 Durango SRT Hellcat"
+],
+"tank_gal": [
+24.6,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/dodge/durango/2026/specs",
+"2026 Durango SRT Hellcat"
+]
+}
+},
+{
+"match": "^dodge_charger_sp_(rt2|sp2|rt4|sp4)$",
+"fields": {
+"curb_weight_lb": [
+4816,
+"from third-party source",
+"Dodge 2026 Charger Sixpack spec sheet (dealer-hosted copy)",
+"https://a4.myautoworld.com/wp-content/uploads/2025/08/2026_DG_Charger_SIXPACK_SP.pdf",
+"Charger Sixpack Scat Pack; one curb weight for 2- and 4-door"
+],
+"front_curb_lb": [
+2668,
+"from third-party source",
+"Dodge 2026 Charger Sixpack spec sheet (dealer-hosted copy)",
+"https://a4.myautoworld.com/wp-content/uploads/2025/08/2026_DG_Charger_SIXPACK_SP.pdf",
+"55.4% front"
+],
+"rear_curb_lb": [
+2148,
+"from third-party source",
+"Dodge 2026 Charger Sixpack spec sheet (dealer-hosted copy)",
+"https://a4.myautoworld.com/wp-content/uploads/2025/08/2026_DG_Charger_SIXPACK_SP.pdf",
+"44.6% rear"
+],
+"tank_gal": [
+17.5,
+"from third-party source",
+"Dodge 2026 Charger Sixpack spec sheet (dealer-hosted copy)",
+"https://a4.myautoworld.com/wp-content/uploads/2025/08/2026_DG_Charger_SIXPACK_SP.pdf",
+"Charger Sixpack Scat Pack; one curb weight for 2- and 4-door"
+]
+}
+},
+{
+"match": "^dodge_charger_dt_(rt2|sp2)$",
+"fields": {
+"curb_weight_lb": [
+5838,
+"from third-party source",
+"iSeeCars",
+"https://www.iseecars.com/car/2025-dodge-charger-specs",
+"2025 Charger Daytona 2-door AWD"
+]
+}
+},
+{
+"match": "^dodge_charger_dt_(rt4|sp4)$",
+"fields": {
+"curb_weight_lb": [
+5900,
+"estimated for this class",
+"sibling: 2025 Charger Daytona 2-door (iSeeCars 5,838 lb) plus ~60 lb for the 4-door body",
+"https://www.iseecars.com/car/2025-dodge-charger-specs",
+"not found for the 4-door"
+]
+}
+},
+{
+"match": "^chrysler_pacifica_(sel|lim)$",
+"fields": {
+"curb_weight_lb": [
+4700,
+"estimated for this class",
+"sibling: 2026 Pacifica AWD (KBB 4,883 lb) less ~180 lb for FWD",
+"https://www.kbb.com/chrysler/pacifica/2026/specs",
+"2027 FWD not published"
+],
+"tank_gal": [
+19,
+"estimated for this class",
+"sibling: 2026 Pacifica AWD (KBB 4,883 lb) less ~180 lb for FWD",
+"https://www.kbb.com/chrysler/pacifica/2026/specs",
+"2027 FWD not published"
+]
+}
+},
+{
+"match": "^chrysler_pacifica_pin$",
+"fields": {
+"curb_weight_lb": [
+4883,
+"estimated for this class",
+"sibling: 2026 Pacifica Pinnacle AWD (KBB 4,883 lb)",
+"https://www.kbb.com/chrysler/pacifica/2026/specs",
+"2027 not published"
+],
+"tank_gal": [
+19,
+"estimated for this class",
+"sibling: 2026 Pacifica Pinnacle AWD (KBB 4,883 lb)",
+"https://www.kbb.com/chrysler/pacifica/2026/specs",
+"2027 not published"
+]
+}
+},
+{
+"match": "^chrysler_pacifica_phev$",
+"fields": {
+"curb_weight_lb": [
+5010,
+"estimated for this class",
+"sibling: 2026 Pacifica Hybrid (KBB 5,010 lb, 16 kWh)",
+"https://www.kbb.com/chrysler/pacifica-hybrid/2026/specs",
+"2027 not published"
+],
+"tank_gal": [
+16.5,
+"estimated for this class",
+"sibling: 2026 Pacifica Hybrid (KBB 5,010 lb, 16 kWh)",
+"https://www.kbb.com/chrysler/pacifica-hybrid/2026/specs",
+"2027 not published"
+],
+"battery_kwh": [
+16,
+"estimated for this class",
+"sibling: 2026 Pacifica Hybrid (KBB 5,010 lb, 16 kWh)",
+"https://www.kbb.com/chrysler/pacifica-hybrid/2026/specs",
+"2027 not published"
+]
+}
+}
+]

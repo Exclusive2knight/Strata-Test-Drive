@@ -1,0 +1,372 @@
+[
+{
+"match": "^gen_gv70_(25t|25ts|25ta|25tsp)$",
+"fields": {
+"curb_weight_lb": [
+4325,
+"estimated for this class",
+"sibling: 2026 GV70 2.5T AWD (KBB 4,325 lb, all 2.5T trims)",
+"https://www.kbb.com/genesis/gv70/2026/specs",
+"2027 not published"
+],
+"tank_gal": [
+17.4,
+"estimated for this class",
+"sibling: 2026 GV70 2.5T AWD (KBB 4,325 lb, all 2.5T trims)",
+"https://www.kbb.com/genesis/gv70/2026/specs",
+"2027 not published"
+]
+}
+},
+{
+"match": "^gen_gv70_35tsp$",
+"fields": {
+"curb_weight_lb": [
+4652,
+"estimated for this class",
+"sibling: 2026 GV70 3.5T Sport Prestige (KBB 4,652 lb)",
+"https://www.kbb.com/genesis/gv70/2026/specs",
+"2027 not published"
+],
+"tank_gal": [
+17.4,
+"estimated for this class",
+"sibling: 2026 GV70 3.5T Sport Prestige (KBB 4,652 lb)",
+"https://www.kbb.com/genesis/gv70/2026/specs",
+"2027 not published"
+]
+}
+},
+{
+"match": "^gen_egv70(_prest)?$",
+"fields": {
+"curb_weight_lb": [
+4982,
+"estimated for this class",
+"sibling: 2026 Electrified GV70 (KBB 4,982 lb)",
+"https://www.kbb.com/genesis/electrified-gv70/2026/specs",
+"2027 not published"
+],
+"battery_kwh": [
+84,
+"estimated for this class",
+"sibling: 2026 Electrified GV70 (KBB 4,982 lb)",
+"https://www.kbb.com/genesis/electrified-gv70/2026/specs",
+"2027 not published"
+]
+}
+},
+{
+"match": "^gen_gv80_25t$",
+"fields": {
+"curb_weight_lb": [
+4842,
+"estimated for this class",
+"sibling: 2026 GV80 2.5T (KBB 4,842 lb)",
+"https://www.kbb.com/genesis/gv80/2026/specs/",
+"2027 not published"
+],
+"tank_gal": [
+21.1,
+"estimated for this class",
+"sibling: 2026 GV80 2.5T (KBB 4,842 lb)",
+"https://www.kbb.com/genesis/gv80/2026/specs/",
+"2027 not published"
+],
+"tow_lb": [
+6000,
+"estimated for this class",
+"sibling: 2026 GV80 2.5T (KBB 4,842 lb)",
+"https://www.kbb.com/genesis/gv80/2026/specs/",
+"2027 not published"
+]
+}
+},
+{
+"match": "^gen_gv80_25ta$",
+"fields": {
+"curb_weight_lb": [
+5085,
+"estimated for this class",
+"sibling: 2026 GV80 2.5T Advanced (KBB 5,085 lb)",
+"https://www.kbb.com/genesis/gv80/2026/specs/",
+"2027 not published"
+],
+"tank_gal": [
+21.1,
+"estimated for this class",
+"sibling: 2026 GV80 2.5T Advanced (KBB 5,085 lb)",
+"https://www.kbb.com/genesis/gv80/2026/specs/",
+"2027 not published"
+],
+"tow_lb": [
+6000,
+"estimated for this class",
+"sibling: 2026 GV80 2.5T Advanced (KBB 5,085 lb)",
+"https://www.kbb.com/genesis/gv80/2026/specs/",
+"2027 not published"
+]
+}
+},
+{
+"match": "^gen_gv80_35ta$",
+"fields": {
+"curb_weight_lb": [
+5239,
+"estimated for this class",
+"sibling: 2026 GV80 3.5T Advanced (KBB 5,239 lb)",
+"https://www.kbb.com/genesis/gv80/2026/specs/",
+"2027 not published"
+],
+"tank_gal": [
+21.1,
+"estimated for this class",
+"sibling: 2026 GV80 3.5T Advanced (KBB 5,239 lb)",
+"https://www.kbb.com/genesis/gv80/2026/specs/",
+"2027 not published"
+],
+"tow_lb": [
+6000,
+"estimated for this class",
+"sibling: 2026 GV80 3.5T Advanced (KBB 5,239 lb)",
+"https://www.kbb.com/genesis/gv80/2026/specs/",
+"2027 not published"
+]
+}
+},
+{
+"match": "^gen_gv80_35tp$",
+"fields": {
+"curb_weight_lb": [
+5338,
+"estimated for this class",
+"sibling: 2026 GV80 3.5T Prestige (KBB 5,338 lb)",
+"https://www.kbb.com/genesis/gv80/2026/specs/",
+"2027 not published"
+],
+"tank_gal": [
+21.1,
+"estimated for this class",
+"sibling: 2026 GV80 3.5T Prestige (KBB 5,338 lb)",
+"https://www.kbb.com/genesis/gv80/2026/specs/",
+"2027 not published"
+],
+"tow_lb": [
+6000,
+"estimated for this class",
+"sibling: 2026 GV80 3.5T Prestige (KBB 5,338 lb)",
+"https://www.kbb.com/genesis/gv80/2026/specs/",
+"2027 not published"
+]
+}
+},
+{
+"match": "^gen_gv80c_35ta$",
+"fields": {
+"curb_weight_lb": [
+5184,
+"estimated for this class",
+"sibling: 2026 GV80 Coupe 3.5T (KBB 5,184 lb)",
+"https://www.kbb.com/genesis/gv80-coupe/2026/specs",
+"2027 not published"
+],
+"tank_gal": [
+21.1,
+"estimated for this class",
+"sibling: 2026 GV80 Coupe 3.5T (KBB 5,184 lb)",
+"https://www.kbb.com/genesis/gv80-coupe/2026/specs",
+"2027 not published"
+]
+}
+},
+{
+"match": "^gen_gv80c_35t$",
+"fields": {
+"curb_weight_lb": [
+5294,
+"estimated for this class",
+"sibling: 2026 GV80 Coupe 3.5T e-SC MHEV (KBB 5,294 lb)",
+"https://www.kbb.com/genesis/gv80-coupe/2026/specs",
+"2027 not published; no Prestige figure"
+],
+"tank_gal": [
+21.1,
+"estimated for this class",
+"sibling: 2026 GV80 Coupe 3.5T e-SC MHEV (KBB 5,294 lb)",
+"https://www.kbb.com/genesis/gv80-coupe/2026/specs",
+"2027 not published; no Prestige figure"
+]
+}
+},
+{
+"match": "^gen_g80_(25t|25ta|25tsp)$",
+"fields": {
+"curb_weight_lb": [
+4211,
+"estimated for this class",
+"sibling: 2026 G80 2.5T AWD (KBB 4,211 lb)",
+"https://www.kbb.com/genesis/g80/2026/specs",
+"2027 not published"
+],
+"tank_gal": [
+17.2,
+"estimated for this class",
+"sibling: 2026 G80 2.5T AWD (KBB 4,211 lb)",
+"https://www.kbb.com/genesis/g80/2026/specs",
+"2027 not published"
+]
+}
+},
+{
+"match": "^gen_g80_35tsp$",
+"fields": {
+"curb_weight_lb": [
+4508,
+"estimated for this class",
+"sibling: 2026 G80 3.5T Sport Prestige (KBB 4,508 lb)",
+"https://www.kbb.com/genesis/g80/2026/specs",
+"2027 not published"
+],
+"tank_gal": [
+19.3,
+"estimated for this class",
+"sibling: 2026 G80 3.5T Sport Prestige (KBB 4,508 lb)",
+"https://www.kbb.com/genesis/g80/2026/specs",
+"2027 not published"
+]
+}
+},
+{
+"match": "^gen_g70_(25t|25tp)$",
+"fields": {
+"curb_weight_lb": [
+3836,
+"estimated for this class",
+"sibling: 2026 G70 2.5T AWD (KBB 3,836 lb)",
+"https://www.kbb.com/genesis/g70/2026/specs/",
+"2027 not published"
+],
+"tank_gal": [
+15.8,
+"estimated for this class",
+"sibling: 2026 G70 2.5T AWD (KBB 3,836 lb)",
+"https://www.kbb.com/genesis/g70/2026/specs/",
+"2027 not published"
+]
+}
+},
+{
+"match": "^gen_g70_33t$",
+"fields": {
+"curb_weight_lb": [
+4017,
+"estimated for this class",
+"sibling: 2026 G70 3.3T Sport Prestige (KBB 4,017 lb)",
+"https://www.kbb.com/genesis/g70/2026/specs/",
+"2027 not published"
+],
+"tank_gal": [
+15.8,
+"estimated for this class",
+"sibling: 2026 G70 3.3T Sport Prestige (KBB 4,017 lb)",
+"https://www.kbb.com/genesis/g70/2026/specs/",
+"2027 not published"
+]
+}
+},
+{
+"match": "^gen_g90_35t_std$",
+"fields": {
+"curb_weight_lb": [
+4828,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/genesis/g90/2026/specs",
+"2026 G90 3.5T AWD"
+],
+"tank_gal": [
+19.3,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/genesis/g90/2026/specs",
+"2026 G90 3.5T AWD"
+]
+}
+},
+{
+"match": "^gen_g90_35t$",
+"fields": {
+"curb_weight_lb": [
+5126,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/genesis/g90/2026/specs",
+"2026 G90 3.5T e-SC MHEV"
+],
+"tank_gal": [
+19.3,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/genesis/g90/2026/specs",
+"2026 G90 3.5T e-SC MHEV"
+]
+}
+},
+{
+"match": "^gen_gv60_std$",
+"fields": {
+"curb_weight_lb": [
+4560,
+"estimated for this class",
+"sibling: 2026 GV60 Standard AWD (KBB 4,747 lb) less ~190 lb for the front motor",
+"https://www.kbb.com/genesis/gv60/2026/specs",
+"2027 RWD not published"
+],
+"battery_kwh": [
+84,
+"estimated for this class",
+"sibling: 2026 GV60 Standard AWD (KBB 4,747 lb) less ~190 lb for the front motor",
+"https://www.kbb.com/genesis/gv60/2026/specs",
+"2027 RWD not published"
+]
+}
+},
+{
+"match": "^gen_gv60_adv$",
+"fields": {
+"curb_weight_lb": [
+4791,
+"estimated for this class",
+"sibling: 2026 GV60 Advanced AWD (KBB 4,791 lb)",
+"https://www.kbb.com/genesis/gv60/2026/specs",
+"2027 not published"
+],
+"battery_kwh": [
+84,
+"estimated for this class",
+"sibling: 2026 GV60 Advanced AWD (KBB 4,791 lb)",
+"https://www.kbb.com/genesis/gv60/2026/specs",
+"2027 not published"
+]
+}
+},
+{
+"match": "^gen_gv60_perf$",
+"fields": {
+"curb_weight_lb": [
+4945,
+"estimated for this class",
+"sibling: 2026 GV60 Performance AWD (KBB 4,945 lb)",
+"https://www.kbb.com/genesis/gv60/2026/specs",
+"2027 not published"
+],
+"battery_kwh": [
+84,
+"estimated for this class",
+"sibling: 2026 GV60 Performance AWD (KBB 4,945 lb)",
+"https://www.kbb.com/genesis/gv60/2026/specs",
+"2027 not published"
+]
+}
+}
+]

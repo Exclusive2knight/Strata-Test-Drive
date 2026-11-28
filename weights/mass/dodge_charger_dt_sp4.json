@@ -3,21 +3,21 @@
  "trim": "2025 Dodge Charger Daytona Scat Pack 4-Door",
  "class": "sports",
  "curb_weight_lb": {
-  "value": 5880,
+  "value": 5900,
   "tag": "estimated for this class",
-  "source": "game data (model-level mass)",
-  "url": "",
-  "note": "not yet researched for this trim"
+  "source": "sibling: 2025 Charger Daytona 2-door (iSeeCars 5,838 lb) plus ~60 lb for the 4-door body",
+  "url": "https://www.iseecars.com/car/2025-dodge-charger-specs",
+  "note": "not found for the 4-door"
  },
  "front_curb_lb": {
-  "value": 2940,
+  "value": 2950,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
   "note": "front share 50% for this class / layout"
  },
  "rear_curb_lb": {
-  "value": 2940,
+  "value": 2950,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -100,9 +100,30 @@
   "url": "",
   "note": ""
  },
+ "tire_load_index": {
+  "value": 95,
+  "tag": "typical",
+  "source": "",
+  "url": "",
+  "note": "typical original-equipment load index for the class"
+ },
+ "tire_max_load_lb": {
+  "value": 1521,
+  "tag": "typical",
+  "source": "Tire & Rim Association load index table",
+  "url": "",
+  "note": "load index 95"
+ },
+ "tire_ref_psi": {
+  "value": 35,
+  "tag": "typical",
+  "source": "",
+  "url": "",
+  "note": "the pressure the max load is rated at: standard-load P-metric 35 psi"
+ },
  "breakdown": {
   "body_and_frame_lb": {
-   "value": 3002,
+   "value": 3018,
    "tag": "typical",
    "note": "body and frame = curb weight minus every other part"
   },
@@ -127,7 +148,7 @@
    "note": "typical for the class and powertrain"
   },
   "interior_lb": {
-   "value": 735,
+   "value": 738,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
@@ -142,7 +163,7 @@
    "note": "typical for the class and powertrain"
   },
   "suspension_and_steering_lb": {
-   "value": 412,
+   "value": 413,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   }
@@ -158,22 +179,22 @@
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "sprung_lb": {
-  "value": 5436,
+  "value": 5456,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "inertia_yaw_lb_ft2": {
-  "value": 175188,
+  "value": 175784,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_pitch_lb_ft2": {
-  "value": 150434,
+  "value": 150946,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_roll_lb_ft2": {
-  "value": 25007,
+  "value": 25092,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },

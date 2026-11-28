@@ -3,25 +3,25 @@
  "trim": "2027 Honda Prelude Prelude",
  "class": "sports",
  "curb_weight_lb": {
-  "value": 3220,
+  "value": 3261,
   "tag": "estimated for this class",
-  "source": "game data (model-level mass)",
-  "url": "",
-  "note": "not yet researched for this trim"
+  "source": "sibling: 2026 Prelude (Honda Information Center 3,261 lb)",
+  "url": "https://www.hondainfocenter.com/2026/Prelude/Feature-Guide/Specifications/",
+  "note": "2027 not published; same car"
  },
  "front_curb_lb": {
-  "value": 1932,
+  "value": 2054,
   "tag": "estimated for this class",
-  "source": "",
-  "url": "",
-  "note": "front share 60% for this class / layout"
+  "source": "sibling: 2026 Prelude (Honda Information Center 3,261 lb)",
+  "url": "https://www.hondainfocenter.com/2026/Prelude/Feature-Guide/Specifications/",
+  "note": "63% front"
  },
  "rear_curb_lb": {
-  "value": 1288,
+  "value": 1207,
   "tag": "estimated for this class",
-  "source": "",
-  "url": "",
-  "note": ""
+  "source": "sibling: 2026 Prelude (Honda Information Center 3,261 lb)",
+  "url": "https://www.hondainfocenter.com/2026/Prelude/Feature-Guide/Specifications/",
+  "note": "37% rear"
  },
  "gvwr_lb": {
   "value": 3920,
@@ -53,10 +53,10 @@
  },
  "tow_lb": {
   "value": 0,
-  "tag": "typical",
-  "source": "",
-  "url": "",
-  "note": "typical sports tow rating"
+  "tag": "estimated for this class",
+  "source": "sibling: 2026 Prelude (Honda Information Center 3,261 lb)",
+  "url": "https://www.hondainfocenter.com/2026/Prelude/Feature-Guide/Specifications/",
+  "note": "2027 not published; same car"
  },
  "gcwr_lb": {
   "value": 0,
@@ -75,9 +75,9 @@
  "tank_gal": {
   "value": 10.6,
   "tag": "estimated for this class",
-  "source": "game data",
-  "url": "",
-  "note": ""
+  "source": "sibling: 2026 Prelude (Honda Information Center 3,261 lb)",
+  "url": "https://www.hondainfocenter.com/2026/Prelude/Feature-Guide/Specifications/",
+  "note": "2027 not published; same car"
  },
  "battery_lb": {
   "value": 95,
@@ -100,9 +100,37 @@
   "url": "",
   "note": ""
  },
+ "tire": {
+  "value": "235/40R19 96V",
+  "tag": "estimated for this class",
+  "source": "sibling: 2026 Prelude (Honda Information Center 3,261 lb)",
+  "url": "https://www.hondainfocenter.com/2026/Prelude/Feature-Guide/Specifications/",
+  "note": "2027 not published; same car"
+ },
+ "tire_load_index": {
+  "value": 96,
+  "tag": "estimated for this class",
+  "source": "sibling: 2026 Prelude (Honda Information Center 3,261 lb)",
+  "url": "https://www.hondainfocenter.com/2026/Prelude/Feature-Guide/Specifications/",
+  "note": "from the tire size 235/40R19 96V"
+ },
+ "tire_max_load_lb": {
+  "value": 1565,
+  "tag": "from third-party source",
+  "source": "Tire & Rim Association load index table",
+  "url": "",
+  "note": "load index 96"
+ },
+ "tire_ref_psi": {
+  "value": 35,
+  "tag": "typical",
+  "source": "",
+  "url": "",
+  "note": "the pressure the max load is rated at: standard-load P-metric 35 psi"
+ },
  "breakdown": {
   "body_and_frame_lb": {
-   "value": 1402,
+   "value": 1434,
    "tag": "typical",
    "note": "body and frame = curb weight minus every other part"
   },
@@ -127,7 +155,7 @@
    "note": "typical for the class and powertrain"
   },
   "interior_lb": {
-   "value": 402,
+   "value": 408,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
@@ -142,13 +170,13 @@
    "note": "typical for the class and powertrain"
   },
   "suspension_and_steering_lb": {
-   "value": 225,
+   "value": 228,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   }
  },
  "unsprung_front_corner_lb": {
-  "value": 96,
+  "value": 97,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
@@ -158,22 +186,22 @@
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "sprung_lb": {
-  "value": 2840,
+  "value": 2879,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "inertia_yaw_lb_ft2": {
-  "value": 76032,
+  "value": 77000,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_pitch_lb_ft2": {
-  "value": 63527,
+  "value": 64336,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_roll_lb_ft2": {
-  "value": 12807,
+  "value": 12970,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },

@@ -3,21 +3,21 @@
  "trim": "2027 GMC Sierra 1500 AT4 4WD",
  "class": "pickup",
  "curb_weight_lb": {
-  "value": 5400,
+  "value": 5450,
   "tag": "estimated for this class",
-  "source": "game data (model-level mass)",
-  "url": "",
-  "note": "not yet researched for this trim"
+  "source": "sibling: 2026 Sierra 1500 AT4 Crew Cab 4WD (KBB 5,450 lb)",
+  "url": "https://www.kbb.com/gmc/sierra-1500-crew-cab/2026/specs",
+  "note": "2027 not published"
  },
  "front_curb_lb": {
-  "value": 3024,
+  "value": 3052,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
   "note": "front share 56% for this class / layout"
  },
  "rear_curb_lb": {
-  "value": 2376,
+  "value": 2398,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -45,18 +45,18 @@
   "note": "rear share of GVWR + 8% margin, load sits rearward (typical)"
  },
  "payload_lb": {
-  "value": 1700,
-  "tag": "typical",
-  "source": "",
-  "url": "",
-  "note": "typical pickup payload"
+  "value": 1620,
+  "tag": "estimated for this class",
+  "source": "sibling: 2026 Sierra 1500 AT4 Crew Cab 4WD (KBB 5,450 lb)",
+  "url": "https://www.kbb.com/gmc/sierra-1500-crew-cab/2026/specs",
+  "note": "2027 not published"
  },
  "tow_lb": {
-  "value": 11000,
-  "tag": "typical",
-  "source": "",
-  "url": "",
-  "note": "typical pickup tow rating"
+  "value": 13000,
+  "tag": "estimated for this class",
+  "source": "sibling: 2026 Sierra 1500 AT4 Crew Cab 4WD (KBB 5,450 lb)",
+  "url": "https://www.kbb.com/gmc/sierra-1500-crew-cab/2026/specs",
+  "note": "2027 not published"
  },
  "gcwr_lb": {
   "value": 18100,
@@ -73,11 +73,11 @@
   "note": "10% of the tow rating (typical tongue limit)"
  },
  "tank_gal": {
-  "value": 24.0,
+  "value": 24,
   "tag": "estimated for this class",
-  "source": "game data",
-  "url": "",
-  "note": ""
+  "source": "sibling: 2026 Sierra 1500 AT4 Crew Cab 4WD (KBB 5,450 lb)",
+  "url": "https://www.kbb.com/gmc/sierra-1500-crew-cab/2026/specs",
+  "note": "2027 not published"
  },
  "battery_lb": {
   "value": 0,
@@ -87,7 +87,7 @@
   "note": "about 13 lb per kWh for a pack (pack-level energy density ~170 Wh/kg); hybrid packs ~70-110 lb"
  },
  "cg_height_in": {
-  "value": 29.6,
+  "value": 29.7,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -100,9 +100,30 @@
   "url": "",
   "note": ""
  },
+ "tire_load_index": {
+  "value": 116,
+  "tag": "typical",
+  "source": "",
+  "url": "",
+  "note": "typical original-equipment load index for the class"
+ },
+ "tire_max_load_lb": {
+  "value": 2756,
+  "tag": "typical",
+  "source": "Tire & Rim Association load index table",
+  "url": "",
+  "note": "load index 116"
+ },
+ "tire_ref_psi": {
+  "value": 35,
+  "tag": "typical",
+  "source": "",
+  "url": "",
+  "note": "the pressure the max load is rated at: standard-load P-metric 35 psi"
+ },
  "breakdown": {
   "body_and_frame_lb": {
-   "value": 3012,
+   "value": 3053,
    "tag": "typical",
    "note": "body and frame = curb weight minus every other part"
   },
@@ -127,7 +148,7 @@
    "note": "typical for the class and powertrain"
   },
   "interior_lb": {
-   "value": 540,
+   "value": 545,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
@@ -142,13 +163,13 @@
    "note": "typical for the class and powertrain"
   },
   "suspension_and_steering_lb": {
-   "value": 405,
+   "value": 409,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   }
  },
  "unsprung_front_corner_lb": {
-  "value": 144,
+  "value": 145,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
@@ -158,22 +179,22 @@
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "sprung_lb": {
-  "value": 4756,
+  "value": 4804,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "inertia_yaw_lb_ft2": {
-  "value": 208467,
+  "value": 210397,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_pitch_lb_ft2": {
-  "value": 178958,
+  "value": 180615,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_roll_lb_ft2": {
-  "value": 34038,
+  "value": 34353,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },

@@ -3,25 +3,25 @@
  "trim": "2025 Dodge Charger Sixpack Scat Pack 4-Door",
  "class": "sports",
  "curb_weight_lb": {
-  "value": 4740,
-  "tag": "estimated for this class",
-  "source": "game data (model-level mass)",
-  "url": "",
-  "note": "not yet researched for this trim"
+  "value": 4816,
+  "tag": "from third-party source",
+  "source": "Dodge 2026 Charger Sixpack spec sheet (dealer-hosted copy)",
+  "url": "https://a4.myautoworld.com/wp-content/uploads/2025/08/2026_DG_Charger_SIXPACK_SP.pdf",
+  "note": "Charger Sixpack Scat Pack; one curb weight for 2- and 4-door"
  },
  "front_curb_lb": {
-  "value": 2560,
-  "tag": "estimated for this class",
-  "source": "",
-  "url": "",
-  "note": "front share 54% for this class / layout"
+  "value": 2668,
+  "tag": "from third-party source",
+  "source": "Dodge 2026 Charger Sixpack spec sheet (dealer-hosted copy)",
+  "url": "https://a4.myautoworld.com/wp-content/uploads/2025/08/2026_DG_Charger_SIXPACK_SP.pdf",
+  "note": "55.4% front"
  },
  "rear_curb_lb": {
-  "value": 2180,
-  "tag": "estimated for this class",
-  "source": "",
-  "url": "",
-  "note": ""
+  "value": 2148,
+  "tag": "from third-party source",
+  "source": "Dodge 2026 Charger Sixpack spec sheet (dealer-hosted copy)",
+  "url": "https://a4.myautoworld.com/wp-content/uploads/2025/08/2026_DG_Charger_SIXPACK_SP.pdf",
+  "note": "44.6% rear"
  },
  "gvwr_lb": {
   "value": 5440,
@@ -73,11 +73,11 @@
   "note": "10% of the tow rating (typical tongue limit)"
  },
  "tank_gal": {
-  "value": 18.5,
-  "tag": "estimated for this class",
-  "source": "game data",
-  "url": "",
-  "note": ""
+  "value": 17.5,
+  "tag": "from third-party source",
+  "source": "Dodge 2026 Charger Sixpack spec sheet (dealer-hosted copy)",
+  "url": "https://a4.myautoworld.com/wp-content/uploads/2025/08/2026_DG_Charger_SIXPACK_SP.pdf",
+  "note": "Charger Sixpack Scat Pack; one curb weight for 2- and 4-door"
  },
  "battery_lb": {
   "value": 0,
@@ -100,9 +100,30 @@
   "url": "",
   "note": ""
  },
+ "tire_load_index": {
+  "value": 95,
+  "tag": "typical",
+  "source": "",
+  "url": "",
+  "note": "typical original-equipment load index for the class"
+ },
+ "tire_max_load_lb": {
+  "value": 1521,
+  "tag": "typical",
+  "source": "Tire & Rim Association load index table",
+  "url": "",
+  "note": "load index 95"
+ },
+ "tire_ref_psi": {
+  "value": 35,
+  "tag": "typical",
+  "source": "",
+  "url": "",
+  "note": "the pressure the max load is rated at: standard-load P-metric 35 psi"
+ },
  "breakdown": {
   "body_and_frame_lb": {
-   "value": 2612,
+   "value": 2679,
    "tag": "typical",
    "note": "body and frame = curb weight minus every other part"
   },
@@ -122,12 +143,12 @@
    "note": "typical for the class and powertrain"
   },
   "fuel_and_fluids_lb": {
-   "value": 145,
+   "value": 139,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
   "interior_lb": {
-   "value": 592,
+   "value": 602,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
@@ -142,7 +163,7 @@
    "note": "typical for the class and powertrain"
   },
   "suspension_and_steering_lb": {
-   "value": 332,
+   "value": 337,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   }
@@ -158,22 +179,22 @@
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "sprung_lb": {
-  "value": 4322,
+  "value": 4398,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "inertia_yaw_lb_ft2": {
-  "value": 141209,
+  "value": 143473,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_pitch_lb_ft2": {
-  "value": 121268,
+  "value": 123213,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_roll_lb_ft2": {
-  "value": 20144,
+  "value": 20467,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },

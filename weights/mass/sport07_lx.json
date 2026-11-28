@@ -1,83 +1,83 @@
 {
  "id": "sport07_lx",
  "trim": "2007 Kia Sportage LX 2.0",
- "class": "full_suv",
+ "class": "suv",
  "curb_weight_lb": {
-  "value": 3310,
+  "value": 3280,
   "tag": "estimated for this class",
-  "source": "game data (model-level mass)",
-  "url": "",
-  "note": "not yet researched for this trim"
+  "source": "sibling: 2007 Sportage LX V6 4WD (Cars.com 3,527 lb) less ~110 lb for the 2.0 I4 and ~140 lb for 2WD",
+  "url": "https://www.cars.com/research/kia-sportage-2007/specs/287182/",
+  "note": "not found for the 2.0 2WD"
  },
  "front_curb_lb": {
-  "value": 1920,
+  "value": 1903,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
   "note": "front share 58% for this class / layout"
  },
  "rear_curb_lb": {
-  "value": 1390,
+  "value": 1377,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
   "note": ""
  },
  "gvwr_lb": {
-  "value": 5010,
+  "value": 4510,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
-  "note": "curb + 1700 lb typical full_suv payload"
+  "note": "curb + 1200 lb typical suv payload"
  },
  "front_gawr_lb": {
-  "value": 3140,
+  "value": 2830,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
   "note": "front share of GVWR + 8% margin (typical)"
  },
  "rear_gawr_lb": {
-  "value": 2710,
+  "value": 2440,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
   "note": "rear share of GVWR + 8% margin, load sits rearward (typical)"
  },
  "payload_lb": {
-  "value": 1700,
+  "value": 1200,
   "tag": "typical",
   "source": "",
   "url": "",
-  "note": "typical full_suv payload"
+  "note": "typical suv payload"
  },
  "tow_lb": {
-  "value": 8000,
-  "tag": "typical",
-  "source": "",
-  "url": "",
-  "note": "typical full_suv tow rating"
+  "value": 1000,
+  "tag": "estimated for this class",
+  "source": "sibling: 2007 Sportage LX V6 4WD (Cars.com 3,527 lb) less ~110 lb for the 2.0 I4 and ~140 lb for 2WD",
+  "url": "https://www.cars.com/research/kia-sportage-2007/specs/287182/",
+  "note": "not found for the 2.0 2WD"
  },
  "gcwr_lb": {
-  "value": 13010,
+  "value": 8010,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
   "note": "GVWR + tow rating (typical relation)"
  },
  "tongue_lb": {
-  "value": 800,
+  "value": 350,
   "tag": "typical",
   "source": "",
   "url": "",
   "note": "10% of the tow rating (typical tongue limit)"
  },
  "tank_gal": {
-  "value": 15.3,
+  "value": 17,
   "tag": "estimated for this class",
-  "source": "game data",
-  "url": "",
-  "note": ""
+  "source": "sibling: 2007 Sportage LX V6 4WD (Cars.com 3,527 lb) less ~110 lb for the 2.0 I4 and ~140 lb for 2WD",
+  "url": "https://www.cars.com/research/kia-sportage-2007/specs/287182/",
+  "note": "not found for the 2.0 2WD"
  },
  "battery_lb": {
   "value": 0,
@@ -87,7 +87,7 @@
   "note": "about 13 lb per kWh for a pack (pack-level energy density ~170 Wh/kg); hybrid packs ~70-110 lb"
  },
  "cg_height_in": {
-  "value": 25.8,
+  "value": 24.3,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -100,19 +100,40 @@
   "url": "",
   "note": ""
  },
+ "tire_load_index": {
+  "value": 104,
+  "tag": "typical",
+  "source": "",
+  "url": "",
+  "note": "typical original-equipment load index for the class"
+ },
+ "tire_max_load_lb": {
+  "value": 1984,
+  "tag": "typical",
+  "source": "Tire & Rim Association load index table",
+  "url": "",
+  "note": "load index 104"
+ },
+ "tire_ref_psi": {
+  "value": 35,
+  "tag": "typical",
+  "source": "",
+  "url": "",
+  "note": "the pressure the max load is rated at: standard-load P-metric 35 psi"
+ },
  "breakdown": {
   "body_and_frame_lb": {
-   "value": 1321,
+   "value": 1595,
    "tag": "typical",
    "note": "body and frame = curb weight minus every other part"
   },
   "engine_lb": {
-   "value": 520,
+   "value": 340,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
   "transmission_or_motors_lb": {
-   "value": 255,
+   "value": 210,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
@@ -122,58 +143,58 @@
    "note": "typical for the class and powertrain"
   },
   "fuel_and_fluids_lb": {
-   "value": 125,
+   "value": 136,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
   "interior_lb": {
-   "value": 414,
+   "value": 410,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
   "wheels_and_tires_lb": {
-   "value": 288,
+   "value": 232,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
   "brakes_lb": {
-   "value": 120,
+   "value": 92,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
   "suspension_and_steering_lb": {
-   "value": 232,
+   "value": 230,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   }
  },
  "unsprung_front_corner_lb": {
-  "value": 123,
+  "value": 102,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "unsprung_rear_corner_lb": {
-  "value": 121,
+  "value": 99,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "sprung_lb": {
-  "value": 2822,
+  "value": 2878,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "inertia_yaw_lb_ft2": {
-  "value": 69631,
+  "value": 69000,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_pitch_lb_ft2": {
-  "value": 61062,
+  "value": 60508,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_roll_lb_ft2": {
-  "value": 13327,
+  "value": 13206,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },

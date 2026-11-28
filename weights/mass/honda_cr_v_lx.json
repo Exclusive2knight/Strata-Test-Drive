@@ -1,72 +1,72 @@
 {
  "id": "honda_cr_v_lx",
  "trim": "2027 Honda CR-V LX",
- "class": "full_suv",
+ "class": "suv",
  "curb_weight_lb": {
-  "value": 3570,
+  "value": 3472,
   "tag": "estimated for this class",
-  "source": "game data (model-level mass)",
-  "url": "",
-  "note": "not yet researched for this trim"
+  "source": "sibling: 2026 CR-V LX 2WD (Honda: 3,472 lb)",
+  "url": "https://automobiles.honda.com/2026/cr-v/specs-features-trim-comparison",
+  "note": "2027 not published; same generation as 2026"
  },
  "front_curb_lb": {
-  "value": 2142,
+  "value": 2048,
   "tag": "estimated for this class",
-  "source": "",
-  "url": "",
-  "note": "front share 60% for this class / layout"
+  "source": "sibling: 2026 CR-V LX 2WD (Honda: 3,472 lb)",
+  "url": "https://automobiles.honda.com/2026/cr-v/specs-features-trim-comparison",
+  "note": "59% front"
  },
  "rear_curb_lb": {
-  "value": 1428,
+  "value": 1424,
   "tag": "estimated for this class",
-  "source": "",
-  "url": "",
-  "note": ""
+  "source": "sibling: 2026 CR-V LX 2WD (Honda: 3,472 lb)",
+  "url": "https://automobiles.honda.com/2026/cr-v/specs-features-trim-comparison",
+  "note": "41% rear"
  },
  "gvwr_lb": {
-  "value": 5270,
+  "value": 4770,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
-  "note": "curb + 1700 lb typical full_suv payload"
+  "note": "curb + 1200 lb typical suv payload"
  },
  "front_gawr_lb": {
-  "value": 3410,
+  "value": 3090,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
   "note": "front share of GVWR + 8% margin (typical)"
  },
  "rear_gawr_lb": {
-  "value": 2850,
+  "value": 2580,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
   "note": "rear share of GVWR + 8% margin, load sits rearward (typical)"
  },
  "payload_lb": {
-  "value": 1700,
+  "value": 1200,
   "tag": "typical",
   "source": "",
   "url": "",
-  "note": "typical full_suv payload"
+  "note": "typical suv payload"
  },
  "tow_lb": {
-  "value": 8000,
-  "tag": "typical",
-  "source": "",
-  "url": "",
-  "note": "typical full_suv tow rating"
+  "value": 1500,
+  "tag": "estimated for this class",
+  "source": "sibling: 2026 CR-V LX 2WD (Honda: 3,472 lb)",
+  "url": "https://automobiles.honda.com/2026/cr-v/specs-features-trim-comparison",
+  "note": "2027 not published; same generation as 2026"
  },
  "gcwr_lb": {
-  "value": 13270,
+  "value": 8270,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
   "note": "GVWR + tow rating (typical relation)"
  },
  "tongue_lb": {
-  "value": 800,
+  "value": 350,
   "tag": "typical",
   "source": "",
   "url": "",
@@ -75,9 +75,9 @@
  "tank_gal": {
   "value": 14.0,
   "tag": "estimated for this class",
-  "source": "game data",
-  "url": "",
-  "note": ""
+  "source": "sibling: 2026 CR-V LX 2WD (Honda: 3,472 lb)",
+  "url": "https://automobiles.honda.com/2026/cr-v/specs-features-trim-comparison",
+  "note": "2027 not published; same generation as 2026"
  },
  "battery_lb": {
   "value": 0,
@@ -87,7 +87,7 @@
   "note": "about 13 lb per kWh for a pack (pack-level energy density ~170 Wh/kg); hybrid packs ~70-110 lb"
  },
  "cg_height_in": {
-  "value": 26.3,
+  "value": 24.7,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -100,19 +100,47 @@
   "url": "",
   "note": ""
  },
+ "tire": {
+  "value": "235/65R17 104H",
+  "tag": "estimated for this class",
+  "source": "sibling: 2026 CR-V LX 2WD (Honda: 3,472 lb)",
+  "url": "https://automobiles.honda.com/2026/cr-v/specs-features-trim-comparison",
+  "note": "2027 not published; same generation as 2026"
+ },
+ "tire_load_index": {
+  "value": 104,
+  "tag": "estimated for this class",
+  "source": "sibling: 2026 CR-V LX 2WD (Honda: 3,472 lb)",
+  "url": "https://automobiles.honda.com/2026/cr-v/specs-features-trim-comparison",
+  "note": "from the tire size 235/65R17 104H"
+ },
+ "tire_max_load_lb": {
+  "value": 1984,
+  "tag": "from third-party source",
+  "source": "Tire & Rim Association load index table",
+  "url": "",
+  "note": "load index 104"
+ },
+ "tire_ref_psi": {
+  "value": 35,
+  "tag": "typical",
+  "source": "",
+  "url": "",
+  "note": "the pressure the max load is rated at: standard-load P-metric 35 psi"
+ },
  "breakdown": {
   "body_and_frame_lb": {
-   "value": 1539,
+   "value": 1769,
    "tag": "typical",
    "note": "body and frame = curb weight minus every other part"
   },
   "engine_lb": {
-   "value": 520,
+   "value": 340,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
   "transmission_or_motors_lb": {
-   "value": 255,
+   "value": 210,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
@@ -127,53 +155,53 @@
    "note": "typical for the class and powertrain"
   },
   "interior_lb": {
-   "value": 446,
+   "value": 434,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
   "wheels_and_tires_lb": {
-   "value": 288,
+   "value": 232,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
   "brakes_lb": {
-   "value": 120,
+   "value": 92,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
   "suspension_and_steering_lb": {
-   "value": 250,
+   "value": 243,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   }
  },
  "unsprung_front_corner_lb": {
-  "value": 124,
+  "value": 103,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "unsprung_rear_corner_lb": {
-  "value": 122,
+  "value": 100,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "sprung_lb": {
-  "value": 3078,
+  "value": 3066,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "inertia_yaw_lb_ft2": {
-  "value": 81628,
+  "value": 79387,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_pitch_lb_ft2": {
-  "value": 70675,
+  "value": 68735,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_roll_lb_ft2": {
-  "value": 15086,
+  "value": 14672,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },

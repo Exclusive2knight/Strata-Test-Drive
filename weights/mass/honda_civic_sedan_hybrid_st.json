@@ -3,25 +3,25 @@
  "trim": "2026 Honda Civic Sport Touring Hybrid",
  "class": "car",
  "curb_weight_lb": {
-  "value": 3150,
-  "tag": "estimated for this class",
-  "source": "game data (model-level mass)",
-  "url": "",
-  "note": "not yet researched for this trim"
+  "value": 3252,
+  "tag": "from manufacturer",
+  "source": "Honda Information Center (American Honda)",
+  "url": "https://www.hondainfocenter.com/2026/Civic-Sedan/Feature-Guide/Civic-Sedan-Specifications/",
+  "note": "2026 Civic Sedan Sport Touring Hybrid"
  },
  "front_curb_lb": {
-  "value": 1890,
-  "tag": "estimated for this class",
-  "source": "",
-  "url": "",
-  "note": "front share 60% for this class / layout"
+  "value": 2081,
+  "tag": "from manufacturer",
+  "source": "Honda Information Center (American Honda)",
+  "url": "https://www.hondainfocenter.com/2026/Civic-Sedan/Feature-Guide/Civic-Sedan-Specifications/",
+  "note": "64% front"
  },
  "rear_curb_lb": {
-  "value": 1260,
-  "tag": "estimated for this class",
-  "source": "",
-  "url": "",
-  "note": ""
+  "value": 1171,
+  "tag": "from manufacturer",
+  "source": "Honda Information Center (American Honda)",
+  "url": "https://www.hondainfocenter.com/2026/Civic-Sedan/Feature-Guide/Civic-Sedan-Specifications/",
+  "note": "36% rear"
  },
  "gvwr_lb": {
   "value": 4100,
@@ -74,10 +74,10 @@
  },
  "tank_gal": {
   "value": 10.6,
-  "tag": "estimated for this class",
-  "source": "game data",
-  "url": "",
-  "note": ""
+  "tag": "from manufacturer",
+  "source": "Honda Information Center (American Honda)",
+  "url": "https://www.hondainfocenter.com/2026/Civic-Sedan/Feature-Guide/Civic-Sedan-Specifications/",
+  "note": "2026 Civic Sedan Sport Touring Hybrid"
  },
  "battery_lb": {
   "value": 95,
@@ -87,7 +87,7 @@
   "note": "about 13 lb per kWh for a pack (pack-level energy density ~170 Wh/kg); hybrid packs ~70-110 lb"
  },
  "cg_height_in": {
-  "value": 20.8,
+  "value": 20.9,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -100,9 +100,37 @@
   "url": "",
   "note": ""
  },
+ "tire": {
+  "value": "235/40R18 91W",
+  "tag": "from manufacturer",
+  "source": "Honda Information Center (American Honda)",
+  "url": "https://www.hondainfocenter.com/2026/Civic-Sedan/Feature-Guide/Civic-Sedan-Specifications/",
+  "note": "2026 Civic Sedan Sport Touring Hybrid"
+ },
+ "tire_load_index": {
+  "value": 91,
+  "tag": "from manufacturer",
+  "source": "Honda Information Center (American Honda)",
+  "url": "https://www.hondainfocenter.com/2026/Civic-Sedan/Feature-Guide/Civic-Sedan-Specifications/",
+  "note": "from the tire size 235/40R18 91W"
+ },
+ "tire_max_load_lb": {
+  "value": 1356,
+  "tag": "from third-party source",
+  "source": "Tire & Rim Association load index table",
+  "url": "",
+  "note": "load index 91"
+ },
+ "tire_ref_psi": {
+  "value": 35,
+  "tag": "typical",
+  "source": "",
+  "url": "",
+  "note": "the pressure the max load is rated at: standard-load P-metric 35 psi"
+ },
  "breakdown": {
   "body_and_frame_lb": {
-   "value": 1520,
+   "value": 1603,
    "tag": "typical",
    "note": "body and frame = curb weight minus every other part"
   },
@@ -127,7 +155,7 @@
    "note": "typical for the class and powertrain"
   },
   "interior_lb": {
-   "value": 394,
+   "value": 406,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
@@ -142,13 +170,13 @@
    "note": "typical for the class and powertrain"
   },
   "suspension_and_steering_lb": {
-   "value": 221,
+   "value": 228,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   }
  },
  "unsprung_front_corner_lb": {
-  "value": 87,
+  "value": 88,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
@@ -158,22 +186,22 @@
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "sprung_lb": {
-  "value": 2806,
+  "value": 2906,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "inertia_yaw_lb_ft2": {
-  "value": 74866,
+  "value": 77290,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_pitch_lb_ft2": {
-  "value": 63565,
+  "value": 65623,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_roll_lb_ft2": {
-  "value": 12058,
+  "value": 12449,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },

@@ -1,0 +1,750 @@
+[
+{
+"match": "^hy_santafe_se$",
+"fields": {
+"curb_weight_lb": [
+4330,
+"estimated for this class",
+"sibling: 2026 Santa Fe SE AWD (KBB 4,486 lb) less ~155 lb for AWD",
+"https://www.kbb.com/hyundai/santa-fe/2026/specs",
+"not found for FWD"
+],
+"tank_gal": [
+17.7,
+"estimated for this class",
+"sibling: 2026 Santa Fe SE AWD (KBB 4,486 lb) less ~155 lb for AWD",
+"https://www.kbb.com/hyundai/santa-fe/2026/specs",
+"not found for FWD"
+]
+}
+},
+{
+"match": "^hy_santafe_(sel|xrt|cal)$",
+"fields": {
+"curb_weight_lb": [
+4486,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/hyundai/santa-fe/2026/specs",
+"2026 Santa Fe AWD (all trims 4,486 lb)"
+],
+"tank_gal": [
+17.7,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/hyundai/santa-fe/2026/specs",
+"2026 Santa Fe AWD (all trims 4,486 lb)"
+]
+}
+},
+{
+"match": "^hy_santafe_hev_(sel|lim|cal)$",
+"fields": {
+"curb_weight_lb": [
+4575,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/hyundai/santa-fe-hybrid/2026/specs/",
+"2026 Santa Fe Hybrid (all trims 4,575 lb)"
+],
+"tank_gal": [
+17.7,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/hyundai/santa-fe-hybrid/2026/specs/",
+"2026 Santa Fe Hybrid (all trims 4,575 lb)"
+]
+}
+},
+{
+"match": "^hy_tucson_se$",
+"fields": {
+"curb_weight_lb": [
+3430,
+"estimated for this class",
+"sibling: 2026 Tucson SE AWD (KBB 3,572 lb) less ~140 lb for AWD",
+"https://www.kbb.com/hyundai/tucson/2026/specs",
+"not found for FWD"
+],
+"tank_gal": [
+14.3,
+"estimated for this class",
+"sibling: 2026 Tucson SE AWD (KBB 3,572 lb) less ~140 lb for AWD",
+"https://www.kbb.com/hyundai/tucson/2026/specs",
+"not found for FWD"
+]
+}
+},
+{
+"match": "^hy_tucson_sel$",
+"fields": {
+"curb_weight_lb": [
+3638,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/hyundai/tucson/2026/specs",
+"2026 Tucson SEL AWD"
+],
+"tank_gal": [
+14.3,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/hyundai/tucson/2026/specs",
+"2026 Tucson SEL AWD"
+]
+}
+},
+{
+"match": "^hy_tucson_xrt$",
+"fields": {
+"curb_weight_lb": [
+3713,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/hyundai/tucson/2026/specs",
+"2026 Tucson XRT AWD"
+],
+"tank_gal": [
+14.3,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/hyundai/tucson/2026/specs",
+"2026 Tucson XRT AWD"
+]
+}
+},
+{
+"match": "^hy_tucson_lim$",
+"fields": {
+"curb_weight_lb": [
+3800,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/hyundai/tucson/2026/specs",
+"2026 Tucson Limited AWD"
+],
+"tank_gal": [
+14.3,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/hyundai/tucson/2026/specs",
+"2026 Tucson Limited AWD"
+]
+}
+},
+{
+"match": "^hy_tucson_hev_blue$",
+"fields": {
+"curb_weight_lb": [
+3719,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/hyundai/tucson-hybrid/2026/specs",
+"2026 Tucson Hybrid Blue"
+],
+"tank_gal": [
+13.7,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/hyundai/tucson-hybrid/2026/specs",
+"2026 Tucson Hybrid Blue"
+]
+}
+},
+{
+"match": "^hy_tucson_hev_sel$",
+"fields": {
+"curb_weight_lb": [
+3790,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/hyundai/tucson-hybrid/2026/specs",
+"2026 Tucson Hybrid SEL Convenience"
+],
+"tank_gal": [
+13.7,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/hyundai/tucson-hybrid/2026/specs",
+"2026 Tucson Hybrid SEL Convenience"
+]
+}
+},
+{
+"match": "^hy_tucson_hev_lim$",
+"fields": {
+"curb_weight_lb": [
+3920,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/hyundai/tucson-hybrid/2026/specs",
+"2026 Tucson Hybrid Limited"
+],
+"tank_gal": [
+13.7,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/hyundai/tucson-hybrid/2026/specs",
+"2026 Tucson Hybrid Limited"
+]
+}
+},
+{
+"match": "^hy_tucson_phev_sel$",
+"fields": {
+"curb_weight_lb": [
+4121,
+"from third-party source",
+"Cars.com",
+"https://www.cars.com/research/hyundai-tucson_plug_in_hybrid-2026/specs",
+"2026 Tucson Plug-in Hybrid SEL AWD"
+],
+"tank_gal": [
+11,
+"from third-party source",
+"Cars.com",
+"https://www.cars.com/research/hyundai-tucson_plug_in_hybrid-2026/specs",
+"2026 Tucson Plug-in Hybrid SEL AWD"
+]
+}
+},
+{
+"match": "^hy_tucson_phev_lim$",
+"fields": {
+"curb_weight_lb": [
+4220,
+"estimated for this class",
+"sibling: 2026 Tucson Plug-in Hybrid SEL (Cars.com 4,121 lb) plus ~100 lb Limited equipment",
+"https://www.cars.com/research/hyundai-tucson_plug_in_hybrid-2026/specs",
+"not found for the Limited"
+],
+"tank_gal": [
+11,
+"estimated for this class",
+"sibling: 2026 Tucson Plug-in Hybrid SEL (Cars.com 4,121 lb) plus ~100 lb Limited equipment",
+"https://www.cars.com/research/hyundai-tucson_plug_in_hybrid-2026/specs",
+"not found for the Limited"
+]
+}
+},
+{
+"match": "^hy_santacruz_se$",
+"fields": {
+"curb_weight_lb": [
+3922,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/hyundai/santa-cruz/2026/specs",
+"2026 Santa Cruz SE"
+],
+"tank_gal": [
+17.7,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/hyundai/santa-cruz/2026/specs",
+"2026 Santa Cruz SE"
+],
+"tow_lb": [
+3500,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/hyundai/santa-cruz/2026/specs",
+"2026 Santa Cruz SE"
+]
+}
+},
+{
+"match": "^hy_santacruz_sel$",
+"fields": {
+"curb_weight_lb": [
+3948,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/hyundai/santa-cruz/2026/specs",
+"2026 Santa Cruz SEL AWD"
+],
+"tank_gal": [
+17.7,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/hyundai/santa-cruz/2026/specs",
+"2026 Santa Cruz SEL AWD"
+],
+"tow_lb": [
+3500,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/hyundai/santa-cruz/2026/specs",
+"2026 Santa Cruz SEL AWD"
+]
+}
+},
+{
+"match": "^hy_santacruz_xrt$",
+"fields": {
+"curb_weight_lb": [
+4140,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/hyundai/santa-cruz/2026/specs",
+"2026 Santa Cruz XRT"
+],
+"tank_gal": [
+17.7,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/hyundai/santa-cruz/2026/specs",
+"2026 Santa Cruz XRT"
+],
+"tow_lb": [
+5000,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/hyundai/santa-cruz/2026/specs",
+"2026 Santa Cruz XRT"
+]
+}
+},
+{
+"match": "^hy_santacruz_lim$",
+"fields": {
+"curb_weight_lb": [
+4191,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/hyundai/santa-cruz/2026/specs",
+"2026 Santa Cruz Limited"
+],
+"tank_gal": [
+17.7,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/hyundai/santa-cruz/2026/specs",
+"2026 Santa Cruz Limited"
+],
+"tow_lb": [
+5000,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/hyundai/santa-cruz/2026/specs",
+"2026 Santa Cruz Limited"
+]
+}
+},
+{
+"match": "^hy_ioniq5_se_sr$",
+"fields": {
+"curb_weight_lb": [
+4145,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/hyundai/ioniq-5/2026/specs/",
+"2026 IONIQ 5 SE Standard Range RWD"
+]
+}
+},
+{
+"match": "^hy_ioniq5_sel$",
+"fields": {
+"curb_weight_lb": [
+4440,
+"estimated for this class",
+"sibling: 2026 IONIQ 5 SEL AWD (KBB 4,641 lb) less ~200 lb for the front motor",
+"https://www.kbb.com/hyundai/ioniq-5/2026/specs/",
+"not found for RWD"
+]
+}
+},
+{
+"match": "^hy_ioniq5_lim$",
+"fields": {
+"curb_weight_lb": [
+4806,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/hyundai/ioniq-5/2026/specs/",
+"2026 IONIQ 5 Limited AWD"
+]
+}
+},
+{
+"match": "^hy_ioniq5_xrt$",
+"fields": {
+"curb_weight_lb": [
+4720,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/hyundai/ioniq-5/2026/specs/",
+"2026 IONIQ 5 XRT AWD"
+]
+}
+},
+{
+"match": "^hy_ioniq9_s$",
+"fields": {
+"curb_weight_lb": [
+5507,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/hyundai/ioniq-9/2026/specs",
+"2026 IONIQ 9 S RWD (KBB's battery figure for the IONIQ 9 looks wrong, so the game's own kWh is kept)"
+]
+}
+},
+{
+"match": "^hy_ioniq9_sel$",
+"fields": {
+"curb_weight_lb": [
+5902,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/hyundai/ioniq-9/2026/specs",
+"2026 IONIQ 9 SEL AWD"
+]
+}
+},
+{
+"match": "^hy_ioniq9_cal$",
+"fields": {
+"curb_weight_lb": [
+6008,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/hyundai/ioniq-9/2026/specs",
+"2026 IONIQ 9 Performance Calligraphy"
+]
+}
+},
+{
+"match": "^hy_kona_se$",
+"fields": {
+"curb_weight_lb": [
+3005,
+"from third-party source",
+"iSeeCars",
+"https://www.iseecars.com/car/2026-hyundai-kona-specs",
+"2026 Kona SE FWD"
+],
+"tank_gal": [
+12.4,
+"from third-party source",
+"iSeeCars",
+"https://www.iseecars.com/car/2026-hyundai-kona-specs",
+"2026 Kona SE FWD"
+]
+}
+},
+{
+"match": "^hy_kona_sel$",
+"fields": {
+"curb_weight_lb": [
+3053,
+"from third-party source",
+"iSeeCars",
+"https://www.iseecars.com/car/2026-hyundai-kona-specs",
+"2026 Kona SEL Sport FWD"
+],
+"tank_gal": [
+12.4,
+"from third-party source",
+"iSeeCars",
+"https://www.iseecars.com/car/2026-hyundai-kona-specs",
+"2026 Kona SEL Sport FWD"
+]
+}
+},
+{
+"match": "^hy_kona_nl$",
+"fields": {
+"curb_weight_lb": [
+3480,
+"estimated for this class",
+"sibling: 2026 Kona Limited AWD (iSeeCars 3,461 lb, 1.6T) plus ~20 lb N Line trim",
+"https://www.iseecars.com/car/2026-hyundai-kona-specs",
+"not found for the N Line"
+],
+"tank_gal": [
+13.2,
+"estimated for this class",
+"sibling: 2026 Kona Limited AWD (iSeeCars 3,461 lb, 1.6T) plus ~20 lb N Line trim",
+"https://www.iseecars.com/car/2026-hyundai-kona-specs",
+"not found for the N Line"
+]
+}
+},
+{
+"match": "^hy_kona_lim$",
+"fields": {
+"curb_weight_lb": [
+3461,
+"from third-party source",
+"iSeeCars",
+"https://www.iseecars.com/car/2026-hyundai-kona-specs",
+"2026 Kona Limited AWD"
+],
+"tank_gal": [
+13.2,
+"from third-party source",
+"iSeeCars",
+"https://www.iseecars.com/car/2026-hyundai-kona-specs",
+"2026 Kona Limited AWD"
+]
+}
+},
+{
+"match": "^hy_kona_ev_se$",
+"fields": {
+"curb_weight_lb": [
+3571,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/hyundai/kona-electric/2025/specs",
+"2025 Kona Electric SE"
+],
+"battery_kwh": [
+48.6,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/hyundai/kona-electric/2025/specs",
+"2025 Kona Electric SE"
+]
+}
+},
+{
+"match": "^hy_kona_ev_sel$",
+"fields": {
+"curb_weight_lb": [
+3759,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/hyundai/kona-electric/2025/specs",
+"2025 Kona Electric SEL"
+],
+"battery_kwh": [
+64.8,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/hyundai/kona-electric/2025/specs",
+"2025 Kona Electric SEL"
+]
+}
+},
+{
+"match": "^hy_kona_ev_lim$",
+"fields": {
+"curb_weight_lb": [
+3891,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/hyundai/kona-electric/2025/specs",
+"2025 Kona Electric Limited"
+],
+"battery_kwh": [
+64.8,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/hyundai/kona-electric/2025/specs",
+"2025 Kona Electric Limited"
+]
+}
+},
+{
+"match": "^hy_venue_(se|sel)$",
+"fields": {
+"curb_weight_lb": [
+2612,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/hyundai/venue/2026/specs",
+"2026 Venue SE / SEL"
+],
+"tank_gal": [
+11.9,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/hyundai/venue/2026/specs",
+"2026 Venue SE / SEL"
+]
+}
+},
+{
+"match": "^hy_venue_lim$",
+"fields": {
+"curb_weight_lb": [
+2650,
+"estimated for this class",
+"sibling: 2026 Venue SEL (KBB 2,612 lb) plus ~40 lb Limited equipment",
+"https://www.kbb.com/hyundai/venue/2026/specs",
+"not found for the Limited"
+],
+"tank_gal": [
+11.9,
+"estimated for this class",
+"sibling: 2026 Venue SEL (KBB 2,612 lb) plus ~40 lb Limited equipment",
+"https://www.kbb.com/hyundai/venue/2026/specs",
+"not found for the Limited"
+]
+}
+},
+{
+"match": "^hy_sonata_se$",
+"fields": {
+"curb_weight_lb": [
+3380,
+"estimated for this class",
+"sibling: 2025 Sonata SEL Convenience FWD (KBB 3,413 lb) less ~30 lb",
+"https://www.kbb.com/hyundai/sonata/2025/specs/",
+"not found for the SE"
+],
+"tank_gal": [
+15.9,
+"estimated for this class",
+"sibling: 2025 Sonata SEL Convenience FWD (KBB 3,413 lb) less ~30 lb",
+"https://www.kbb.com/hyundai/sonata/2025/specs/",
+"not found for the SE"
+]
+}
+},
+{
+"match": "^hy_sonata_sel$",
+"fields": {
+"curb_weight_lb": [
+3466,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/hyundai/sonata/2025/specs/",
+"2025 Sonata SEL AWD"
+],
+"tank_gal": [
+15.9,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/hyundai/sonata/2025/specs/",
+"2025 Sonata SEL AWD"
+]
+}
+},
+{
+"match": "^hy_sonata_nl$",
+"fields": {
+"curb_weight_lb": [
+3534,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/hyundai/sonata/2025/specs/",
+"2025 Sonata N Line"
+],
+"tank_gal": [
+15.9,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/hyundai/sonata/2025/specs/",
+"2025 Sonata N Line"
+]
+}
+},
+{
+"match": "^hy_sonata_hsel$",
+"fields": {
+"curb_weight_lb": [
+3439,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/hyundai/sonata-hybrid/2025/specs",
+"2025 Sonata Hybrid SEL"
+],
+"tank_gal": [
+13.2,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/hyundai/sonata-hybrid/2025/specs",
+"2025 Sonata Hybrid SEL"
+]
+}
+},
+{
+"match": "^pal22_se$",
+"fields": {
+"curb_weight_lb": [
+4127,
+"from third-party source",
+"Cars.com",
+"https://www.cars.com/research/hyundai-palisade-2022/specs/423677/",
+"2022 Palisade SE FWD"
+],
+"tank_gal": [
+19,
+"from third-party source",
+"Cars.com",
+"https://www.cars.com/research/hyundai-palisade-2022/specs/423677/",
+"2022 Palisade SE FWD"
+],
+"tow_lb": [
+5000,
+"from third-party source",
+"Cars.com",
+"https://www.cars.com/research/hyundai-palisade-2022/specs/423677/",
+"2022 Palisade SE FWD"
+],
+"tongue_lb": [
+500,
+"from third-party source",
+"Cars.com",
+"https://www.cars.com/research/hyundai-palisade-2022/specs/423677/",
+"2022 Palisade SE FWD"
+]
+}
+},
+{
+"match": "^pal22_sel$",
+"fields": {
+"curb_weight_lb": [
+4160,
+"estimated for this class",
+"siblings: 2022 Palisade SE FWD 4,127 lb and Calligraphy FWD 4,231 lb (Cars.com)",
+"https://www.cars.com/research/hyundai-palisade-2022/specs/423677/",
+"not found for the SEL"
+],
+"tank_gal": [
+19,
+"estimated for this class",
+"siblings: 2022 Palisade SE FWD 4,127 lb and Calligraphy FWD 4,231 lb (Cars.com)",
+"https://www.cars.com/research/hyundai-palisade-2022/specs/423677/",
+"not found for the SEL"
+],
+"tow_lb": [
+5000,
+"estimated for this class",
+"siblings: 2022 Palisade SE FWD 4,127 lb and Calligraphy FWD 4,231 lb (Cars.com)",
+"https://www.cars.com/research/hyundai-palisade-2022/specs/423677/",
+"not found for the SEL"
+]
+}
+},
+{
+"match": "^pal22_(lim|cal)$",
+"fields": {
+"curb_weight_lb": [
+4390,
+"estimated for this class",
+"sibling: 2022 Palisade Calligraphy FWD (Cars.com 4,231 lb) plus ~160 lb for HTRAC AWD",
+"https://www.cars.com/research/hyundai-palisade-2022/specs/423680/",
+"not found for AWD"
+],
+"tank_gal": [
+19,
+"estimated for this class",
+"sibling: 2022 Palisade Calligraphy FWD (Cars.com 4,231 lb) plus ~160 lb for HTRAC AWD",
+"https://www.cars.com/research/hyundai-palisade-2022/specs/423680/",
+"not found for AWD"
+],
+"tow_lb": [
+5000,
+"estimated for this class",
+"sibling: 2022 Palisade Calligraphy FWD (Cars.com 4,231 lb) plus ~160 lb for HTRAC AWD",
+"https://www.cars.com/research/hyundai-palisade-2022/specs/423680/",
+"not found for AWD"
+]
+}
+}
+]

@@ -1,0 +1,320 @@
+[
+{
+"match": "^mz_cx90_(tsel|tpref|tpp|tprem)$",
+"fields": {
+"curb_weight_lb": [
+4846,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/mazda/cx-90/2026/specs",
+"2026 CX-90 3.3 Turbo"
+],
+"tank_gal": [
+18.5,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/mazda/cx-90/2026/specs",
+"2026 CX-90 3.3 Turbo"
+]
+}
+},
+{
+"match": "^mz_cx90_(tsprem|tspp)$",
+"fields": {
+"curb_weight_lb": [
+4945,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/mazda/cx-90/2026/specs",
+"2026 CX-90 3.3 Turbo S"
+],
+"tank_gal": [
+19.6,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/mazda/cx-90/2026/specs",
+"2026 CX-90 3.3 Turbo S"
+]
+}
+},
+{
+"match": "^mz_cx90_(phpref|phpp)$",
+"fields": {
+"curb_weight_lb": [
+5267,
+"from third-party source",
+"Cars.com",
+"https://www.cars.com/research/mazda-cx_90_phev-2026/specs/480469/",
+"2026 CX-90 PHEV Preferred AWD"
+],
+"tank_gal": [
+19,
+"from third-party source",
+"Cars.com",
+"https://www.cars.com/research/mazda-cx_90_phev-2026/specs/480469/",
+"2026 CX-90 PHEV Preferred AWD"
+],
+"tow_lb": [
+3500,
+"from third-party source",
+"Cars.com",
+"https://www.cars.com/research/mazda-cx_90_phev-2026/specs/480469/",
+"2026 CX-90 PHEV Preferred AWD"
+],
+"tongue_lb": [
+350,
+"from third-party source",
+"Cars.com",
+"https://www.cars.com/research/mazda-cx_90_phev-2026/specs/480469/",
+"2026 CX-90 PHEV Preferred AWD"
+]
+}
+},
+{
+"match": "^mz_cx70_(tpref|tprem)$",
+"fields": {
+"curb_weight_lb": [
+4709,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/mazda/cx-70/2026/specs",
+"2026 CX-70 3.3 Turbo"
+],
+"tank_gal": [
+18.5,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/mazda/cx-70/2026/specs",
+"2026 CX-70 3.3 Turbo"
+]
+}
+},
+{
+"match": "^mz_cx70_(tsprem|tspp)$",
+"fields": {
+"curb_weight_lb": [
+4863,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/mazda/cx-70/2026/specs",
+"2026 CX-70 3.3 Turbo S"
+],
+"tank_gal": [
+19.6,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/mazda/cx-70/2026/specs",
+"2026 CX-70 3.3 Turbo S"
+]
+}
+},
+{
+"match": "^mz_cx70_(phpref|phpp)$",
+"fields": {
+"curb_weight_lb": [
+5044,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/mazda/cx-70-phev/2026/phev-sc",
+"2026 CX-70 PHEV"
+],
+"tank_gal": [
+18.5,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/mazda/cx-70-phev/2026/phev-sc",
+"2026 CX-70 PHEV"
+]
+}
+},
+{
+"match": "^mz_cx50_(ss|pref|prem|mer)$",
+"fields": {
+"curb_weight_lb": [
+3741,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/mazda/cx-50/2026/specs/",
+"2026 CX-50 2.5 S"
+],
+"tank_gal": [
+15.9,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/mazda/cx-50/2026/specs/",
+"2026 CX-50 2.5 S"
+]
+}
+},
+{
+"match": "^mz_cx50_(tprem|tmer|tpp)$",
+"fields": {
+"curb_weight_lb": [
+3915,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/mazda/cx-50/2026/specs/",
+"2026 CX-50 2.5 Turbo"
+],
+"tank_gal": [
+15.9,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/mazda/cx-50/2026/specs/",
+"2026 CX-50 2.5 Turbo"
+]
+}
+},
+{
+"match": "^mz_cx50_(hpref|hprem|hpp)$",
+"fields": {
+"curb_weight_lb": [
+4008,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/mazda/cx-50-hybrid/2026/specs",
+"2026 CX-50 Hybrid"
+],
+"tank_gal": [
+14.5,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/mazda/cx-50-hybrid/2026/specs",
+"2026 CX-50 Hybrid"
+]
+}
+},
+{
+"match": "^mz_cx5_(s|ss|sp|prem|pp)$",
+"fields": {
+"curb_weight_lb": [
+3856,
+"from third-party source",
+"KBB",
+"https://kbb.com/mazda/cx-5/2026/specs/",
+"2026 CX-5 2.5 S AWD"
+],
+"tank_gal": [
+15.3,
+"from third-party source",
+"KBB",
+"https://kbb.com/mazda/cx-5/2026/specs/",
+"2026 CX-5 2.5 S AWD"
+]
+}
+},
+{
+"match": "^mz_cx30_(ss|pref|carbon|prem)$",
+"fields": {
+"curb_weight_lb": [
+3395,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/mazda/cx-30/2026/specs",
+"2026 CX-30 2.5 S AWD"
+],
+"tank_gal": [
+12.7,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/mazda/cx-30/2026/specs",
+"2026 CX-30 2.5 S AWD"
+]
+}
+},
+{
+"match": "^mz_cx30_(tss|tpp)$",
+"fields": {
+"curb_weight_lb": [
+3527,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/mazda/cx-30/2026/specs",
+"2026 CX-30 2.5 Turbo"
+],
+"tank_gal": [
+12.7,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/mazda/cx-30/2026/specs",
+"2026 CX-30 2.5 Turbo"
+]
+}
+},
+{
+"match": "^mz_3hb_(ss|pref)$",
+"fields": {
+"curb_weight_lb": [
+3111,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/mazda/mazda3/2026/specs",
+"2026 Mazda3 2.5 S FWD (KBB doesn't split sedan / hatchback; Mazda lists the hatchback at 3,058-3,417 lb)"
+],
+"tank_gal": [
+13.2,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/mazda/mazda3/2026/specs",
+"2026 Mazda3 2.5 S FWD (KBB doesn't split sedan / hatchback; Mazda lists the hatchback at 3,058-3,417 lb)"
+]
+}
+},
+{
+"match": "^mz_3hb_carbon$",
+"fields": {
+"curb_weight_lb": [
+3111,
+"estimated for this class",
+"sibling: 2026 Mazda3 2.5 S FWD (KBB 3,111 lb)",
+"https://www.kbb.com/mazda/mazda3/2026/specs",
+"KBB lists the Carbon Edition as AWD at 3,283 lb; the game's Carbon Edition is FWD"
+],
+"tank_gal": [
+13.2,
+"estimated for this class",
+"sibling: 2026 Mazda3 2.5 S FWD (KBB 3,111 lb)",
+"https://www.kbb.com/mazda/mazda3/2026/specs",
+"KBB lists the Carbon Edition as AWD at 3,283 lb; the game's Carbon Edition is FWD"
+]
+}
+},
+{
+"match": "^mz_3hb_prem$",
+"fields": {
+"curb_weight_lb": [
+3283,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/mazda/mazda3/2026/specs",
+"2026 Mazda3 2.5 S AWD"
+],
+"tank_gal": [
+12.7,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/mazda/mazda3/2026/specs",
+"2026 Mazda3 2.5 S AWD"
+]
+}
+},
+{
+"match": "^mz_3hb_turbo$",
+"fields": {
+"curb_weight_lb": [
+3413,
+"from third-party source",
+"KBB; inside Mazda's 3,058-3,417 lb hatchback range",
+"https://www.mazdausa.com/vehicles/mazda3-hatchback",
+"2026 Mazda3 2.5 Turbo Premium Plus AWD"
+],
+"tank_gal": [
+12.7,
+"from third-party source",
+"KBB; inside Mazda's 3,058-3,417 lb hatchback range",
+"https://www.mazdausa.com/vehicles/mazda3-hatchback",
+"2026 Mazda3 2.5 Turbo Premium Plus AWD"
+]
+}
+}
+]

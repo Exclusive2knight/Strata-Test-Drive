@@ -1,0 +1,1738 @@
+[
+{
+"match": "^chv_silverado_1500_(wt|cus|ctb|rst|tb)$",
+"fields": {
+"curb_weight_lb": [
+5010,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/chevrolet/silverado-1500/2026/specs",
+"2026 Silverado 1500 Crew Cab 4WD (WT, Custom, Custom Trail Boss, RST, LT Trail Boss all list 5,010 lb)"
+],
+"tank_gal": [
+24,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/chevrolet/silverado-1500/2026/specs",
+"2026 Silverado 1500 Crew Cab 4WD (WT, Custom, Custom Trail Boss, RST, LT Trail Boss all list 5,010 lb)"
+]
+}
+},
+{
+"match": "^chv_silverado_1500_(ltz|hc)$",
+"fields": {
+"curb_weight_lb": [
+5130,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/chevrolet/silverado-1500/2026/specs",
+"2026 Silverado 1500 LTZ / High Country Crew Cab 4WD"
+],
+"tank_gal": [
+24,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/chevrolet/silverado-1500/2026/specs",
+"2026 Silverado 1500 LTZ / High Country Crew Cab 4WD"
+],
+"payload_lb": [
+1930,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/chevrolet/silverado-1500/2026/specs",
+"2026 Silverado 1500 LTZ / High Country Crew Cab 4WD"
+],
+"tow_lb": [
+13200,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/chevrolet/silverado-1500/2026/specs",
+"2026 Silverado 1500 LTZ / High Country Crew Cab 4WD"
+]
+}
+},
+{
+"match": "^chv_silverado_1500_zr2$",
+"fields": {
+"curb_weight_lb": [
+5710,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/chevrolet/silverado-1500/2026/specs",
+"2026 Silverado 1500 ZR2"
+],
+"tank_gal": [
+24,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/chevrolet/silverado-1500/2026/specs",
+"2026 Silverado 1500 ZR2"
+],
+"payload_lb": [
+1550,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/chevrolet/silverado-1500/2026/specs",
+"2026 Silverado 1500 ZR2"
+],
+"tow_lb": [
+9100,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/chevrolet/silverado-1500/2026/specs",
+"2026 Silverado 1500 ZR2"
+]
+}
+},
+{
+"match": "^chv_silverado_1500_dsl$",
+"fields": {
+"curb_weight_lb": [
+5280,
+"estimated for this class",
+"sibling: 2026 Silverado 1500 LTZ Crew Cab 4WD (KBB 5,130 lb) plus ~150 lb for the 3.0L Duramax",
+"https://www.kbb.com/chevrolet/silverado-1500/2026/specs",
+"not found for the diesel"
+],
+"tank_gal": [
+24,
+"estimated for this class",
+"sibling: 2026 Silverado 1500 LTZ Crew Cab 4WD (KBB 5,130 lb) plus ~150 lb for the 3.0L Duramax",
+"https://www.kbb.com/chevrolet/silverado-1500/2026/specs",
+"not found for the diesel"
+]
+}
+},
+{
+"match": "^chv_silverado_2500_hd_(wt|lt)$",
+"fields": {
+"curb_weight_lb": [
+7047,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/chevrolet/silverado-2500-hd-crew-cab/2026/specs",
+"2026 Silverado 2500 HD Crew Cab (KBB 7,047 lb; KBB's towing figure implies the Duramax config)"
+],
+"tank_gal": [
+36,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/chevrolet/silverado-2500-hd-crew-cab/2026/specs",
+"2026 Silverado 2500 HD Crew Cab (KBB 7,047 lb; KBB's towing figure implies the Duramax config)"
+]
+}
+},
+{
+"match": "^chv_silverado_2500_hd_(cus|ltz)$",
+"fields": {
+"curb_weight_lb": [
+7075,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/chevrolet/silverado-2500-hd-crew-cab/2026/specs",
+"2026 Silverado 2500 HD Crew Cab"
+],
+"tank_gal": [
+36,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/chevrolet/silverado-2500-hd-crew-cab/2026/specs",
+"2026 Silverado 2500 HD Crew Cab"
+]
+}
+},
+{
+"match": "^chv_silverado_2500_hd_zr2$",
+"fields": {
+"curb_weight_lb": [
+7410,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/chevrolet/silverado-2500-hd-crew-cab/2026/specs",
+"2026 Silverado 2500 HD ZR2"
+],
+"tank_gal": [
+36,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/chevrolet/silverado-2500-hd-crew-cab/2026/specs",
+"2026 Silverado 2500 HD ZR2"
+],
+"payload_lb": [
+3402,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/chevrolet/silverado-2500-hd-crew-cab/2026/specs",
+"2026 Silverado 2500 HD ZR2"
+],
+"tow_lb": [
+18500,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/chevrolet/silverado-2500-hd-crew-cab/2026/specs",
+"2026 Silverado 2500 HD ZR2"
+]
+}
+},
+{
+"match": "^chv_silverado_2500_hd_hc$",
+"fields": {
+"curb_weight_lb": [
+7578,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/chevrolet/silverado-2500-hd-crew-cab/2026/specs",
+"2026 Silverado 2500 HD High Country"
+],
+"tank_gal": [
+36,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/chevrolet/silverado-2500-hd-crew-cab/2026/specs",
+"2026 Silverado 2500 HD High Country"
+],
+"payload_lb": [
+3434,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/chevrolet/silverado-2500-hd-crew-cab/2026/specs",
+"2026 Silverado 2500 HD High Country"
+],
+"tow_lb": [
+18700,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/chevrolet/silverado-2500-hd-crew-cab/2026/specs",
+"2026 Silverado 2500 HD High Country"
+]
+}
+},
+{
+"match": "^chv_silverado_3500_hd_dually_lt$",
+"fields": {
+"curb_weight_lb": [
+7650,
+"estimated for this class",
+"sibling: 2026 Silverado 2500 HD LT (KBB 7,047 lb) plus ~600 lb for the 3500 dual-rear-wheel axle",
+"https://www.kbb.com/chevrolet/silverado-2500-hd-crew-cab/2026/specs",
+"not found"
+],
+"tank_gal": [
+36,
+"estimated for this class",
+"sibling: 2026 Silverado 2500 HD LT (KBB 7,047 lb) plus ~600 lb for the 3500 dual-rear-wheel axle",
+"https://www.kbb.com/chevrolet/silverado-2500-hd-crew-cab/2026/specs",
+"not found"
+]
+}
+},
+{
+"match": "^chv_silverado_3500_hd_dually_ltz$",
+"fields": {
+"curb_weight_lb": [
+7680,
+"estimated for this class",
+"sibling: 2026 Silverado 2500 HD LTZ (KBB 7,075 lb) plus ~600 lb for the dually",
+"https://www.kbb.com/chevrolet/silverado-2500-hd-crew-cab/2026/specs",
+"not found"
+],
+"tank_gal": [
+36,
+"estimated for this class",
+"sibling: 2026 Silverado 2500 HD LTZ (KBB 7,075 lb) plus ~600 lb for the dually",
+"https://www.kbb.com/chevrolet/silverado-2500-hd-crew-cab/2026/specs",
+"not found"
+]
+}
+},
+{
+"match": "^chv_silverado_3500_hd_dually_hc$",
+"fields": {
+"curb_weight_lb": [
+8180,
+"estimated for this class",
+"sibling: 2026 Silverado 2500 HD High Country (KBB 7,578 lb) plus ~600 lb for the dually",
+"https://www.kbb.com/chevrolet/silverado-2500-hd-crew-cab/2026/specs",
+"not found"
+],
+"tank_gal": [
+36,
+"estimated for this class",
+"sibling: 2026 Silverado 2500 HD High Country (KBB 7,578 lb) plus ~600 lb for the dually",
+"https://www.kbb.com/chevrolet/silverado-2500-hd-crew-cab/2026/specs",
+"not found"
+]
+}
+},
+{
+"match": "^chv_tahoe_(ls|lt|rst|z71|prem)$",
+"fields": {
+"curb_weight_lb": [
+5705,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/chevrolet/tahoe/2026/specs",
+"2026 Tahoe (LS through Premier list 5,705 lb)"
+],
+"tank_gal": [
+24,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/chevrolet/tahoe/2026/specs",
+"2026 Tahoe (LS through Premier list 5,705 lb)"
+],
+"tow_lb": [
+8000,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/chevrolet/tahoe/2026/specs",
+"2026 Tahoe (LS through Premier list 5,705 lb)"
+]
+}
+},
+{
+"match": "^chv_tahoe_hc$",
+"fields": {
+"curb_weight_lb": [
+5877,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/chevrolet/tahoe/2026/specs",
+"2026 Tahoe High Country"
+],
+"tank_gal": [
+24,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/chevrolet/tahoe/2026/specs",
+"2026 Tahoe High Country"
+],
+"tow_lb": [
+8000,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/chevrolet/tahoe/2026/specs",
+"2026 Tahoe High Country"
+]
+}
+},
+{
+"match": "^chv_suburban_(ls|lt|rst|z71|prem)$",
+"fields": {
+"curb_weight_lb": [
+5873,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/chevrolet/suburban/2026/specs",
+"2026 Suburban"
+],
+"tank_gal": [
+28,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/chevrolet/suburban/2026/specs",
+"2026 Suburban"
+],
+"tow_lb": [
+8000,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/chevrolet/suburban/2026/specs",
+"2026 Suburban"
+]
+}
+},
+{
+"match": "^chv_suburban_hc$",
+"fields": {
+"curb_weight_lb": [
+6051,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/chevrolet/suburban/2026/specs",
+"2026 Suburban High Country"
+],
+"tank_gal": [
+28,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/chevrolet/suburban/2026/specs",
+"2026 Suburban High Country"
+],
+"tow_lb": [
+7900,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/chevrolet/suburban/2026/specs",
+"2026 Suburban High Country"
+]
+}
+},
+{
+"match": "^chv_tahoe_z71$",
+"fields": {
+"tow_lb": [
+7600,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/chevrolet/tahoe/2026/specs",
+"2026 Tahoe Z71 towing"
+]
+}
+},
+{
+"match": "^chv_colorado_(wt|lt)$",
+"fields": {
+"curb_weight_lb": [
+4520,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/chevrolet/colorado-crew-cab/2026/specs/",
+"2026 Colorado Crew Cab WT / LT"
+],
+"tank_gal": [
+21.4,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/chevrolet/colorado-crew-cab/2026/specs/",
+"2026 Colorado Crew Cab WT / LT"
+],
+"payload_lb": [
+1700,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/chevrolet/colorado-crew-cab/2026/specs/",
+"2026 Colorado Crew Cab WT / LT"
+],
+"tow_lb": [
+7700,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/chevrolet/colorado-crew-cab/2026/specs/",
+"2026 Colorado Crew Cab WT / LT"
+]
+}
+},
+{
+"match": "^chv_colorado_tb$",
+"fields": {
+"curb_weight_lb": [
+4650,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/chevrolet/colorado-crew-cab/2026/specs/",
+"2026 Colorado Trail Boss"
+],
+"tank_gal": [
+21.4,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/chevrolet/colorado-crew-cab/2026/specs/",
+"2026 Colorado Trail Boss"
+],
+"payload_lb": [
+1570,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/chevrolet/colorado-crew-cab/2026/specs/",
+"2026 Colorado Trail Boss"
+],
+"tow_lb": [
+7700,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/chevrolet/colorado-crew-cab/2026/specs/",
+"2026 Colorado Trail Boss"
+]
+}
+},
+{
+"match": "^chv_colorado_z71$",
+"fields": {
+"curb_weight_lb": [
+4630,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/chevrolet/colorado-crew-cab/2026/specs/",
+"2026 Colorado Z71"
+],
+"tank_gal": [
+21.4,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/chevrolet/colorado-crew-cab/2026/specs/",
+"2026 Colorado Z71"
+],
+"payload_lb": [
+1590,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/chevrolet/colorado-crew-cab/2026/specs/",
+"2026 Colorado Z71"
+],
+"tow_lb": [
+7700,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/chevrolet/colorado-crew-cab/2026/specs/",
+"2026 Colorado Z71"
+]
+}
+},
+{
+"match": "^chv_colorado_zr2$",
+"fields": {
+"curb_weight_lb": [
+4910,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/chevrolet/colorado-crew-cab/2026/specs/",
+"2026 Colorado ZR2"
+],
+"tank_gal": [
+21.4,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/chevrolet/colorado-crew-cab/2026/specs/",
+"2026 Colorado ZR2"
+],
+"payload_lb": [
+1310,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/chevrolet/colorado-crew-cab/2026/specs/",
+"2026 Colorado ZR2"
+],
+"tow_lb": [
+6000,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/chevrolet/colorado-crew-cab/2026/specs/",
+"2026 Colorado ZR2"
+]
+}
+},
+{
+"match": "^chv_silverado_ev_wt$",
+"fields": {
+"curb_weight_lb": [
+7403,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/chevrolet/silverado-ev/2026/specs",
+"2026 Silverado EV Work Truck Standard Range"
+]
+}
+},
+{
+"match": "^chv_silverado_ev_lt$",
+"fields": {
+"curb_weight_lb": [
+8102,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/chevrolet/silverado-ev/2026/specs",
+"2026 Silverado EV LT Extended Range"
+]
+}
+},
+{
+"match": "^chv_silverado_ev_trail$",
+"fields": {
+"curb_weight_lb": [
+8102,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/chevrolet/silverado-ev/2026/specs",
+"2026 Silverado EV Trail Boss Extended Range"
+]
+}
+},
+{
+"match": "^chv_silverado_ev_rst$",
+"fields": {
+"curb_weight_lb": [
+8464,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/chevrolet/silverado-ev/2026/specs",
+"2026 Silverado EV LT Max Range"
+]
+}
+},
+{
+"match": "^chv_traverse_lt$",
+"fields": {
+"curb_weight_lb": [
+4620,
+"estimated for this class",
+"sibling: 2026 Traverse LT AWD (KBB 4,793 lb) less ~170 lb for AWD",
+"https://www.kbb.com/chevrolet/traverse/2026/specs",
+"2027 and FWD not published"
+],
+"tank_gal": [
+21.7,
+"estimated for this class",
+"sibling: 2026 Traverse LT AWD (KBB 4,793 lb) less ~170 lb for AWD",
+"https://www.kbb.com/chevrolet/traverse/2026/specs",
+"2027 and FWD not published"
+]
+}
+},
+{
+"match": "^chv_traverse_(z71|rs|hc)$",
+"fields": {
+"curb_weight_lb": [
+4793,
+"estimated for this class",
+"sibling: 2026 Traverse AWD (KBB 4,793 lb, all trims)",
+"https://www.kbb.com/chevrolet/traverse/2026/specs",
+"2027 not published"
+],
+"tank_gal": [
+21.7,
+"estimated for this class",
+"sibling: 2026 Traverse AWD (KBB 4,793 lb, all trims)",
+"https://www.kbb.com/chevrolet/traverse/2026/specs",
+"2027 not published"
+]
+}
+},
+{
+"match": "^chv_equinox_lt$",
+"fields": {
+"curb_weight_lb": [
+3450,
+"estimated for this class",
+"sibling: 2026 Equinox LT AWD (KBB 3,583 lb) less ~135 lb for AWD",
+"https://www.kbb.com/chevrolet/equinox/2026/specs",
+"2027 and FWD not published"
+],
+"tank_gal": [
+15.6,
+"estimated for this class",
+"sibling: 2026 Equinox LT AWD (KBB 3,583 lb) less ~135 lb for AWD",
+"https://www.kbb.com/chevrolet/equinox/2026/specs",
+"2027 and FWD not published"
+],
+"tow_lb": [
+1500,
+"estimated for this class",
+"sibling: 2026 Equinox LT AWD (KBB 3,583 lb) less ~135 lb for AWD",
+"https://www.kbb.com/chevrolet/equinox/2026/specs",
+"2027 and FWD not published"
+]
+}
+},
+{
+"match": "^chv_equinox_rs$",
+"fields": {
+"curb_weight_lb": [
+3629,
+"estimated for this class",
+"sibling: 2026 Equinox RS AWD (KBB 3,629 lb)",
+"https://www.kbb.com/chevrolet/equinox/2026/specs",
+"2027 not published"
+],
+"tank_gal": [
+15.6,
+"estimated for this class",
+"sibling: 2026 Equinox RS AWD (KBB 3,629 lb)",
+"https://www.kbb.com/chevrolet/equinox/2026/specs",
+"2027 not published"
+],
+"tow_lb": [
+1500,
+"estimated for this class",
+"sibling: 2026 Equinox RS AWD (KBB 3,629 lb)",
+"https://www.kbb.com/chevrolet/equinox/2026/specs",
+"2027 not published"
+]
+}
+},
+{
+"match": "^chv_equinox_activ$",
+"fields": {
+"curb_weight_lb": [
+3607,
+"estimated for this class",
+"sibling: 2026 Equinox ACTIV AWD (KBB 3,607 lb)",
+"https://www.kbb.com/chevrolet/equinox/2026/specs",
+"2027 not published"
+],
+"tank_gal": [
+15.6,
+"estimated for this class",
+"sibling: 2026 Equinox ACTIV AWD (KBB 3,607 lb)",
+"https://www.kbb.com/chevrolet/equinox/2026/specs",
+"2027 not published"
+],
+"tow_lb": [
+1500,
+"estimated for this class",
+"sibling: 2026 Equinox ACTIV AWD (KBB 3,607 lb)",
+"https://www.kbb.com/chevrolet/equinox/2026/specs",
+"2027 not published"
+]
+}
+},
+{
+"match": "^chv_blazer_ev_lt$",
+"fields": {
+"curb_weight_lb": [
+5163,
+"estimated for this class",
+"sibling: 2026 Blazer EV LT AWD (KBB 5,163 lb)",
+"https://www.kbb.com/chevrolet/blazer-ev/2026/specs",
+"2027 not published"
+],
+"battery_kwh": [
+85,
+"estimated for this class",
+"sibling: 2026 Blazer EV LT AWD (KBB 5,163 lb)",
+"https://www.kbb.com/chevrolet/blazer-ev/2026/specs",
+"2027 not published"
+]
+}
+},
+{
+"match": "^chv_blazer_ev_rs$",
+"fields": {
+"curb_weight_lb": [
+5236,
+"estimated for this class",
+"sibling: 2026 Blazer EV RS AWD (KBB 5,236 lb)",
+"https://www.kbb.com/chevrolet/blazer-ev/2026/specs",
+"2027 not published"
+],
+"battery_kwh": [
+85,
+"estimated for this class",
+"sibling: 2026 Blazer EV RS AWD (KBB 5,236 lb)",
+"https://www.kbb.com/chevrolet/blazer-ev/2026/specs",
+"2027 not published"
+]
+}
+},
+{
+"match": "^chv_blazer_ev_ss$",
+"fields": {
+"curb_weight_lb": [
+5730,
+"estimated for this class",
+"sibling: 2026 Blazer EV SS (KBB 5,730 lb)",
+"https://www.kbb.com/chevrolet/blazer-ev/2026/specs",
+"2027 not published"
+],
+"battery_kwh": [
+102,
+"estimated for this class",
+"sibling: 2026 Blazer EV SS (KBB 5,730 lb)",
+"https://www.kbb.com/chevrolet/blazer-ev/2026/specs",
+"2027 not published"
+]
+}
+},
+{
+"match": "^chv_equinox_ev_(lt|2rs)$",
+"fields": {
+"curb_weight_lb": [
+4840,
+"estimated for this class",
+"sibling: 2026 Blazer EV LT AWD (KBB 5,163 lb) less the front motor (~220 lb) and the smaller body (~100 lb); same 85 kWh pack (KBB)",
+"https://www.kbb.com/chevrolet/equinox-ev/2026/specs",
+"not found: KBB and Cars.com list no Equinox EV curb weight"
+],
+"battery_kwh": [
+85,
+"estimated for this class",
+"sibling: 2026 Blazer EV LT AWD (KBB 5,163 lb) less the front motor (~220 lb) and the smaller body (~100 lb); same 85 kWh pack (KBB)",
+"https://www.kbb.com/chevrolet/equinox-ev/2026/specs",
+"not found: KBB and Cars.com list no Equinox EV curb weight"
+]
+}
+},
+{
+"match": "^chv_equinox_ev_3rs$",
+"fields": {
+"curb_weight_lb": [
+5060,
+"estimated for this class",
+"sibling: Equinox EV FWD estimate (4,840 lb) plus ~220 lb for the eAWD front motor",
+"https://www.kbb.com/chevrolet/equinox-ev/2026/specs",
+"not found"
+],
+"battery_kwh": [
+85,
+"estimated for this class",
+"sibling: Equinox EV FWD estimate (4,840 lb) plus ~220 lb for the eAWD front motor",
+"https://www.kbb.com/chevrolet/equinox-ev/2026/specs",
+"not found"
+]
+}
+},
+{
+"match": "^chv_blazer_lt2$",
+"fields": {
+"curb_weight_lb": [
+3994,
+"estimated for this class",
+"sibling: 2026 Blazer 2LT AWD (KBB 4,144 lb) less ~150 lb for AWD",
+"https://www.kbb.com/chevrolet/blazer/2026/specs",
+"not found for FWD"
+],
+"tank_gal": [
+19,
+"estimated for this class",
+"sibling: 2026 Blazer 2LT AWD (KBB 4,144 lb) less ~150 lb for AWD",
+"https://www.kbb.com/chevrolet/blazer/2026/specs",
+"not found for FWD"
+]
+}
+},
+{
+"match": "^chv_blazer_rs$",
+"fields": {
+"curb_weight_lb": [
+4180,
+"estimated for this class",
+"sibling: 2026 Blazer 3LT AWD (KBB 4,144 lb) plus ~35 lb RS equipment",
+"https://www.kbb.com/chevrolet/blazer/2026/specs",
+"not found: KBB lists no RS curb weight"
+],
+"tank_gal": [
+21.7,
+"estimated for this class",
+"sibling: 2026 Blazer 3LT AWD (KBB 4,144 lb) plus ~35 lb RS equipment",
+"https://www.kbb.com/chevrolet/blazer/2026/specs",
+"not found: KBB lists no RS curb weight"
+],
+"tow_lb": [
+4500,
+"estimated for this class",
+"sibling: 2026 Blazer 3LT AWD (KBB 4,144 lb) plus ~35 lb RS equipment",
+"https://www.kbb.com/chevrolet/blazer/2026/specs",
+"not found: KBB lists no RS curb weight"
+]
+}
+},
+{
+"match": "^chv_blazer_prem$",
+"fields": {
+"curb_weight_lb": [
+4144,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/chevrolet/blazer/2026/specs",
+"2026 Blazer 3LT AWD"
+],
+"tank_gal": [
+21.7,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/chevrolet/blazer/2026/specs",
+"2026 Blazer 3LT AWD"
+],
+"tow_lb": [
+3250,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/chevrolet/blazer/2026/specs",
+"2026 Blazer 3LT AWD"
+]
+}
+},
+{
+"match": "^chv_trax_ls$",
+"fields": {
+"curb_weight_lb": [
+2983,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/chevrolet/trax/2026/specs",
+"2026 Trax LS"
+],
+"tank_gal": [
+13.2,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/chevrolet/trax/2026/specs",
+"2026 Trax LS"
+]
+}
+},
+{
+"match": "^chv_trax_lt$",
+"fields": {
+"curb_weight_lb": [
+3014,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/chevrolet/trax/2026/specs",
+"2026 Trax 1RS"
+],
+"tank_gal": [
+13.2,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/chevrolet/trax/2026/specs",
+"2026 Trax 1RS"
+]
+}
+},
+{
+"match": "^chv_trax_lt2$",
+"fields": {
+"curb_weight_lb": [
+2994,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/chevrolet/trax/2026/specs",
+"2026 Trax LT"
+],
+"tank_gal": [
+13.2,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/chevrolet/trax/2026/specs",
+"2026 Trax LT"
+]
+}
+},
+{
+"match": "^chv_trax_2rs$",
+"fields": {
+"curb_weight_lb": [
+3040,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/chevrolet/trax/2026/specs",
+"2026 Trax 2RS"
+],
+"tank_gal": [
+13.2,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/chevrolet/trax/2026/specs",
+"2026 Trax 2RS"
+]
+}
+},
+{
+"match": "^chv_trax_activ$",
+"fields": {
+"curb_weight_lb": [
+3036,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/chevrolet/trax/2026/specs",
+"2026 Trax ACTIV"
+],
+"tank_gal": [
+13.2,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/chevrolet/trax/2026/specs",
+"2026 Trax ACTIV"
+]
+}
+},
+{
+"match": "^chv_trailblazer_(ls|lt)$",
+"fields": {
+"curb_weight_lb": [
+3110,
+"estimated for this class",
+"sibling: 2026 Trailblazer AWD (KBB 3,252 lb) less ~140 lb for AWD",
+"https://www.kbb.com/chevrolet/trailblazer/2026/specs",
+"not found for FWD"
+],
+"tank_gal": [
+13.2,
+"estimated for this class",
+"sibling: 2026 Trailblazer AWD (KBB 3,252 lb) less ~140 lb for AWD",
+"https://www.kbb.com/chevrolet/trailblazer/2026/specs",
+"not found for FWD"
+]
+}
+},
+{
+"match": "^chv_trailblazer_(activ|rs)$",
+"fields": {
+"curb_weight_lb": [
+3252,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/chevrolet/trailblazer/2026/specs",
+"2026 Trailblazer AWD"
+],
+"tank_gal": [
+13.2,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/chevrolet/trailblazer/2026/specs",
+"2026 Trailblazer AWD"
+]
+}
+},
+{
+"match": "^chv_malibu_ls$",
+"fields": {
+"curb_weight_lb": [
+3135,
+"from third-party source",
+"Cars.com",
+"https://www.cars.com/research/chevrolet-malibu-2025/specs/456584/",
+"2025 Malibu LS"
+],
+"tank_gal": [
+16,
+"from third-party source",
+"Cars.com",
+"https://www.cars.com/research/chevrolet-malibu-2025/specs/456584/",
+"2025 Malibu LS"
+]
+}
+},
+{
+"match": "^chv_malibu_(rs|lt|2lt)$",
+"fields": {
+"curb_weight_lb": [
+3150,
+"estimated for this class",
+"sibling: 2025 Malibu LS (Cars.com 3,135 lb) plus ~15 lb trim",
+"https://www.cars.com/research/chevrolet-malibu-2025/specs/456584/",
+"not found"
+],
+"tank_gal": [
+15.8,
+"estimated for this class",
+"sibling: 2025 Malibu LS (Cars.com 3,135 lb) plus ~15 lb trim",
+"https://www.cars.com/research/chevrolet-malibu-2025/specs/456584/",
+"not found"
+]
+}
+},
+{
+"match": "^chv_bolt_lt$",
+"fields": {
+"curb_weight_lb": [
+3776,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/chevrolet/bolt/2027/specs",
+"2027 Bolt LT"
+],
+"battery_kwh": [
+65,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/chevrolet/bolt/2027/specs",
+"2027 Bolt LT"
+]
+}
+},
+{
+"match": "^chv_bolt_rs$",
+"fields": {
+"curb_weight_lb": [
+3807,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/chevrolet/bolt/2027/specs",
+"2027 Bolt RS"
+],
+"battery_kwh": [
+65,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/chevrolet/bolt/2027/specs",
+"2027 Bolt RS"
+]
+}
+},
+{
+"match": "^chv_c8_(1lt|2lt|3lt)$",
+"fields": {
+"curb_weight_lb": [
+3366,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/chevrolet/corvette/2026/specs/",
+"2026 Corvette Stingray"
+],
+"tank_gal": [
+18.5,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/chevrolet/corvette/2026/specs/",
+"2026 Corvette Stingray"
+],
+"tow_lb": [
+0,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/chevrolet/corvette/2026/specs/",
+"2026 Corvette Stingray"
+]
+}
+},
+{
+"match": "^chv_eray(_3lz)?$",
+"fields": {
+"curb_weight_lb": [
+3774,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/chevrolet/corvette/2026/specs/",
+"2026 Corvette E-Ray"
+],
+"tank_gal": [
+18.5,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/chevrolet/corvette/2026/specs/",
+"2026 Corvette E-Ray"
+],
+"tow_lb": [
+0,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/chevrolet/corvette/2026/specs/",
+"2026 Corvette E-Ray"
+]
+}
+},
+{
+"match": "^chv_z06(_3lz)?$",
+"fields": {
+"curb_weight_lb": [
+3500,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/chevrolet/corvette/2026/specs/",
+"2026 Corvette Z06"
+],
+"tank_gal": [
+18.5,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/chevrolet/corvette/2026/specs/",
+"2026 Corvette Z06"
+],
+"tow_lb": [
+0,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/chevrolet/corvette/2026/specs/",
+"2026 Corvette Z06"
+]
+}
+},
+{
+"match": "^chv_zr1(_3lz)?$",
+"fields": {
+"curb_weight_lb": [
+3670,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/chevrolet/corvette/2026/specs/",
+"2026 Corvette ZR1"
+],
+"tank_gal": [
+18.5,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/chevrolet/corvette/2026/specs/",
+"2026 Corvette ZR1"
+],
+"tow_lb": [
+0,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/chevrolet/corvette/2026/specs/",
+"2026 Corvette ZR1"
+]
+}
+},
+{
+"match": "^chv_zr1x$",
+"fields": {
+"curb_weight_lb": [
+3914,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/chevrolet/corvette/2026/specs/",
+"2026 Corvette ZR1X"
+],
+"tank_gal": [
+18.5,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/chevrolet/corvette/2026/specs/",
+"2026 Corvette ZR1X"
+],
+"tow_lb": [
+0,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/chevrolet/corvette/2026/specs/",
+"2026 Corvette ZR1X"
+]
+}
+},
+{
+"match": "^(escalade_pl|escalade)$",
+"fields": {
+"curb_weight_lb": [
+6067,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/cadillac/escalade/2026/specs/",
+"2026 Escalade Platinum Luxury / Sport 4WD"
+],
+"tank_gal": [
+24,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/cadillac/escalade/2026/specs/",
+"2026 Escalade Platinum Luxury / Sport 4WD"
+],
+"tow_lb": [
+7900,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/cadillac/escalade/2026/specs/",
+"2026 Escalade Platinum Luxury / Sport 4WD"
+]
+}
+},
+{
+"match": "^escaladeV$",
+"fields": {
+"curb_weight_lb": [
+6361,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/cadillac/escalade/2026/specs/",
+"2026 Escalade-V AWD"
+],
+"tank_gal": [
+24,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/cadillac/escalade/2026/specs/",
+"2026 Escalade-V AWD"
+],
+"tow_lb": [
+7200,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/cadillac/escalade/2026/specs/",
+"2026 Escalade-V AWD"
+]
+}
+},
+{
+"match": "^esv_(lux|sport|platsport)$",
+"fields": {
+"curb_weight_lb": [
+6241,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/cadillac/escalade-esv/2026/specs",
+"2026 Escalade ESV"
+],
+"tank_gal": [
+28,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/cadillac/escalade-esv/2026/specs",
+"2026 Escalade ESV"
+],
+"tow_lb": [
+7700,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/cadillac/escalade-esv/2026/specs",
+"2026 Escalade ESV"
+]
+}
+},
+{
+"match": "^esv_v$",
+"fields": {
+"curb_weight_lb": [
+6510,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/cadillac/escalade-esv/2026/specs",
+"2026 Escalade-V ESV"
+],
+"tank_gal": [
+28,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/cadillac/escalade-esv/2026/specs",
+"2026 Escalade-V ESV"
+],
+"tow_lb": [
+7000,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/cadillac/escalade-esv/2026/specs",
+"2026 Escalade-V ESV"
+]
+}
+},
+{
+"match": "^iq_(lux|plux)$",
+"fields": {
+"curb_weight_lb": [
+9127,
+"from third-party source",
+"iSeeCars (curb); KBB (battery, towing); Cars.com (GVWR)",
+"https://www.iseecars.com/car/2026-cadillac-escalade_iq-specs",
+"2026 Escalade IQ Luxury AWD"
+],
+"gvwr_lb": [
+10500,
+"from third-party source",
+"iSeeCars (curb); KBB (battery, towing); Cars.com (GVWR)",
+"https://www.iseecars.com/car/2026-cadillac-escalade_iq-specs",
+"2026 Escalade IQ Luxury AWD"
+],
+"tow_lb": [
+8000,
+"from third-party source",
+"iSeeCars (curb); KBB (battery, towing); Cars.com (GVWR)",
+"https://www.iseecars.com/car/2026-cadillac-escalade_iq-specs",
+"2026 Escalade IQ Luxury AWD"
+],
+"battery_kwh": [
+200,
+"from third-party source",
+"iSeeCars (curb); KBB (battery, towing); Cars.com (GVWR)",
+"https://www.iseecars.com/car/2026-cadillac-escalade_iq-specs",
+"2026 Escalade IQ Luxury AWD"
+]
+}
+},
+{
+"match": "^iq_(sport|psport)$",
+"fields": {
+"curb_weight_lb": [
+9193,
+"from third-party source",
+"iSeeCars (curb); KBB (battery, towing); Cars.com (GVWR)",
+"https://www.iseecars.com/car/2026-cadillac-escalade_iq-specs",
+"2026 Escalade IQ Sport AWD"
+],
+"gvwr_lb": [
+10500,
+"from third-party source",
+"iSeeCars (curb); KBB (battery, towing); Cars.com (GVWR)",
+"https://www.iseecars.com/car/2026-cadillac-escalade_iq-specs",
+"2026 Escalade IQ Sport AWD"
+],
+"tow_lb": [
+8000,
+"from third-party source",
+"iSeeCars (curb); KBB (battery, towing); Cars.com (GVWR)",
+"https://www.iseecars.com/car/2026-cadillac-escalade_iq-specs",
+"2026 Escalade IQ Sport AWD"
+],
+"battery_kwh": [
+200,
+"from third-party source",
+"iSeeCars (curb); KBB (battery, towing); Cars.com (GVWR)",
+"https://www.iseecars.com/car/2026-cadillac-escalade_iq-specs",
+"2026 Escalade IQ Sport AWD"
+]
+}
+},
+{
+"match": "^iql_(lux|sport)$",
+"fields": {
+"curb_weight_lb": [
+9450,
+"estimated for this class",
+"sibling: 2026 Escalade IQ (iSeeCars 9,127-9,193 lb) plus ~290 lb for the longer IQL body; battery and towing from KBB",
+"https://www.kbb.com/cadillac/escalade-iql/2026/specs/",
+"not found"
+],
+"tow_lb": [
+7500,
+"estimated for this class",
+"sibling: 2026 Escalade IQ (iSeeCars 9,127-9,193 lb) plus ~290 lb for the longer IQL body; battery and towing from KBB",
+"https://www.kbb.com/cadillac/escalade-iql/2026/specs/",
+"not found"
+],
+"battery_kwh": [
+200,
+"estimated for this class",
+"sibling: 2026 Escalade IQ (iSeeCars 9,127-9,193 lb) plus ~290 lb for the longer IQL body; battery and towing from KBB",
+"https://www.kbb.com/cadillac/escalade-iql/2026/specs/",
+"not found"
+]
+}
+},
+{
+"match": "^iql_(plux|psport)$",
+"fields": {
+"curb_weight_lb": [
+9480,
+"estimated for this class",
+"sibling: 2026 Escalade IQ plus ~290 lb for the longer IQL body",
+"https://www.kbb.com/cadillac/escalade-iql/2026/specs/",
+"not found"
+],
+"tow_lb": [
+7300,
+"estimated for this class",
+"sibling: 2026 Escalade IQ plus ~290 lb for the longer IQL body",
+"https://www.kbb.com/cadillac/escalade-iql/2026/specs/",
+"not found"
+],
+"battery_kwh": [
+200,
+"estimated for this class",
+"sibling: 2026 Escalade IQ plus ~290 lb for the longer IQL body",
+"https://www.kbb.com/cadillac/escalade-iql/2026/specs/",
+"not found"
+]
+}
+},
+{
+"match": "^xt5_lux$",
+"fields": {
+"curb_weight_lb": [
+3950,
+"estimated for this class",
+"sibling: 2026 XT5 Luxury AWD (KBB 4,127 lb) less ~175 lb for AWD",
+"https://www.kbb.com/cadillac/xt5/2026/specs",
+"not found for FWD"
+],
+"tank_gal": [
+22,
+"estimated for this class",
+"sibling: 2026 XT5 Luxury AWD (KBB 4,127 lb) less ~175 lb for AWD",
+"https://www.kbb.com/cadillac/xt5/2026/specs",
+"not found for FWD"
+],
+"tow_lb": [
+1000,
+"estimated for this class",
+"sibling: 2026 XT5 Luxury AWD (KBB 4,127 lb) less ~175 lb for AWD",
+"https://www.kbb.com/cadillac/xt5/2026/specs",
+"not found for FWD"
+]
+}
+},
+{
+"match": "^xt5_plux$",
+"fields": {
+"curb_weight_lb": [
+4206,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/cadillac/xt5/2026/specs",
+"2026 XT5 Premium Luxury AWD"
+],
+"tank_gal": [
+22,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/cadillac/xt5/2026/specs",
+"2026 XT5 Premium Luxury AWD"
+],
+"tow_lb": [
+3500,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/cadillac/xt5/2026/specs",
+"2026 XT5 Premium Luxury AWD"
+]
+}
+},
+{
+"match": "^xt5_sport$",
+"fields": {
+"curb_weight_lb": [
+4338,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/cadillac/xt5/2026/specs",
+"2026 XT5 Sport AWD"
+],
+"tank_gal": [
+22,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/cadillac/xt5/2026/specs",
+"2026 XT5 Sport AWD"
+],
+"tow_lb": [
+3500,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/cadillac/xt5/2026/specs",
+"2026 XT5 Sport AWD"
+]
+}
+},
+{
+"match": "^cad_lyriq_lux$",
+"fields": {
+"curb_weight_lb": [
+5540,
+"estimated for this class",
+"sibling: 2026 LYRIQ AWD (KBB 5,838 lb) less ~300 lb for the front motor",
+"https://www.kbb.com/cadillac/lyriq/2026/specs",
+"2027 RWD not published"
+],
+"battery_kwh": [
+102,
+"estimated for this class",
+"sibling: 2026 LYRIQ AWD (KBB 5,838 lb) less ~300 lb for the front motor",
+"https://www.kbb.com/cadillac/lyriq/2026/specs",
+"2027 RWD not published"
+]
+}
+},
+{
+"match": "^cad_lyriq_(lux2|sport)$",
+"fields": {
+"curb_weight_lb": [
+5838,
+"estimated for this class",
+"sibling: 2026 LYRIQ AWD (KBB 5,838 lb)",
+"https://www.kbb.com/cadillac/lyriq/2026/specs",
+"2027 not published"
+],
+"battery_kwh": [
+102,
+"estimated for this class",
+"sibling: 2026 LYRIQ AWD (KBB 5,838 lb)",
+"https://www.kbb.com/cadillac/lyriq/2026/specs",
+"2027 not published"
+]
+}
+},
+{
+"match": "^cad_lyriq_v$",
+"fields": {
+"curb_weight_lb": [
+5990,
+"estimated for this class",
+"sibling: 2026 LYRIQ-V (KBB 5,990 lb)",
+"https://www.kbb.com/cadillac/lyriq-v/2026/specs",
+"2027 not published"
+],
+"battery_kwh": [
+102,
+"estimated for this class",
+"sibling: 2026 LYRIQ-V (KBB 5,990 lb)",
+"https://www.kbb.com/cadillac/lyriq-v/2026/specs",
+"2027 not published"
+]
+}
+},
+{
+"match": "^cad_optiq_(lux|sport)$",
+"fields": {
+"curb_weight_lb": [
+5192,
+"estimated for this class",
+"sibling: 2026 OPTIQ AWD (KBB 5,192 lb)",
+"https://www.kbb.com/cadillac/optiq/2026/specs",
+"2027 not published"
+],
+"battery_kwh": [
+85,
+"estimated for this class",
+"sibling: 2026 OPTIQ AWD (KBB 5,192 lb)",
+"https://www.kbb.com/cadillac/optiq/2026/specs",
+"2027 not published"
+]
+}
+},
+{
+"match": "^cad_optiq_v$",
+"fields": {
+"curb_weight_lb": [
+5250,
+"estimated for this class",
+"sibling: 2026 OPTIQ AWD (KBB 5,192 lb) plus ~60 lb V-Series brakes and wheels",
+"https://www.kbb.com/cadillac/optiq/2026/specs",
+"not found"
+],
+"battery_kwh": [
+85,
+"estimated for this class",
+"sibling: 2026 OPTIQ AWD (KBB 5,192 lb) plus ~60 lb V-Series brakes and wheels",
+"https://www.kbb.com/cadillac/optiq/2026/specs",
+"not found"
+]
+}
+},
+{
+"match": "^cad_vistiq_(lux|sport|plat)$",
+"fields": {
+"curb_weight_lb": [
+6326,
+"estimated for this class",
+"sibling: 2026 VISTIQ (KBB 6,326 lb)",
+"https://www.kbb.com/cadillac/vistiq/2026/specs",
+"2027 not published"
+],
+"tow_lb": [
+5000,
+"estimated for this class",
+"sibling: 2026 VISTIQ (KBB 6,326 lb)",
+"https://www.kbb.com/cadillac/vistiq/2026/specs",
+"2027 not published"
+],
+"battery_kwh": [
+102,
+"estimated for this class",
+"sibling: 2026 VISTIQ (KBB 6,326 lb)",
+"https://www.kbb.com/cadillac/vistiq/2026/specs",
+"2027 not published"
+]
+}
+},
+{
+"match": "^cad_celestiq$",
+"fields": {
+"curb_weight_lb": [
+6839,
+"from third-party source",
+"iSeeCars",
+"https://www.iseecars.com/car/cadillac-celestiq-specs",
+"CELESTIQ AWD"
+],
+"tow_lb": [
+0,
+"from third-party source",
+"iSeeCars",
+"https://www.iseecars.com/car/cadillac-celestiq-specs",
+"CELESTIQ AWD"
+]
+}
+},
+{
+"match": "^buick_enclave_(pref|st|av)$",
+"fields": {
+"curb_weight_lb": [
+4733,
+"estimated for this class",
+"sibling: 2026 Enclave (KBB 4,733 lb, all trims)",
+"https://www.kbb.com/buick/enclave/2026/specs",
+"2027 not published"
+],
+"tank_gal": [
+21.7,
+"estimated for this class",
+"sibling: 2026 Enclave (KBB 4,733 lb, all trims)",
+"https://www.kbb.com/buick/enclave/2026/specs",
+"2027 not published"
+]
+}
+},
+{
+"match": "^buick_encore_gx_(pref|st|av)$",
+"fields": {
+"curb_weight_lb": [
+3255,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/buick/encore-gx/2026/specs",
+"2026 Encore GX"
+],
+"tank_gal": [
+13.2,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/buick/encore-gx/2026/specs",
+"2026 Encore GX"
+]
+}
+},
+{
+"match": "^buick_envision_pref$",
+"fields": {
+"curb_weight_lb": [
+3940,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/buick/envision/2026/specs",
+"2026 Envision Preferred"
+],
+"tank_gal": [
+16.1,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/buick/envision/2026/specs",
+"2026 Envision Preferred"
+]
+}
+},
+{
+"match": "^buick_envision_st$",
+"fields": {
+"curb_weight_lb": [
+3964,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/buick/envision/2026/specs",
+"2026 Envision Sport Touring"
+],
+"tank_gal": [
+16.1,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/buick/envision/2026/specs",
+"2026 Envision Sport Touring"
+]
+}
+},
+{
+"match": "^buick_envision_av$",
+"fields": {
+"curb_weight_lb": [
+4085,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/buick/envision/2026/specs",
+"2026 Envision Avenir"
+],
+"tank_gal": [
+16.1,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/buick/envision/2026/specs",
+"2026 Envision Avenir"
+]
+}
+},
+{
+"match": "^buick_envista_(pref|st|av)$",
+"fields": {
+"curb_weight_lb": [
+3137,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/buick/envista/2026/specs",
+"2026 Envista"
+],
+"tank_gal": [
+13.2,
+"from third-party source",
+"KBB",
+"https://www.kbb.com/buick/envista/2026/specs",
+"2026 Envista"
+]
+}
+}
+]

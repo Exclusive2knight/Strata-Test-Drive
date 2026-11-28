@@ -107,6 +107,27 @@
   "url": "https://www.hondainfocenter.com/2026/Civic-Type-R/Feature-Guide/Civic-Type-R-Specifications/",
   "note": "Michelin Pilot Sport 4S"
  },
+ "tire_load_index": {
+  "value": 93,
+  "tag": "from manufacturer",
+  "source": "Honda Information Center (American Honda)",
+  "url": "https://www.hondainfocenter.com/2026/Civic-Type-R/Feature-Guide/Civic-Type-R-Specifications/",
+  "note": "from the tire size 265/30ZR19 93Y"
+ },
+ "tire_max_load_lb": {
+  "value": 1433,
+  "tag": "from third-party source",
+  "source": "Tire & Rim Association load index table",
+  "url": "",
+  "note": "load index 93"
+ },
+ "tire_ref_psi": {
+  "value": 35,
+  "tag": "typical",
+  "source": "",
+  "url": "",
+  "note": "the pressure the max load is rated at: standard-load P-metric 35 psi"
+ },
  "breakdown": {
   "body_and_frame_lb": {
    "value": 1480,
