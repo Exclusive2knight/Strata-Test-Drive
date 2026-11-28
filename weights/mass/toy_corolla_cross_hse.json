@@ -3,21 +3,21 @@
  "trim": "2026 Toyota Corolla Cross Hybrid SE AWD",
  "class": "car",
  "curb_weight_lb": {
-  "value": 3440,
-  "tag": "estimated for this class",
-  "source": "game data (model-level mass)",
-  "url": "",
-  "note": "not yet researched for this trim"
+  "value": 3385,
+  "tag": "from third-party source",
+  "source": "KBB",
+  "url": "https://www.kbb.com/toyota/corolla-cross-hybrid/2026/specs",
+  "note": "2026 Corolla Cross Hybrid SE AWD"
  },
  "front_curb_lb": {
-  "value": 1926,
+  "value": 1895,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
   "note": "front share 56% for this class / layout"
  },
  "rear_curb_lb": {
-  "value": 1514,
+  "value": 1490,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -73,11 +73,11 @@
   "note": "10% of the tow rating (typical tongue limit)"
  },
  "tank_gal": {
-  "value": 10.8,
-  "tag": "estimated for this class",
-  "source": "game data",
-  "url": "",
-  "note": ""
+  "value": 10.6,
+  "tag": "from third-party source",
+  "source": "KBB",
+  "url": "https://www.kbb.com/toyota/corolla-cross-hybrid/2026/specs",
+  "note": "2026 Corolla Cross Hybrid SE AWD"
  },
  "battery_lb": {
   "value": 95,
@@ -102,7 +102,7 @@
  },
  "breakdown": {
   "body_and_frame_lb": {
-   "value": 1753,
+   "value": 1710,
    "tag": "typical",
    "note": "body and frame = curb weight minus every other part"
   },
@@ -122,12 +122,12 @@
    "note": "typical for the class and powertrain"
   },
   "fuel_and_fluids_lb": {
-   "value": 98,
+   "value": 97,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
   "interior_lb": {
-   "value": 430,
+   "value": 423,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
@@ -142,13 +142,13 @@
    "note": "typical for the class and powertrain"
   },
   "suspension_and_steering_lb": {
-   "value": 241,
+   "value": 237,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   }
  },
  "unsprung_front_corner_lb": {
-  "value": 89,
+  "value": 88,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
@@ -158,22 +158,22 @@
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "sprung_lb": {
-  "value": 3090,
+  "value": 3037,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "inertia_yaw_lb_ft2": {
-  "value": 71722,
+  "value": 70576,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_pitch_lb_ft2": {
-  "value": 61949,
+  "value": 60959,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_roll_lb_ft2": {
-  "value": 14022,
+  "value": 13798,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },

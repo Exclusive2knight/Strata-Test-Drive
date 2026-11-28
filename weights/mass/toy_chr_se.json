@@ -3,21 +3,21 @@
  "trim": "2027 Toyota C-HR SE AWD",
  "class": "suv",
  "curb_weight_lb": {
-  "value": 4390,
+  "value": 4320,
   "tag": "estimated for this class",
-  "source": "game data (model-level mass)",
-  "url": "",
-  "note": "not yet researched for this trim"
+  "source": "sibling: 2026 C-HR XSE AWD (KBB 4,366 lb) less ~45 lb trim",
+  "url": "https://www.kbb.com/toyota/c-hr/2026/specs/",
+  "note": "not found: no SE weight listed"
  },
  "front_curb_lb": {
-  "value": 2283,
+  "value": 2247,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
   "note": "front share 52% for this class / layout"
  },
  "rear_curb_lb": {
-  "value": 2107,
+  "value": 2073,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -102,7 +102,7 @@
  },
  "breakdown": {
   "body_and_frame_lb": {
-   "value": 2034,
+   "value": 1978,
    "tag": "typical",
    "note": "body and frame = curb weight minus every other part"
   },
@@ -127,7 +127,7 @@
    "note": "typical for the class and powertrain"
   },
   "interior_lb": {
-   "value": 549,
+   "value": 540,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
@@ -142,38 +142,38 @@
    "note": "typical for the class and powertrain"
   },
   "suspension_and_steering_lb": {
-   "value": 307,
+   "value": 302,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   }
  },
  "unsprung_front_corner_lb": {
-  "value": 109,
+  "value": 108,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "unsprung_rear_corner_lb": {
-  "value": 106,
+  "value": 105,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "sprung_lb": {
-  "value": 3960,
+  "value": 3894,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "inertia_yaw_lb_ft2": {
-  "value": 94261,
+  "value": 92758,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_pitch_lb_ft2": {
-  "value": 80819,
+  "value": 79530,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_roll_lb_ft2": {
-  "value": 17971,
+  "value": 17684,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },

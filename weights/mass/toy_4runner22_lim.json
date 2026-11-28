@@ -3,21 +3,21 @@
  "trim": "2022 Toyota 4Runner Limited 4x4",
  "class": "suv",
  "curb_weight_lb": {
-  "value": 4810,
-  "tag": "estimated for this class",
-  "source": "game data (model-level mass)",
-  "url": "",
-  "note": "not yet researched for this trim"
+  "value": 4805,
+  "tag": "from third-party source",
+  "source": "KBB",
+  "url": "https://www.kbb.com/toyota/4runner/2022/specs",
+  "note": "2022 4Runner Limited 4WD"
  },
  "front_curb_lb": {
-  "value": 2694,
+  "value": 2691,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
   "note": "front share 56% for this class / layout"
  },
  "rear_curb_lb": {
-  "value": 2116,
+  "value": 2114,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -52,11 +52,11 @@
   "note": "typical suv payload"
  },
  "tow_lb": {
-  "value": 3500,
-  "tag": "typical",
-  "source": "",
-  "url": "",
-  "note": "typical suv tow rating"
+  "value": 5000,
+  "tag": "from third-party source",
+  "source": "KBB",
+  "url": "https://www.kbb.com/toyota/4runner/2022/specs",
+  "note": "2022 4Runner Limited 4WD"
  },
  "gcwr_lb": {
   "value": 9510,
@@ -73,11 +73,11 @@
   "note": "10% of the tow rating (typical tongue limit)"
  },
  "tank_gal": {
-  "value": 23.0,
-  "tag": "estimated for this class",
-  "source": "game data",
-  "url": "",
-  "note": ""
+  "value": 23,
+  "tag": "from third-party source",
+  "source": "KBB",
+  "url": "https://www.kbb.com/toyota/4runner/2022/specs",
+  "note": "2022 4Runner Limited 4WD"
  },
  "battery_lb": {
   "value": 0,
@@ -102,7 +102,7 @@
  },
  "breakdown": {
   "body_and_frame_lb": {
-   "value": 2791,
+   "value": 2787,
    "tag": "typical",
    "note": "body and frame = curb weight minus every other part"
   },
@@ -142,7 +142,7 @@
    "note": "typical for the class and powertrain"
   },
   "suspension_and_steering_lb": {
-   "value": 337,
+   "value": 336,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   }
@@ -158,22 +158,22 @@
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "sprung_lb": {
-  "value": 4286,
+  "value": 4281,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "inertia_yaw_lb_ft2": {
-  "value": 123712,
+  "value": 123584,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_pitch_lb_ft2": {
-  "value": 107427,
+  "value": 107316,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_roll_lb_ft2": {
-  "value": 24302,
+  "value": 24277,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },

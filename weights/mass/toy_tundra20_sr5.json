@@ -3,32 +3,32 @@
  "trim": "2020 Toyota Tundra SR5 CrewMax 4x4",
  "class": "pickup",
  "curb_weight_lb": {
-  "value": 5600,
-  "tag": "estimated for this class",
-  "source": "game data (model-level mass)",
-  "url": "",
-  "note": "not yet researched for this trim"
+  "value": 5633,
+  "tag": "from third-party source",
+  "source": "Toyota Canada press specifications (2020 Tundra CrewMax, ipressroom copy)",
+  "url": "https://s3.amazonaws.com/cms.ipressroom.com/152/files/20201/Toyota_Specifications_Tundra_2020_Crewmax.pdf",
+  "note": "2020 Tundra 4x4 CrewMax short bed (Canadian spec; tank is the 38 gal option)"
  },
  "front_curb_lb": {
-  "value": 3136,
+  "value": 3154,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
   "note": "front share 56% for this class / layout"
  },
  "rear_curb_lb": {
-  "value": 2464,
+  "value": 2479,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
   "note": ""
  },
  "gvwr_lb": {
-  "value": 7300,
-  "tag": "estimated for this class",
-  "source": "",
-  "url": "",
-  "note": "curb + 1700 lb typical pickup payload"
+  "value": 7198,
+  "tag": "from third-party source",
+  "source": "Toyota Canada press specifications (2020 Tundra CrewMax, ipressroom copy)",
+  "url": "https://s3.amazonaws.com/cms.ipressroom.com/152/files/20201/Toyota_Specifications_Tundra_2020_Crewmax.pdf",
+  "note": "2020 Tundra 4x4 CrewMax short bed (Canadian spec; tank is the 38 gal option)"
  },
  "front_gawr_lb": {
   "value": 4420,
@@ -45,18 +45,18 @@
   "note": "rear share of GVWR + 8% margin, load sits rearward (typical)"
  },
  "payload_lb": {
-  "value": 1700,
-  "tag": "typical",
-  "source": "",
-  "url": "",
-  "note": "typical pickup payload"
+  "value": 1567,
+  "tag": "from third-party source",
+  "source": "Toyota Canada press specifications (2020 Tundra CrewMax, ipressroom copy)",
+  "url": "https://s3.amazonaws.com/cms.ipressroom.com/152/files/20201/Toyota_Specifications_Tundra_2020_Crewmax.pdf",
+  "note": "2020 Tundra 4x4 CrewMax short bed (Canadian spec; tank is the 38 gal option)"
  },
  "tow_lb": {
-  "value": 11000,
-  "tag": "typical",
-  "source": "",
-  "url": "",
-  "note": "typical pickup tow rating"
+  "value": 9200,
+  "tag": "from third-party source",
+  "source": "Toyota Canada press specifications (2020 Tundra CrewMax, ipressroom copy)",
+  "url": "https://s3.amazonaws.com/cms.ipressroom.com/152/files/20201/Toyota_Specifications_Tundra_2020_Crewmax.pdf",
+  "note": "2020 Tundra 4x4 CrewMax short bed (Canadian spec; tank is the 38 gal option)"
  },
  "gcwr_lb": {
   "value": 18300,
@@ -73,11 +73,11 @@
   "note": "10% of the tow rating (typical tongue limit)"
  },
  "tank_gal": {
-  "value": 38.0,
-  "tag": "estimated for this class",
-  "source": "game data",
-  "url": "",
-  "note": ""
+  "value": 38,
+  "tag": "from third-party source",
+  "source": "Toyota Canada press specifications (2020 Tundra CrewMax, ipressroom copy)",
+  "url": "https://s3.amazonaws.com/cms.ipressroom.com/152/files/20201/Toyota_Specifications_Tundra_2020_Crewmax.pdf",
+  "note": "2020 Tundra 4x4 CrewMax short bed (Canadian spec; tank is the 38 gal option)"
  },
  "battery_lb": {
   "value": 0,
@@ -102,7 +102,7 @@
  },
  "breakdown": {
   "body_and_frame_lb": {
-   "value": 3091,
+   "value": 3119,
    "tag": "typical",
    "note": "body and frame = curb weight minus every other part"
   },
@@ -127,7 +127,7 @@
    "note": "typical for the class and powertrain"
   },
   "interior_lb": {
-   "value": 560,
+   "value": 563,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
@@ -142,7 +142,7 @@
    "note": "typical for the class and powertrain"
   },
   "suspension_and_steering_lb": {
-   "value": 420,
+   "value": 422,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   }
@@ -158,22 +158,22 @@
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "sprung_lb": {
-  "value": 4952,
+  "value": 4985,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "inertia_yaw_lb_ft2": {
-  "value": 204750,
+  "value": 205956,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_pitch_lb_ft2": {
-  "value": 176463,
+  "value": 177503,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_roll_lb_ft2": {
-  "value": 35458,
+  "value": 35667,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },

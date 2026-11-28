@@ -3,32 +3,32 @@
  "trim": "2021 Toyota Land Cruiser Heritage Edition",
  "class": "full_suv",
  "curb_weight_lb": {
-  "value": 5820,
-  "tag": "estimated for this class",
-  "source": "game data (model-level mass)",
-  "url": "",
-  "note": "not yet researched for this trim"
+  "value": 5715,
+  "tag": "from third-party source",
+  "source": "Cars.com",
+  "url": "https://www.cars.com/research/toyota-land_cruiser-2021/specs/414668",
+  "note": "2021 Land Cruiser Heritage Edition 4WD"
  },
  "front_curb_lb": {
-  "value": 3259,
+  "value": 3200,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
   "note": "front share 56% for this class / layout"
  },
  "rear_curb_lb": {
-  "value": 2561,
+  "value": 2515,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
   "note": ""
  },
  "gvwr_lb": {
-  "value": 7520,
-  "tag": "estimated for this class",
-  "source": "",
-  "url": "",
-  "note": "curb + 1700 lb typical full_suv payload"
+  "value": 7385,
+  "tag": "from third-party source",
+  "source": "Cars.com",
+  "url": "https://www.cars.com/research/toyota-land_cruiser-2021/specs/414668",
+  "note": "2021 Land Cruiser Heritage Edition 4WD"
  },
  "front_gawr_lb": {
   "value": 4550,
@@ -45,18 +45,18 @@
   "note": "rear share of GVWR + 8% margin, load sits rearward (typical)"
  },
  "payload_lb": {
-  "value": 1700,
-  "tag": "typical",
+  "value": 1670,
+  "tag": "estimated for this class",
   "source": "",
   "url": "",
-  "note": "typical full_suv payload"
+  "note": "GVWR - curb"
  },
  "tow_lb": {
-  "value": 8000,
-  "tag": "typical",
-  "source": "",
-  "url": "",
-  "note": "typical full_suv tow rating"
+  "value": 8100,
+  "tag": "from third-party source",
+  "source": "Cars.com",
+  "url": "https://www.cars.com/research/toyota-land_cruiser-2021/specs/414668",
+  "note": "2021 Land Cruiser Heritage Edition 4WD"
  },
  "gcwr_lb": {
   "value": 15520,
@@ -66,18 +66,18 @@
   "note": "GVWR + tow rating (typical relation)"
  },
  "tongue_lb": {
-  "value": 800,
-  "tag": "typical",
-  "source": "",
-  "url": "",
-  "note": "10% of the tow rating (typical tongue limit)"
+  "value": 810,
+  "tag": "from third-party source",
+  "source": "Cars.com",
+  "url": "https://www.cars.com/research/toyota-land_cruiser-2021/specs/414668",
+  "note": "2021 Land Cruiser Heritage Edition 4WD"
  },
  "tank_gal": {
-  "value": 24.6,
-  "tag": "estimated for this class",
-  "source": "game data",
-  "url": "",
-  "note": ""
+  "value": 25,
+  "tag": "from third-party source",
+  "source": "Cars.com",
+  "url": "https://www.cars.com/research/toyota-land_cruiser-2021/specs/414668",
+  "note": "2021 Land Cruiser Heritage Edition 4WD"
  },
  "battery_lb": {
   "value": 0,
@@ -87,7 +87,7 @@
   "note": "about 13 lb per kWh for a pack (pack-level energy density ~170 Wh/kg); hybrid packs ~70-110 lb"
  },
  "cg_height_in": {
-  "value": 27.7,
+  "value": 27.6,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -102,7 +102,7 @@
  },
  "breakdown": {
   "body_and_frame_lb": {
-   "value": 3285,
+   "value": 3199,
    "tag": "typical",
    "note": "body and frame = curb weight minus every other part"
   },
@@ -122,12 +122,12 @@
    "note": "typical for the class and powertrain"
   },
   "fuel_and_fluids_lb": {
-   "value": 182,
+   "value": 184,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
   "interior_lb": {
-   "value": 728,
+   "value": 714,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
@@ -142,38 +142,38 @@
    "note": "typical for the class and powertrain"
   },
   "suspension_and_steering_lb": {
-   "value": 407,
+   "value": 400,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   }
  },
  "unsprung_front_corner_lb": {
-  "value": 139,
+  "value": 138,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "unsprung_rear_corner_lb": {
-  "value": 135,
+  "value": 134,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "sprung_lb": {
-  "value": 5272,
+  "value": 5171,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "inertia_yaw_lb_ft2": {
-  "value": 157176,
+  "value": 154341,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_pitch_lb_ft2": {
-  "value": 136602,
+  "value": 134137,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_roll_lb_ft2": {
-  "value": 31284,
+  "value": 30719,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },

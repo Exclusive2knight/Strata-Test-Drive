@@ -3,21 +3,21 @@
  "trim": "2026 Toyota Prius Prius Plug-in XSE",
  "class": "car",
  "curb_weight_lb": {
-  "value": 3130,
-  "tag": "estimated for this class",
-  "source": "game data (model-level mass)",
-  "url": "",
-  "note": "not yet researched for this trim"
+  "value": 3516,
+  "tag": "from third-party source",
+  "source": "KBB",
+  "url": "https://www.kbb.com/toyota/prius-plug-in-hybrid/2026/specs",
+  "note": "2026 Prius Plug-in XSE"
  },
  "front_curb_lb": {
-  "value": 1878,
+  "value": 2110,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
   "note": "front share 60% for this class / layout"
  },
  "rear_curb_lb": {
-  "value": 1252,
+  "value": 1406,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -73,21 +73,21 @@
   "note": "10% of the tow rating (typical tongue limit)"
  },
  "tank_gal": {
-  "value": 10.8,
-  "tag": "estimated for this class",
-  "source": "game data",
-  "url": "",
-  "note": ""
+  "value": 10.6,
+  "tag": "from third-party source",
+  "source": "KBB",
+  "url": "https://www.kbb.com/toyota/prius-plug-in-hybrid/2026/specs",
+  "note": "2026 Prius Plug-in XSE"
  },
  "battery_lb": {
   "value": 177,
-  "tag": "typical",
-  "source": "",
-  "url": "",
-  "note": "about 13 lb per kWh for a pack (pack-level energy density ~170 Wh/kg); hybrid packs ~70-110 lb"
+  "tag": "estimated for this class",
+  "source": "KBB",
+  "url": "https://www.kbb.com/toyota/prius-plug-in-hybrid/2026/specs",
+  "note": "13.6 kWh pack x ~13 lb/kWh (pack-level ~170 Wh/kg, typical)"
  },
  "cg_height_in": {
-  "value": 20.6,
+  "value": 20.9,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -100,9 +100,16 @@
   "url": "",
   "note": ""
  },
+ "battery_kwh": {
+  "value": 13.6,
+  "tag": "from third-party source",
+  "source": "KBB",
+  "url": "https://www.kbb.com/toyota/prius-plug-in-hybrid/2026/specs",
+  "note": "2026 Prius Plug-in XSE"
+ },
  "breakdown": {
   "body_and_frame_lb": {
-   "value": 1422,
+   "value": 1733,
    "tag": "typical",
    "note": "body and frame = curb weight minus every other part"
   },
@@ -122,12 +129,12 @@
    "note": "typical for the class and powertrain"
   },
   "fuel_and_fluids_lb": {
-   "value": 98,
+   "value": 97,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
   "interior_lb": {
-   "value": 391,
+   "value": 440,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
@@ -142,38 +149,38 @@
    "note": "typical for the class and powertrain"
   },
   "suspension_and_steering_lb": {
-   "value": 219,
+   "value": 246,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   }
  },
  "unsprung_front_corner_lb": {
-  "value": 87,
+  "value": 89,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "unsprung_rear_corner_lb": {
-  "value": 85,
+  "value": 87,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "sprung_lb": {
-  "value": 2786,
+  "value": 3164,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "inertia_yaw_lb_ft2": {
-  "value": 71279,
+  "value": 80069,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_pitch_lb_ft2": {
-  "value": 60436,
+  "value": 67889,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_roll_lb_ft2": {
-  "value": 12020,
+  "value": 13502,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },

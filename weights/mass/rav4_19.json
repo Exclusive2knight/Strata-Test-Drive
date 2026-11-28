@@ -3,21 +3,21 @@
  "trim": "2019 Toyota RAV4 Hybrid XSE",
  "class": "suv",
  "curb_weight_lb": {
-  "value": 3880,
-  "tag": "estimated for this class",
-  "source": "game data (model-level mass)",
-  "url": "",
-  "note": "not yet researched for this trim"
+  "value": 3755,
+  "tag": "from third-party source",
+  "source": "KBB",
+  "url": "https://www.kbb.com/toyota/rav4-hybrid/2019/specs",
+  "note": "2019 RAV4 Hybrid XSE AWD"
  },
  "front_curb_lb": {
-  "value": 2212,
+  "value": 2141,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
   "note": "front share 57% for this class / layout"
  },
  "rear_curb_lb": {
-  "value": 1668,
+  "value": 1614,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -74,10 +74,10 @@
  },
  "tank_gal": {
   "value": 14.5,
-  "tag": "estimated for this class",
-  "source": "game data",
-  "url": "",
-  "note": ""
+  "tag": "from third-party source",
+  "source": "KBB",
+  "url": "https://www.kbb.com/toyota/rav4-hybrid/2019/specs",
+  "note": "2019 RAV4 Hybrid XSE AWD"
  },
  "battery_lb": {
   "value": 95,
@@ -87,7 +87,7 @@
   "note": "about 13 lb per kWh for a pack (pack-level energy density ~170 Wh/kg); hybrid packs ~70-110 lb"
  },
  "cg_height_in": {
-  "value": 24.5,
+  "value": 24.4,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -102,7 +102,7 @@
  },
  "breakdown": {
   "body_and_frame_lb": {
-   "value": 1979,
+   "value": 1879,
    "tag": "typical",
    "note": "body and frame = curb weight minus every other part"
   },
@@ -127,7 +127,7 @@
    "note": "typical for the class and powertrain"
   },
   "interior_lb": {
-   "value": 485,
+   "value": 469,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   },
@@ -142,7 +142,7 @@
    "note": "typical for the class and powertrain"
   },
   "suspension_and_steering_lb": {
-   "value": 272,
+   "value": 263,
    "tag": "typical",
    "note": "typical for the class and powertrain"
   }
@@ -153,27 +153,27 @@
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "unsprung_rear_corner_lb": {
-  "value": 103,
+  "value": 102,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "sprung_lb": {
-  "value": 3464,
+  "value": 3341,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "inertia_yaw_lb_ft2": {
-  "value": 89421,
+  "value": 86540,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_pitch_lb_ft2": {
-  "value": 76897,
+  "value": 74420,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_roll_lb_ft2": {
-  "value": 17720,
+  "value": 17149,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },

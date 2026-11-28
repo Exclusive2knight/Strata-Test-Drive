@@ -3,21 +3,21 @@
  "trim": "2027 Toyota bZ Limited FWD",
  "class": "suv",
  "curb_weight_lb": {
-  "value": 4230,
+  "value": 4235,
   "tag": "estimated for this class",
-  "source": "game data (model-level mass)",
-  "url": "",
-  "note": "not yet researched for this trim"
+  "source": "sibling: 2026 bZ Limited AWD (KBB 4,453 lb) less the XLE AWD-to-FWD gap (220 lb)",
+  "url": "https://www.kbb.com/toyota/bz/2026/specs",
+  "note": "2027 not published; no Limited FWD figure"
  },
  "front_curb_lb": {
-  "value": 2200,
+  "value": 2203,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
   "note": "front share 52% for this class / layout"
  },
  "rear_curb_lb": {
-  "value": 2030,
+  "value": 2032,
   "tag": "estimated for this class",
   "source": "",
   "url": "",
@@ -81,10 +81,10 @@
  },
  "battery_lb": {
   "value": 971,
-  "tag": "typical",
-  "source": "",
-  "url": "",
-  "note": "about 13 lb per kWh for a pack (pack-level energy density ~170 Wh/kg); hybrid packs ~70-110 lb"
+  "tag": "estimated for this class",
+  "source": "sibling: 2026 bZ Limited AWD (KBB 4,453 lb) less the XLE AWD-to-FWD gap (220 lb)",
+  "url": "https://www.kbb.com/toyota/bz/2026/specs",
+  "note": "74.7 kWh pack x ~13 lb/kWh (pack-level ~170 Wh/kg, typical)"
  },
  "cg_height_in": {
   "value": 22.1,
@@ -100,9 +100,16 @@
   "url": "",
   "note": ""
  },
+ "battery_kwh": {
+  "value": 74.7,
+  "tag": "estimated for this class",
+  "source": "sibling: 2026 bZ Limited AWD (KBB 4,453 lb) less the XLE AWD-to-FWD gap (220 lb)",
+  "url": "https://www.kbb.com/toyota/bz/2026/specs",
+  "note": "2027 not published; no Limited FWD figure"
+ },
  "breakdown": {
   "body_and_frame_lb": {
-   "value": 1955,
+   "value": 1960,
    "tag": "typical",
    "note": "body and frame = curb weight minus every other part"
   },
@@ -158,22 +165,22 @@
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "sprung_lb": {
-  "value": 3804,
+  "value": 3809,
   "tag": "estimated for this class",
   "note": "typical wheel, tire, brake and suspension share per corner"
  },
  "inertia_yaw_lb_ft2": {
-  "value": 96631,
+  "value": 96745,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_pitch_lb_ft2": {
-  "value": 83524,
+  "value": 83623,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
  "inertia_roll_lb_ft2": {
-  "value": 17480,
+  "value": 17501,
   "tag": "estimated for this class",
   "note": "uniform box over the body's length/width/height"
  },
