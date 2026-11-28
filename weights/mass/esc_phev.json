@@ -1,0 +1,195 @@
+{
+ "id": "esc_phev",
+ "trim": "2025 Ford Escape Plug-In Hybrid",
+ "class": "suv",
+ "curb_weight_lb": {
+  "value": 3860,
+  "tag": "estimated for this class",
+  "source": "game data (model-level mass)",
+  "url": "",
+  "note": "not yet researched for this trim"
+ },
+ "front_curb_lb": {
+  "value": 2316,
+  "tag": "estimated for this class",
+  "source": "",
+  "url": "",
+  "note": "front share 60% for this class / layout"
+ },
+ "rear_curb_lb": {
+  "value": 1544,
+  "tag": "estimated for this class",
+  "source": "",
+  "url": "",
+  "note": ""
+ },
+ "gvwr_lb": {
+  "value": 5060,
+  "tag": "estimated for this class",
+  "source": "",
+  "url": "",
+  "note": "curb + 1200 lb typical suv payload"
+ },
+ "front_gawr_lb": {
+  "value": 3280,
+  "tag": "estimated for this class",
+  "source": "",
+  "url": "",
+  "note": "front share of GVWR + 8% margin (typical)"
+ },
+ "rear_gawr_lb": {
+  "value": 2730,
+  "tag": "estimated for this class",
+  "source": "",
+  "url": "",
+  "note": "rear share of GVWR + 8% margin, load sits rearward (typical)"
+ },
+ "payload_lb": {
+  "value": 1200,
+  "tag": "typical",
+  "source": "",
+  "url": "",
+  "note": "typical suv payload"
+ },
+ "tow_lb": {
+  "value": 3500,
+  "tag": "typical",
+  "source": "",
+  "url": "",
+  "note": "typical suv tow rating"
+ },
+ "gcwr_lb": {
+  "value": 8560,
+  "tag": "estimated for this class",
+  "source": "",
+  "url": "",
+  "note": "GVWR + tow rating (typical relation)"
+ },
+ "tongue_lb": {
+  "value": 350,
+  "tag": "typical",
+  "source": "",
+  "url": "",
+  "note": "10% of the tow rating (typical tongue limit)"
+ },
+ "tank_gal": {
+  "value": 11.1,
+  "tag": "estimated for this class",
+  "source": "game data",
+  "url": "",
+  "note": ""
+ },
+ "battery_lb": {
+  "value": 187,
+  "tag": "typical",
+  "source": "",
+  "url": "",
+  "note": "about 13 lb per kWh for a pack (pack-level energy density ~170 Wh/kg); hybrid packs ~70-110 lb"
+ },
+ "cg_height_in": {
+  "value": 24.4,
+  "tag": "estimated for this class",
+  "source": "",
+  "url": "",
+  "note": "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
+ },
+ "fuel_type": {
+  "value": "gasoline",
+  "tag": "typical",
+  "source": "",
+  "url": "",
+  "note": ""
+ },
+ "breakdown": {
+  "body_and_frame_lb": {
+   "value": 1892,
+   "tag": "typical",
+   "note": "body and frame = curb weight minus every other part"
+  },
+  "engine_lb": {
+   "value": 340,
+   "tag": "typical",
+   "note": "typical for the class and powertrain"
+  },
+  "transmission_or_motors_lb": {
+   "value": 230,
+   "tag": "typical",
+   "note": "typical for the class and powertrain"
+  },
+  "battery_lb": {
+   "value": 222,
+   "tag": "typical",
+   "note": "typical for the class and powertrain"
+  },
+  "fuel_and_fluids_lb": {
+   "value": 100,
+   "tag": "typical",
+   "note": "typical for the class and powertrain"
+  },
+  "interior_lb": {
+   "value": 482,
+   "tag": "typical",
+   "note": "typical for the class and powertrain"
+  },
+  "wheels_and_tires_lb": {
+   "value": 232,
+   "tag": "typical",
+   "note": "typical for the class and powertrain"
+  },
+  "brakes_lb": {
+   "value": 92,
+   "tag": "typical",
+   "note": "typical for the class and powertrain"
+  },
+  "suspension_and_steering_lb": {
+   "value": 270,
+   "tag": "typical",
+   "note": "typical for the class and powertrain"
+  }
+ },
+ "unsprung_front_corner_lb": {
+  "value": 105,
+  "tag": "estimated for this class",
+  "note": "typical wheel, tire, brake and suspension share per corner"
+ },
+ "unsprung_rear_corner_lb": {
+  "value": 103,
+  "tag": "estimated for this class",
+  "note": "typical wheel, tire, brake and suspension share per corner"
+ },
+ "sprung_lb": {
+  "value": 3444,
+  "tag": "estimated for this class",
+  "note": "typical wheel, tire, brake and suspension share per corner"
+ },
+ "inertia_yaw_lb_ft2": {
+  "value": 85316,
+  "tag": "estimated for this class",
+  "note": "uniform box over the body's length/width/height"
+ },
+ "inertia_pitch_lb_ft2": {
+  "value": 73491,
+  "tag": "estimated for this class",
+  "note": "uniform box over the body's length/width/height"
+ },
+ "inertia_roll_lb_ft2": {
+  "value": 16417,
+  "tag": "estimated for this class",
+  "note": "uniform box over the body's length/width/height"
+ },
+ "length_in": {
+  "value": 182.5,
+  "tag": "from third-party source",
+  "note": "from the game's 3D model of this car"
+ },
+ "track_in": {
+  "value": 62.5,
+  "tag": "from third-party source",
+  "note": "from the game's 3D model of this car"
+ },
+ "wheelbase_in": {
+  "value": 106.7,
+  "tag": "from third-party source",
+  "note": "from the game's 3D model of this car"
+ }
+}

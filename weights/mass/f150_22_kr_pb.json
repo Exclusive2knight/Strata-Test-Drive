@@ -1,0 +1,195 @@
+{
+ "id": "f150_22_kr_pb",
+ "trim": "2022 Ford F-150 King Ranch PowerBoost SuperCrew 4x4",
+ "class": "pickup",
+ "curb_weight_lb": {
+  "value": 5640,
+  "tag": "estimated for this class",
+  "source": "game data (model-level mass)",
+  "url": "",
+  "note": "not yet researched for this trim"
+ },
+ "front_curb_lb": {
+  "value": 3158,
+  "tag": "estimated for this class",
+  "source": "",
+  "url": "",
+  "note": "front share 56% for this class / layout"
+ },
+ "rear_curb_lb": {
+  "value": 2482,
+  "tag": "estimated for this class",
+  "source": "",
+  "url": "",
+  "note": ""
+ },
+ "gvwr_lb": {
+  "value": 7340,
+  "tag": "estimated for this class",
+  "source": "",
+  "url": "",
+  "note": "curb + 1700 lb typical pickup payload"
+ },
+ "front_gawr_lb": {
+  "value": 4440,
+  "tag": "estimated for this class",
+  "source": "",
+  "url": "",
+  "note": "front share of GVWR + 8% margin (typical)"
+ },
+ "rear_gawr_lb": {
+  "value": 4120,
+  "tag": "estimated for this class",
+  "source": "",
+  "url": "",
+  "note": "rear share of GVWR + 8% margin, load sits rearward (typical)"
+ },
+ "payload_lb": {
+  "value": 1700,
+  "tag": "typical",
+  "source": "",
+  "url": "",
+  "note": "typical pickup payload"
+ },
+ "tow_lb": {
+  "value": 11000,
+  "tag": "typical",
+  "source": "",
+  "url": "",
+  "note": "typical pickup tow rating"
+ },
+ "gcwr_lb": {
+  "value": 18340,
+  "tag": "estimated for this class",
+  "source": "",
+  "url": "",
+  "note": "GVWR + tow rating (typical relation)"
+ },
+ "tongue_lb": {
+  "value": 1100,
+  "tag": "typical",
+  "source": "",
+  "url": "",
+  "note": "10% of the tow rating (typical tongue limit)"
+ },
+ "tank_gal": {
+  "value": 30.6,
+  "tag": "estimated for this class",
+  "source": "game data",
+  "url": "",
+  "note": ""
+ },
+ "battery_lb": {
+  "value": 0,
+  "tag": "typical",
+  "source": "",
+  "url": "",
+  "note": "about 13 lb per kWh for a pack (pack-level energy density ~170 Wh/kg); hybrid packs ~70-110 lb"
+ },
+ "cg_height_in": {
+  "value": 29.5,
+  "tag": "estimated for this class",
+  "source": "",
+  "url": "",
+  "note": "computed from the mass breakdown (typical component heights for the class, wheel radius from the 3D model)"
+ },
+ "fuel_type": {
+  "value": "gasoline",
+  "tag": "typical",
+  "source": "",
+  "url": "",
+  "note": ""
+ },
+ "breakdown": {
+  "body_and_frame_lb": {
+   "value": 3089,
+   "tag": "typical",
+   "note": "body and frame = curb weight minus every other part"
+  },
+  "engine_lb": {
+   "value": 600,
+   "tag": "typical",
+   "note": "typical for the class and powertrain"
+  },
+  "transmission_or_motors_lb": {
+   "value": 255,
+   "tag": "typical",
+   "note": "typical for the class and powertrain"
+  },
+  "battery_lb": {
+   "value": 35,
+   "tag": "typical",
+   "note": "typical for the class and powertrain"
+  },
+  "fuel_and_fluids_lb": {
+   "value": 242,
+   "tag": "typical",
+   "note": "typical for the class and powertrain"
+  },
+  "interior_lb": {
+   "value": 564,
+   "tag": "typical",
+   "note": "typical for the class and powertrain"
+  },
+  "wheels_and_tires_lb": {
+   "value": 312,
+   "tag": "typical",
+   "note": "typical for the class and powertrain"
+  },
+  "brakes_lb": {
+   "value": 120,
+   "tag": "typical",
+   "note": "typical for the class and powertrain"
+  },
+  "suspension_and_steering_lb": {
+   "value": 423,
+   "tag": "typical",
+   "note": "typical for the class and powertrain"
+  }
+ },
+ "unsprung_front_corner_lb": {
+  "value": 146,
+  "tag": "estimated for this class",
+  "note": "typical wheel, tire, brake and suspension share per corner"
+ },
+ "unsprung_rear_corner_lb": {
+  "value": 178,
+  "tag": "estimated for this class",
+  "note": "typical wheel, tire, brake and suspension share per corner"
+ },
+ "sprung_lb": {
+  "value": 4992,
+  "tag": "estimated for this class",
+  "note": "typical wheel, tire, brake and suspension share per corner"
+ },
+ "inertia_yaw_lb_ft2": {
+  "value": 219531,
+  "tag": "estimated for this class",
+  "note": "uniform box over the body's length/width/height"
+ },
+ "inertia_pitch_lb_ft2": {
+  "value": 189623,
+  "tag": "estimated for this class",
+  "note": "uniform box over the body's length/width/height"
+ },
+ "inertia_roll_lb_ft2": {
+  "value": 35285,
+  "tag": "estimated for this class",
+  "note": "uniform box over the body's length/width/height"
+ },
+ "length_in": {
+  "value": 244.5,
+  "tag": "from third-party source",
+  "note": "from the game's 3D model of this car"
+ },
+ "track_in": {
+  "value": 74.3,
+  "tag": "from third-party source",
+  "note": "from the game's 3D model of this car"
+ },
+ "wheelbase_in": {
+  "value": 145.4,
+  "tag": "from third-party source",
+  "note": "from the game's 3D model of this car"
+ }
+}

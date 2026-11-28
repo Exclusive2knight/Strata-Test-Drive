@@ -543,6 +543,7 @@ body:has(#drawer:not([hidden])) #scrBtn,body:has(#drawer:not([hidden])) #walkBtn
 #chatBox form{display:flex;gap:6px}#chatBox input{flex:1;min-width:0;border-radius:10px;border:1px solid rgba(255,255,255,.15);background:rgba(0,0,0,.35);color:#fff;padding:7px 9px;font:inherit}
 #chatBox button{border:0;border-radius:10px;padding:7px 12px;background:#35c2bf;color:#06201f;font:700 13px var(--f-ui,system-ui)}
 #chatBox .hd{display:flex;justify-content:space-between;align-items:center;font-weight:700}#chatBox .hd button{background:transparent;color:#cfe0e2;padding:2px 6px}
+.wtG{display:grid;gap:8px;margin:6px 0}.wtB{position:relative;padding:8px 10px 8px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid var(--line);overflow:hidden}.wtB>i{position:absolute;left:0;bottom:0;height:4px;background:#35c2bf;transition:width .3s}.wtB>em{position:absolute;bottom:0;width:2px;height:8px;background:rgba(255,255,255,.5)}.wtB.over{border-color:#e0574f;background:rgba(224,87,79,.12)}.wtB.over>i{background:#e0574f}.wtBt{display:flex;justify-content:space-between;gap:8px}.wtBt small{color:var(--dim,#9aa)}.wtB>small{display:block;color:var(--dim,#9aa);font-size:12px;margin-top:2px}.wtSs{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin:8px 0}.wtS{padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.05)}.wtS span{display:block;font-size:12px;color:var(--dim,#9aa)}.wtS b{font-size:17px}.wtS small{display:block;font-size:11px;color:var(--dim,#9aa)}.wtS small.bad{color:#f08a7e}.wtS small.good{color:#6fd39a}.wtW{padding:10px 12px;border-radius:12px;background:rgba(224,87,79,.15);border:1px solid #e0574f;margin:6px 0}.wtS2{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}.wtS2>div{padding:8px;border-radius:10px;background:rgba(255,255,255,.05)}.wtS2 b{display:block;font-size:15px}.wtS2 small{font-size:11px;color:var(--dim,#9aa)}.wtStack{display:flex;height:18px;border-radius:9px;overflow:hidden;margin:10px 0 6px}.wtLeg{display:grid;grid-template-columns:repeat(2,1fr);gap:3px 10px;font-size:12px}.wtLeg i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px}
 .slRow{display:flex;align-items:center;gap:10px;padding:10px 12px;margin:6px 0;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid var(--line)}.slRow span{min-width:76px;font-weight:600}.slRow input{flex:1;accent-color:#35c2bf;height:28px}.slRow b{min-width:44px;text-align:right}
 #crashDlg{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:80;width:min(86vw,320px);padding:18px;border-radius:22px;background:rgba(28,28,30,.96);color:#fff;text-align:center;font:500 14px var(--f-ui,system-ui);box-shadow:0 12px 40px rgba(0,0,0,.5)}
 #crashDlg[hidden]{display:none}#crashDlg b{font-size:18px;color:#ff453a}#crashDlg p{margin:8px 0 14px;color:#ddd}#crashDlg div{display:flex;gap:8px}#crashDlg button{flex:1;border:0;border-radius:12px;padding:10px;font:700 14px var(--f-ui,system-ui);background:#3a3a3c;color:#fff}#crashDlg #cdCall{background:#ff453a}
@@ -1439,7 +1440,7 @@ html body.chatOn #ui2 .u2left .dk,html body.chatOn #ui2 #u2mm{transform:translat
   <div id="panel">
     <header><strong>Mission Strata <span id="players" hidden></span></strong><input id="setSearch" placeholder="Search…" autocomplete="off"><button id="redo" title="Start your car over in the builder">↺ Redo car</button><button id="close">Done</button></header>
     <div id="tabs">
-      <button class="tab" data-tab="graphics">Graphics</button><button class="tab" data-tab="world">World</button><button class="tab on" data-tab="cars">Car</button><button class="tab" data-tab="features">Features</button><button class="tab" data-tab="display">Display</button><button class="tab" data-tab="controls">Controls</button><button class="tab" data-tab="pedals">Pedals</button><button class="tab" data-tab="seat">Driving position</button><button class="tab" data-tab="load">Load</button>
+      <button class="tab" data-tab="graphics">Graphics</button><button class="tab" data-tab="world">World</button><button class="tab on" data-tab="cars">Car</button><button class="tab" data-tab="features">Features</button><button class="tab" data-tab="display">Display</button><button class="tab" data-tab="controls">Controls</button><button class="tab" data-tab="pedals">Pedals</button><button class="tab" data-tab="seat">Driving position</button><button class="tab" data-tab="load">Load</button><button class="tab" data-tab="weights">Weights</button>
       <button class="tab" data-tab="assists">Assists</button><button class="tab" data-tab="sound">Sound</button>
       <button class="tab" data-tab="online">Online</button><button class="tab" data-tab="spawn">Spawn</button><button class="tab" data-tab="tests">Tests</button><button class="tab" data-tab="log">Log</button>
     </div>
@@ -1457,8 +1458,16 @@ html body.chatOn #ui2 .u2left .dk,html body.chatOn #ui2 #u2mm{transform:translat
 <script data-boot>(function(){var p=0;window.__bootP=0;var t=setInterval(function(){if(window.__bootReal){clearInterval(t);return}p+=(0.7-p)*0.025;window.__bootP=p;var a=document.getElementById("bootArc"),n=document.getElementById("bootNeedle"),c=document.getElementById("bootPct");if(a)a.setAttribute("stroke-dasharray",(p*100).toFixed(1)+" 100");if(n)n.style.setProperty("--a",(-135+p*270)+"deg");if(c)c.textContent=String(Math.round(p*100))},120)})()</script>
 <div id="news">
   <div class="nc">
-    <div class="nh"><small>What's new</small><h2 id="newsVer">Version 40 · Downtown built from real road pieces, new suspension, proving ground</h2></div>
+    <div class="nh"><small>What's new</small><h2 id="newsVer">Version 41 · Real vehicle weights, loading screen, roads from road pieces across the map</h2></div>
     <div class="nb"><ul>
+      <li>⚖️ <b>Every car has a real weight profile.</b> Curb weight, front/rear split, GVWR, axle ratings, payload, towing and GCWR for all 1,094 trims. The ones checked so far come from the maker or Cars.com / KBB (Civic Type R 3,188 lb, Camry hybrids 3,450-3,682 lb, RAV4 hybrids and plug-ins, Silverado 1500 LT 4,594 lb); the rest are estimates for their class and get replaced as research goes on.</li>
+      <li>🧳 <b>New Load tab.</b> Add passengers (set your own weight and theirs), cargo with where it sits (trunk or bed, back seat, hitch carrier), a roof load, fuel and a trailer with its load and tongue weight. You see the front and rear axle weights against their ratings, how far each end sits down, and what it does to 0-60, stopping from 60, mpg and the tow capacity you have left. Anything over a rating turns red.</li>
+      <li>🛻 <b>Load really changes how it drives.</b> Weight sits where you put it: 800 lb in a trunk drops the back about 2½ in and lifts the nose, a camper's tongue squats a pickup, and 0-60 slows by about the extra weight. Air suspension levels itself. Burning fuel makes the car lighter.</li>
+      <li>📋 <b>New Weights tab:</b> the car's weight data and where it came from, the payload you're using, and a breakdown of what the weight is made of (body, engine, transmission, batteries, fuel, interior, wheels, brakes, suspension).</li>
+      <li>🛣️ <b>More roads built from road pieces:</b> Harbor Point, Fairhaven and the square intersections across the suburbs, towns and county roads now use the same fitted pieces as downtown (turn lanes, curb returns, stop bars, signals on the right corners).</li>
+      <li>🏪 Store parking lots (Kroger and the rest along Commerce Pkwy) no longer reach into the road, median lights no longer stand in the lanes, and farm buildings stay off the road.</li>
+      <li>🔔 2023 and newer Hondas and 2027 Kias now use their real chimes: startup, forward collision warning, blind spot (Honda) and system alerts.</li>
+    </ul><h4 class="old">Version 40 · Downtown built from real road pieces, new suspension, proving ground</h4><ul>
       <li>🛣️ <b>Downtown's roads are rebuilt piece by piece.</b> Every street, intersection and lane change downtown is now a real road section that fits the next one exactly: proper intersections with curb returns, crosswalks and stop bars, and roads that widen and narrow with real tapers instead of jumping in width.</li>
       <li>🚦 <b>Main St is a proper Michigan-left boulevard.</b> It now crosses every other street (1st St, 3rd St, Woodward Ave, Park Ave and River St), and each block between has a real median U-turn with its own turn lane. The grass median runs right up to the stop bar. 2nd St, Griswold St, Cass Ave and Brush St now end at Fort St and Congress St.</li>
       <li>↰ <b>Turn lanes where streets meet Main St.</b> The cross streets open up into five lanes with a left-turn lane before Main St, then taper back down after it.</li>
@@ -3336,7 +3345,7 @@ function buildNet2(){
   if(!KN)mkR("blvd","Main St",[[-1600,0],[-1525,0]],{lim:35});
   if(!KN)mkR("blvd","Main St",[[-1525,0],...DX.slice(1).flatMap((x,i)=>i<DX.length-2?[[x,0],[(x+DX[i+2])/2,0]]:[[x,0]])],{lim:35});
   if(!KN)DX.forEach((x,i)=>mkR(x===-1000||x===-850?"ave":"st",DXN[i],DY.map(y=>[x,y])));
-  if(KN){for(const [x,y,c,k] of KN.nodes)N(x,y,k?{kind:k}:{ctrl:c});for(const [t,nm,pts,o] of KN.edges)mkR(t,nm,pts,o)}
+  /* (downtown's kit roads go in with the other planned regions once the whole map is built: kitNetApply) */
   // Main St west to I-61 (it becomes Grand River Ave), east over the Clearwater River (it becomes Commerce Pkwy to Fairhaven)
   mkR("blvd","Main St",[[-1890,0],[-1675,0]],{lim:35,tp:[5,150,0.3]});mkR("blvd","Main St",[[-1675,0],[-1600,0]],{lim:35});   /* v38.1: the boulevard starts here: the median opens over 150 m from Grand River Ave */
   mkR("art","Grand River Ave",[[-1890,0],[-2150,0],[-2450,0],[-2710,0]]);
@@ -3616,7 +3625,15 @@ function buildNetKit(){const K=KITMAP;for(const [x,y,ctrl,z] of K.nodes){const o
     /* bridges and ramps: the kit's heights at each point, resampled every 4 m along the edge (e.zp, read by ez) */
     if(kz){const D=[0];for(let i=1;i<P.length;i++)D.push(D[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]));const k=e.L/(D[D.length-1]||1),zp=[];
       for(let u=0;u<=e.L+4;u+=4){const d=Math.min(u/k,D[D.length-1]);let i=0;while(i<D.length-2&&D[i+1]<d)i++;const f=D[i+1]>D[i]?(d-D[i])/(D[i+1]-D[i]):0;zp.push(kz[i]+(kz[i+1]-kz[i])*clamp(f,0,1))}e.zp=zp;e.kitZ=1}}}
-(function buildNet(){if(KITW&&KITMAP)buildNetKit();else buildNet2()
+/* v40: the regions planned from the road kit (tools/kitmaps/knet.py): the old roads they replace come out (matched by their end points) and the
+   planned ones go in, with their kit lane widths, medians and crossovers. Edges and nodes are renumbered after */
+function kitNetApply(){const K=KIT_NET;if(!(KITOLD&&K))return;
+  const hit=(e,q)=>Math.abs(e.a.x-q[0])<1&&Math.abs(e.a.y-q[1])<1&&Math.abs(e.b.x-q[2])<1&&Math.abs(e.b.y-q[3])<1||Math.abs(e.b.x-q[0])<1&&Math.abs(e.b.y-q[1])<1&&Math.abs(e.a.x-q[2])<1&&Math.abs(e.a.y-q[3])<1;
+  if(K.drop&&K.drop.length){const gone=new Set(EDGES.filter(e=>K.drop.some(q=>hit(e,q))));
+    if(gone.size){const keep=EDGES.filter(e=>!gone.has(e));EDGES.length=0;keep.forEach((e,i)=>{e.i=i;EDGES.push(e)});for(const n of NODES)n.E=n.E.filter(r=>!gone.has(r.e))}}
+  for(const [x,y,c,k] of K.nodes)N(x,y,k?{kind:k}:{ctrl:c});for(const [t,nm,pts,o] of K.edges)mkRoad(t,nm,pts,JSON.parse(JSON.stringify(o)));
+  const keepN=NODES.filter(n=>n.E.length);if(keepN.length!==NODES.length){NODES.length=0;keepN.forEach((n,i)=>{n.i=i;NODES.push(n)})}}
+(function buildNet(){if(KITW&&KITMAP)buildNetKit();else{buildNet2();kitNetApply()}
 })();
 const ePick=(ax,ay,bx,by)=>{const f=EDGES.find(e=>Math.hypot(e.a.x-ax,e.a.y-ay)<1&&Math.hypot(e.b.x-bx,e.b.y-by)<1);if(f||!KITW)return f;
   /* the kit world has different roads: places that hang off a named stretch of the old map take the longest two-way road instead, until they are placed on the new map */
@@ -4290,11 +4307,12 @@ const RETAIL_STN=[{x:-2096,s:1,name:"Fuel Stop"},{x:1934,s:1,name:"Fuel Stop"}];
 if(KITW&&KITMAP){RETAIL.length=0;RETAIL_STN.length=0}   /* the old Grand River retail strip sits on fixed spots; the kit world grows its own shops */
 if(W2){const sh=x=>x+(x<0?3155:-160);for(const R of RETAIL){const a=R.a0;R.a0=sh(R.a0);R.a1=R.a1+(R.a0-a);R.ent=R.ent.map(v=>v+(R.a0-a))}for(const T of RETAIL_STN)T.x=sh(T.x)}
 const STORES=[];
-const RB0=13.2;   // lot front edge, measured from the road centre line (road 8.4 + walk 1.8 + a planted strip)
+let RB0=13.2,RBR=8.2;   // lot front edge and the road's kerb, measured from the road centre line (road 8.4 + walk 1.8 + a planted strip). v40: set from the real road (retailSites): in the new world the stores face Commerce Pkwy, a boulevard twice as wide, and their lots sat on its lanes
 function retailSites(){if(XSITES.some(S=>S.custom))return;
+  if(RETAIL.length){let w=8.2;for(const R of RETAIL){const x=(R.a0+R.a1)/2;for(const e of edgesNear(x,0,40)){const p=eProj(e,x,0);if(p.u<0||p.u>e.L||Math.abs(p.t)>4)continue;w=Math.max(w,hwOf(e))}}RBR=w;RB0=w+5.0}
   for(const R of RETAIL){const s=R.s,bf=RB0+R.lotD+4,bb=bf+R.bd,D=bb+3-RB0,ac=(R.a0+R.a1)/2;R.bf=bf;R.bb=bb;R.ac=R.type==="tire"?R.a0+R.bw/2+4:ac;
     const S={kind:"lot",custom:true,R,x:ac,y:s*(RB0+D/2),L:R.a1-R.a0,D,U:[1,0],N:[0,s],stalls:[],chargers:[]};XSITES.push(S);R.S=S;
-    for(const a of R.ent)XSITES.push({kind:"lot",custom:true,drive:true,x:a,y:s*((8.2+RB0)/2+0.05),L:9,D:RB0-8.2+0.1,U:[1,0],N:[0,s],stalls:[]});
+    for(const a of R.ent)XSITES.push({kind:"lot",custom:true,drive:true,x:a,y:s*((RBR+RB0)/2+0.05),L:9,D:RB0-RBR+0.1,U:[1,0],N:[0,s],stalls:[]});
     if(!R.mdl)STORES.push({x:R.ac,y:s*(bf+R.bd/2),U:[1,0],N:[0,s],w:R.bw-0.4,d:R.bd-0.4,hh:R.h,store:R,door:[R.ac+(R.mdl?s:1)*(R.dx||0),s*(bf-1.5)]})}
   // the Fort St garage: a proper concrete driveway from the street, through the kerb, up to the ticket gates
   // the garage driveways: in from Cass Ave (west), out onto Park Ave (east)
@@ -4556,6 +4574,53 @@ function rearGain(v){const m=MD();if(isMon()){const ag=(monF().ws4m==="High Agil
 // ---- vehicle model: four tyres with a combined-slip grip curve, load transfer from body roll and pitch,
 // ---- wheels that spin up and lock, motors with power limits, and ABS / TCS / ESC working on real wheel slip
 let WR=0.36, IW=3.0, HCGB=0.52, KP=0.11, AP=0.13;
+/* v41 weights. Each trim's weight profile comes from tools/weights/build.py (researched specs, US units):
+   [curb lb, front lb, rear lb, GVWR, front GAWR, rear GAWR, payload, tow, GCWR, tongue limit, tank gal, battery lb, CG height in, class, fuel, tag].
+   It's converted to kg and m once here. The car's own weight sits at its curb CG (A behind the front axle); everything else
+   (driver, passengers, cargo, roof load, fuel burned off, trailer tongue) is a list of point masses whose force and moments the suspension
+   feels, so a load sags the springs it sits over and shifts the axle loads, the CG and the inertias */
+const WTS=/*WEIGHTS*/{};const LBKG=0.45359237,FUEL_LBG={gasoline:6.1,diesel:7.1,electric:0};
+function wtProf(k){const r=WTS[k];if(!r)return null;if(r.kg)return r.kg;
+  return r.kg={curb:r[0]*LBKG,fwd:r[1]/r[0],gvwr:r[3]*LBKG,gawrF:r[4]*LBKG,gawrR:r[5]*LBKG,payload:r[6]*LBKG,tow:r[7]*LBKG,gcwr:r[8]*LBKG,tongue:r[9]*LBKG,tankGal:r[10],bat:r[11]*LBKG,cgH:r[12]*0.0254,cls:r[13],fuel:r[14],tag:r[15],lbGal:FUEL_LBG[r[14]]??6.1}}
+function wtApply(){for(const k of ORDER){const T=TRIMS[k],P=wtProf(k);if(!T||!P)continue;T.mass=P.curb;T.fwd=P.fwd;T.cgH=P.cgH}}
+const WT={curb:1700,M:1700,Lm:0,Fz:0,My:0,mh:0,Iyl:0,Ixl:0,Lf:0,Lr:0,h:0.53,xcg:1.4,ycg:0,Iz:3600,front:0,rear:0,gross:0,gcw:0,tongueKg:0,fuelKg:0,paxKg:0,cargoKg:0,roofKg:0,ssf:1.5,warn:0,
+  m:new Float64Array(14),x:new Float64Array(14),y:new Float64Array(14),z:new Float64Array(14),n:0};
+const WT_SEATS=[[0.40,-0.37],[0.80,0.40],[0.80,-0.40],[0.80,0],[1.06,0.40],[1.06,-0.40],[1.06,0]];   // front passenger, 2nd row, 3rd row: share of the wheelbase behind the front axle, left (+)
+function wtAdd(m,x,y,z){if(!m||WT.n>=14)return;const i=WT.n++;WT.m[i]=m;WT.x[i]=x;WT.y[i]=y;WT.z[i]=z}
+function wtBed(){const P=wtProf(st.trim);return !!(P&&/pickup|chassis/.test(P.cls))}
+function wtCargoX(){const w=WB,at=st.cargoAt||"auto";return at==="seat"?0.8*w:at==="bed"||(at==="auto"&&wtBed())?w*0.98:at==="hitch"?w+(VEH&&VEH.tail?VEH.tail[2]-A:1)+0.2:w+0.45}   // trunk / cargo floor: behind the rear axle
+// every load on the car this frame (no allocation): x = metres behind the front axle, y = left, z = height of its own CG
+function wtTick(){const T=TRIMS[st.trim],P=wtProf(st.trim),H=car.hyb||{},w=WB,c=T.mass||1700,h0=T.cgH||0.53,g=9.81;WT.n=0;WT.curb=c;WT.P=P;
+  const nRow=(VEH&&VEH.seats?VEH.seats.length:5)>5?7:4;
+  let pax=0;if(!st.walk){wtAdd(st.driverKg||81.6,0.40*w,0.37,h0+0.05);pax+=st.driverKg||81.6}
+  for(let i=0;i<Math.min(st.dummies||0,nRow);i++){const s=WT_SEATS[i],k=st.dummyKg||81.6;wtAdd(k,s[0]*w,s[1],h0+0.05);pax+=k}
+  const cgo=car.cargo||0,cx=wtCargoX();wtAdd(cgo,cx,0,wtBed()?h0+0.22:h0*0.95);
+  const roof=st.roofKg||0;wtAdd(roof,0.5*w,0,h0*2.75);
+  let fk=0;if(P&&P.lbGal&&H.tank>0){fk=(clamp(H.fuel/H.tank,0,1)-1)*P.tankGal*P.lbGal*LBKG;wtAdd(fk,wtBed()?0.62*w:0.74*w,0,0.35)}   // curb weight is with a full tank: what's burned off comes out here
+  const tN=car.tongueW||0,tX=car.tongueX||-B-1.1;
+  let Lm=0,Mx=0,My=0,Mz=0;for(let i=0;i<WT.n;i++){const m=WT.m[i];Lm+=m;Mx+=m*WT.x[i];My+=m*WT.y[i];Mz+=m*WT.z[i]}
+  const M=c+Lm,xcg=(c*A+Mx)/M,hcg=(c*h0+Mz)/M;let Iyl=0,Ixl=0,Izl=0;
+  for(let i=0;i<WT.n;i++){const m=Math.abs(WT.m[i]),dx=WT.x[i]-A,dz=WT.z[i]-h0*0.6;Iyl+=m*(dx*dx+dz*dz);Ixl+=m*(WT.y[i]*WT.y[i]+dz*dz);const ex=WT.x[i]-xcg;Izl+=m*(ex*ex+WT.y[i]*WT.y[i])}
+  const len=VEH&&VEH.len||4.7,wid=VEH&&VEH.width||1.85,dc=A-xcg;
+  WT.M=M;WT.Lm=Lm;WT.Fz=Lm*g+tN;WT.My=g*(Lm*A-Mx)+tN*tX;WT.mh=Mz;WT.Iyl=Iyl;WT.Ixl=Ixl;WT.Iz=c*((len*len+wid*wid)/12+dc*dc)+Izl;
+  WT.xcg=xcg;WT.ycg=My/M;WT.h=hcg;WT.tongueKg=tN/g;WT.fuelKg=fk;WT.paxKg=pax;WT.cargoKg=cgo;WT.roofKg=roof;
+  const tx=A-tX,fr=c*(T.fwd||0.5)+(Lm*w-Mx)/w+WT.tongueKg*(w-tx)/w;WT.front=fr;WT.rear=M+WT.tongueKg-fr;
+  WT.Lf=(fr-c*(T.fwd||0.5))*g;WT.Lr=(WT.rear-c*(1-(T.fwd||0.5)))*g;WT.gross=M+WT.tongueKg;WT.gcw=M+(TRL.on?TRL.mass||0:0);WT.ssf=TRACK/(2*hcg);
+  let wn=0;if(P){if(WT.gross>P.gvwr*1.005)wn|=1;if(fr>P.gawrF*1.005)wn|=2;if(WT.rear>P.gawrR*1.005)wn|=4;if(TRL.on&&P.tongue&&WT.tongueKg>P.tongue*1.005)wn|=8;if(TRL.on&&(TRL.mass||0)>P.tow*1.005+1)wn|=16;if(TRL.on&&P.gcwr&&WT.gcw>P.gcwr*1.005)wn|=32}WT.warn=wn;
+  return M}
+/* stat bars for the loading screen: a quick physical estimate at the current load (not the full physics, which the drive itself uses).
+   0-60: tractive force limited by grip on the driven wheels (their share of the real axle loads) and by power, minus drag and rolling
+   resistance, stepped at 0.05 s; stopping from 60 mph: 0.25 s for the pressure to build, then the lower of tyre grip and brake capacity
+   (brakes are sized for the GVWR, so past it the deceleration falls); mpg / range scale with the energy that goes into mass (rolling,
+   climbing and speeding up are about 55% of the energy in mixed driving); tow left = the lower of the tow rating and GCWR minus the truck */
+function wtPerf(extraKg,extraX){const T=TRIMS[st.trim],P=wtProf(st.trim),g=9.81,dr=driveOf(st.trim);wtTick();
+  let M=WT.M+(extraKg||0)+(TRL.on?(TRL.mass||0)*0.9:0),fr=WT.front+(extraKg?extraKg*(WB-(extraX||WB))/WB:0);const rr=WT.M+(extraKg||0)+WT.tongueKg-fr,share=dr==="awd"?(fr+rr)/M:(dr==="fwd"?fr:rr)/M;
+  const Pw=(T.kW||150)*1000*(T.ice&&!T.hybrid?0.82:0.9),mu=1.0,cda=T.cda||(/pickup|van|full_suv|chassis/.test(P&&P.cls||"")?1.15:0.75);let v=0,t=0;
+  while(v<26.82&&t<40){const F=Math.min(mu*g*M*share,Pw/Math.max(v,2.5))-0.5*1.2*cda*v*v-0.012*M*g;v+=F/(M*1.08)*0.05;t+=0.05}if(T.ice&&!T.hybrid)t+=0.35;
+  const cap=P?P.gvwr*g*1.0:M*g*1.1,dec=Math.min(mu*g*0.95,cap/M),stop=26.82*0.25+26.82*26.82/(2*dec);
+  const dm=(M-WT.curb-(st.walk?0:81.6))/WT.curb,eff=1/(1+0.55*dm);
+  return {t60:t,stop:stop*3.281,mpg:T.mpg?T.mpg*eff:0,eff,towLeft:P?Math.max(0,Math.min(P.tow-(TRL.on?TRL.mass:0),P.gcwr?P.gcwr-WT.gcw:P.tow)):0,front:fr,rear:rr,M}}
+const WT_WARN=[[1,"Over GVWR"],[2,"Front axle over GAWR"],[4,"Rear axle over GAWR"],[8,"Tongue weight over the hitch limit"],[16,"Trailer over the tow rating"],[32,"Over GCWR"]];
 const WPOS=[[A,TRACK/2],[A,-TRACK/2],[-B,TRACK/2],[-B,-TRACK/2]];       // FL FR RL RR: x forward, y left
 const GEARS8=[4.69,3.31,2.13,1.67,1.29,1.0,0.84,0.67];
 const GEARS10=[4.70,2.99,2.15,1.80,1.52,1.28,1.00,0.85,0.69,0.64];
@@ -5712,7 +5777,7 @@ function rockContact(i,gx,gy,gh,cps,sps,dt,G0){const R=(MODELS[(TRIMS[st.trim].m
     else if(h>P.h){use=Math.min(h,P.h+Math.max(3.5*dt,ds*2.5));const slope=Math.min(1.6,(use-P.h)/Math.max(ds,1e-4));res=(car.fz&&car.fz[i]||0)*Math.max(0,slope-0.45)*0.8}}   // climbing: the wheel rides up the face, and the steeper it is the more it pushes back
   K[i]={x:gx,y:gy,h:use,res,wall};return use}
 function physics(dt){if(TOWH.ride){towRide(dt);return}
-  const T=TRIMS[st.trim], md=LC.st==="go"?MODES[2]:(()=>{const m=MD(),tr=terr();if(tr)m.gamma*=tr.gm;return m})(), D=DRIVES[st.trim], m=T.mass+(car.cargo||0)*0.6+(TRL.on?TRL.mass*0.8:0), g=9.81, Iz=m*1.5*1.5, L=WB, ice=D.layout==="ice";
+  const T=TRIMS[st.trim], md=LC.st==="go"?MODES[2]:(()=>{const m=MD(),tr=terr();if(tr)m.gamma*=tr.gm;return m})(), D=DRIVES[st.trim], m=wtTick()+(TRL.on?TRL.mass*0.8:0), g=9.81, Iz=WT.Iz+(TRL.on?TRL.mass*0.8*2.25:0), L=WB, ice=D.layout==="ice";
   const gC=groundAt(car.px,car.py); car.offroad=gC.kind==="grass"; const SF={dry:1,wet:0.72,snow:0.3}[st.surface]||1, mu=1.15*SF;
   const vx=car.vx, sp=Math.abs(vx), dirG=st.gear==="R"?-1:1;
   // ---- steering: finer near the centre, a little less lock at speed, rate-limited like a real rack
@@ -5729,10 +5794,10 @@ function physics(dt){if(TOWH.ride){towRide(dt);return}
   const del=[Math.atan(L*tF/(L-half*tF)),Math.atan(L*tF/(L+half*tF)),car.dR,car.dR];   // Ackermann on the front pair
   // ---- suspension: spring + damper at each corner, anti-roll bars, bump stops; tyre loads come from the tyres' own springs
   GREF=car.zb||0;const SP=T.sus,SU=suspOf(),zeta=SU.z[st.damp??MD().damp];
-  const MWa=SP?SP.mw:[45,45],MWv=[MWa[0],MWa[0],MWa[1],MWa[1]],MW=45,ms=m-2*MWa[0]-2*MWa[1];
-  const Fs0=[ms*g*B/L/2,ms*g*B/L/2,ms*g*A/L/2,ms*g*A/L/2];
+  const MWa=SP?SP.mw:[45,45],MWv=[MWa[0],MWa[0],MWa[1],MWa[1]],MW=45,ms=Math.max(300,WT.curb-2*MWa[0]-2*MWa[1]),msL=Math.max(300,ms+WT.Lm);   /* the springs are set for the curb weight, so whatever is loaded on top sags them */
+  const fw_=WT.curb*B/L,Fs0f=Math.max(ms*0.2,fw_-2*MWa[0])*g/2,Fs0r=Math.max(ms*0.2,WT.curb-fw_-2*MWa[1])*g/2,Fs0=[Fs0f,Fs0f,Fs0r,Fs0r],Mbody=2*(Fs0f*A-Fs0r*B);   /* the springs carry the curb axle loads less each axle's own unsprung weight; the body's weight sits where that puts it (Mbody) */
   // springs from the car's real ride frequency (soft luxury ~1.1 Hz … sports car ~1.7 Hz; leaf-sprung truck rears stiffer); air springs keep the same frequency loaded
-  const kS=SP?Fs0.map((f,i)=>{const hz=SP.f[i<2?0:1],w=2*Math.PI*hz;return w*w*(f/g)*(SP.airLevel?1+(car.cargo||0)/Math.max(800,ms):1)}):[52000,52000,47000,47000].map(k=>k*SU.k);
+  const kS=SP?Fs0.map((f,i)=>{const hz=SP.f[i<2?0:1],w=2*Math.PI*hz;return w*w*(f/g)*(SP.airLevel?1+Math.max(0,WT.Fz/g)/Math.max(800,ms):1)}):[52000,52000,47000,47000].map(k=>k*SU.k);
   const SUT=susT(),kS0=kS.slice();if(SUT)for(let i=0;i<4;i++)kS[i]*=i<2?SUT.kf:SUT.kr;
   const cS=kS.map((k,i)=>2*zeta*Math.sqrt(k*Fs0[i]/g)*(SUT?(i<2?SUT.df:SUT.dr):1)), KT=260000, CT=350;
   const offTer=!!st.terr||/offroad|rock|mud|sand|trail/.test(MD().type||"");let KARB=[38000,24000];
@@ -5740,10 +5805,10 @@ function physics(dt){if(TOWH.ride){towRide(dt);return}
   if(SP){const y2=(TRACK/2)*(TRACK/2),Ks=2*y2*(kS0[0]*s2[0]+kS0[2]*s2[1]),Kt=ms*g*SP.hR/(SP.grad*Math.PI/180*(1+MD().esc*0.06)),Ka=Math.max(0,Kt-Ks)*(SP.arbOn?1:0);   // sport modes stiffen a little
     KARB=[Ka*SP.split/(4*y2*s2[0]),Ka*(1-SP.split)/(4*y2*s2[1])];if(SP.disc&&offTer&&Math.abs(car.vx)<9)KARB[0]=0}if(SUT){KARB[0]*=SUT.af;KARB[1]*=SUT.ar}car.swayOff=!!(SP&&SP.disc&&!KARB[0]);
   const TB=(SP?[SP.tb[0],SP.tb[0],SP.tb[1],SP.tb[1]]:[0.085,0.085,0.085,0.085]).map(b=>SUT&&SUT.drop>0?Math.max(0.03,b-SUT.drop/1000*0.8):b),TD=SP?[SP.td[0],SP.td[0],SP.td[1],SP.td[1]]:[0.11,0.11,0.11,0.11];
-  if(!car.zw){const h0=car.zInit||0,cps0=Math.cos(car.psi),sps0=Math.sin(car.psi),cg0=car.cargo||0;car.vzw=[0,0,0,0];car.vzb=0;car.thd=car.phid=0;
+  if(!car.zw){const h0=car.zInit||0,cps0=Math.cos(car.psi),sps0=Math.sin(car.psi),cgL=i=>(i<2?WT.Lf:WT.Lr)/2;car.vzw=[0,0,0,0];car.vzb=0;car.thd=car.phid=0;
     /* v365: every car starts already settled at its real ride height: each tyre squashed by its own share of the weight on the ground under it, and the springs at their loaded length (cars used to drop 2-5 cm and bounce when they appeared) */
-    car.zw=Fs0.map((f,i)=>{const [x,y]=WPOS[i],G=groundAt(car.px+x*cps0-y*sps0,car.py+x*sps0+y*cps0);let gh=G.h-tireDrop(i);if(!isFinite(gh)||Math.abs(gh-h0)>0.6)gh=h0;return gh-(f+MWv[i]*g+cg0*g/4)/KT});
-    const tgt=car.zw.map((z,i)=>z-cg0*g/4/kS[i]);let zb=tgt.reduce((a,b)=>a+b,0)/4,th=0,ph=0;
+    car.zw=Fs0.map((f,i)=>{const [x,y]=WPOS[i],G=groundAt(car.px+x*cps0-y*sps0,car.py+x*sps0+y*cps0);let gh=G.h-tireDrop(i);if(!isFinite(gh)||Math.abs(gh-h0)>0.6)gh=h0;return gh-(f+MWv[i]*g+cgL(i))/KT});
+    const tgt=car.zw.map((z,i)=>z-cgL(i)/kS[i]);let zb=tgt.reduce((a,b)=>a+b,0)/4,th=0,ph=0;
     for(let it=0;it<4;it++){let sx=0,sxx=0,sy=0,syy=0;for(let i=0;i<4;i++){const [x,y]=WPOS[i],r=tgt[i]-zb;sx+=x*r;sxx+=x*x;sy+=y*r;syy+=y*y}th=-sx/Math.max(1e-6,sxx);ph=sy/Math.max(1e-6,syy);let r0=0;for(let i=0;i<4;i++){const [x,y]=WPOS[i];r0+=tgt[i]-(zb-x*th+y*ph)}zb+=r0/4}
     {const AR0=susArch();let h0=0;try{h0=AR0.air[0]?airTargetH():0}catch(e){}car.hAir=[AR0.air[0]?h0:0,AR0.air[1]?h0:0];car.hFil=car.hAir.slice();zb+=(car.hAir[0]*B+car.hAir[1]*A)/L;th-=(car.hAir[0]-car.hAir[1])/L}   /* (an air car starts at its chosen height) */
     car.zb=zb;car.th=clamp(th,-0.15,0.15);car.phi=clamp(ph,-0.15,0.15)}
@@ -5753,7 +5818,7 @@ function physics(dt){if(TOWH.ride){towRide(dt);return}
      (anti-dive / anti-squat); dampers have separate compression and rebound; semi-active dampers can only resist motion, a fully active
      system can push; air springs stiffen as they compress and their height is set by the compressor, so the car really rises and lowers */
   try{airTick(dt)}catch(e){}
-  car.tongueW=TRL.on&&!st.walk?(TRL.on.semi?0.2:TRL.kind==="tow"?0.08:0.11)*TRL.mass*9.81:0;car.tongueX=TRL.on&&TRL.on.semi?-B+0.05:-((VEH&&VEH.tail?VEH.tail[2]:BODY_HL)+0.35);   /* a trailer's tongue (or a fifth wheel's kingpin) presses down on the back of the car */
+  car.tongueW=TRL.on&&!st.walk?(TRL.on.semi?0.2:TRL.kind==="tow"?0.08:(TRL.tp||0.12))*TRL.mass*9.81:0;car.tongueX=TRL.on&&TRL.on.semi?-B+0.05:-((VEH&&VEH.tail?VEH.tail[2]:BODY_HL)+0.35);   /* a trailer's tongue (or a fifth wheel's kingpin) presses down on the back of the car */
   const AR=susArch(),hA=car.hAir||(car.hAir=[0,0]),fz=[0,0,0,0], Fsp=[0,0,0,0], Ft=[0,0,0,0], cps=Math.cos(car.psi), sps=Math.sin(car.psi);
   car.gnd=car.gnd||[{},{},{},{}];car.camb=car.camb||[0,0,0,0];car.dmpF=car.dmpF||[0,0,0,0];car.sprF=car.sprF||[0,0,0,0];if(!car.cEff||car.cEff.length!==4)car.cEff=cS.slice();
   /* damper control: passive dampers keep their valving; adaptive and magnetic ones pick a target from speed, steering and body roll, braking
@@ -5762,7 +5827,7 @@ function physics(dt){if(TOWH.ride){towRide(dt);return}
   for(let i=0;i<4;i++){let tgt=cS[i];if(AR.ctrl){tgt*=1+0.004*Math.max(0,sp-20)+0.9*Math.min(1,aLat/7)+(i<2?0.7:0.5)*Math.min(1,aLon/6);tgt*=1-0.3*Math.min(1,rough/0.6)}
     car.cEff[i]+=(tgt-car.cEff[i])*Math.min(1,dt/AR.tau)}
   /* links: the brake dive and acceleration squat the springs don't see (front anti-dive, rear anti-lift under braking; anti-squat at the driven axle) */
-  const dW=ms*(-(car.ax||0))*HCGB/L,jF=dW>0?AR.antiDive*dW/2:(AR.fwd?AR.antiSquatF:0)*dW/2,jR=dW>0?-AR.antiLift*dW/2:-(AR.fwd?0:AR.antiSquat)*dW/2,J=[jF,jF,jR,jR];
+  const dW=(ms*HCGB+WT.mh)*(-(car.ax||0))/L,jF=dW>0?AR.antiDive*dW/2:(AR.fwd?AR.antiSquatF:0)*dW/2,jR=dW>0?-AR.antiLift*dW/2:-(AR.fwd?0:AR.antiSquat)*dW/2,J=[jF,jF,jR,jR];
   const ysOf=i=>{const a=i<2?0:1;return AR.solid[a]?WPOS[i][1]*AR.sTrack[a]:WPOS[i][1]};
   for(let i=0;i<4;i++){const [x,y]=WPOS[i],a=i<2?0:1,ys=ysOf(i);
     const zc=car.zb-x*car.th+ys*car.phi, vzc=car.vzb-x*car.thd+ys*car.phid;
@@ -5802,10 +5867,10 @@ function physics(dt){if(TOWH.ride){towRide(dt);return}
   /* camber relative to the road (deg, negative = top of the tyre leaning in): the body's roll and the linkage's camber gain on an independent
      corner, half of that on a torsion beam, the beam's own tilt (square to the road) on a solid axle */
   for(let i=0;i<4;i++){const a=i<2?0:1,sy=WPOS[i][1]>0?1:-1,rollD=car.phi*57.3;car.camb[i]=AR.solid[a]?AR.cam0[a]:AR.cam0[a]+(-sy*rollD-AR.cg[a]*car.defl[i])*(AR.tb[a]?0.5:1)}
-  const sumF=Fsp.reduce((a,b)=>a+b,0), cg=car.cargo||0,tW=car.tongueW||0;
-  car.vzb+=((sumF-(ms+cg)*g-tW)/ms)*dt; car.zb+=car.vzb*dt;
-  let Mp=-ms*car.ax*HCGB-cg*g*1.3+tW*(car.tongueX||-B-1.1), Mr=ms*car.ay*(SP?SP.hR:0.45)*(1-(SP?SP.act:0)*(AR.activeBar&&offTer?0.2:1)); for(let i=0;i<4;i++){Mp-=Fsp[i]*WPOS[i][0];Mr+=Fsp[i]*ysOf(i)}
-  car.thd+=(Mp/(ms*1.9))*dt; car.th+=car.thd*dt; car.phid+=(Mr/(ms*0.36))*dt; car.phi+=car.phid*dt;
+  const sumF=Fsp.reduce((a,b)=>a+b,0);
+  car.vzb+=((sumF-ms*g-WT.Fz)/msL)*dt; car.zb+=car.vzb*dt;
+  let Mp=-(ms*HCGB+WT.mh)*car.ax+WT.My+Mbody, Mr=(ms*(SP?SP.hR:0.45)+WT.mh-WT.Lm*0.1)*car.ay*(1-(SP?SP.act:0)*(AR.activeBar&&offTer?0.2:1)); for(let i=0;i<4;i++){Mp-=Fsp[i]*WPOS[i][0];Mr+=Fsp[i]*ysOf(i)}
+  car.thd+=(Mp/(ms*1.9+WT.Iyl))*dt; car.th+=car.thd*dt; car.phid+=(Mr/(ms*0.36+WT.Ixl))*dt; car.phi+=car.phid*dt;
   car.fz=fz;
   // ---- driver requests
   let thr=st.power===false||st.power==="acc"||car.disabled?0:Math.max(Math.pow(inp.thr,st.thrK||1),sys.cruiseThr,sys.accThr,sys.crawlT||0);if(car.dmg&&car.dmg.f>0.35)thr*=1-0.6*(car.dmg.f-0.35)/0.65;if(car.dmg&&car.dmg.rad)thr=Math.min(thr,0.55);if(LC.st==="ready"&&ice&&D.turbo)car.hyb.boost=1; if(thr>0.02&&md.gamma!==1)thr=Math.pow(thr,md.gamma);if(md.snow&&Math.abs(car.vx)<4)thr*=0.65;if(md.cap)thr=Math.min(thr,md.cap);
@@ -12304,7 +12369,7 @@ const SAFETY_FIX={rm:{isa:"ty_std ty_lrrwd ty_lrawd ty_perf m3_std m3_lrrwd m3_l
 function safetyFix(){for(const f in SAFETY_FIX.rm)for(const k of SAFETY_FIX.rm[f].split(" ")){const T=TRIMS[k];if(T&&T.no)T.no=T.no.filter(x=>x!==f)}}
 function oldCarsApply(){for(const k in PRICE_REAL)if(TRIMS[k])PRICE[k]=PRICE_REAL[k];
   for(const [n,o] of [["ty_l","ty_lrawd"],["esv_lux","escalade_pl"],["esv_sport","escalade"],["esv_platsport","escalade"],["esv_v","escaladeV"],["iq_lux","escalade"],["iq_sport","escalade"],["iq_plux","escalade"],["iq_psport","escalade"],["iql_lux","escalade"],["iql_sport","escalade"],["iql_plux","escalade"],["iql_psport","escalade"],["xt5_lux","cad_vistiq_lux"],["xt5_plux","cad_vistiq_lux"],["xt5_sport","cad_vistiq_sport"]]){if(!TRIMS[n])continue;if(SUSR[o]&&!SUSR[n])SUSR[n]=SUSR[o].slice();if(DMODES[o]&&!DMODES[n]&&!/^xt5/.test(n))DMODES[n]=DMODES[o]}   /* v349 cars: the suspension and drive modes of their nearest sibling (the tables are complete only now) */
-  hybTorqueFix();dmApply();susApply();matrixApply();cornerApply();for(const k of ORDER){const T=TRIMS[k],L=T&&T.real&&OLD_NO[T.group];if(!L)continue;const no=new Set(T.no||[]);L.forEach(f=>no.add(f));
+  wtApply();hybTorqueFix();dmApply();susApply();matrixApply();cornerApply();for(const k of ORDER){const T=TRIMS[k],L=T&&T.real&&OLD_NO[T.group];if(!L)continue;const no=new Set(T.no||[]);L.forEach(f=>no.add(f));
   const B=bdOf(k),std=B&&B.std[k];if(std&&std.length>=3)for(const f of ["acc","pilot","bsm","autoHigh","cam360","autopark"]){const optF=(OPT_PKGS[k]||[]).some(p=>(p.feats||[]).includes(f)||p.adds.includes(f))||B.op.some(o=>bdIn(o[3],k)&&o[5].includes(f));if(!std.includes(f)&&!optF)no.add(f)}T.no=[...no]}safetyFix()}
 function bdSel(k){const B=bdOf(k),C=cfgOf(k);if(!B)return {op:[],ac:[],wh:null,intr:null,ty:null};return {op:B.op.filter((o,i)=>C.op&&C.op[i]&&bdIn(o[3],k)),ac:B.ac.filter((a,i)=>C.ac&&C.ac[i]),wh:C.wh!=null&&C.wh>=0?B.wh[C.wh]:null,intr:B.int&&C.intr!=null&&B.int[C.intr]&&bdIn(B.int[C.intr][2],k)?B.int[C.intr]:null,ty:B.ty&&C.ty!=null&&B.ty[C.ty]&&bdIn(B.ty[C.ty][2],k)?B.ty[C.ty]:null}}
 function bdPrice(k){const s=bdSel(k);return s.op.reduce((a,o)=>a+o[2],0)+s.ac.reduce((a,o)=>a+o[1],0)+(s.wh?s.wh[1]:0)+(s.intr?s.intr[1]:0)+(s.ty?s.ty[1]:0)}
@@ -12596,7 +12661,7 @@ function assist(dt){
   if(cmd>0&&sp<0.3&&sys.aebState!=="held"){sys.aebStill=(sys.aebStill||0)+dt;if(sys.aebStill>1){cmd=0;sys.aebArm=false;sys.aebState=aebOn?"ready":sys.aebState}}else sys.aebStill=0;
   sys.aebBrake=cmd;sys.aebPart=stage===2;
   if(!st.aeb||!has("aeb")){sys.aebBrake=0;sys.aebState="off"}else if(st.aebAuto===false){sys.aebBrake=0;sys.aebState="ready"}
-  {if(isTesla()&&sys.fcw){const now=performance.now();if(!sys.fcwSndT||now-sys.fcwSndT>700){sys.fcwSndT=now;playS("ts_fcw",0.6)}}else{const b=brandS(),lin=b==="Lincoln",gm=GMB.has(b),kia=b==="Kia",bmw=b==="BMW",ford=b==="Ford",toy=b==="Toyota"||b==="Lexus",kSolid=kia&&(sys.aebState==="braking"||sys.aebBrake>0.3);if(sys.fcw&&(lin||gm||kia||bmw||ford||toy)){const now=performance.now();if(!sys.fcwSndT||now-sys.fcwSndT>(lin?2300:kia?(kSolid?1850:1300):bmw?600:ford?1000:toy?1690:950)){sys.fcwSndT=now;if(!playS(lin?"lin_hard":kia?(kSolid?"kia_aeb_solid":"kia_aeb"):bmw?"bmw_aeb":ford?"ford_aeb":toy?"toy_aeb":"gm_aeb",0.7))beep(2300,.08,"square",.18)}}else{if(!sys.fcw)sys.fcwSndT=0;if(sys.fcw&&(performance.now()%220)<dt*1000*1.2)beep(2400,.07,"square",.2)}}}
+  {if(isTesla()&&sys.fcw){const now=performance.now();if(!sys.fcwSndT||now-sys.fcwSndT>700){sys.fcwSndT=now;playS("ts_fcw",0.6)}}else{const b=brandS(),h23=hon23(),k27=kia27();if(sys.fcw&&(h23||k27)){const now=performance.now();if(!sys.fcwSndT||now-sys.fcwSndT>(h23?2600:1250)){sys.fcwSndT=now;if(!playS(h23?"honda_fcw":"kia27_fcw",0.7))beep(2300,.08,"square",.18)}}else{const lin=b==="Lincoln",gm=GMB.has(b),kia=b==="Kia",bmw=b==="BMW",ford=b==="Ford",toy=b==="Toyota"||b==="Lexus",kSolid=kia&&(sys.aebState==="braking"||sys.aebBrake>0.3);if(sys.fcw&&(lin||gm||kia||bmw||ford||toy)){const now=performance.now();if(!sys.fcwSndT||now-sys.fcwSndT>(lin?2300:kia?(kSolid?1850:1300):bmw?600:ford?1000:toy?1690:950)){sys.fcwSndT=now;if(!playS(lin?"lin_hard":kia?(kSolid?"kia_aeb_solid":"kia_aeb"):bmw?"bmw_aeb":ford?"ford_aeb":toy?"toy_aeb":"gm_aeb",0.7))beep(2300,.08,"square",.18)}}else{if(!sys.fcw)sys.fcwSndT=0;if(sys.fcw&&(performance.now()%220)<dt*1000*1.2)beep(2400,.07,"square",.2)}}}}
   // ---- traffic lights ahead: ACC / Pilot stop for them quietly; running a red is logged
   sys.red=null;sys.redWarn=false;
   {const n=M.node;if(n&&n.ctrl==="signal"&&M.s<M.L){const leg=arrLeg(M.e,M.dir),d=M.sStop-M.s,ls=sigState(n,leg.grp,st.clock||0);
@@ -12649,7 +12714,7 @@ function assist(dt){
   sys.bsmL=bl; sys.bsmR=br;
   const sigSide=st.signal===-1?1:st.signal===1?-1:0;   // ISO side: + = left
   const lcw=(sigSide>0&&bl)||(sigSide<0&&br);
-  if(lcw&&!sys.lcwWas&&!(brandS()==="Kia"&&playS("kia_bsm",0.6))){beep(1100,.12,"square",.22);setTimeout(()=>beep(1100,.12,"square",.22),160)}
+  if(lcw&&!sys.lcwWas&&!(hon23()&&playS("honda_bsm",0.6))&&!(brandS()==="Kia"&&playS("kia_bsm",0.6))){beep(1100,.12,"square",.22);setTimeout(()=>beep(1100,.12,"square",.22),160)}
   sys.lcw=lcw; sys.lcwWas=lcw;
   // ---- emergency lane keeping: drifting toward an occupied lane gets steered back, even with the signal on
   const e=M.off-laneOf(M.off)*LANE; sys.e=e;
@@ -12936,10 +13001,13 @@ function toyRevBeep(dt){const on=st.started&&st.power!==false&&st.gear==="R";if(
 // ---- real brand sounds: welcome chimes, Lincoln's warning chimes and GM's chimes, beeps and indicator click
 const CHIME={Ford:"ch_ford",Toyota:"ch_toyota",Lexus:"ch_lexus",Jeep:"ch_stell",Chrysler:"ch_stell",Ram:"ch_stell",Dodge:"ch_dodge",Lincoln:"ch_lincoln",Kia:"ch_kia",Hyundai:"ch_kia","Mercedes-Benz":"ch_mb",BMW:"ch_bmw",Nissan:"ch_nissan",Infiniti:"ch_nissan"};
 const GMB=new Set(["Chevrolet","Buick","GMC","Cadillac"]);
+/* v40: model year of the current car (from its name, e.g. "2027 Kia K4 GT-Line"); the 2023+ Hondas and the 2027 Kias have their own recorded chimes */
+const trimYr=()=>{const T=TRIMS[st.trim];const m=/\b(19|20)\d\d\b/.exec((T&&(T.name||""))+" "+(T&&T.group||""));return m?+m[0]:0};
+const hon23=()=>brandS()==="Honda"&&trimYr()>=2023,kia27=()=>brandS()==="Kia"&&trimYr()>=2027;
 const brandS=()=>{const b=(TRIMS[st.trim]&&TRIMS[st.trim].group||"").split(" ")[0];return b==="Infiniti"?"Nissan":b};   // Infiniti InTouch is Nissan's system with Infiniti trim
-function brandPreload(){if(!au.ctx)return;const b=brandS();if(CHIME[b])sfxLoad(CHIME[b]);if(b==="Lincoln")["lin_hard","lin_soft","lin_nc"].forEach(sfxLoad);if(b==="BMW")sfxLoad("bmw_aeb");if(b==="Ford")sfxLoad("ford_aeb");if(b==="Kia")["kia_bsm","kia_aeb","kia_aeb_solid","kia_ldw","kia_notify","kia_rev"].forEach(sfxLoad);if(b==="Toyota"||b==="Lexus")["toy_aeb"].forEach(sfxLoad);if(b==="Rivian")["riv_lock","riv_belt","riv_tick","riv_nav","riv_rct"].forEach(sfxLoad);if(isRav19())["rav19_start","rav19_tick_on","rav19_tick_off","rav19_belt_slow","rav19_belt_fast"].forEach(sfxLoad);if(GMB.has(b))["gm_aeb","gm_pdc1","gm_rct","gm_scstop","gm_chime","gm_notify","gm_tick"].forEach(sfxLoad)}
+function brandPreload(){if(!au.ctx)return;const b=brandS();if(CHIME[b])sfxLoad(CHIME[b]);if(hon23())["honda_start","honda_fcw","honda_bsm","honda_alert"].forEach(sfxLoad);if(kia27())["kia27_start","kia27_fcw","kia27_alert"].forEach(sfxLoad);if(b==="Lincoln")["lin_hard","lin_soft","lin_nc"].forEach(sfxLoad);if(b==="BMW")sfxLoad("bmw_aeb");if(b==="Ford")sfxLoad("ford_aeb");if(b==="Kia")["kia_bsm","kia_aeb","kia_aeb_solid","kia_ldw","kia_notify","kia_rev"].forEach(sfxLoad);if(b==="Toyota"||b==="Lexus")["toy_aeb"].forEach(sfxLoad);if(b==="Rivian")["riv_lock","riv_belt","riv_tick","riv_nav","riv_rct"].forEach(sfxLoad);if(isRav19())["rav19_start","rav19_tick_on","rav19_tick_off","rav19_belt_slow","rav19_belt_fast"].forEach(sfxLoad);if(GMB.has(b))["gm_aeb","gm_pdc1","gm_rct","gm_scstop","gm_chime","gm_notify","gm_tick"].forEach(sfxLoad)}
 function playS(k,vol,rate){const c=au.ctx;if(!c||!k)return false;const b=sfxLoad(k);if(!b)return false;const s_=c.createBufferSource(),g=c.createGain();s_.buffer=b;if(rate)s_.playbackRate.value=rate;g.gain.value=vol*(st.cam===1&&!st.walk?1:0.5);s_.connect(g);g.connect(au.master);s_.start();return true}
-function welcomeChime(){const k=isRav19()?"rav19_start":CHIME[brandS()];if(!k||isRav19()&&st.power!==true)return;brandPreload();let n=0;const tr=()=>{if(playS(k,0.55))return;if(++n<15)setTimeout(tr,200)};setTimeout(tr,300)}
+function welcomeChime(){const k=isRav19()?"rav19_start":hon23()?"honda_start":kia27()?"kia27_start":CHIME[brandS()];if(!k||isRav19()&&st.power!==true)return;brandPreload();let n=0;const tr=()=>{if(playS(k,0.55))return;if(++n<15)setTimeout(tr,200)};setTimeout(tr,300)}
 function startSound(vol){const c=au.ctx;if(!c)return false;const b=sfxLoad("start");if(!b)return false;const s_=c.createBufferSource(),g=c.createGain();s_.buffer=b;g.gain.value=vol;s_.connect(g);g.connect(au.master);s_.start();au.duckT=c.currentTime+2.2;return true}
 // the 2019 RAV4's own engine: a recording of the real 2.5 L looped and pitched with the revs (laid over a quieter synthesised note that carries the load)
 function rav19Eng(t,k,rpm,L,inside){if(!k&&!au.r19)return;const b=sfxLoad("rav19_eng");if(!b)return;
@@ -13002,6 +13070,8 @@ const CH_ALIAS={Lexus:"Toyota",Acura:"Honda",Lincoln:"Ford",Mini:"BMW","Mercedes
 function bChime(kind){const now=performance.now();if(now-(bChime.t||0)<(kind==="alert"?350:700))return;bChime.t=now;const b0=brandS(),b=CH_ALIAS[b0]||b0;
   if(isTesla())return tsS(kind==="info"?"speed":kind==="alert"?"alert":"ldw",0.55)||beep(980,.1,"sine",.2);
   if(GMB.has(b0)&&playS(kind==="info"?"gm_notify":"gm_chime",0.55))return;
+  if(hon23()&&playS("honda_alert",0.55))return;
+  if(kia27()&&playS("kia27_alert",0.55))return;
   if(b==="Kia"&&playS(kind==="info"?"kia_notify":"kia_ldw",0.55))return;
   if(b0==="Lincoln"&&playS(kind==="alert"?"lin_hard":"lin_soft",0.55))return;
   if(b0==="Rivian"&&playS("riv_nav",0.55))return;
@@ -13272,7 +13342,7 @@ function normEye(m){const E=m.eye,S=m.steer;if(!E||!S)return E;return [E[0],m.ey
 function applyVehicle(T){const M=T&&T.model&&MODELS[T.mesh||T.model];
   if(!M){VEH=VEH_STRATA}else{const m=M.meta,sc=m.screen;VEH={head:m.head,corner:[m.width/2-0.15,0.5,m.head[2]+0.2],tail:m.tail,mirror:m.mirror,eye:normEye(m),seats:m.seats||null,camD:clamp((m.tail[2]-m.head[2])*1.5,6.6,12.5),camH:clamp(m.eye[1]*0.68,0.85,1.35),rearCam:[0,m.tail[1]+0.25,m.tail[2]-0.1],
     screen:sc,scr:m.scr,clu:m.pano?null:m.clu,xs:m.pano?null:m.xs,pano:m.pano,len:m.length,width:m.width,wb:m.wb,track:m.track,R:M.wheelR}}
-  REAR_MAX=((T&&T.rearMax)||9.8)*Math.PI/180;WB=VEH.wb;{const f=(T&&T.fwd)||0.5;A=WB*(1-f);B=WB*f;VEH.cgOff=VEH===VEH_STRATA?0:(B-A)/2}TRACK=VEH.track;WR=VEH.R;BODY_HL=VEH.len/2-(VEH===VEH_STRATA?0:0.05);BODY_HW=VEH.width/2-0.02;
+  REAR_MAX=((T&&T.rearMax)||9.8)*Math.PI/180;WB=VEH.wb;{const f=(T&&T.fwd)||0.5;A=WB*(1-f);B=WB*f;HCGB=(T&&T.cgH)||0.52;VEH.cgOff=VEH===VEH_STRATA?0:(B-A)/2}TRACK=VEH.track;WR=VEH.R;BODY_HL=VEH.len/2-(VEH===VEH_STRATA?0:0.05);BODY_HW=VEH.width/2-0.02;
   WPOS[0][0]=WPOS[1][0]=A;WPOS[2][0]=WPOS[3][0]=-B;WPOS[0][1]=WPOS[2][1]=TRACK/2;WPOS[1][1]=WPOS[3][1]=-TRACK/2;
   {const E=VEH.eye,leg=T&&/^tsl_model[sx]20$/.test(T.model),q=leg&&VEH.scr?VEH.scr:VEH.clu||VEH.scr;VEH.tilt=0;if(E&&q){const a=Math.atan2(E[1]-q.c[1],Math.max(0.2,E[2]-q.c[2]));VEH.tilt=leg?clamp(a-0.22,0,0.5):clamp(a-0.3,0,0.32)}}   // look down enough to see the gauges and screen
   try{arcScreens()}catch(e){console.error(e)}
@@ -13969,7 +14039,7 @@ function retailInto(SM,lamp,treeAt){let sd=91;const r=()=>(sd=(sd*16807)%2147483
     // asphalt, the store-front walk, the kerb round the lot, grass strip along the road with the driveways cut through
     BX("asph",(a0+a1)/2,(RB0+lotEnd)/2,-0.04,0.04,a1-a0,R.lotD);BX("walk",(a0+a1)/2,(lotEnd+bf)/2,-0.02,0.04,a1-a0,bf-lotEnd);
     BX("asph",(a0+a1)/2,(bb+bb+3)/2,-0.03,0.04,a1-a0,3);
-    for(const a of R.ent){BX("drive",a,(8.2+RB0)/2,-0.015,0.035,9,RB0-8.2);for(const k of [-1,1])BX("paint",a+k*0.15,RB0+3.5,0.006,0.004,0.15,4)}
+    for(const a of R.ent){BX("drive",a,(RBR+RB0)/2,-0.015,0.035,9,RB0-RBR);for(const k of [-1,1])BX("paint",a+k*0.15,RB0+3.5,0.006,0.004,0.15,4)}
     for(const [x0,x1] of [[a0,a1]]){let x=x0;const cuts=R.ent.map(a=>[a-4.5,a+4.5]).sort((p,q)=>p[0]-q[0]);for(const [c0,c1] of cuts.concat([[x1,x1]])){if(c0>x+0.5)BX("kerb",(x+c0)/2,RB0,0,0.15,c0-x,0.3);x=c1}}
     BX("kerb",a0,(RB0+bb+3)/2,0,0.15,0.3,bb+3-RB0);BX("kerb",a1,(RB0+bb+3)/2,0,0.15,0.3,bb+3-RB0);
     // stall rows: back-to-back pairs with 7 m aisles, islands at the ends (and the middle of wide lots) with trees and lights
@@ -13997,8 +14067,8 @@ function retailInto(SM,lamp,treeAt){let sd=91;const r=()=>(sd=(sd*16807)%2147483
         for(let i=0;i<n;i++){const F=FONT[txt[i]];if(!F)continue;for(let r=0;r<5;r++)for(let c=0;c<3;c++)if(F[r*3+c]==="1"){const ao=-W_/2+i*(3*cw+gap)+(c+0.5)*cw,bo=(2-r)*chh;P_(a+rx*ao,b+up*bo,cw*1.02,chh*1.02)}}};
       const rowsB=[];for(let k=0;k<=rows;k++)rowsB.push(RB0+3.5+k*18);
       for(const ba of rowsB)for(let a=a0+16;a<a1-12;a+=30){if(R.ent.some(e=>Math.abs(e-a)<7))continue;for(const d of [1,-1])arrow(a+d*2.5,ba-s*d*1.7,"a",d)}
-      for(const e of R.ent){/* in on the right half, out on the left (seen from the road) */arrow(e+s*2.2,(8.2+RB0)/2+1.2,"b",1);arrow(e-s*2.2,(8.2+RB0)/2-1.2,"b",-1);
-        for(let b=8.6;b<RB0-0.6;b+=2.2)P_(e,b+0.55,0.12,1.1);
+      for(const e of R.ent){/* in on the right half, out on the left (seen from the road) */arrow(e+s*2.2,(RBR+RB0)/2+1.2,"b",1);arrow(e-s*2.2,(RBR+RB0)/2-1.2,"b",-1);
+        for(let b=RBR+0.4;b<RB0-0.6;b+=2.2)P_(e,b+0.55,0.12,1.1);
         P_(e-s*2.25,RB0-0.6,4.1,0.45);word("STOP",e-s*2.25,RB0-0.6+3.4,-1,0.22,0.5)}
       if(R.type!=="tire"){const fa=RB0+rows*18,cw_=3.6;for(let b=fa+0.5;b<lotEnd-0.4;b+=1.2)P_(ac+(R.mdl?s:1)*(R.dx||0),b+0.3,cw_,0.6)}   /* crosswalk to the door */
       BX("red",(a0+a1)/2,lotEnd+0.16,0.002,0.17,a1-a0-0.6,0.33);word("FIRE",ac+(R.mdl?s:1)*(R.dx||0)+(R.type==="tire"?0:9),lotEnd-1.9,1,0.16,0.32);word("LANE",ac+(R.mdl?s:1)*(R.dx||0)+(R.type==="tire"?0:9),lotEnd-4.0,1,0.16,0.32)}
@@ -14097,10 +14167,10 @@ function w2Fill(r){const P=[],Nn=[],I=[],C=[];const gz=(x,y)=>groundAt(x,y).h;
           quad([...p1,gz(...p1)+0.07],[...p2,gz(...p2)+0.07],[...p3,gz(...p3)+0.07],[...p4,gz(...p4)+0.07],col)}}
       if(crop===CROPS[3])for(let n=0;n<10;n++){const p=at(a0+4+r()*(pw-12),b0+6+r()*(b1-b0-12)),z=gz(...p);box(p[0],p[1],z,1.5,1.5,1.4,r()*3,[0.74,0.64,0.36]);collAdd({t:"c",x:p[0],y:p[1],r:0.8,what:"a hay bale"})}}
     // the farmyard by the road at the near corner: house, red barn, silo, a gravel yard
-    const fy=at(-L/2+15,-D/2+12);w2Put("lk_farmhouse",...at(-L/2+12,-D/2+12),Math.atan2(-N[1],-N[0]),gz(...at(-L/2+12,-D/2+12))-0.15);
+    const fy=at(-L/2+15,-D/2+12);{const p=at(-L/2+12,-D/2+12),cs=fpRect("lk_farmhouse",p[0],p[1],Math.atan2(-N[1],-N[0]),0);if(!cs||cs.every(c=>roadDist(c[0],c[1],4)>2))w2Put("lk_farmhouse",...p,Math.atan2(-N[1],-N[0]),gz(...p)-0.15)}   /* (v40: not where the road runs past the corner) */
     /* the Lite Kit's red barn and silo, the barn's doors facing the yard */
-    {const p=at(-L/2+40,-D/2+16);w2Put("lk_barn",p[0],p[1],Math.atan2(-N[1],-N[0]),gz(...p)-0.2)}
-    {const p=at(-L/2+54,-D/2+22);w2Put("lk_silo",p[0],p[1],hh,gz(...p)-0.2)}
+    {const p=at(-L/2+40,-D/2+16);if(roadDist(p[0],p[1],12)>9)w2Put("lk_barn",p[0],p[1],Math.atan2(-N[1],-N[0]),gz(...p)-0.2)}
+    {const p=at(-L/2+54,-D/2+22);if(roadDist(p[0],p[1],8)>5)w2Put("lk_silo",p[0],p[1],hh,gz(...p)-0.2)}
     /* v333: in the farmyard (the strip between the road fence and the first crops): round hay bales by the barn, an old windmill pump on some farms,
        and where the first field is wide enough a machine shed for the tractors, end-on to the road */
     {const p=at(-L/2+27,-D/2+24);lkPut("lk_Rural_HayBales_x5",p[0],p[1],hh,gz(...p))}
@@ -14443,7 +14513,7 @@ if(!rectFree(k,x,y,fa))return false;w2Put(k,x,y,fa,0);return true};
         let hit=false;for(const o of gAt(GRID.e,p[0],p[1])){if(o===e)continue;const q=eProj(o,p[0],p[1]);if(q.u>0&&q.u<o.L&&Math.abs(q.t)<hwOf(o)+6){hit=true;break}}if(hit)continue;   /* not under or beside another road (overpasses, ramps) */
         const zr_=e.hz?ez(e,u):SZ(p[0],p[1]);GREF=zr_;const zg_=groundAt(p[0],p[1]).h;GREF=0;SL.list.push({k:"sl_double",x:p[0],y:p[1],z:isFinite(zg_)&&Math.abs(zg_-zr_)<1.5?zg_:zr_-0.3,h:p[2]+Math.PI/2});collAdd({t:"c",x:p[0],y:p[1],r:0.2,what:"a streetlight"})}}   /* v38.1: on the freeway's own level (in the cuts they stood on the ground above and floated over the median) */
     if(e.type==="blvd"){const k0m=e.tp?e.tp[1]:k0;for(let u=k0m+10;u<k1-4;u+=50){if(nearBr(...ePt(e,u,0))||(e.m||0)<1.5)continue;   /* (no median: no lights down the middle) */const p=ePt(e,u,0),zb_=u_=>{const q=ePt(e,u_,0),zr=e.hz?ez(e,u_):SZ(q[0],q[1]);GREF=zr;const g=groundAt(q[0],q[1]).h;GREF=0;return isFinite(g)&&Math.abs(g-zr)<1.5?g:zr};if(mAt(e,u)<10){SL.list.push({k:"sl_double",x:p[0],y:p[1],z:zb_(u),h:p[2]+Math.PI/2});collAdd({t:"c",x:p[0],y:p[1],r:0.18,what:"a streetlight"})}
-        else for(const sd of [1,-1]){if(bayW(e,u+sd*12,-sd)>0)continue;const q=ePt(e,u+sd*12,sd*(mAt(e,u+sd*12)/2-1.1));SL.list.push({k:"sl_single",x:q[0],y:q[1],z:zb_(u+sd*12),h:q[2]+sd*Math.PI/2});collAdd({t:"c",x:q[0],y:q[1],r:0.18,what:"a streetlight"})}}   /* v38.1: on a wide median (16 m) a pole by each median kerb, its arm out over its own lanes: one double-arm pole in the middle had 8 m arms that read as black bars across the road */
+        else for(const sd of [1,-1]){if(bayW(e,u+sd*12,-sd)>0||u+sd*12<k0m+8||u+sd*12>k1-8)continue;const q=ePt(e,u+sd*12,sd*Math.min(mAt(e,u+sd*12)/2-1.1,KITOLD?5.6:99));SL.list.push({k:"sl_single",x:q[0],y:q[1],z:zb_(u+sd*12),h:q[2]+sd*Math.PI/2});collAdd({t:"c",x:q[0],y:q[1],r:0.18,what:"a streetlight"})}}   /* v38.1: on a wide median (16 m) a pole by each median kerb, its arm out over its own lanes: one double-arm pole in the middle had 8 m arms that read as black bars across the road */
       for(let u=k0m+30;u<k1-10;u+=25){const p=ePt(e,u,(r()-0.5)*3);if(nearBr(p[0],p[1]))continue;treeAt(p[0],p[1],0,true);collAdd({tree:1,t:"c",x:p[0],y:p[1],r:0.35})}
       for(let u=k0+20;u<k1;u+=60)for(const sd of [1,-1]){const p=ePt(e,u,sd*(W+T.walk+1.5));if(clear(p[0],p[1],1.5)){treeAt(p[0],p[1],SZ(p[0],p[1]),false);collAdd({tree:1,t:"c",x:p[0],y:p[1],r:0.3})}}}
     if(e.type==="res"||e.type==="col"){
@@ -20667,19 +20737,55 @@ TABS.seat=()=>{const T=TRIMS[st.trim],H=car.hyb,ev=!T.ice&&!T.hybrid,o=(attr,on,
   return `<h3>Seat</h3><div class="grid2">${[[-0.05,"Low"],[0,"Middle"],[0.06,"High"],[0.12,"Higher"],[0.18,"Highest"]].map(([k,n])=>o(`data-set="seatH:${k}"`,(st.seatH||0)===k,"Height: "+n,k>=0.12?"See over tall dashboards":"")).join("")}${[[-0.08,"Forward"],[0,"Middle"],[0.1,"Back"]].map(([k,n])=>o(`data-set="seatZ:${k}"`,(st.seatZ||0)===k,"Position: "+n,"")).join("")}</div>
   <h3>Steering wheel</h3><div class="grid2">${[[-0.08,"Lowest"],[-0.04,"Low"],[0,"Middle"],[0.04,"High"]].map(([k,n])=>o(`data-set="whlH:${k}"`,(st.whlH||0)===k,"Tilt: "+n,k<0?"Lower it to see the gauges and the road":"")).join("")}${[[-0.06,"Away"],[0,"Middle"],[0.05,"Closer"]].map(([k,n])=>o(`data-set="whlZ:${k}"`,(st.whlZ||0)===k,"Reach: "+n,"")).join("")}</div>
   `}
-TABS.load=()=>{const T=TRIMS[st.trim],H=car.hyb,ev=!T.ice&&!T.hybrid,o=(attr,on,b,sm)=>opt(attr,on,b,sm);
-  const lv=T.plug?(H.pb||0):ev||T.hybrid?socShow(H):0,fl=(T.ice||T.hybrid)?H.fuel/H.tank:0;
-  return `<h3>Load · ${Math.round(T.mass+loadKg())} kg total</h3><div class="grid2">
-   </div>${(T.ice||T.hybrid)?`<label class="slRow"><span>⛽ Fuel</span><input type="range" min="1" max="100" step="1" data-sl="fuel" value="${Math.round(fl*100)}"><b id="sl_fuel">${Math.round(fl*100)}%</b></label>`:""}
+/* v41 Load & weight: what's in the car (people, cargo, roof, fuel, trailer) and what that does, live: the axle loads against their ratings,
+   how far each end sits down, and the 0-60 / stopping / mpg / tow estimates. Weights: the trim's weight data, its sources and the breakdown */
+const LBF=v=>Math.round(v/LBKG).toLocaleString("en-US");
+function wtRide(){const T=TRIMS[st.trim],SP=T.sus,AR=susArch(),g=9.81;if(!SP)return [0,0];const fw=WT.curb*(T.fwd||0.5),c=[(fw-2*SP.mw[0])/2,(WT.curb-fw-2*SP.mw[1])/2];
+  const d=[(WT.front-fw)*g/2,(WT.rear-(WT.curb-fw))*g/2];return [0,1].map(a=>{if(AR.air[a])return 0;const k=Math.pow(2*Math.PI*SP.f[a],2)*c[a];let x=d[a]/k;const x0=0.35*SP.tb[a];if(AR.helper[a]&&x>x0)x=x0+(d[a]-k*x0)/(k*1.9);return -(x+d[a]/260000)*39.37})}
+function wtBar(lbl,v,max,warn,sub){const p=max?clamp(v/max,0,1.25):0;return `<div class="wtB${warn?" over":""}"><div class="wtBt"><b>${lbl}</b><span>${LBF(v)} lb${max?` <small>/ ${LBF(max)}</small>`:""}</span></div><i style="width:${Math.min(100,p*80)}%"></i>${max?`<em style="left:80%"></em>`:""}${sub?`<small>${sub}</small>`:""}</div>`}
+function wtLive(){const P=wtProf(st.trim),T=TRIMS[st.trim];if(!P)return `<p class="note">No weight data for this car.</p>`;const p=wtPerf(),b0=WT.base||p,r=wtRide(),air=susArch().air;
+  const rh=(a,v)=>air[a]?"levels itself":(v>-0.05&&v<0.05?"no change":`${v>0?"up ":"down "}${Math.abs(v).toFixed(1)} in`);
+  let h=`<div class="wtG">${wtBar("Front axle",WT.front,P.gawrF,WT.warn&2,"Ride height: "+rh(0,r[0]))}${wtBar("Rear axle",WT.rear,P.gawrR,WT.warn&4,"Ride height: "+rh(1,r[1]))}
+    ${wtBar("Gross (GVW)",WT.gross,P.gvwr,WT.warn&1,`Payload used ${LBF(Math.max(0,WT.gross-WT.curb))} of ${LBF(P.gvwr-WT.curb)} lb`)}${TRL.on?wtBar("Trailer",TRL.mass,P.tow,WT.warn&16,`Tongue ${LBF(WT.tongueKg)} lb (${Math.round(WT.tongueKg/Math.max(1,TRL.mass)*100)}%) · limit ${LBF(P.tongue)} lb · combined ${LBF(WT.gcw)} of ${LBF(P.gcwr)} lb`):""}</div>`;
+  const sb=(n,v,v0,u,lo)=>{const d=v-v0,bad=lo?d>0.01:d<-0.01;return `<div class="wtS"><span>${n}</span><b>${v.toFixed(u==="s"?1:0)} ${u}</b><small class="${Math.abs(d)<0.01*Math.max(1,Math.abs(v0))?"":bad?"bad":"good"}">${Math.abs(d)<0.01*Math.max(1,Math.abs(v0))?"same as empty":(d>0?"+":"")+d.toFixed(u==="s"?1:0)+" "+u+" vs empty"}</small></div>`};
+  h+=`<div class="wtSs">${sb("0-60 mph",p.t60,b0.t60,"s",true)}${sb("60-0 mph",p.stop,b0.stop,"ft",true)}${T.mpg?sb("Fuel economy",p.mpg,b0.mpg,"mpg"):sb("Energy use",100/p.eff,100/b0.eff,"%",true)}${sb("Tow capacity left",p.towLeft/LBKG,b0.towLeft/LBKG,"lb")}</div>`;
+  const w=WT_WARN.filter(x=>WT.warn&x[0]).map(x=>x[1]);h+=w.length?`<div class="wtW">⚠️ ${w.join(" · ")}. The springs, brakes and tires are working past their ratings: it will squat, stop longer and wear faster.</div>`:"";
+  h+=`<p class="note">Estimates at this load (the drive itself uses the full physics). CG ${(WT.h*39.37).toFixed(1)} in high, ${Math.round(100*(1-WT.xcg/WB))}% front · rollover threshold about ${WT.ssf.toFixed(2)} g (static stability factor)</p>`;return h}
+function wtBase(){const sv=[car.cargo,st.dummies,st.roofKg,TRL.on,car.hyb.fuel];car.cargo=0;st.dummies=0;st.roofKg=0;const tr=TRL.on;TRL.on=null;car.hyb.fuel=car.hyb.tank;const b=wtPerf();car.cargo=sv[0];st.dummies=sv[1];st.roofKg=sv[2];TRL.on=tr;car.hyb.fuel=sv[4];wtTick();return b}
+function wtRefresh(){const el=document.getElementById("wtLive");if(el)el.innerHTML=wtLive()}
+setInterval(()=>{if(st.tab==="load"&&!$("drawer").hidden)wtRefresh()},700);
+TABS.load=()=>{const T=TRIMS[st.trim],H=car.hyb,ev=!T.ice&&!T.hybrid,P=wtProf(st.trim),o=(attr,on,b,sm)=>opt(attr,on,b,sm);wtTick();WT.base=wtBase();
+  const lv=T.plug?(H.pb||0):ev||T.hybrid?socShow(H):0,fl=(T.ice||T.hybrid)?H.fuel/H.tank:0,seats=(VEH&&VEH.seats?VEH.seats.length:5)>5?6:4,pay=P?P.payload:450;
+  const sl=(k,lbl,v,mx,stp,unit)=>`<label class="slRow"><span>${lbl}</span><input type="range" min="0" max="${mx}" step="${stp}" data-wl="${k}" value="${v}"><b id="wl_${k}">${v} ${unit}</b></label>`;
+  const bed=wtBed(),at=st.cargoAt||"auto";
+  return `<h3>Load &amp; weight</h3><div id="wtLive">${wtLive()}</div>
+   <h3>People</h3><div class="grid2">${Array.from({length:seats+1},(_,k)=>o(`data-set="dummies:${k}"`,(st.dummies||0)===k,k?`+${k} passenger${k>1?"s":""}`:"Just you","")).join("")}</div>
+   ${sl("driverLb","You",Math.round((st.driverKg||81.6)/LBKG),330,5,"lb")}${sl("paxLb","Each passenger",Math.round((st.dummyKg||81.6)/LBKG),330,5,"lb")}
+   <h3>Cargo</h3>${sl("cargoLb","Cargo",Math.round((car.cargo||0)/LBKG),Math.round(Math.max(1000,pay*1.35/LBKG)/50)*50,25,"lb")}
+   <div class="grid2">${o(`data-wt="cargoAt:auto"`,at==="auto"||at===(bed?"bed":"trunk"),bed?"In the bed":"In the trunk / cargo area",bed?"Over the rear axle":"Behind the rear axle: lifts the front a little")}${o(`data-wt="cargoAt:seat"`,at==="seat","On the back seat","Between the axles")}${o(`data-wt="cargoAt:hitch"`,at==="hitch","Hitch carrier","Hangs off the back: the most leverage on the rear axle")}</div>
+   ${sl("roofLb","Roof",Math.round((st.roofKg||0)/LBKG),250,10,"lb")}
+   ${(T.ice||T.hybrid)?`<label class="slRow"><span>⛽ Fuel</span><input type="range" min="1" max="100" step="1" data-sl="fuel" value="${Math.round(fl*100)}"><b id="sl_fuel">${Math.round(fl*100)}%</b></label>`:""}
    ${(ev||T.plug||T.hybrid&&!T.ice)?`<label class="slRow"><span>⚡ ${T.plug?"Battery":"Charge"}</span><input type="range" min="1" max="100" step="1" data-sl="chg" value="${Math.round(lv*100)}"><b id="sl_chg">${Math.round(lv*100)}%</b></label>`:""}
-  <div class="grid2">${[0,80,160,320].map(k=>o(`data-set="cargoKg:${k}"`,(st.cargoKg||0)===k,k?`Cargo ${Math.round(k*2.205)} lb`:"No cargo",k?"Boxes in the back: heavier, slower, softer":"")).join("")}</div>
-  <div class="grid2">${[0,1,2,3,4].map(k=>o(`data-set="dummies:${k}"`,(st.dummies||0)===k,k?`${k} test ${k>1?"dummies":"dummy"}`:"No passengers","")).join("")}${[50,75,100,120].map(k=>o(`data-set="dummyKg:${k}"`,(st.dummyKg||75)===k,`Dummy ${Math.round(k*2.205)} lb`,"")).join("")}</div>`}
+   ${trlCanTow()?`<h3>Trailer</h3><div class="grid2">${o(`data-a="trl:off"`,!TRL.on,"No trailer","")}${["utility","boat","camper"].concat(trlFifth()?["semi"]:[]).map(k=>o(`data-a="trl:${k}"`,TRL.kind===k,TRL_KINDS[k].name,LBF(TRL_KINDS[k].mass)+" lb empty")).join("")}</div>
+     ${TRL.on&&!TRL.on.semi?sl("trlLb","In the trailer",Math.round((st.trlLoadKg||0)/LBKG),6000,100,"lb")+sl("trlTp","Tongue weight",Math.round((TRL.tp||0.12)*100),20,1,"%")+`<p class="note">10-15% of the trailer's weight on the hitch is the usual target. Under about 10% the trailer is prone to sway; too much lifts your front wheels and lightens the steering.</p>`:""}`:""}`}
+TABS.weights=()=>{const P=wtProf(st.trim),T=TRIMS[st.trim],r=WTS[st.trim];if(!P)return `<p class="note">No weight data for this car.</p>`;wtTick();
+  const parts=r[16]||[],nm=["Body, frame and the rest","Engine","Transmission / motors","Batteries","Fuel and fluids","Interior","Wheels and tires","Brakes","Suspension and steering"],cl=["#7c8a92","#e05a47","#e8a33d","#3fb37f","#4aa3df","#a77bd6","#555e66","#c4475f","#8fb84a"];
+  const sum=parts.reduce((a,b)=>a+b,0)||1,tagN={from:"from the maker",esti:"estimated",typi:"typical"};
+  return `<h3>${chEsc(T.name)}</h3><div class="wtS2"><div><b>${r[0].toLocaleString("en-US")} lb</b><small>curb weight (${tagN[r[15]]||"from a third-party source"})</small></div><div><b>${Math.round(r[1]/r[0]*100)} / ${100-Math.round(r[1]/r[0]*100)}</b><small>front / rear</small></div>
+   <div><b>${r[3].toLocaleString("en-US")} lb</b><small>GVWR</small></div><div><b>${(r[3]-r[0]).toLocaleString("en-US")} lb</b><small>payload (used now ${LBF(Math.max(0,WT.gross-WT.curb))})</small></div><div><b>${r[7]?r[7].toLocaleString("en-US")+" lb":"not rated"}</b><small>towing</small></div><div><b>${r[9]?r[9].toLocaleString("en-US")+" lb":"—"}</b><small>tongue limit</small></div></div>
+   <div class="wtStack">${parts.map((v,i)=>`<i style="flex:${v};background:${cl[i]}" title="${nm[i]} ${v} lb"></i>`).join("")}</div><div class="wtLeg">${parts.map((v,i)=>`<span><i style="background:${cl[i]}"></i>${nm[i]} ${v.toLocaleString("en-US")} lb (${Math.round(v/sum*100)}%)</span>`).join("")}</div>
+   <p class="note">Front axle rating ${r[4].toLocaleString("en-US")} lb · rear ${r[5].toLocaleString("en-US")} lb · GCWR ${r[8]?r[8].toLocaleString("en-US")+" lb":"—"} · tank ${r[10]} gal${r[11]?" · battery pack "+r[11].toLocaleString("en-US")+" lb":""} · CG ${r[12]} in high.<br>Unsprung weight per corner: front ${r[17]} lb, rear ${r[18]} lb. The breakdown is typical for this kind of vehicle (the body takes what's left of the curb weight). Every number and its source is in weights/vehicle_weights.csv.</p>
+   ${WT.warn?`<div class="wtW">⚠️ ${WT_WARN.filter(x=>WT.warn&x[0]).map(x=>x[1]).join(" · ")}</div>`:""}<div class="grid2"><button class="opt" data-tabgo="load"><b>Load the car</b><small>People, cargo, roof, fuel and a trailer</small></button></div>`}
+document.addEventListener("input",e=>{const el=e.target;if(!el||!el.dataset||!el.dataset.wl)return;const k=el.dataset.wl,v=+el.value;
+  if(k==="driverLb")st.driverKg=v*LBKG;else if(k==="paxLb")st.dummyKg=v*LBKG;else if(k==="cargoLb"){st.cargoKg=v*LBKG;car.cargo=st.cargoKg}else if(k==="roofLb")st.roofKg=v*LBKG;
+  else if(k==="trlLb"){st.trlLoadKg=v*LBKG;if(TRL.on&&TRL_KINDS[TRL.kind])TRL.mass=TRL_KINDS[TRL.kind].mass+st.trlLoadKg}else if(k==="trlTp")TRL.tp=st.trlTp=v/100;
+  const b=document.getElementById("wl_"+k);if(b)b.textContent=v+" "+(k==="trlTp"?"%":"lb");wtTick();wtRefresh()});
 TABS.world=()=>`<h3>Calendar · ${calFmt(null,true)}</h3>${calHtml()}<div class="grid2">${[["day","1 day"],["week","1 week"],["month","1 month"],["year","1 year"]].map(([k,l])=>`<button class="opt" data-a="skip_${k}"><b>⏩ Skip ${l}</b><small>Payments, leases, the used-car lot and car wear move on</small></button>`).join("")}</div>`+ALLS().filter(p=>secOf(p)==="world").join("")+`<h3>Emergency vehicles</h3><div class="grid2">${opt(`data-set="emvRuns:1"`,st.emvRuns!==0,"On","Now and then an ambulance or fire truck comes up behind you with lights and siren. Pull over to the right and let it pass, or you get a $150 ticket")}${opt(`data-set="emvRuns:0"`,st.emvRuns===0,"Off","No emergency runs (ambulances still come when you call for help after a crash)")}</div>`;
 TABS.cars=()=>ALLS().filter(p=>secOf(p)==="cars").join("");
 TABS.assists=()=>ALLS().filter(p=>secOf(p)==="assists").join("")+sfHtml()+ownHtml();
 TABS.sound=()=>ALLS().filter(p=>secOf(p)==="sound").join("")
 TABS.display=()=>`<p class="note">How the screens in front of you look: the driving HUD, the gauge cluster and the brand display styles.</p>`+ALLS().filter(p=>secOf(p)==="display").join("")+`<h3>Game clock</h3><p class="note">How fast the in-game day passes. Normal is about 8 minutes a day. Traffic, rush hour, night and opening hours follow it. Money that is paid out each day comes faster too.</p><div class="grid2">${[[1,"1×","Normal: a day takes about 8 minutes"],[2,"2×","A day takes about 4 minutes"],[4,"4×","A day takes about 2 minutes"],[8,"8×","A day takes about 1 minute"]].map(([k,n,d])=>opt(`data-set="clockX:${k}"`,(st.clockX||1)===k,n,d)).join("")}</div>`+`<h3>Pop-up messages</h3><div class="grid2">${opt(`data-set="popMsg:1"`,nstImportantOnly(),"Important only","Warnings, tickets, money, jobs and anything that needs you. One at a time on a phone. The default on phones and tablets")}${opt(`data-set="popMsg:2"`,!nstImportantOnly(),"All messages","Every confirmation too (drive mode changes, saved settings…). The default on a computer")}</div>`+`<h3>Accessibility</h3><div class="grid2">${opt(`data-set="rflash:${st.rflash===1?0:1}"`,st.rflash===1,"Reduce flashing","No lightning flashes. Ambulance, police and tow lights stay on steady instead of flashing")}${opt(`data-set="rmot:${st.rmot===1?0:1}"`,st.rmot===1,"Reduce motion","No camera shake when you hit something")}</div><p class="note">For bigger text and buttons, use HUD size above.</p>`;
-function loadKg(){return (st.cargoKg||0)+(st.dummies||0)*(st.dummyKg||75)}
+function loadKg(){return st.cargoKg||0}   /* v41: cargo only; passengers are their own loads at their seats (wtTick) */
 
 // ---- your own cars: park the one you're in and spawn another, T switches between them
 st.fleet=[];
@@ -20732,9 +20838,10 @@ $("tabBody").addEventListener("click",e=>{const b=e.target.closest("button");if(
   else if(d.emo!==undefined){st.emo=st.emo===false;toast(st.emo?"Driver reaction faces on":"Driver reaction faces off");renderTab&&renderTab()}
   else if(d.spawn!==undefined){const n=+d.spawn;if(n===0){cars=cars.filter(c=>c.kind!=="ai");TOD.add=0;toast("Traffic cleared")}else{spawnTraffic(n);TOD.add=Math.min(200,(TOD.add||0)+n);toast(`${n} AI cars added`)}}
   else if(d.aebs){st.aebSens=d.aebs;toast(`Collision warning: ${d.aebs}`)}else if(d.lkam){st.lkaMode=d.lkam;toast(`Lane keeping: ${{both:"Alert + Aid",aid:"Aid",alert:"Alert"}[d.lkam]}`)}else if(d.lkas){st.lkaSens=d.lkas;toast(`Lane keeping sensitivity: ${d.lkas}`)}
+  else if(d.wt){const [k,v]=d.wt.split(":");st[k]=v;wtTick();renderTab()}else if(d.tabgo){st.tab=d.tabgo;document.querySelectorAll("#tabs .tab").forEach(t=>t.classList.toggle("on",t.dataset.tab===st.tab));renderTab()}
   else if(d.set){const [k,v]=d.set.split(":"),n=+v,H=car.hyb,T=TRIMS[st.trim];if(k==="fuel"){H.fuel=H.tank*n;toast(`Fuel set to ${n*100}%`)}else if(k==="chg"){if(T.plug)H.pb=n;else H.soc=socRaw(n);toast(`Charge set to ${n*100}%`)}else{st[k]=n;try{const P=JSON.parse(localStorage.getItem("strata.prefs")||"{}");P[k]=n;localStorage.setItem("strata.prefs",JSON.stringify(P))}catch(e){}   /* remembered next time you play */
           if(k==="wheelUI")document.body.classList.toggle("wheelMode",!!n);if(k==="pedHold"||k==="thrRate"||k==="brkRate"){try{localStorage.setItem("strata.ped",JSON.stringify({pedHold:st.pedHold||0,thrRate:st.thrRate||2,brkRate:st.brkRate||2}))}catch(e){}renderTab()}}
-    if(k==="cargoKg"||k==="dummies"||k==="dummyKg"){car.cargo=loadKg();toast(`Load: ${Math.round(loadKg()*2.205)} lb`)}}
+    if(k==="cargoKg"||k==="dummies"||k==="dummyKg"){car.cargo=loadKg();wtTick();if(st.tab==="load")renderTab()}}
   else if(d.rch!==undefined||d.rcb!==undefined){if(d.rch!==undefined)ROADC.holes=+d.rch;if(d.rcb!==undefined)ROADC.bumps=+d.rcb;try{localStorage.setItem("strata.roadc",JSON.stringify(ROADC))}catch(e){}genBumps();SCN.bumps=bumpMesh();toast(`Road condition: potholes ${ROADC_N[ROADC.holes].toLowerCase()}, bumps ${ROADC_N[ROADC.bumps].toLowerCase()}`);renderTab()}
   else if(d.mir!==undefined){st.mirrors=d.mir==="1";toast(st.mirrors?"Realistic mirrors on":"Simple mirrors")}else if(d.gfx){setGfx(d.gfx);toast(`Graphics: ${GFX.q==="auto"?"Auto":G().label}. Traffic amount changes next time you add cars`)}else if(d.rsrc){toast("📡 Tuning…");liveLoad(d.rsrc)}else if(d.gopt){const k=d.gopt.split(":")[0];gfxOpt(k,d.gopt.slice(k.length+1))}else if(d.gfxreset){GFX.ov={};GFX.ovV++;try{localStorage.removeItem("strata.gfxov")}catch(e){}}else if(d.glite!==undefined){if((GFX_LITE?"1":"0")!==d.glite){try{localStorage.setItem("strata.lite",d.glite)}catch(e){}toast("Reloading with the new lighting…");setTimeout(()=>location.reload(),700)}}else if(d.regen!==undefined){st.regen=+d.regen;act("noop")}else if(d.ev!==undefined){st.engVol=+d.ev}else if(d.wx){setWeather(d.wx,true);toast(`Weather: ${d.wx}`)}else if(d.tmp!==undefined){st.tempF=d.tmp==="auto"?null:+d.tmp;toast(d.tmp==="auto"?"Temperature: auto":`Temperature set to ${d.tmp}°F`)}else if(d.eqa){st.eqAcc=st.eqAcc||{};if(d.eqa==="none")delete st.eqAcc[st.trim];else{st.eqAcc[st.trim]=d.eqa;loadModel(EQ_ACC[d.eqa][0]).catch(()=>{})}EQ.sig="";toast(d.eqa==="none"?"Work gear removed":`${EQ_ACC[d.eqa][1]} fitted. Use the buttons on the left`)}else if(d.wxo){const k=d.wxo;if(k==="clouds"){st.clouds=st.clouds===false;toast(st.clouds?"Clouds on":"Clouds off: plain sky")}else if(k==="real"){st.wxReal=st.wxReal===false;toast(st.wxReal?"Realistic weather on":"Simple weather")}else if(k==="wind"){st.wind=st.wind===false;toast(st.wind?"Wind on":"Wind off")}else if(k==="snow"){st.snowAcc=st.snowAcc===false;if(!st.snowAcc)WXR.snow=0;toast(st.snowAcc?"Snow builds up":"Snow build-up off")}else if(k==="grass"){st.grass=!grassOn();GRS.cells.clear();GRS.key="";toast(st.grass?"3D grass on":"3D grass off")}}else if(d.evf){st.events=d.evf;EV.t=Math.min(EV.t,20)}else if(d.aiw){st.aiWreck=st.aiWreck===false;try{localStorage.setItem("strata.aiw",st.aiWreck?"1":"0")}catch(e){}if(!st.aiWreck){for(const v of EV.list)if(v.pair)v.t=0}toast(st.aiWreck?"AI crashes on":"AI crashes off: traffic gets back on the road after a hit")}else if(d.ppl){st.people=st.people===false;if(st.people===false){peds=[];cars=cars.filter(c=>c.kind!=="bike")}else spawnBikes(Math.max(2,Math.round(G().traffic/6)))}else if(d.build){closeDrawer();openBuilder();return}else if(d.test)placeTest(d.test);else if(d.reset){const M=me();resetCar(M.s,laneOf(M.off));closeDrawer()}
   renderTab()});
@@ -20780,7 +20887,7 @@ function gfxDetect(){const mem=navigator.deviceMemory||4,cores=navigator.hardwar
   if(!touch&&(/Intel/i.test(gpu)||/Radeon\(TM\) Graphics|Radeon Graphics|Vega \d|Radeon 6\d0M|Radeon 7\d0M|Radeon 8\d0M/i.test(gpu)))return "medium";
   if(touch){if(/Apple GPU|Apple M|Adreno \(TM\) (6[4-9]|[7-9])\d\d|Mali-G(7[1-9]|[89]\d|7\d\d)|Xclipse|Immortalis/i.test(gpu))return "high";return mem>=4?"medium":"low"}if(touch)return cores>=6?"medium":"low";return cores>=6?"high":"medium"}
 document.addEventListener("pointerdown",e=>{const b=e.target.closest&&e.target.closest("button,.opt,.pedal,[role=button]");if(!b)return;if(hapLvl()===2){HAP.busy=0;haptic(10,0.36)}},{capture:true,passive:true});
-const APP_VER="180",BUILD_VER=400;
+const APP_VER="181",BUILD_VER=410;
 // shown as season.update: build 345 is v34.5, 350 will be v35.0
 const verStr=n=>{n=+n;return n>=300?Math.floor(n/10)+"."+n%10:String(n)},VER_S=verStr(BUILD_VER);
 try{const bv=document.getElementById("bootVer");if(bv)bv.textContent="v"+VER_S;const nv=document.getElementById("newsVer");if(nv)nv.textContent=nv.textContent.replace(/^Version \d+/,"Version "+VER_S)}catch(e){}   /* BUILD_VER: bumped to make open copies reload without resetting saves */
@@ -23025,7 +23132,7 @@ function trlDrawModel(lampsOn,braking){const K=TRL.on,P=PROPS["trl_"+TRL.kind];i
   const gA=groundAt(TRL.ax,TRL.ay).h||0,H=trlHitch(),gH=groundAt(H[0],H[1]).h||0,pitch=Math.atan2(gH-gA,Math.max(1,K.Lt||4));propDraw("trl_"+TRL.kind,chain(carMatrix(ox,oy,TRL.h,gA,pitch,0),M4.rY(Math.PI)),{head:0,brake:braking?1.2:lampsOn?0.3:0})}
 function trlSet(kind,quiet,towCar){TRL.parked=null;if(!kind){if(TRL.towed){const k=cars.indexOf(TRL.towed);if(k>=0)cars.splice(k,1);TRL.towed=null}TRL.on=null;TRL.kind=null;TRL.mass=0;if(!quiet)toast("Trailer unhitched");return}if(!trlCanTow()){toast("This car isn't rated to tow: try a truck or a big SUV");return}if(kind==="semi"&&!trlFifth()){toast("A semi trailer needs a fifth-wheel hitch: try a heavy-duty pickup (Super Duty, Silverado HD, Sierra HD, Ram 2500/3500)");return}
   const K=TRL_KINDS[kind],H=trlHitch(K);if(K.semi){semiM(K.r);trlSemiGeo(K)}if(kind!=="tow")propLoad("trl_"+kind).then(P=>{if(!P)return;const bc=P.parts&&P.parts.ball_coupler;K.zC=bc?bc[1][2]:P.max[2];const wz=Object.entries(P.nodes).filter(([n])=>/^wheel_/.test(n)).map(([,v])=>v[2]);K.zA=wz.length?wz.reduce((a,b)=>a+b,0)/wz.length:-0.3;K.Lt=K.zC-K.zA;K.len=P.max[2]-P.min[2];K.w=P.max[0]-P.min[0];K.back=K.zA-P.min[2]});
-  const lt0=K.semi?K.Lt:K.len*0.75+K.tongue;TRL.on=K;TRL.kind=kind;TRL.mass=K.mass;TRL.ax=H[0]-Math.cos(car.psi)*lt0;TRL.ay=H[1]-Math.sin(car.psi)*lt0;TRL.h=car.psi;TRL.jk=false;if(kind==="tow"){const c={kind:"towed",mdl:towCar&&towCar.mdl,paint:towCar?towCar.paint:"silver",wx:TRL.ax,wy:TRL.ay,wz:0,wh:car.psi,v:0,spin:0,sig:0,head:0,haz:true};cars.push(c);TRL.towed=c;return}toast(`🔗 ${K.name} hitched (${Math.round(K.mass*2.2).toLocaleString("en-US")} lb). Take corners wide and keep it under 65 mph`)}
+  const lt0=K.semi?K.Lt:K.len*0.75+K.tongue;TRL.on=K;TRL.kind=kind;TRL.mass=K.mass+(K.semi||kind==="tow"?0:st.trlLoadKg||0);TRL.tp=st.trlTp||0.12;TRL.ax=H[0]-Math.cos(car.psi)*lt0;TRL.ay=H[1]-Math.sin(car.psi)*lt0;TRL.h=car.psi;TRL.jk=false;if(kind==="tow"){const c={kind:"towed",mdl:towCar&&towCar.mdl,paint:towCar?towCar.paint:"silver",wx:TRL.ax,wy:TRL.ay,wz:0,wh:car.psi,v:0,spin:0,sig:0,head:0,haz:true};cars.push(c);TRL.towed=c;return}toast(`🔗 ${K.name} hitched (${Math.round(K.mass*2.2).toLocaleString("en-US")} lb). Take corners wide and keep it under 65 mph`)}
 function trlTick(dt){const K=TRL.on;if(!K||st.walk)return;if(K.semi)trlSemiGeo(K);const H=trlHitch(),Lt=K.Lt||(K.len*0.75+K.tongue);let dx=H[0]-TRL.ax,dy=H[1]-TRL.ay,d=Math.hypot(dx,dy)||1;
   TRL.ax=H[0]-dx/d*Lt;TRL.ay=H[1]-dy/d*Lt;TRL.h=Math.atan2(dy,dx);if(TRL.towed){const c=TRL.towed,cx=TRL.ax+Math.cos(TRL.h)*K.len*0.3,cy=TRL.ay+Math.sin(TRL.h)*K.len*0.3;c.wx=cx;c.wy=cy;c.wh=TRL.h;c.wp=-0.06;GREF=car.zb||0;c.wz=(groundAt(cx,cy).h||0)+0.15;c.v=Math.abs(car.vx);c.spin+=car.vx*dt/0.36}const ang=Math.abs(wrapPi(TRL.h-car.psi));
   if(ang>1.35&&!TRL.jk){TRL.jk=true;toast("⚠️ Jackknifed! Pull forward to straighten out");crashFx(2.2,"your trailer")}if(ang<0.8)TRL.jk=false;if(TRL.jk&&car.vx<0)car.vx*=0.9;
