@@ -1461,6 +1461,7 @@ html body.chatOn #ui2 .u2left .dk,html body.chatOn #ui2 #u2mm{transform:translat
   <div class="nc">
     <div class="nh"><small>What's new</small><h2 id="newsVer">Version 42 · Semis, rollovers, scales, work loads and tire ratings</h2></div>
     <div class="nb"><ul>
+      <li>🩹 <b>Fix (42.1):</b> brushing lightly against another car no longer shows a red "Game error … AudioParam / non-finite" message. That brush could also leave the car's damage in a broken state; damage like that is now repaired automatically when the car loads.</li>
       <li>🚛 <b>Semi trucks have real weights.</b> Each AI semi carries its own load (empty up to about 80,000 lb) spread over the steer axle, drive tandem and trailer tandem, set legally for the federal limits. Loaded ones pull away slowly and take longer to stop; hitting one hurts you a lot more than hitting a car.</li>
       <li>⚖️ <b>Certified scale</b> in the middle of the proving-ground skidpad. Stop on it for a couple of seconds and you get a printed ticket with each axle's weight and the gross, marked red if anything is over its limit.</li>
       <li>🙃 <b>Rollovers.</b> Tall, top-heavy vehicles can now tip and roll if you corner past their balance point (more likely with a heavy roof load). Normal cars on dry pavement slide before they tip, like real ones.</li>
@@ -6273,13 +6274,13 @@ function hitResponse(n,d,cp,vO,mO,e){
   const m=WT.M||TRIMS[st.trim].mass, Iz=WT.Iz||m*2.25, c=Math.cos(car.psi), s=Math.sin(car.psi), rx=cp[0]-car.px, ry=cp[1]-car.py;
   const vwx=car.vx*c-car.vy*s-car.r*ry, vwy=car.vx*s+car.vy*c+car.r*rx, vrel=(vwx-vO[0])*n[0]+(vwy-vO[1])*n[1];
   const share=mO===Infinity?1:mO/(m+mO); car.px-=n[0]*d*share; car.py-=n[1]*d*share;
-  if(vrel<=0)return {v:0,j:0,share};
+  if(vrel<=0)return {v:0,j:0,share,sev:1};
   const rn=rx*n[1]-ry*n[0], j=(1+e)*vrel/(1/m+rn*rn/Iz+(mO===Infinity?0:1/mO)), Jx=-j*n[0], Jy=-j*n[1];
   const dvx=(Jx*c+Jy*s)/m, dvy=(-Jx*s+Jy*c)/m; car.vx+=dvx; car.vy+=dvy; car.r+=(rx*Jy-ry*Jx)/Iz;
   // weight: the body lurches on its springs (nose dives in a front hit, it rolls away from a side hit, a little hop) and the view shakes
   if(car.zw&&vrel>0.5){const dv=Math.hypot(dvx,dvy);car.thd=(car.thd||0)-dvx*0.16;car.phid=(car.phid||0)+dvy*0.18;car.vzb=(car.vzb||0)+Math.min(0.6,dv*0.04);sys.shake=Math.max(sys.shake||0,Math.min(0.35,0.02+dv*0.025))}
   for(let i=0;i<4;i++)car.w[i]+=dvx/WR;
-  return {v:vrel,j,share,sev:mO===Infinity?1:clamp(2*mO/(m+mO),0.3,1.8)}}   // sev: how hard the hit is on me, from the mass ratio (1 for equal masses, near 2 against a loaded semi)
+  return {v:vrel,j,share,sev:mO===Infinity||!(mO>0)?1:clamp(2*mO/(m+mO),0.3,1.8)}}   // sev: how hard the hit is on me, from the mass ratio (1 for equal masses, near 2 against a loaded semi)
 // ---- haptics: Android phones vibrate (Vibration API); iPhones get a system tap from Safari's switch control on taps you make;
 // inside the app version, Capacitor's Haptics plugin gives real light / medium / heavy impacts on both
 const HAP={busy:0,bs:0,ios:null,abs:0,rum:0,vz:0,ldw:false,fcw:false,aeb:false,kerb:false};
@@ -6469,7 +6470,7 @@ function copTick(dt){if(st.police===false){if(COP.stars)copClear();return}if(!st
 function copInto(){copMats();const on=(performance.now()%500)<250;for(const c of COP.chase){if(!c.lights)continue;const M=aiMat(c),h=(MODELS.city_police?MODELS.city_police.meta.height:1.8)+0.04;
     dBoxM(on?"copR":"copOff",M,c.wh,[0.32,h,0.1],0.32,0.08,0.18);dBoxM(on?"copOff":"copB",M,c.wh,[-0.32,h,0.1],0.32,0.08,0.18)}
   for(const S of COP.spikes){for(let k=-3;k<=3;k++){const x=S.x-Math.sin(S.h)*k*0.6,y=S.y+Math.cos(S.h)*k*0.6;dBox(k%2?"spikeY":"spike",x,y,0.02,0.5,0.05,0.12,S.h+Math.PI/2)}}}
-function crashFx(v,what){const now=performance.now();if(v<0.6||now-(sys.lastHitT||0)<450)return;if(v>4)try{brainYou("crash");brainSpot(car.px,car.py,"cr",1)}catch(e){}if(v>1.2)sys.hitClk=st.clock;if(v>4)try{for(const o of cars)if(o.kind==="ai"&&Math.hypot(o.wx-car.px,o.wy-car.py)<45){o.fear=(o.fear||0)+0.8;o.hzT=3+rnd()*4;emoB(o,"shock",2.5)}}catch(e){}try{ACH.clean=0;if(VALET.on&&VALET.cur)VALET.ding=true;}catch(e){}if(v>9)setTimeout(()=>{try{txt("Mom","I just saw a crash on the news. Was that you?? Call me!","crash"+(GT.day||1))}catch(e){}},9000);sys.lastHitT=now;if(st.dale){try{if(/pedestrian|deer|cyclist/.test(String(what)))daleGore(v);else if(v>6.5)daleBoom()}catch(e){}}try{if(/pedestrian|cyclist/.test(String(what))){const st_=v>8?3:2;if(copSeer(120)){copOffense(st_,`Hit ${what}`);copRadio(`Unit 4: suspect just struck ${what}! In pursuit`)}else copReport(st_,`Hit ${what}`,undefined,`${what} struck by a car that kept going`)}}catch(e){}haptic(Math.min(450,70+v*30),Math.min(1,0.4+v/10));if(v>1.5)dashClip("Impact: "+what);try{sfCrash(v)}catch(e){}
+function crashFx(v,what){const now=performance.now();if(!(v>=0.6&&v<1e4)||now-(sys.lastHitT||0)<450)return;if(v>4)try{brainYou("crash");brainSpot(car.px,car.py,"cr",1)}catch(e){}if(v>1.2)sys.hitClk=st.clock;if(v>4)try{for(const o of cars)if(o.kind==="ai"&&Math.hypot(o.wx-car.px,o.wy-car.py)<45){o.fear=(o.fear||0)+0.8;o.hzT=3+rnd()*4;emoB(o,"shock",2.5)}}catch(e){}try{ACH.clean=0;if(VALET.on&&VALET.cur)VALET.ding=true;}catch(e){}if(v>9)setTimeout(()=>{try{txt("Mom","I just saw a crash on the news. Was that you?? Call me!","crash"+(GT.day||1))}catch(e){}},9000);sys.lastHitT=now;if(st.dale){try{if(/pedestrian|deer|cyclist/.test(String(what)))daleGore(v);else if(v>6.5)daleBoom()}catch(e){}}try{if(/pedestrian|cyclist/.test(String(what))){const st_=v>8?3:2;if(copSeer(120)){copOffense(st_,`Hit ${what}`);copRadio(`Unit 4: suspect just struck ${what}! In pursuit`)}else copReport(st_,`Hit ${what}`,undefined,`${what} struck by a car that kept going`)}}catch(e){}haptic(Math.min(450,70+v*30),Math.min(1,0.4+v/10));if(v>1.5)dashClip("Impact: "+what);try{sfCrash(v)}catch(e){}
   const sev=clamp(v/12,0.15,1);if(au.ctx){const c=au.ctx,t=c.currentTime;rNoiseFx(t,0.25+sev*0.4,0.25+sev*0.5);beep(90+sev*40,0.25+sev*0.3,"sawtooth",0.12+sev*0.2)}
   if(v>1.5){logResult(`Hit ${what} at ${fmtSpeed(v)}${st.aeb?"":" (AEB off)"}`);toast(`Impact: ${what} at ${fmtSpeed(v)}`)}
   if(navigator.vibrate)navigator.vibrate(Math.round(40+sev*120));if(v>3)car.crashed=1.0;dmgHit(v,what)}
@@ -6479,7 +6480,9 @@ function crashFx(v,what){const now=performance.now();if(v<0.6||now-(sys.lastHitT
 // (the car pulls and shakes); smashed lamps go dark. Settings › Spawn › Reset car (or the repair shop) fixes it.
 var DENTS={list:[],on:false,u:new Float32Array(32)};
 function dentOn(on){DENTS.on=on;gl.uniform1f(U.uDentOn,on&&DENTS.list.length?1:0);if(on&&DENTS.list.length)gl.uniform4fv(U.uDent,DENTS.u)}
-function dentsSync(){DENTS.u.fill(0);DENTS.list.slice(-8).forEach((d,i)=>DENTS.u.set([d.p[0],d.p[1],d.p[2],d.d],i*4))}
+/* damage saved by version 42 could hold NaN (a slow brush gave a crash speed of NaN): put such values back to undamaged so the car, its dents and its sounds work again */
+function dmgClean(D){if(!D)return;for(const k in D){const v=D[k];if(typeof v==="number"&&!isFinite(v))D[k]=0;else if(Array.isArray(v))for(let i=0;i<v.length;i++)if(typeof v[i]==="number"&&!isFinite(v[i]))v[i]=k==="lamp"?1:0}}
+function dentsSync(){if(DENTS.list.some(d=>!d||!d.p||![d.p[0],d.p[1],d.p[2],d.d].every(isFinite)))DENTS.list=DENTS.list.filter(d=>d&&d.p&&[d.p[0],d.p[1],d.p[2],d.d].every(isFinite));DENTS.u.fill(0);DENTS.list.slice(-8).forEach((d,i)=>DENTS.u.set([d.p[0],d.p[1],d.p[2],d.d],i*4))}
 // what the damage looks like: a bumper hanging off at the front or back after a hard hit, a cracked windshield you see from inside,
 // and dark smoke from a badly smashed front
 function dmgInto(cm){const D=car.dmg;if(!D||st.walk)return;if(!DMAT.myPaint)DMAT.myPaint=[[0.5,0.5,0.5],null,0.9,70];DMAT.myPaint[0]=myPaint();
@@ -6490,7 +6493,7 @@ function dmgInto(cm){const D=car.dmg;if(!D||st.walk)return;if(!DMAT.myPaint)DMAT
   // the crack overlay in the cockpit view
   let cr=$("crackFx");const on=D.f>0.45&&st.cam===1&&!st.walk;if(on&&!cr){cr=document.createElement("div");cr.id="crackFx";cr.innerHTML=`<svg viewBox="0 0 100 60" preserveAspectRatio="none"><g stroke="rgba(235,245,250,.55)" stroke-width=".18" fill="none"><path d="M62 18 L70 6 M62 18 L78 14 L92 9 M62 18 L74 24 L88 30 M62 18 L60 4 M62 18 L52 10 L44 4 M62 18 L55 26 L48 36 M62 18 L66 30 L70 42 M70 6 L74 1 M78 14 L83 20 M74 24 L79 19 M55 26 L50 22 M66 30 L61 33"/><circle cx="62" cy="18" r="1.6"/><circle cx="62" cy="18" r="3.4" stroke-dasharray=".6 .9"/></g></svg>`;document.body.appendChild(cr)}if(cr)cr.hidden=!on}
 function dmgReset(){DENTS.list=[];dentsSync();car.dmg={f:0,r:0,l:0,rt:0,wheel:[0,0,0,0],lamp:[1,1,1,1],rad:0}}
-function dmgHit(v,what){if(!car.dmg||!car.dmg.wheel)dmgReset();const D=car.dmg,amt=clamp((v-1.6)/12,0,1);if(amt<=0)return;
+function dmgHit(v,what){if(!car.dmg||!car.dmg.wheel)dmgReset();const D=car.dmg;dmgClean(D);if(!isFinite(v))return;const amt=clamp((v-1.6)/12,0,1);if(amt<=0)return;
   let z,lx=car.vx>=0?BODY_HL:-BODY_HL,ly=0;const cp=sys.hitCp&&performance.now()-sys.hitCpT<80?sys.hitCp:null;
   if(cp){const c=Math.cos(car.psi),s_=Math.sin(car.psi),dx=cp[0]-car.px,dy=cp[1]-car.py;lx=dx*c+dy*s_;ly=-dx*s_+dy*c}
   z=Math.abs(lx)/BODY_HL>Math.abs(ly)/BODY_HW?(lx>0?"f":"r"):(ly>0?"l":"rt");D[z]=Math.min(1,D[z]+amt*0.8);sys.hitCp=null;
@@ -6506,7 +6509,7 @@ function dmgHit(v,what){if(!car.dmg||!car.dmg.wheel)dmgReset();const D=car.dmg,a
 // steam / smoke from a damaged front
 function dmgSmoke(){const D=car.dmg;if(!D||!(D.f>0.5)||st.walk)return;const t=performance.now()/1000,k=Math.min(1,(D.f-0.5)*2),c=Math.cos(car.psi),s_=Math.sin(car.psi),hx=car.px+c*(BODY_HL-0.7),hy=car.py+s_*(BODY_HL-0.7),hz=(car.zb||0)+(VEH.head?VEH.head[1]:0.7)+0.35;
   for(let i=0;i<6;i++){const ph=(t*0.6+i/6)%1,a=i*2.3;oBox("smoke",hx+Math.cos(a)*0.25*ph-c*ph*0.6,hy+Math.sin(a)*0.25*ph-s_*ph*0.6,hz+ph*1.4,(0.12+ph*0.3)*k,(0.12+ph*0.3)*k,(0.12+ph*0.3)*k,a+ph*3,ph)}}
-function rNoiseFx(t,dur,vol){const c=au.ctx;if(!au.fxBuf){au.fxBuf=c.createBuffer(1,c.sampleRate*0.8,c.sampleRate);const d=au.fxBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,2)}
+function rNoiseFx(t,dur,vol){const c=au.ctx;if(!c||!isFinite(t)||!isFinite(dur)||!isFinite(vol))return;if(!au.fxBuf){au.fxBuf=c.createBuffer(1,c.sampleRate*0.8,c.sampleRate);const d=au.fxBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,2)}
   const s=c.createBufferSource(),g=c.createGain(),f=c.createBiquadFilter();s.buffer=au.fxBuf;f.type="lowpass";f.frequency.value=900;g.gain.value=vol;s.connect(f);f.connect(g);g.connect(au.master);s.start(t);s.stop(t+dur)}
 // ---- v157 crash physics for traffic and parked cars: a hard hit turns the other car into a real body. It takes the impulse and the spin
 // from where it was hit, skids on its tyres (the driver stands on the brake, a parked car only has its parking brake), falls under gravity
@@ -20970,7 +20973,7 @@ function gfxDetect(){const mem=navigator.deviceMemory||4,cores=navigator.hardwar
   if(!touch&&(/Intel/i.test(gpu)||/Radeon\(TM\) Graphics|Radeon Graphics|Vega \d|Radeon 6\d0M|Radeon 7\d0M|Radeon 8\d0M/i.test(gpu)))return "medium";
   if(touch){if(/Apple GPU|Apple M|Adreno \(TM\) (6[4-9]|[7-9])\d\d|Mali-G(7[1-9]|[89]\d|7\d\d)|Xclipse|Immortalis/i.test(gpu))return "high";return mem>=4?"medium":"low"}if(touch)return cores>=6?"medium":"low";return cores>=6?"high":"medium"}
 document.addEventListener("pointerdown",e=>{const b=e.target.closest&&e.target.closest("button,.opt,.pedal,[role=button]");if(!b)return;if(hapLvl()===2){HAP.busy=0;haptic(10,0.36)}},{capture:true,passive:true});
-const APP_VER="182",BUILD_VER=420;
+const APP_VER="182",BUILD_VER=421;
 // shown as season.update: build 345 is v34.5, 350 will be v35.0
 const verStr=n=>{n=+n;return n>=300?Math.floor(n/10)+"."+n%10:String(n)},VER_S=verStr(BUILD_VER);
 try{const bv=document.getElementById("bootVer");if(bv)bv.textContent="v"+VER_S;const nv=document.getElementById("newsVer");if(nv)nv.textContent=nv.textContent.replace(/^Version \d+/,"Version "+VER_S)}catch(e){}   /* BUILD_VER: bumped to make open copies reload without resetting saves */
@@ -23197,7 +23200,7 @@ function usedTick(dt){const G=garageCur(),U=st.used||(G?(G._rt=G._rt||{}):null);
 // mechanical faults from breakdowns: a reset only fixes crash damage and wheel alignment, these stay until a shop repairs them
 function faultOf(){if(!car.fault)car.fault={eng:0,rad:0,flat:-1};return car.fault}
 function faultSave(){const G=garageCur();if(G){G.fault={...faultOf()};garageSave()}}
-function faultApply(){const Fl=car.fault;if(!Fl||!car.dmg)return;const D=car.dmg;if(Fl.eng)D.f=Math.max(D.f,Fl.eng);if(Fl.rad)D.rad=1;if(Fl.flat>=0&&D.wheel)D.wheel[Fl.flat]=Math.max(D.wheel[Fl.flat],0.75)}
+function faultApply(){dmgClean(car.dmg);const Fl=car.fault;if(!Fl||!car.dmg)return;const D=car.dmg;if(Fl.eng)D.f=Math.max(D.f,Fl.eng);if(Fl.rad)D.rad=1;if(Fl.flat>=0&&D.wheel)D.wheel[Fl.flat]=Math.max(D.wheel[Fl.flat],0.75)}
 function usedBreakdown(risk){if(!car.dmg||!car.dmg.wheel)dmgReset();const D=car.dmg,T=TRIMS[st.trim],w=WEAR.w,F=faultOf();risk=risk||0;
   // what fails: worn-out, high-risk cars mostly overheat and throw engine faults; low-risk ones mostly get flats. Faults you already have aren't picked again
   const hi=clamp((risk-3)/10,0,1),wt={eng:T.ev?0:0.33+0.05*hi,stall:T.ev?0:0.17-0.05*hi,flat:0.28-0.16*hi,rad:0.22+0.16*hi};if(F.eng)wt.eng*=0.2;if(F.flat>=0)wt.flat=0;if(F.rad)wt.rad=0;
