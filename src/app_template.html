@@ -1461,6 +1461,7 @@ html body.chatOn #ui2 .u2left .dk,html body.chatOn #ui2 #u2mm{transform:translat
   <div class="nc">
     <div class="nh"><small>What's new</small><h2 id="newsVer">Version 42 · Semis, rollovers, scales, work loads and tire ratings</h2></div>
     <div class="nb"><ul>
+      <li>🩹 <b>Fixes (42.2):</b> the store signs along Commerce Pkwy (Kroger and the others) stood in the traffic lanes, so AI cars swerved around them: they're now inside the lots. The toll booths had been built across both sides of I-138 (one set on the wrong side, blocking the lanes); the toll plaza is now on I-38, across both directions. Overhead exit signs on I-138 no longer have a leg in the lanes, and the one by the Harbor Point Blvd entrance no longer stands on the ramp. A new check looks for anything standing in a traffic lane across the whole map (it finds none now).</li>
       <li>🩹 <b>Fix (42.1):</b> brushing lightly against another car no longer shows a red "Game error … AudioParam / non-finite" message. That brush could also leave the car's damage in a broken state; damage like that is now repaired automatically when the car loads.</li>
       <li>🚛 <b>Semi trucks have real weights.</b> Each AI semi carries its own load (empty up to about 80,000 lb) spread over the steer axle, drive tandem and trailer tandem, set legally for the federal limits. Loaded ones pull away slowly and take longer to stop; hitting one hurts you a lot more than hitting a car.</li>
       <li>⚖️ <b>Certified scale</b> in the middle of the proving-ground skidpad. Stop on it for a couple of seconds and you get a printed ticket with each axle's weight and the gross, marked red if anything is over its limit.</li>
@@ -13682,7 +13683,10 @@ function kitLoad(){if(!(KITW&&KITMAP||KITOLD)||KIT.busy||KIT.ok||st.headless)ret
    message board, with their posts, pedestals and barriers solid */
 const RP2={m:null,tex:null,busy:false,ok:false,fail:0};
 /* a sign bridge is 9-10 m tall: keep it out from under bridges and flyovers (tries the offsets along the freeway in turn, null if none is clear) */
-function rp2Clear(e,dir,s,offs){for(const d of offs){const ss=s+d;if(ss<0||ss>e.L)continue;let ok=true;
+/* legs: sideways offsets of its posts; each must stand clear of every other road's paved width at its height (a gantry over I-38 used to put a leg on the entrance ramp beside it) */
+function rp2Legs(e,dir,ss,legs){if(!legs)return true;for(const lo of legs){const q=fpt(e,dir,ss,lo),z=ez(e,dir>0?ss:e.L-ss);for(const o of gAt(GRID.e,q[0],q[1])){if(o===e||o.type==="xway"&&o.name===e.name||!o.n)continue;const pp=eProj(o,q[0],q[1]);if(pp.u<-1||pp.u>o.L+1)continue;
+    if(Math.abs(pp.t)<hwOf(o)+0.8&&Math.abs(ez(o,clamp(pp.u,0,o.L))-z)<2)return false}}return true}
+function rp2Clear(e,dir,s,offs,legs){for(const d of offs){const ss=s+d;if(ss<0||ss>e.L)continue;let ok=rp2Legs(e,dir,ss,legs);
     for(let w=-30;w<=30&&ok;w+=10){const q=fpt(e,dir,ss+w,0),z=ez(e,dir>0?ss+w:e.L-ss-w);if(inTunBox(q[0],q[1],2)){ok=false;break}for(const o of gAt(GRID.e,q[0],q[1])){if(o===e||o.type==="xway"&&o.name===e.name)continue;const pp=eProj(o,q[0],q[1]);if(pp.u<-2||pp.u>o.L+2||Math.abs(pp.t)>o.W+30)continue;if(ez(o,clamp(pp.u,0,o.L))-z>2.5){ok=false;break}}}
     if(ok)return ss}return null}
 function rp2Load(){if(!RP2_ON||RP2.busy||RP2.ok||st.headless)return;RP2.busy=true;
@@ -14155,7 +14159,8 @@ function retailInto(SM,lamp,treeAt){let sd=91;const r=()=>(sd=(sd*16807)%2147483
       if(R.type!=="tire"){const fa=RB0+rows*18,cw_=3.6;for(let b=fa+0.5;b<lotEnd-0.4;b+=1.2)P_(ac+(R.mdl?s:1)*(R.dx||0),b+0.3,cw_,0.6)}   /* crosswalk to the door */
       BX("red",(a0+a1)/2,lotEnd+0.16,0.002,0.17,a1-a0-0.6,0.33);word("FIRE",ac+(R.mdl?s:1)*(R.dx||0)+(R.type==="tire"?0:9),lotEnd-1.9,1,0.16,0.32);word("LANE",ac+(R.mdl?s:1)*(R.dx||0)+(R.type==="tire"?0:9),lotEnd-4.0,1,0.16,0.32)}
     // pylon sign by the road
-    {const pa=R.ent[0]+(R.ent[0]<ac?-8:8);BX("metal",pa,11.6,0,6,0.35,0.35,"a sign");BX("sign"+RETAIL.indexOf(R),pa,11.6,5.2,1.8,3.2,0.45);BX("signT",pa,11.6,5.55,0.5,2.6,0.5);BX("glow",pa,11.6,6.3,0.25,2.8,0.48)}
+    {const pa=R.ent[0]+(R.ent[0]<ac?-8:8),pb=RB0+1.6;   /* just inside the lot, behind the kerb (it used to stand at a fixed 11.6 m, which is in the lanes of the wider parkways) */
+     BX("metal",pa,pb,0,6,0.35,0.35,"a sign");BX("sign"+RETAIL.indexOf(R),pa,pb,5.2,1.8,3.2,0.45);BX("signT",pa,pb,5.55,0.5,2.6,0.5);BX("glow",pa,pb,6.3,0.25,2.8,0.48)}
     // ---- the building
     const T=R.type,tire=T==="tire",wl=(a,b,la,lb,z0=0,hh=h,what="a wall")=>{BX("wallE",a,b,z0,hh,la,lb,what)};
     const doorW=tire?0:3.2,dc=ac+(R.mdl?s:1)*(R.dx||0),bays=tire?(R.bays0?R.bays0.map(v=>ac+(R.mdl?s:1)*v):[ac-4,ac+5.2,ac+14.4]):[],office=tire?(R.bays0?[ac+2.4,ac+w2]:[ac-w2,ac-8]):null;
@@ -14718,9 +14723,9 @@ if(!rectFree(k,x,y,fa))return false;w2Put(k,x,y,fa,0);return true};
       for(const l of n.legs){if(!l.major||l.e.type!=="xway")continue;if(Math.cos(wrapPi(l.h+Math.PI-hx))<0.7)continue;const e=l.e,dir=l.end===1?1:-1;
         const nb=ex.e.b,mi=e.name==="I-38"?(nb.x+4400)/1609:(nb.y+3300)/1609,no=ex.e.exitNo||(ex.e.exitNo=Math.max(1,Math.round(mi))+(/ to I-\d+ [NE]$/.test(ex.e.name)?"A":/ to I-\d+ [SW]$/.test(ex.e.name)?"B":"")),
           to=ex.e.exitTo||(ex.e.exitTo=/ to (I-\d+) ([NSEW])/.test(ex.e.name)?ex.e.name.replace(/.* to (I-\d+) ([NSEW])$/,(m,a,b)=>a+" "+{N:"North",S:"South",E:"East",W:"West"}[b]):ex.e.name.replace(/ exit$/,""));
-        const lo=loOf(e.n),hi=lo+e.n-1,oR=lo*LANE-LANE/2-e.side,oL=hi*LANE+LANE/2+Math.min(1.4,Math.max(0.5,(e.m||0)/2-0.3));
+        const lo=loOf(e.n),hi=lo+e.n-1,oR=lo*LANE-LANE/2-e.side,oL=hi*LANE+LANE/2+((e.m||0)>0?Math.min(1.4,Math.max(0.5,(e.m||0)/2-0.3)):Math.max(1.4,e.side-0.6));
         // the gantry, 1/4 mile before the exit: the exit panel over the right lanes, the through route over the rest
-        const s1=RP2_ON?rp2Clear(e,dir,e.L-400,[0,-50,-100,-150,50,-250,-350,-450,-550]):e.L-400;if(s1!=null&&s1>rStart(e,dir)+60){const oc=(oR-1.6+oL)/2,span=oL-(oR-1.6),p=fpt(e,dir,s1,oc),z=sgZ(e,dir,s1,p),f=p[2]+Math.PI,X=sgXf(p[0],p[1],z,f),N=sgNx(f);
+        const s1=RP2_ON?rp2Clear(e,dir,e.L-400,[0,-50,-100,-150,50,-250,-350,-450,-550],[oR-1.6,oL]):e.L-400;if(s1!=null&&s1>rStart(e,dir)+60){const oc=(oR-1.6+oL)/2,span=oL-(oR-1.6),p=fpt(e,dir,s1,oc),z=sgZ(e,dir,s1,p),f=p[2]+Math.PI,X=sgXf(p[0],p[1],z,f),N=sgNx(f);
           SGN.list.push({k:"gantry",x:p[0],y:p[1],z,f});const pe=Math.min(span/2-2.6,span/2-0.8-2.25),nm=/^I-\d+/.test(e.name)?e.name.match(/^I-\d+/)[0]:null;
           if(RP2_ON)RP2_SPEC.push({k:"gantry",x:p[0],y:p[1],z,h:p[2],span,signs:[{x:pe,exit:no,to,dist:e.L-s1<520?"1/4 MILE":e.L-s1<950?"1/2 MILE":"1 MILE"}].concat(span>10?[{x:pe-5,route:nm,card:nm?card(p[2]):null,dest:nm?[]:[e.name]}]:[])});else{
           sgStruct("gantry",X,N,span);for(const sd of [-1,1]){sgBoxL(SGM.conc,X,N,sd*span/2,0.2,0,0.9,0.5,0.9);const w=X(sd*span/2,0,0);collAdd({t:"c",x:w[0],y:-w[2],r:0.32,z0:z-0.3,z1:z+7,what:"the sign gantry"})}
@@ -14739,7 +14744,7 @@ if(!rectFree(k,x,y,fa))return false;w2Put(k,x,y,fa,0);return true};
     // message boards over the freeway: one each way on the long stretches
     {const msgs=[["DOWNTOWN","4 MIN"],["BUCKLE UP","EVERY TRIP"],["MOVE OVER","FOR STOPPED","VEHICLES"],["TEXTING?","IT CAN WAIT"],["SLOW TRAFFIC","AHEAD"],["AIRPORT","12 MIN"]];let k=0;
       for(const e of EDGES){if(e.type!=="xway"||e.L<1400)continue;for(const dir of [1,-1]){const s=rStart(e,dir)+e.L*0.3;if(e.br&&Math.abs((dir>0?s:e.L-s)-e.br.uc)<e.br.half+30)continue;if(e.ov&&Math.abs((dir>0?s:e.L-s)-e.ov.uc)<e.ov.half+40)continue;
-        const lo=loOf(e.n),hi=lo+e.n-1,oR=lo*LANE-LANE/2-e.side-1.6,oL=hi*LANE+LANE/2+Math.min(1.4,Math.max(0.5,(e.m||0)/2-0.3)),span=oL-oR,p=fpt(e,dir,s,(oR+oL)/2),z=sgZ(e,dir,s,p),f=p[2]+Math.PI,X=sgXf(p[0],p[1],z,f),N=sgNx(f);
+        const lo=loOf(e.n),hi=lo+e.n-1,oR=lo*LANE-LANE/2-e.side-1.6,oL=hi*LANE+LANE/2+((e.m||0)>0?Math.min(1.4,Math.max(0.5,(e.m||0)/2-0.3)):Math.max(1.4,e.side-0.6)),span=oL-oR,p=fpt(e,dir,s,(oR+oL)/2),z=sgZ(e,dir,s,p),f=p[2]+Math.PI,X=sgXf(p[0],p[1],z,f),N=sgNx(f);
         SGN.list.push({k:"dms",x:p[0],y:p[1],z,f});const m=msgs[k++%msgs.length];if(RP2_ON){RP2_SPEC.push({k:"dms",x:p[0],y:p[1],z,h:p[2],span,lines:m});continue}sgStruct("gantry",X,N,span);sgStruct("dmsb",X,N,12,6.2);for(const sd of [-1,1]){sgBoxL(SGM.conc,X,N,sd*span/2,0.2,0,0.9,0.5,0.9);const w=X(sd*span/2,0,0);collAdd({t:"c",x:w[0],y:-w[2],r:0.32,z0:z-0.3,z1:z+7,what:"the sign gantry"})}
         sgPlate(X,N,0,6.2,0.34,"rect",5.8,1.74,sgFace("dms"+m.join("|"),5.8,1.74,sgDMS(m),90))}}}
   }
@@ -20973,7 +20978,7 @@ function gfxDetect(){const mem=navigator.deviceMemory||4,cores=navigator.hardwar
   if(!touch&&(/Intel/i.test(gpu)||/Radeon\(TM\) Graphics|Radeon Graphics|Vega \d|Radeon 6\d0M|Radeon 7\d0M|Radeon 8\d0M/i.test(gpu)))return "medium";
   if(touch){if(/Apple GPU|Apple M|Adreno \(TM\) (6[4-9]|[7-9])\d\d|Mali-G(7[1-9]|[89]\d|7\d\d)|Xclipse|Immortalis/i.test(gpu))return "high";return mem>=4?"medium":"low"}if(touch)return cores>=6?"medium":"low";return cores>=6?"high":"medium"}
 document.addEventListener("pointerdown",e=>{const b=e.target.closest&&e.target.closest("button,.opt,.pedal,[role=button]");if(!b)return;if(hapLvl()===2){HAP.busy=0;haptic(10,0.36)}},{capture:true,passive:true});
-const APP_VER="182",BUILD_VER=421;
+const APP_VER="182",BUILD_VER=422;
 // shown as season.update: build 345 is v34.5, 350 will be v35.0
 const verStr=n=>{n=+n;return n>=300?Math.floor(n/10)+"."+n%10:String(n)},VER_S=verStr(BUILD_VER);
 try{const bv=document.getElementById("bootVer");if(bv)bv.textContent="v"+VER_S;const nv=document.getElementById("newsVer");if(nv)nv.textContent=nv.textContent.replace(/^Version \d+/,"Version "+VER_S)}catch(e){}   /* BUILD_VER: bumped to make open copies reload without resetting saves */
@@ -23965,11 +23970,11 @@ function airInto(){if(!DMAT.airM){DMAT.airM=[[0.75,0.07,0.06],null,0.5,30];DMAT.
   dBox("airM",x,y,g,0.45,1.25,0.55,h);dBox("airS",x+Math.cos(h)*0.23,y+Math.sin(h)*0.23,g+0.85,0.02,0.22,0.4,h);dBox("airH",x+Math.cos(h+1.57)*0.3,y+Math.sin(h+1.57)*0.3,g+0.3,0.06,0.6,0.06,h)}}
 // ---- toll plaza on Hwy 7: booths in every lane, the right lane takes cash (stop, pay, the gate lifts), the rest are E-ZPass; no tag means a toll-by-plate bill
 const TOLL={e:null,s:0,fee:2.5,gate:{},said:{},prev:{},stopT:0,paid:{}};
-function tollSetup(){if(TOLL.e!==null||!EDGES.length)return;const C=EDGES.filter(e=>e.type==="xway"&&!e.hz&&!e.ov&&!e.br&&e.L>600);if(!C.length){TOLL.e=false;return}const e=C.sort((a,b)=>b.L-a.L)[0];
+function tollSetup(){if(TOLL.e!==null||!EDGES.length)return;const C=EDGES.filter(e=>e.type==="xway"&&!e.ow&&!e.hz&&!e.ov&&!e.br&&e.L>600);if(!C.length){TOLL.e=false;return}const e=C.sort((a,b)=>b.L-a.L)[0];
   const ramps=EDGES.filter(r=>r.type==="ramp"||r.ow&&r!==e),ovs=EDGES.filter(r=>r.ov||r.hz&&r!==e);let best=null,bs=-1;
   for(let s=160;s<e.L-160;s+=20){const p=fpt(e,1,s,0);let m=1e9;for(const r of ramps)for(const u of [0,r.L]){const q=fpt(r,1,u,0);m=Math.min(m,Math.hypot(q[0]-p[0],q[1]-p[1]))}for(const r of ovs)for(let u=0;u<=r.L;u+=25){const q=fpt(r,1,u,0);m=Math.min(m,Math.hypot(q[0]-p[0],q[1]-p[1])+15)}if(m>bs){bs=m;best=s}}
   TOLL.e=e;TOLL.s=best;TOLL.parts=[];const lo=loOf(e.n);
-  for(const dir of [1,-1]){const sP=dir>0?best:e.L-best;for(let i=0;i<=e.n;i++){const b=(lo+i)*LANE-LANE/2,p=fpt(e,dir,sP,b),hh=p[2];TOLL.parts.push({dir,i,x:p[0],y:p[1],h:hh});const o={t:"b",x:p[0]-Math.cos(hh)*1.5,y:p[1]-Math.sin(hh)*1.5,h:hh,hl:1.1,hw:0.42,z0:-1,z1:4};COLL_KEEP.push(o);collAdd(o)}}}
+  for(const dir of [1,-1]){const sP=dir>0?best:e.L-best;for(let i=0;i<=e.n;i++){const b=(lo+i)*LANE-LANE/2,p=fpt(e,dir,sP,b),hh=p[2];TOLL.parts.push({dir,i,x:p[0],y:p[1],h:hh});const o={t:"b",x:p[0]-Math.cos(hh)*1.5,y:p[1]-Math.sin(hh)*1.5,h:hh,hl:1.1,hw:0.42,z0:-1,z1:4,what:"a toll booth",toll:1};COLL_KEEP.push(o);collAdd(o)}}}
 const tollSp=dir=>dir>0?TOLL.s:TOLL.e.L-TOLL.s;
 function tollInto(){const e=TOLL.e;if(!e)return;const c0=fpt(e,1,TOLL.s,0);if((c0[0]-car.px)**2+(c0[1]-car.py)**2>600*600)return;
   if(!DMAT.tollR){DMAT.tollR=[[0.9,0.9,0.88],null,0.4,20];DMAT.tollI=[[0.62,0.6,0.56],null,0.2,10];DMAT.tollB=[[0.86,0.87,0.9],null,0.6,40];DMAT.tollW=[[0.15,0.25,0.35],[0.25,0.3,0.32],0.9,80];DMAT.ezp=[[0.45,0.2,0.7],[1.6,0.7,2.4],0.4,20];DMAT.cash=[[0.1,0.6,0.2],[0.3,1.8,0.5],0.4,20];DMAT.tArmR=[[0.85,0.08,0.08],null,0.4,20];DMAT.tArmW=[[0.95,0.95,0.95],null,0.4,20];DMAT.tPost=[[0.3,0.3,0.32],null,0.4,20]}
