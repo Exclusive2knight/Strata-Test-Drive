@@ -12155,7 +12155,7 @@ function walkUpdate(dt){const W=st.walk;if(UBER.ride||MPW.ride){W.v=0;return}if(
   const blocked=(nx,ny)=>{if(boxHit(nx,ny,car.px,car.py,car.psi,BODY_HL+0.3,BODY_HW+0.3)&&W.z<(car.zb||0)+1.5)return true;
     for(const L of [cars,parked])for(const o of L){if(o.wx===undefined||o.kind==="cone"||o.kind==="xing"||Math.abs(o.wx-nx)>7||Math.abs(o.wy-ny)>7||Math.abs((o.wz||0)-W.z)>1.6)continue;if(boxHit(nx,ny,o.wx,o.wy,o.wh||0,o.kind==="bike"?1.0:2.45,o.kind==="bike"?0.45:1.05))return true}
     {GREF=(W.air&&W.gz0!==undefined?Math.min(W.z,W.gz0+0.3):W.z)+0.4;const gz2=groundAt(nx,ny).h,g0=groundAt(W.x,W.y).h;GREF=car.zb||0;if(gz2>Math.max(W.z,g0)+0.55&&!W.air)return true}   // a wall or a ledge too high to step up
-    for(const o of collNear(nx,ny)){if(o.z1!==undefined&&(W.z<o.z0-0.6||W.z>o.z1))continue;if(o.t==="c"){if(Math.hypot(nx-o.x,ny-o.y)<o.r+0.3)return true}
+    for(const o of collNear(nx,ny)){if(o.noWalk||o.z1!==undefined&&(W.z<o.z0-0.6||W.z>o.z1))continue;if(o.t==="c"){if(Math.hypot(nx-o.x,ny-o.y)<o.r+0.3)return true}
       else{const c=Math.cos(o.h),s=Math.sin(o.h),dx=nx-o.x,dy=ny-o.y;if(Math.abs(dx*c+dy*s)<o.hl+0.3&&Math.abs(-dx*s+dy*c)<o.hw+0.3)return true}}return false};
   let nx=W.x+vx*dt,ny=W.y+vy*dt;
   if(!blocked(W.x,W.y)&&blocked(nx,ny)){if(!blocked(nx,W.y))ny=W.y;else if(!blocked(W.x,ny))nx=W.x;else{nx=W.x;ny=W.y}}   // slide along walls
@@ -22791,7 +22791,7 @@ function siteWallsClip(g,walls){const lay=(i,j)=>{const r=[];if(i<0||j<0||i>=g.w
     for(let i=i0;i<=i1;i++)for(let j=j0;j<=j1;j++)for(const h of lay(i,j)){if(!(h>Y0+1.1&&h<Y1-0.2))continue;if((near(i0-1,j,h)&&near(i1+1,j,h))||(near(i,j0-1,h)&&near(i,j1+1,h)))cut=cut===null?h:Math.min(cut,h)}
     if(cut===null){out.push(w);continue}if(cut-0.1-Y0>=0.3)out.push([X0,X1,Z0,Z1,Y0,cut-0.1])}
   return out}
-function siteLoad(S){if(S.busy||S.m)return;S.busy=true;
+function siteLoad(S){if(S.busy||S.m)return;S.busy=true;siteBlock(S);
   txFetch("props/site/"+S.k+".json").then(d=>{const L=[],ox=S.cx,oz=-S.cy;S.tex=d.tex.map(t=>txTex(t.u,t.clamp));
     for(const [mi,chs] of Object.entries(d.m)){const M=d.mats[+mi],G_={m:M,chunks:[],dd:/floor|asphalt|concrete|paint|stripe|line|marking|carpet/i.test(M.n)?700:2400};
       for(const ch of chs){const p=b64(ch.p,Int16Array),n=b64(ch.n,Int8Array),idx=b64(ch.i,Uint16Array),uv=ch.t?b64(ch.t,Int16Array):null,k=ch.k,o=ch.o,nv=p.length/3,P=new Float32Array(nv*3),N=new Float32Array(nv*3),C=new Float32Array(nv*3);const mn=[1e9,1e9,1e9],mx=[-1e9,-1e9,-1e9];
@@ -22805,8 +22805,14 @@ function siteLoad(S){if(S.busy||S.m)return;S.busy=true;
     if(!S.coll){S.coll=true;for(const [X0,X1,Z0,Z1,Y0,Y1] of siteWallsClip(S.g,d.walls)){const o={t:"b",x:S.cx+(X0+X1)/2,y:S.cy-(Z0+Z1)/2,h:0,hl:(X1-X0)/2,hw:(Z1-Z0)/2,z0:S.z+Y0,z1:S.z+Y1,what:"a wall"};collAdd(o);COLL_KEEP.push(o)}}
     S.m=L;S.busy=false;if(S.park)try{siteParked(S)}catch(e){console.error(e)}}).catch(e=>{S.busy=false;S.fail=(S.fail||0)+1;console.warn("site",S.k,e)})}
 /* the garage's stalls (from the pack's inventory): about half of them taken */
-function siteParked(S){if(S.parked)return;S.parked=true;const L=S.stalls||[];for(const [lv,X,Z,hd] of L){if(Math.random()>0.55)continue;const x=S.cx+X,y=S.cy-Z;GREF=S.z+(lv===2?-7.2:-3.6)+0.5;const g=groundAt(x,y);GREF=car.zb||0;
+function siteParked(S){if(S.parked)return;S.parked=true;const L=S.stalls||[];for(const [lv,X,Z,hd] of L){if(Math.random()>0.55||(SITE_BLOCK[S.k]||[]).some(b=>X>b[0]&&X<b[1]&&Z>b[2]&&Z<b[3]))continue;   // (#197: no cars parked on the stairs)
+  const x=S.cx+X,y=S.cy-Z;GREF=S.z+(lv===2?-7.2:-3.6)+0.5;const g=groundAt(x,y);GREF=car.zb||0;
   parked.push({fixed:true,kind:"parked",wx:x,wy:y,wh:hd+(Math.random()<0.5?Math.PI:0),wz:g.h,wp:0,wr:0,v:0,spin:0,sig:0,head:0,paint:TRAFFIC_PAINTS[Math.floor(Math.random()*TRAFFIC_PAINTS.length)],site:S.k})}}
+/* #197: the Exchange Plaza garage's two stair cores (beside the glass lifts) are stairs for people, not ramps: the importer turned the steps
+   into floor, so a car could climb them between B2, B1 and the plaza. A box over each stairwell, all levels, stops cars there;
+   people on foot ignore it (noWalk). The pack's stall list also has four stalls on each level where the stairs are: siteParked skips them. [model X0,X1,Z0,Z1,Y0,Y1] like the importer's walls */
+const SITE_BLOCK={ugarage:[[-22.25,-17,47.25,52.75,-7.6,1.6],[3.75,9,47.25,52.75,-7.6,1.6]]};
+function siteBlock(S){if(S.blk)return;S.blk=true;for(const [X0,X1,Z0,Z1,Y0,Y1] of SITE_BLOCK[S.k]||[]){const o={t:"b",x:S.cx+(X0+X1)/2,y:S.cy-(Z0+Z1)/2,h:0,hl:(X1-X0)/2,hw:(Z1-Z0)/2,z0:S.z+Y0,z1:S.z+Y1,what:"a wall",noWalk:true};collAdd(o);COLL_KEEP.push(o)}}
 function siteTick(){if(!W2)return;for(const S of SITES){if(S.m||S.busy||(S.fail||0)>=3)continue;if(Math.hypot(plX()-S.cx,plY()-S.cy)<1600)siteLoad(S)}}
 function siteDraw(night){siteTick();const cf=gl.isEnabled(gl.CULL_FACE),po=gl.isEnabled(gl.POLYGON_OFFSET_FILL);let any=false;
   for(const S of SITES){if(!S.m)continue;if(!any){any=true;gl.disable(gl.CULL_FACE);gl.uniformMatrix4fv(U.uM,false,M4.id());gl.activeTexture(gl.TEXTURE0);gl.disable(gl.POLYGON_OFFSET_FILL)}
