@@ -270,6 +270,11 @@ if __name__ == "__main__":
     K = Kit(root)
     exec(open(script).read(), {"K": K, "math": math})
     joints, bad, opn = K.check()
+    # revamp: ends that carry on as the game's own roads (the airport's): not open ends, listed as hand-overs
+    stubs = []
+    for st_ in getattr(K, "stubs", []):
+        opn = [o for o in opn if not (abs(o[3] - st_["x"]) < 0.05 and abs(o[4] - st_["y"]) < 0.05)]
+        stubs.append([round(st_["x"], 3), round(st_["y"], 3), round(st_["h"], 2), st_["prof"]])
     # a layout that only dresses an existing road graph (the old map rebuilt in kit pieces) sets K.nograph
     nodes, edges = ([], []) if getattr(K, "nograph", False) else graph(K, getattr(K, "names", None))
     # revamp: boxes round every kit piece that isn't a plain road (junctions, interchange terminals, merges, transitions, bridges):
@@ -289,9 +294,9 @@ if __name__ == "__main__":
             x0, x1, z0, z1 = bb[b]; cx, cz = (x0 + x1) / 2, (z0 + z1) / 2
             wx, wy = K.tw(cx, cz, x, y, h)
             ex.append([round(wx, 1), round(wy, 1), round(h, 1), round((z1 - z0) / 2, 1), round((x1 - x0) / 2, 1)])
-    json.dump({"place": K.place, "ex": ex, "start": getattr(K, "start_pt", None), "kj": getattr(K, "kj", []), "knet": getattr(K, "knet", None), "water": getattr(K, "water", []), "city": getattr(K, "city", None), "nodes": nodes, "edges": edges, "joints": joints, "bad": bad, "open": opn}, open(out, "w"), separators=(",", ":"))
+    json.dump({"place": K.place, "ex": ex, "start": getattr(K, "start_pt", None), "airport": getattr(K, "airport", None), "stubs": stubs if "stubs" in dir() else [], "kj": getattr(K, "kj", []), "knet": getattr(K, "knet", None), "water": getattr(K, "water", []), "city": getattr(K, "city", None), "nodes": nodes, "edges": edges, "joints": joints, "bad": bad, "open": opn}, open(out, "w"), separators=(",", ":"))
     print(f"graph: {len(nodes)} junctions, {len(edges)} edges")
-    print(f"{len(K.place)} pieces, {len(joints)} joints, {len(bad)} BAD joints, {len(opn)} open ends")
+    print(f"{len(K.place)} pieces, {len(joints)} joints, {len(bad)} BAD joints, {len(opn)} open ends, {len(getattr(K, 'stubs', []))} hand-overs to the game's own roads")
     for b in bad[:20]: print("  BAD", b)
     for o in opn[:30]: print("  open", o)
     if len(sys.argv) > 4: preview(K, root, sys.argv[4])

@@ -31,6 +31,9 @@ for w in L.get("water", []):
     if w["k"] == "lake": ax.add_patch(matplotlib.patches.Ellipse((w["x"], w["y"]), 2 * w["rx"], 2 * w["ry"], color="#5b8fd6"))
     else: ax.plot([p[0] for p in w["pts"]], [p[1] for p in w["pts"]], color="#5b8fd6", lw=w["w"] / 8, solid_capstyle="round")
 ax.add_collection(PolyCollection(polys, facecolors="#555", edgecolors="none"))
+if L.get("airport"):
+    A = L["airport"]; ax.add_patch(matplotlib.patches.Rectangle((A["cx"] - 2500, A["cy"] - 1150), 5000, 2600, fill=False, ec="#c33", lw=2)); ax.text(A["cx"], A["cy"], "AIRPORT", color="#c33", ha="center")
+for st_ in L.get("stubs", []): ax.plot(st_[0], st_[1], "s", color="#c33", ms=7)
 for n in L["nodes"]: ax.plot(n[0], n[1], "o", ms=2, color="#e8b400" if n[2] == "signal" else "#fff")
 for o in L["open"]: ax.plot(o[3], o[4], "ro", ms=6)
 for b in L["bad"]: ax.plot(*[0, 0], "rx")

@@ -251,14 +251,16 @@ for k in sorted(left):
 
 # ---------------------------------------------------------------- outside: a winding country loop through a crossroads off each interchange
 order = sorted(DIAM, key=lambda k: -ang_from(C0, DIAM[k]["c"]))     # clockwise round the map
+SOUTH_K = min(DIAM, key=lambda k: DIAM[k]["c"][1])                 # the interchange furthest south
 J = {}
 for k in order:
     cx, cy = DIAM[k]["c"]; h_out = ang_from(C0, (cx, cy)) + rnd.uniform(-8, 8); ux, uy = dirv(h_out); r = rnd.uniform(950, 1250)
     J[k] = K.start("x_rural2_4way", cx + ux * r, cy + uy * r, h_out % 360)       # leg_S faces back to the interchange, leg_N out
     a = DIAM[k]["out"]; c = K.add("city5_to_city4_48", a)["out"]; c = K.add("city4_to_city2_narrow_48", c)["out"]
     b = J[k]["leg_S"]; join_to(c, b, "rural2_st96", via=wiggle(c, b, 1, 90))
-    vh_ = h_out + rnd.choice([-1, 1]) * rnd.uniform(25, 55); vx, vy = dirv(vh_); r2 = rnd.uniform(450, 950)
-    village(J[k]["leg_N"], (J[k]["leg_N"]["x"] + vx * r2, J[k]["leg_N"]["y"] + vy * r2), rnd.uniform(160, 320))
+    vh_ = h_out + rnd.choice([-1, 1]) * rnd.uniform(25, 55); vx, vy = dirv(vh_); r2 = rnd.uniform(450, 950); vs = rnd.uniform(160, 320)
+    if k == SOUTH_K: continue                     # the southern crossroads leads to the airport instead (below)
+    village(J[k]["leg_N"], (J[k]["leg_N"]["x"] + vx * r2, J[k]["leg_N"]["y"] + vy * r2), vs)
 for n, k in enumerate(order):
     k2 = order[(n + 1) % len(order)]
     a = facing(J[k], ang_from((J[k]["leg_S"]["x"], J[k]["leg_S"]["y"]), (J[k2]["leg_S"]["x"], J[k2]["leg_S"]["y"])))
@@ -273,3 +275,19 @@ for n, k in enumerate(order):
     else:
         join_to(a, b, "rural2_st96", via=wiggle(a, b, 2, 160))
 print("tightest arcs:", sorted(ARCS, key=lambda q: q[1] / MINR.get(q[0], 20))[:3])
+
+# ---------------------------------------------------------------- Strata Metro Airport, south of the country loop
+# The airport's own roads (John D. Dingell Dr to McNamara, W.G. Rogell Dr to Evans, the terminal curbs, the cargo road) are built by the game
+# round the airport's centre (they have no kit pieces); the kit brings County Rd 40 to the two points where they start, arriving heading south.
+# Old map: centre (1000, -5000), Dingell starts at (-1800, -3300), Rogell at (3700, -3300). Here everything moves by AO.
+AO = (-800.0, -2000.0)
+K.airport = {"cx": 1000.0 + AO[0], "cy": -5000.0 + AO[1]}
+SD = (-1800.0 + AO[0], -3300.0 + AO[1]); SR = (3700.0 + AO[0], -3300.0 + AO[1])
+jl = J[SOUTH_K]["leg_N"]                              # out of the southern crossroads, on toward the airport
+M = K.start("x_city4_res2_T", jl["x"] + rnd.uniform(-60, 60), SD[1] + 260, 270)   # County Rd 40 through it east-west, its stem (leg_E) pointing north
+join_to(jl, M["leg_E"], "rural2_st96", via=wiggle(jl, M["leg_E"], 1, 80))
+K.stubs = []
+w = M["leg_N"]                                        # heading west: the four-lane road curving round to arrive at Dingell Dr heading south
+c = join(w, SD[0] + 360, w["y"], 270.0, "city4_st96"); end = join(c, SD[0], SD[1], 180.0, "city4_st96"); K.stubs.append(end)   # straight along, then one curve south
+e_ = M["leg_S"]                                       # heading east to Rogell Dr: narrowing to two lanes before it
+c = join(e_, SR[0] - 360, e_["y"], 90.0, "city4_st96"); end = join(c, SR[0], SR[1] + 48, 180.0, "city4_st96"); end = K.add("city4_to_city2_narrow_48", end)["out"]; K.stubs.append(end)

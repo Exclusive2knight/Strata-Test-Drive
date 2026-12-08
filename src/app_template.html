@@ -3168,6 +3168,7 @@ const W2C={ICX:[[-2300,-1500,950],[-3500,-3450,700]],MT:[-3300,2500],FH:[2600,0]
 // ---- Strata Metro Airport, south of County Rd 40: the owner's model (its X runs east, its Z runs south, ground at 0), placed at (cx, cy).
 // TX/TH/TB: the road tunnel under taxiway T (approach ramps to TX+-TH, the taxiway bridge TX+-TB), TZ the inbound / outbound roads through it
 const APT={cx:1000,cy:-5000,X0:-2500,X1:2500,Z0:-1450,Z1:1150,z:0,TX:-840,TH:195,TB:14,TZ:[470,250],TW:9.5,m:null,busy:false,pave:null,coll:false};
+if(KITW&&KITMAP&&KITMAP.airport){APT.cx=KITMAP.airport.cx;APT.cy=KITMAP.airport.cy}   /* revamp: the new world puts the airport where its layout says */
 const aptXY=(X,Z)=>[APT.cx+X,APT.cy-Z];
 const inApt=(x,y,m)=>{const X=x-APT.cx,Z=APT.cy-y,mm=m||0;return X>APT.X0-mm&&X<APT.X1+mm&&Z>APT.Z0-mm&&Z<APT.Z1+mm};
 const aptDz=X=>{const d=Math.abs(X-APT.TX);if(d<=22)return -7;if(d>=APT.TH)return 0;const t=(d-22)/(APT.TH-22);return -7*(1-t*t*(3-2*t))};
@@ -3195,6 +3196,46 @@ function mallW(x,y){const X=x-MALL.cx,Z=MALL.cy-y,dx=Math.max(MALL.X0-X,X-MALL.X
 function mallGround(x,y){const g=MALL.grid;if(g){const X=x-MALL.cx,Z=MALL.cy-y,i=Math.floor((X-g.x0)/g.s),j=Math.floor((Z-g.z0)/g.s);if(i>=0&&j>=0&&i<g.w&&j<g.h){const v=g.d[j*g.w+i];if(v>-128)return {h:Math.max(MALL.z,v/100),mu:1.05,kind:"pad"}}}else{const X=x-MALL.cx,Z=MALL.cy-y;if(X>-306&&X<300&&Z>-282&&Z<178&&Math.abs(Z)>21||X>-345&&X<-295)return {h:0,mu:1.05,kind:"pad"}}return {h:MALL.z,mu:MAP.offMu,kind:"grass"}}   /* before the model has loaded: the site and Coolidge are paved */
 const W2_MTN=[];   // the mountain roads: their heights are smoothed along the road (see w2Profiles)
 const W2_RB=[];
+/* revamp: the airport's roads, built round the airport wherever it is (aptXY); the two points where its roads meet County Rd 40 and the roads
+   between there and the airfield are moved by O (the old map: O = [0, 0]) */
+function aptNet(rd,O){const S=p=>{const q=[p[0]+O[0],p[1]+O[1]];if(p.length>2)q.push(p[2]);return q};
+  // Strata Metro Airport (laid out like Detroit Metro): John D. Dingell Dr to the McNamara terminal, W.G. Rogell Dr to the Evans terminal, a cargo road
+  {const A=(X,Z,r)=>{const p=aptXY(X,Z).map(v=>Math.round(v*100)/100);if(r!==undefined)p.push(r);return p};
+   N(...S([-1800,-3300]),{ctrl:"signal"});N(...S([3700,-3300]),{ctrl:"signal"});
+   const D0=A(-2600,360),D1=A(2620,-1357);for(const q of [A(60,470),A(700,-1375),A(-1100,470),A(-1100,250)])N(q[0],q[1],{ctrl:"merge"});
+   /* v333: the terminal roads leave and rejoin the approach road at two separate points, the way a divided road splits. Inbound starts where the approach ends;
+      outbound merges onto it 60 m short of that. (All four ends sharing one point made cars going in and out lock up there) */
+   const D0b=[D0[0]-60,D0[1]],D1b=[D1[0]+30,D1[1]];N(...D0b,{ctrl:"merge",minT:"aw"});N(...D1b,{ctrl:"merge",minT:"aw",majT:"road"});   /* v351: Rogell is the through road here (it ranks below the airport road, so with no major leg everyone waited for everyone and the exit queue locked) */
+   N(...S([-1800,-4500]),{ctrl:"signal"});rd("blvd","John D. Dingell Dr",[S([-1800,-3300]),S([-1800,-4500]),S([-1800,-5000,0]),S([-1800,-5360])],{lim:45});   /* revamp: the last point is the junction (as a bend point the stretch to it was never built: an 860 m gap in Dingell Dr) */N(...S([-1800,-5360]),{ctrl:"merge"});rd("blvd","John D. Dingell Dr",[S([-1800,-5360]),D0b,D0],{lim:45,m:0,shL:0});   /* v337: the last stretch has no median, so the outbound roadway merging at D0b no longer runs cars across the grass */
+   // McNamara: in along the south roadway (M1), dipping under taxiway T in a tunnel, round the garage to the curbs; out along the north roadway (M4)
+   const tun=X0=>function(u){return aptDz(X0+(this.a.x<this.b.x?u:-u))};
+   rd("aw","McNamara Terminal",[D0,A(-2530,400,60),A(-2380,470,120),A(-1100,470)],{lim:45});
+   E("aw","McNamara Terminal",[A(-1100,470),A(-1040,470)],{lim:40});
+   E("aw","McNamara Terminal",[A(-1040,470),A(-640,470)],{lim:40,zo:tun(-1040),tun:1});
+   rd("aw","McNamara Terminal",[A(-640,470),A(60,470)],{lim:35});   /* the curbs split here, clear of the sidewalk island between them */
+   rd("curb","Arrivals (lower level)",[A(60,470),A(110,462,0),A(262,462,30),A(262,150,30),A(-262,150,30),A(-262,250,26),A(-420,250)],{lim:15});   /* tight corners round the garage (an automatic curve was 140 m wide and cut through its corner) */
+   rd("curb","Departures (upper level)",[A(60,470),A(110,484,0),A(285,484,32),A(285,150,32),A(-285,150,32),A(-285,225,26),A(-470,232,0),A(-530,240,0),A(-560,250)],
+     {lim:15,fly:1,stack:1,zo:function(u){const up=(a,b)=>0.5*smooth01(a,b,u)+0.5*clamp((u-a)/(b-a),0,1);return 7.2*up(240,410)*(1-up(this.L-300,this.L-12))}});
+   N(...A(-560,250),{ctrl:"merge",minT:"curb"});
+   rd("aw","McNamara Terminal",[A(-420,250),A(-560,250)],{lim:35});rd("aw","McNamara Terminal",[A(-560,250),A(-640,250)],{lim:35});
+   E("aw","McNamara Terminal",[A(-640,250),A(-1040,250)],{lim:40,zo:tun(-640),tun:1});
+   E("aw","McNamara Terminal",[A(-1040,250),A(-1100,250)],{lim:40});
+   rd("aw","McNamara Terminal",[A(-1100,250),A(-2380,250,120),A(-2580,320,60),D0b],{lim:45});
+   rd("ramp","Return to Terminal",[A(-1100,250),A(-1190,300,0),A(-1190,420,0),A(-1100,470)],{lim:20});
+   // Evans (north) terminal: in along the north roadway (N1), arrivals below and departures above, out to the east (N4)
+   rd("road","W.G. Rogell Dr",[S([3700,-3300]),S([3700,-3480]),S([3700,-3643,40]),D1b,D1],{lim:45});
+   /* v351: the in and out roadways split apart straight away (they used to run 35 m apart and overlap in an X for the first 150 m) and run with a
+      wide grass median until they near the terminal */
+   rd("aw","Evans Terminal",[D1,A(2540,-1405,70),A(1700,-1405,250),A(1250,-1375,250),A(700,-1375)],{lim:35});
+   rd("curb","Arrivals (lower level)",[A(700,-1375),A(640,-1364,0),A(520,-1364,24),A(520,-1110,24),A(960,-1110,24),A(960,-1340,24),A(1100,-1340)],{lim:15});
+   rd("curb","Departures (upper level)",[A(700,-1375),A(640,-1387,0),A(497,-1387,32),A(497,-1110,32),A(983,-1110,32),A(983,-1318,26),A(1100,-1318,0),A(1160,-1340)],
+     {lim:15,fly:1,stack:1,zo:function(u){const up=(a,b)=>0.5*smooth01(a,b,u)+0.5*clamp((u-a)/(b-a),0,1);return 7.2*up(225,390)*(1-up(this.L-390,this.L-130))}});
+   N(...A(1160,-1340),{ctrl:"merge",minT:"curb"});
+   rd("aw","Evans Terminal",[A(1100,-1340),A(1160,-1340)],{lim:35});rd("aw","Evans Terminal",[A(1160,-1340),A(1350,-1340,250),A(1700,-1310,250),A(2540,-1310,70),D1b],{lim:45});
+   // the cargo road off Rogell Dr, down the east side to the freight buildings' truck court
+   rd("road","Air Cargo Rd",[S([3700,-3480]),S([3860,-3540,0]),S([3860,-5300,0]),A(2500,425,0),A(900,425)],{lim:35})}}
+function fitR0(pts){return pts.map((p,i)=>{if(p.length<3||p[2]>0||i===0||i===pts.length-1)return p;const a=pts[i-1],c=pts[i+1],l1=Math.hypot(p[0]-a[0],p[1]-a[1]),l2=Math.hypot(c[0]-p[0],c[1]-p[1]),
+    th=Math.abs(wrapPi(Math.atan2(c[1]-p[1],c[0]-p[0])-Math.atan2(p[1]-a[1],p[0]-a[0])));return [p[0],p[1],th<0.003?0.001:Math.min(2000,0.45*Math.min(l1,l2)/Math.tan(th/2))]})}
 function buildNet2(){
   // ---- roundabouts: where several roads meet out of town. Roads given through one of these centres stop at the ring instead
   for(const [x,y,R] of [[-1000,1500,26],[-1000,-2400,24],[1000,-2400,24],[2600,-2400,24],[-3600,-2400,24],[4000,-2400,24],[-3600,1000,24],[-4252,3050,24],[2750,2700,22],[1900,2900,22],[4000,0,24],[-1000,-3300,22]])W2_RB.push({x,y,R,legs:[]});
@@ -3425,41 +3466,7 @@ function buildNet2(){
   mkR("road","County Rd 30",[ILW.P(0,ILW.T(1)),ILW.P(0,ILW.T(-1)),[-4400,-2400],[-4130,-2400],[-3870,-2400],[-3600,-2400],[-1000,-2400],[1000,-2400],[2600,-2400],[3300,-2400],[4000,-2400],[4500,-2400]],{lim:55});
   /* County Rd 40 bends north round the I-138 / I-38 trumpet (its ramps reach y -3150) instead of crossing the ramps at grade */
   mkR("road","County Rd 40",[[-4400,-3300],[-4080,-3300,160],[-3930,-3060,160],[-3600,-3060],[-3270,-3060,160],[-3120,-3300,160],[-1800,-3300],[-1000,-3300],[-300,-3300],[1000,-3300],[2600,-3300],[3300,-3300],[3700,-3300],[4000,-3300],[4500,-3300]],{lim:55});
-  // ---- Strata Metro Airport (laid out like Detroit Metro): John D. Dingell Dr to the McNamara terminal, W.G. Rogell Dr to the Evans terminal, a cargo road
-  {const A=(X,Z,r)=>{const p=aptXY(X,Z).map(v=>Math.round(v*100)/100);if(r!==undefined)p.push(r);return p};
-   N(-1800,-3300,{ctrl:"signal"});N(3700,-3300,{ctrl:"signal"});
-   const D0=A(-2600,360),D1=A(2620,-1357);for(const q of [A(60,470),A(700,-1375),A(-1100,470),A(-1100,250)])N(q[0],q[1],{ctrl:"merge"});
-   /* v333: the terminal roads leave and rejoin the approach road at two separate points, the way a divided road splits. Inbound starts where the approach ends;
-      outbound merges onto it 60 m short of that. (All four ends sharing one point made cars going in and out lock up there) */
-   const D0b=[D0[0]-60,D0[1]],D1b=[D1[0]+30,D1[1]];N(...D0b,{ctrl:"merge",minT:"aw"});N(...D1b,{ctrl:"merge",minT:"aw",majT:"road"});   /* v351: Rogell is the through road here (it ranks below the airport road, so with no major leg everyone waited for everyone and the exit queue locked) */
-   N(-1800,-4500,{ctrl:"signal"});rd("blvd","John D. Dingell Dr",[[-1800,-3300],[-1800,-4500],[-1800,-5000,0],[-1800,-5360,0]],{lim:45});N(-1800,-5360,{ctrl:"merge"});rd("blvd","John D. Dingell Dr",[[-1800,-5360],D0b,D0],{lim:45,m:0,shL:0});   /* v337: the last stretch has no median, so the outbound roadway merging at D0b no longer runs cars across the grass */
-   // McNamara: in along the south roadway (M1), dipping under taxiway T in a tunnel, round the garage to the curbs; out along the north roadway (M4)
-   const tun=X0=>function(u){return aptDz(X0+(this.a.x<this.b.x?u:-u))};
-   rd("aw","McNamara Terminal",[D0,A(-2530,400,60),A(-2380,470,120),A(-1100,470)],{lim:45});
-   E("aw","McNamara Terminal",[A(-1100,470),A(-1040,470)],{lim:40});
-   E("aw","McNamara Terminal",[A(-1040,470),A(-640,470)],{lim:40,zo:tun(-1040),tun:1});
-   rd("aw","McNamara Terminal",[A(-640,470),A(60,470)],{lim:35});   /* the curbs split here, clear of the sidewalk island between them */
-   rd("curb","Arrivals (lower level)",[A(60,470),A(110,462,0),A(262,462,30),A(262,150,30),A(-262,150,30),A(-262,250,26),A(-420,250)],{lim:15});   /* tight corners round the garage (an automatic curve was 140 m wide and cut through its corner) */
-   rd("curb","Departures (upper level)",[A(60,470),A(110,484,0),A(285,484,32),A(285,150,32),A(-285,150,32),A(-285,225,26),A(-470,232,0),A(-530,240,0),A(-560,250)],
-     {lim:15,fly:1,stack:1,zo:function(u){const up=(a,b)=>0.5*smooth01(a,b,u)+0.5*clamp((u-a)/(b-a),0,1);return 7.2*up(240,410)*(1-up(this.L-300,this.L-12))}});
-   N(...A(-560,250),{ctrl:"merge",minT:"curb"});
-   rd("aw","McNamara Terminal",[A(-420,250),A(-560,250)],{lim:35});rd("aw","McNamara Terminal",[A(-560,250),A(-640,250)],{lim:35});
-   E("aw","McNamara Terminal",[A(-640,250),A(-1040,250)],{lim:40,zo:tun(-640),tun:1});
-   E("aw","McNamara Terminal",[A(-1040,250),A(-1100,250)],{lim:40});
-   rd("aw","McNamara Terminal",[A(-1100,250),A(-2380,250,120),A(-2580,320,60),D0b],{lim:45});
-   rd("ramp","Return to Terminal",[A(-1100,250),A(-1190,300,0),A(-1190,420,0),A(-1100,470)],{lim:20});
-   // Evans (north) terminal: in along the north roadway (N1), arrivals below and departures above, out to the east (N4)
-   rd("road","W.G. Rogell Dr",[[3700,-3300],[3700,-3480],[3700,-3643,40],D1b,D1],{lim:45});
-   /* v351: the in and out roadways split apart straight away (they used to run 35 m apart and overlap in an X for the first 150 m) and run with a
-      wide grass median until they near the terminal */
-   rd("aw","Evans Terminal",[D1,A(2540,-1405,70),A(1700,-1405,250),A(1250,-1375,250),A(700,-1375)],{lim:35});
-   rd("curb","Arrivals (lower level)",[A(700,-1375),A(640,-1364,0),A(520,-1364,24),A(520,-1110,24),A(960,-1110,24),A(960,-1340,24),A(1100,-1340)],{lim:15});
-   rd("curb","Departures (upper level)",[A(700,-1375),A(640,-1387,0),A(497,-1387,32),A(497,-1110,32),A(983,-1110,32),A(983,-1318,26),A(1100,-1318,0),A(1160,-1340)],
-     {lim:15,fly:1,stack:1,zo:function(u){const up=(a,b)=>0.5*smooth01(a,b,u)+0.5*clamp((u-a)/(b-a),0,1);return 7.2*up(225,390)*(1-up(this.L-390,this.L-130))}});
-   N(...A(1160,-1340),{ctrl:"merge",minT:"curb"});
-   rd("aw","Evans Terminal",[A(1100,-1340),A(1160,-1340)],{lim:35});rd("aw","Evans Terminal",[A(1160,-1340),A(1350,-1340,250),A(1700,-1310,250),A(2540,-1310,70),D1b],{lim:45});
-   // the cargo road off Rogell Dr, down the east side to the freight buildings' truck court
-   rd("road","Air Cargo Rd",[[3700,-3480],[3860,-3540,0],[3860,-5300,0],A(2500,425,0),A(900,425)],{lim:35})}
+  aptNet(rd,[0,0]);
   mkR("dirt","Quarry Rd",[[-1000,-3300],[-1000,-3480,60],[-300,-3480,60],[-300,-3300]]);
   mkR("dirt","Gravel Pit Rd",[[3300,-2400],[3380,-2850,120],[3300,-3300]]);
   // ---- Fairhaven: a small grid of 150 m blocks, Commerce Pkwy in from the west (the shops), Oakridge subdivision to the north
@@ -3640,7 +3647,9 @@ function buildNetKit(){const K=KITMAP;for(const [x,y,ctrl,z] of K.nodes){const o
   for(const [type,name,pts,o] of K.edges){if(!RT[type])continue;const P=pts.map(p=>p.slice()),kz=o&&o.kz,oo=Object.assign({kit:1},o||{});delete oo.kz;const e=E(type,name||RT[type].label,P,oo);
     /* bridges and ramps: the kit's heights at each point, resampled every 4 m along the edge (e.zp, read by ez) */
     if(kz){const D=[0];for(let i=1;i<P.length;i++)D.push(D[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]));const k=e.L/(D[D.length-1]||1),zp=[];
-      for(let u=0;u<=e.L+4;u+=4){const d=Math.min(u/k,D[D.length-1]);let i=0;while(i<D.length-2&&D[i+1]<d)i++;const f=D[i+1]>D[i]?(d-D[i])/(D[i+1]-D[i]):0;zp.push(kz[i]+(kz[i+1]-kz[i])*clamp(f,0,1))}e.zp=zp;e.kitZ=1}}}
+      for(let u=0;u<=e.L+4;u+=4){const d=Math.min(u/k,D[D.length-1]);let i=0;while(i<D.length-2&&D[i+1]<d)i++;const f=D[i+1]>D[i]?(d-D[i])/(D[i+1]-D[i]):0;zp.push(kz[i]+(kz[i+1]-kz[i])*clamp(f,0,1))}e.zp=zp;e.kitZ=1}}
+  /* revamp: the airport's own roads, built round where the layout put it; County Rd 40 (kit) arrives where Dingell and Rogell start */
+  if(K.airport)aptNet((t,nm,pts,o)=>mkRoad(t,nm,fitR0(pts),o),[APT.cx-1000,APT.cy+5000])}
 /* v40: the regions planned from the road kit (tools/kitmaps/knet.py): the old roads they replace come out (matched by their end points) and the
    planned ones go in, with their kit lane widths, medians and crossovers. Edges and nodes are renumbered after */
 function kitNetApply(){const K=KIT_NET;if(!(KITOLD&&K))return;
@@ -3951,7 +3960,7 @@ if(W2)for(const n of NODES){if(n.ctrl!=="merge")continue;let ch=false;const M=n.
   if(ch)auxBuild(n)}
 function edgesNear(x,y,m){const C=GRID.C,out=new Set();for(let i=Math.floor((x-m)/C);i<=Math.floor((x+m)/C);i++)for(let j=Math.floor((y-m)/C);j<=Math.floor((y+m)/C);j++)for(const e of (GRID.e.get(i*100003+j)||[]))out.add(e);return out}
 // distance from a point to the nearest paved road (exact within ~40 m, from a coarse distance field further out)
-const WORLD=KITW&&KITMAP?(()=>{let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const p of KITMAP.place){x0=Math.min(x0,p[1]);x1=Math.max(x1,p[1]);y0=Math.min(y0,p[2]);y1=Math.max(y1,p[2])}return {x0:Math.floor((x0-600)/100)*100,x1:Math.ceil((x1+600)/100)*100,y0:Math.floor((y0-600)/100)*100,y1:Math.ceil((y1+600)/100)*100}})()   /* revamp: the kit world is as big as its roads, plus 600 m of country */
+const WORLD=KITW&&KITMAP?(()=>{let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const p of KITMAP.place){x0=Math.min(x0,p[1]);x1=Math.max(x1,p[1]);y0=Math.min(y0,p[2]);y1=Math.max(y1,p[2])}if(KITMAP.airport){x0=Math.min(x0,APT.cx+APT.X0);x1=Math.max(x1,APT.cx+APT.X1);y0=Math.min(y0,APT.cy-APT.Z1);y1=Math.max(y1,APT.cy-APT.Z0)}return {x0:Math.floor((x0-600)/100)*100,x1:Math.ceil((x1+600)/100)*100,y0:Math.floor((y0-600)/100)*100,y1:Math.ceil((y1+600)/100)*100}})()   /* revamp: the kit world is as big as its roads, plus 600 m of country */
   :W2?{x0:-4800,x1:4800,y0:-6500,y1:3600}:{x0:-2400,x1:2400,y0:-1750,y1:1750};
 const DF={C:20};
 {const nx=Math.ceil((WORLD.x1-WORLD.x0)/DF.C)+1,ny=Math.ceil((WORLD.y1-WORLD.y0)/DF.C)+1,d=new Float32Array(nx*ny).fill(1e9);DF.nx=nx;DF.ny=ny;DF.d=d;
@@ -14000,7 +14009,7 @@ function buildWorld(){retailSites();placeExtras();
   const JN={p:{P:[],N:[],I:[],C:[],jk:4},k:M_(),w:M_()};   /* (the paved part carries road-kit texture coordinates: asphalt like the roads round it) */
   const road={c:M_(),h:M_(),d:M_()},wear={c:M_(),h:M_(),d:M_()},bikeL=M_(),white=M_(),yellow=M_(),kerb=M_(),walk=M_(),rumble=M_(),zebra=M_(),stopL=M_(),green=M_();
   road.c.C=[];road.h.C=[];road.c.jk=4;road.h.jk=7;walk.C=[];walk.kind=5;const mfC=m=>meshFrom(m.P,m.N,m.I,m.C&&m.C.length===m.P.length?m.C:undefined);
-  for(const e of EDGES){const R=road[e.T.col],u0=e.p0,u1=e.L-e.p1,nL=e.n*LANE,sd=e.side,tp=!!e.tp;
+  for(const e of EDGES){if(KITW&&e.kit)continue;   /* revamp: in the kit world only the roads with no kit piece (the airport's) are generated */const R=road[e.T.col],u0=e.p0,u1=e.L-e.p1,nL=e.n*LANE,sd=e.side,tp=!!e.tp;
     const m2=tp?(u=>mAt(e,u)/2):e.m/2,F=f=>tp?f:f(0),M2=u=>tp?m2(u):m2;   // sideways positions follow the median where it tapers
     const mu0=tp?e.tp[0]+8:0;   // where a tapering median is wide enough for kerbs and grass
     RKY={xway:0.006,blvd:0.0045,ave:0.003,art:0.003,ramp:0}[e.type]??0.0015;RKE=u=>(e.T.col==="c"?1:e.type==="xway"?2:3)*10000+Math.min(9,e.n)*1000+Math.round((clamp(M2(u),-19.9,79)+20)*10);
@@ -14050,7 +14059,7 @@ function buildWorld(){retailSites();placeExtras();
     if(tp)stripInto(yellow,e,0.08,0.2,0.012,l0,e.tp[0]),stripInto(yellow,e,-0.08,-0.2,0.012,l0,e.tp[0])}
   // junctions: paved box, stop lines, crosswalks downtown and in the subdivisions
   for(const n of NODES){const col=n.legs.some(l=>l.e.T.col==="h")&&!n.legs.some(l=>l.e.T.col==="c")?"h":"c";
-    if(n.pr&&!kitJ(n)){if(n.rbt||n.legs.length<2)discInto(road[col],n.x,n.y,n.pr,n.z+0.008);else junPolyInto(JN,n)}   /* a kit intersection brings its own surface and kerbs (v38: the others get a real one: see junPolyInto) */
+    if(n.pr&&!kitJ(n)&&!(KITW&&n.E.length&&n.E.every(r=>r.e.kit))){if(n.rbt||n.legs.length<2)discInto(road[col],n.x,n.y,n.pr,n.z+0.008);else junPolyInto(JN,n)}   /* a kit intersection brings its own surface and kerbs (v38: the others get a real one: see junPolyInto) */
     if(n.xo){quadInto(road.h,n.x,n.y,n.xo.h,n.xo.len,n.xo.w,n.z+0.008)}
     if(n.kind!=="x"||n.ctrl==="merge"||kitJ(n))continue;   /* a kit intersection paints its own crosswalks and stop lines */
     for(const l of n.legs){if(l.r<=0)continue;const e=l.e,dir=l.end===1?1:-1,L=e.L,m2=mAt(e,l.end===0?0:e.L)/2,W=m2+e.n*LANE;
@@ -20258,6 +20267,9 @@ function render(dt){
   if(KITOLD&&KIT.m){gl.uniformMatrix4fv(U.uM,false,M4.id());gl.polygonOffset(-2,-4)}   /* v38.1: potholes, patches, manholes and speed humps sit on the kit's road surface (they were drawn 4 cm under it with the generated road, so they vanished as the kit pieces loaded in) */
   gl.disable(gl.CULL_FACE);mat([0.11,0.105,0.1],null,0.05,8);draw(SCN.bumps.rim);if(SCN.bumps.wall){mat([0.055,0.052,0.05],null,0.2,20);draw(SCN.bumps.wall);mat([0.06,0.058,0.055],null,0.1,10);draw(SCN.bumps.crack)}mat([0.022,0.021,0.02],null,0.3,30);draw(SCN.bumps.holes);if(SCN.bumps.floor){const wet=st.surface==="wet";mat(wet?[0.03,0.035,0.04]:[0.012,0.011,0.01],null,wet?2.5:0.4,wet?120:30);draw(SCN.bumps.floor)}if(SCN.bumps.grate){mat([0.02,0.02,0.022],null,0.3,20);draw(SCN.bumps.grate);mat([0.2,0.19,0.18],null,0.8,50);draw(SCN.bumps.grateB);mat([0.14,0.14,0.145],null,0.1,10);draw(SCN.bumps.rumble)}mat([0.07,0.068,0.065],null,0.6,40);draw(SCN.bumps.man);mat([0.045,0.046,0.05],null,0.3,30);draw(SCN.bumps.cut);mat([0.09,0.09,0.095],null,0.2,20);draw(SCN.bumps.speed);if(SCN.bumps.speedY){mat([0.8,0.62,0.1],night?[0.03,0.02,0]:null,0.3,20);draw(SCN.bumps.speedY)}
   if(SCN.bikeL&&st.surface!=="snow"){mat([0.13,0.4,0.2],null,0.15,15,1,2);(KITOLD&&KIT.m||draw(SCN.bikeL))}
+  if(KD&&KITW){const RKon=rkTex();gl.polygonOffset(5,5);for(const [c,m1] of SCN.roadZ){if(RKon&&c!=="d"){mat([1,1,1],null,0.22,26,1,10);draw(m1);continue}mat(c==="d"?[0.3,0.25,0.18]:c==="c"?[0.112,0.112,0.116]:[0.068,0.07,0.076],null,0.22,26,1,c==="d"?1:2);draw(m1)}
+    if(SCN.junP){mat(RKon?[1,1,1]:[0.068,0.07,0.076],null,0.22,26,1,RKon?10:2);draw(SCN.junP)}if(!SCN.rk){mat([1,1,1],null,0.05,10,1,10);draw(SCN.walk)}
+    gl.polygonOffset(0,0);for(const l of SCN.lines){mat([0.75,0.75,0.72],night?[0.012,0.012,0.012]:null,0.1,10);draw(l)}mat([0.78,0.56,0.08],night?[0.012,0.008,0]:null,0.1,10);draw(SCN.ylines)}   /* revamp: the generated roads the kit has no piece for (the airport's) */
   if(KITOLD){gl.enable(gl.POLYGON_OFFSET_FILL);kitDraw();gl.polygonOffset(0,0)}if(RP2_ON&&!KITW)rp2Draw()
   if(!KD&&!(KITOLD&&KIT.m)){for(const l of SCN.lines){mat([0.75,0.75,0.72],night?[0.012,0.012,0.012]:null,0.1,10);draw(l)}mat([0.78,0.56,0.08],night?[0.012,0.008,0]:null,0.1,10);draw(SCN.ylines)}
   gl.disable(gl.POLYGON_OFFSET_FILL);
