@@ -1464,6 +1464,7 @@ html body.chatOn #ui2 .u2left .dk,html body.chatOn #ui2 #u2mm{transform:translat
     <div class="nh"><small>What's new</small><h2 id="newsVer">Version 43 · Closed until further notice</h2></div>
     <div class="nb"><ul>
       <li>🚧 <b>Mission Strata is closed until further notice.</b> Opening the game now shows a "Closed until further notice" screen with a road barricade instead of the menu. Players who've been given access can type their access code in the box to play; the game remembers it on that device. Your saved cars and progress aren't deleted.</li>
+      <li>🎮 <b>Discord status (43.2):</b> with the PreMiD browser extension, Discord can show what you're doing in the game: in the menu, building a car, or driving (which car, which road and how fast).</li>
     </ul><h4 class="old">Version 42 · Semis, rollovers, scales, work loads and tire ratings</h4><ul>
       <li>🩹 <b>Fixes (42.2):</b> the store signs along Commerce Pkwy (Kroger and the others) stood in the traffic lanes, so AI cars swerved around them: they're now inside the lots. The toll booths had been built across both sides of I-138 (one set on the wrong side, blocking the lanes); the toll plaza is now on I-38, across both directions. Overhead exit signs on I-138 no longer have a leg in the lanes, and the one by the Harbor Point Blvd entrance no longer stands on the ramp. A new check looks for anything standing in a traffic lane across the whole map (it finds none now).</li>
       <li>🩹 <b>Fix (42.1):</b> brushing lightly against another car no longer shows a red "Game error … AudioParam / non-finite" message. That brush could also leave the car's damage in a broken state; damage like that is now repaired automatically when the car loads.</li>
@@ -20982,7 +20983,7 @@ function gfxDetect(){const mem=navigator.deviceMemory||4,cores=navigator.hardwar
   if(!touch&&(/Intel/i.test(gpu)||/Radeon\(TM\) Graphics|Radeon Graphics|Vega \d|Radeon 6\d0M|Radeon 7\d0M|Radeon 8\d0M/i.test(gpu)))return "medium";
   if(touch){if(/Apple GPU|Apple M|Adreno \(TM\) (6[4-9]|[7-9])\d\d|Mali-G(7[1-9]|[89]\d|7\d\d)|Xclipse|Immortalis/i.test(gpu))return "high";return mem>=4?"medium":"low"}if(touch)return cores>=6?"medium":"low";return cores>=6?"high":"medium"}
 document.addEventListener("pointerdown",e=>{const b=e.target.closest&&e.target.closest("button,.opt,.pedal,[role=button]");if(!b)return;if(hapLvl()===2){HAP.busy=0;haptic(10,0.36)}},{capture:true,passive:true});
-const APP_VER="182",BUILD_VER=431;
+const APP_VER="182",BUILD_VER=432;
 // shown as season.update: build 345 is v34.5, 350 will be v35.0
 const verStr=n=>{n=+n;return n>=300?Math.floor(n/10)+"."+n%10:String(n)},VER_S=verStr(BUILD_VER);
 try{const bv=document.getElementById("bootVer");if(bv)bv.textContent="v"+VER_S;const nv=document.getElementById("newsVer");if(nv)nv.textContent=nv.textContent.replace(/^Version \d+/,"Version "+VER_S)}catch(e){}   /* BUILD_VER: bumped to make open copies reload without resetting saves */
@@ -24400,6 +24401,18 @@ if(CLOSED){try{document.getElementById("boot").hidden=true}catch(e){}
     if(h===CL_HASH){try{localStorage.setItem("strata.access",h)}catch(e){}er.textContent="";clOpen()}
     else{er.textContent="That code isn't right.";el.value="";const cl=document.getElementById("closed");cl.classList.remove("shake");void cl.offsetWidth;cl.classList.add("shake")}}}
 else{document.getElementById("closed").hidden=true;requestAnimationFrame(()=>setTimeout(boot,30))}
+/* Discord status through PreMiD (tools/premid): what you are doing, written into #pmd every 2 s for the PreMiD activity to read */
+{const pe=document.createElement("div");pe.id="pmd";pe.hidden=true;document.body.appendChild(pe);
+ setInterval(()=>{const d={s:"loading"};try{
+  if(!document.getElementById("closed").hidden)d.s="closed";
+  else if(typeof MM==="object"&&MM.on)d.s="menu";
+  else if(!$("start").hidden&&document.body.classList.contains("building"))d.s="builder";
+  else if(st.started&&st.walk)d.s="walking";
+  else if(st.started)d.s="driving";
+  const T=TRIMS[st.trim];if(T&&d.s!=="closed")d.car=T.name||T.short||"";
+  if(d.s==="driving"){const km=st.units!=="mph";d.spd=Math.round(Math.abs(car.vx)*(km?3.6:2.23694));d.u=km?"km/h":"mph";
+    const f=me();if(f&&f.e&&f.e.name&&f.d<(Math.max(0,f.m||0)/2+f.n*LANE+4))d.road=f.e.name;if(RENT&&RENT.on)d.rent=1}
+  }catch(e){}pe.dataset.st=JSON.stringify(d)},2000)}
 // ======================================================================= v344 main menu, loading screen and What's New
 // The menu sits over the live 3D world: the camera slowly orbits your car and now and then moves to a new angle.
 // PLAY starts a new drive at the start point, CONTINUE resumes where you last drove (saved every 10 s), BUILD & PRICE and MY GARAGE
