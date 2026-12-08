@@ -2,7 +2,7 @@
 //   s: "closed" | "loading" | "menu" | "builder" | "walking" | "driving"
 //   car: the car's full name · spd + u: speed and its unit ("mph" / "km/h") · road: the road you're on · rent: 1 in a rental
 const presence = new Presence({
-  clientId: 'YOUR_DISCORD_APPLICATION_ID',
+  clientId: '1558359402992636014',
 })
 
 enum ActivityAssets {
