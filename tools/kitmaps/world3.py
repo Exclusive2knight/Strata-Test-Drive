@@ -117,15 +117,11 @@ for (i, y, d) in CORNERS:
     c = run(la, "city2_st96", math.hypot(cx - la["x"], cy - la["y"]) - 18)
     c = K.add("city2_c90r18", c)["out"]; fill(c, lb, "city2_st96")
 for i in BRIDGES:
+    # the kit's steel-girder river bridge (144 m, deck level with the street, piers in the river), centred over the water
     n = leg(i, NORTH[-1], 180); s = leg(i, SOUTH[0], 0)
-    pre = (["city2_to_city4_widen_48"] if n["prof"] == "CITY2" else []) + ["city4_to_city5_turnlane_48"]
-    gap = (loc(n["x"], n["y"])[1] - (RIVER_Y + 30)) - 48 * len(pre) - 144
-    c = run(n, base_of(n), gap)
-    for q in pre: c = K.add(q, c)["out"]
-    c = K.add("approach_city5_rise7_144", c)["out"]; c = K.add("overpass_city5_concrete_60", c)["out"]
-    c = K.add("approach_city5_rise7_144", c, via="out")["in"]
-    c = K.add("city5_to_city4_48", c)["out"]
-    if n["prof"] == "CITY2": c = K.add("city4_to_city2_narrow_48", c)["out"]
+    br = "bridge_river_city4_144" if n["prof"] == "CITY4" else "bridge_river_city2_144"
+    c = run(n, base_of(n), (loc(n["x"], n["y"])[1] - RIVER_Y) - 72)
+    c = K.add(br, c)["out"]
     fill(c, s, base_of(s))
 DT_OUT = {"N": leg(0, NORTH[0], 0), "E": leg(CM, 0.0, 90), "S": leg(0, SOUTH[-1], 180), "W": leg(-CM, 0.0, 270)}
 
@@ -145,7 +141,23 @@ K.water += blob(E0[0] + 150, E0[1] - 40, [("Harbor Basin", 0, 0, 210, 140), ("Ha
 # downtown zones (axis boxes round each turned half; the river bank between them stays park)
 def bbox(pts, m):
     xs = [p[0] for p in pts]; ys = [p[1] for p in pts]; return [round(min(xs) - m), round(max(xs) + m), round(min(ys) - m), round(max(ys) + m)]
-K.city = [bbox([rot(i * P, y) for i in (-CM, CM) for y in (NORTH[0], NORTH[-1])], 40), bbox([rot(i * P, y) for i in (-CM, CM) for y in (SOUTH[0], SOUTH[-1])], 40)]
+# one box per block (the grid is turned, so one big box would spill over the river bank); a block's box reaches to the middle of its streets
+K.city = []
+for half in (NORTH, SOUTH):
+    for r in range(len(half) - 1):
+        for i in range(-CM, CM):
+            K.city.append(bbox([rot(x, y) for x in (i * P, (i + 1) * P) for y in (half[r], half[r + 1])], 6))
+# strips along the outside of the outer streets (shopfronts face them), never on the river side
+for (y0, y1) in ((NORTH[0], NORTH[0] + 40), (SOUTH[-1] - 40, SOUTH[-1])):
+    for i in range(-CM, CM): K.city.append(bbox([rot(x, y) for x in (i * P, (i + 1) * P) for y in (y0, y1)], 0))
+for half in (NORTH, SOUTH):
+    for r in range(len(half) - 1):
+        for (x0, x1) in ((-CM * P - 40, -CM * P), (CM * P, CM * P + 40)):
+            K.city.append(bbox([rot(x, y) for x in (x0, x1) for y in (half[r], half[r + 1])], 0))
+
+
+# where a drive starts: eastbound on Main St, outside lane, between the middle avenue and the next street (psi: radians from east, ccw)
+_sx, _sy = rot(100.0, -5.4); K.start_pt = {"x": round(_sx, 2), "y": round(_sy, 2), "h": round(-TH * D2R, 4)}
 
 # ---------------------------------------------------------------- the freeway: an irregular six-sided loop (median line), 650 m curves
 C0 = (0.0, -400.0)

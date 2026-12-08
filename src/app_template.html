@@ -3849,7 +3849,7 @@ for(const e of EDGES){if(e.type==="xway"||e.ow)continue;for(const x of EDGES){if
       (x.dip=x.dip||[]).push({uc:q.u,half:DIP_HALF,H:DIP_H,rA:Math.min(DIP_RAMP,q.u-DIP_HALF-5),rB:Math.min(DIP_RAMP,x.L-q.u-DIP_HALF-5)});break}pt=q.t}if(e.ov)break}}
 if(W2)for(const e of EDGES)if(e.ov&&e.type==="art"&&Math.abs(e.a.y-W2C.SD.y)<95&&Math.abs(e.b.y-W2C.SD.y)<95)e.ov.half=Math.max(e.ov.half,60);   /* the cross streets span the whole sunken cut between the service drives */
 if(W2){const e=EDGES.find(e=>e.name==="I-61"&&Math.abs(e.a.y-(W2C.CL[1]-50))<1&&Math.abs(e.b.y-(W2C.CL[1]+50))<1);if(e)e.ov={uc:50,half:31,H:0,rA:18,rB:18}}   // I-61 over I-38
-for(const e of EDGES){if(W2){if(e.kitZ){let u0=-1,u1=-1;for(let u=0;u<=e.L;u+=2){const p=eAt(e,u);if(w2WaterD(p.x,p.y,60)<0){if(u0<0)u0=u;u1=u}}if(u0>=0)e.kspan=[u0-14,u1+14];continue}let a=null;   /* kit roads cross water on the kit's own bridges: the span over it is marked so the land there keeps the river channel */
+for(const e of EDGES){if(W2){if(e.kit){let u0=-1,u1=-1;for(let u=0;u<=e.L;u+=2){const p=eAt(e,u);if(w2WaterD(p.x,p.y,60)<0){if(u0<0)u0=u;u1=u}}if(u0>=0)e.kspan=[u0-14,u1+14];continue}let a=null;   /* kit roads cross water on the kit's own bridges: the span over it is marked so the land there keeps the river channel */
     for(let u=0;u<=e.L+2;u+=2){const p=eAt(e,Math.min(u,e.L));let B=null;for(const b of W2_WATER)if(w2BodyD(b,p.x,p.y)<2){B=b;break}
     if(B&&!a)a={u,B};if(a&&(!B||u>=e.L)){const uc=(a.u+u)/2,half=(u-a.u)/2+8;
       if(e.T.dirt)e.ford={uc,half:(u-a.u)/2+2};    // a low-water crossing: the gravel dips through the creek
@@ -3951,7 +3951,8 @@ if(W2)for(const n of NODES){if(n.ctrl!=="merge")continue;let ch=false;const M=n.
   if(ch)auxBuild(n)}
 function edgesNear(x,y,m){const C=GRID.C,out=new Set();for(let i=Math.floor((x-m)/C);i<=Math.floor((x+m)/C);i++)for(let j=Math.floor((y-m)/C);j<=Math.floor((y+m)/C);j++)for(const e of (GRID.e.get(i*100003+j)||[]))out.add(e);return out}
 // distance from a point to the nearest paved road (exact within ~40 m, from a coarse distance field further out)
-const WORLD=W2?{x0:-4800,x1:4800,y0:-6500,y1:3600}:{x0:-2400,x1:2400,y0:-1750,y1:1750};
+const WORLD=KITW&&KITMAP?(()=>{let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const p of KITMAP.place){x0=Math.min(x0,p[1]);x1=Math.max(x1,p[1]);y0=Math.min(y0,p[2]);y1=Math.max(y1,p[2])}return {x0:Math.floor((x0-600)/100)*100,x1:Math.ceil((x1+600)/100)*100,y0:Math.floor((y0-600)/100)*100,y1:Math.ceil((y1+600)/100)*100}})()   /* revamp: the kit world is as big as its roads, plus 600 m of country */
+  :W2?{x0:-4800,x1:4800,y0:-6500,y1:3600}:{x0:-2400,x1:2400,y0:-1750,y1:1750};
 const DF={C:20};
 {const nx=Math.ceil((WORLD.x1-WORLD.x0)/DF.C)+1,ny=Math.ceil((WORLD.y1-WORLD.y0)/DF.C)+1,d=new Float32Array(nx*ny).fill(1e9);DF.nx=nx;DF.ny=ny;DF.d=d;
   for(const e of EDGES)for(let u=0;u<=e.L;u+=6){const p=eAt(e,u),i=Math.round((p.x-WORLD.x0)/DF.C),j=Math.round((p.y-WORLD.y0)/DF.C);
@@ -3963,9 +3964,14 @@ function dfAt(x,y){const fx=clamp((x-WORLD.x0)/DF.C,0,DF.nx-1.001),fy=clamp((y-W
   return (d[j*W+i]*(1-a)+d[j*W+i+1]*a)*(1-b)+(d[(j+1)*W+i]*(1-a)+d[(j+1)*W+i+1]*a)*b}
 // exact clearance from every paved surface (roads, junctions) within m metres; returns the smallest distance found (or m+)
 function roadDist(x,y,m){let best=m+1;for(const e of edgesNear(x,y,m+6)){const p=eProj(e,x,y);if(p.u<e.p0-1||p.u>e.L-e.p1+1){continue}
-    const mm=mAt(e,p.u),a=Math.abs(p.t),outer=mm/2+e.n*LANE+e.side+auxW(e,p.u,p.t),inner=mm>0.8?mm/2-e.shL:-1,dd=a>outer?a-outer:a<inner?inner-a:0;if(dd<best)best=dd}
+    const mm=mAt(e,p.u),a=Math.abs(p.t),outer=Math.max(mm/2+e.n*LANE+e.side+auxW(e,p.u,p.t),e.kw?e.kw-(e.T.walk||0):0),inner=mm>0.8?mm/2-e.shL:-1,dd=a>outer?a-outer:a<inner?inner-a:0;if(dd<best)best=dd}   /* revamp: a kit road is as wide as the kit paves it (e.kw) */
   for(const n of NODES){if(!n.pr)continue;const d=Math.hypot(x-n.x,y-n.y)-n.pr;if(d<best)best=Math.max(0,d)}
+  if(KITEX)for(const b of kitExNear(x,y)){const dx=x-b[0],dy=y-b[1],c=b[5],s_=b[6],u=Math.abs(dx*s_+dy*c)-b[3],v=Math.abs(dx*c-dy*s_)-b[4],d=Math.hypot(Math.max(u,0),Math.max(v,0));if(d<best)best=d}   /* and the kit's junctions, terminals, merges and bridges, whole */
   return best}
+/* revamp: the kit world's wide pieces as boxes [x, y, heading, half length, half width, cos, sin] in 100 m cells */
+var KITEX=KITW&&KITMAP&&KITMAP.ex&&KITMAP.ex.length?(()=>{const G=new Map();for(const q of KITMAP.ex){const h=q[2]*Math.PI/180,b=[q[0],q[1],q[2],q[3],q[4],Math.cos(h),Math.sin(h)],r=Math.hypot(q[3],q[4]);
+  for(let i=Math.floor((q[0]-r)/100);i<=Math.floor((q[0]+r)/100);i++)for(let j=Math.floor((q[1]-r)/100);j<=Math.floor((q[1]+r)/100);j++){const k=i*100003+j;let L=G.get(k);if(!L)G.set(k,L=[]);L.push(b)}}return G})():null;
+function kitExNear(x,y){return KITEX.get(Math.floor(x/100)*100003+Math.floor(y/100))||[]}
 
 // ---- places: downtown (flat, concrete), the subdivisions (flat lawns), the rest rolling countryside
 const FLAT=W2?[[-1720,-280,-570,570,"city"],[2230,2970,-370,370,"city"],[3020,4380,-1180,-120,"city","hp"],[120,1010,380,1120,"sub"],[120,1080,-990,-380,"sub"],[2160,3440,520,1370,"sub"],[1520,2160,2230,2720,"sub"],[-1790,-1150,860,1360,"gated"]]
@@ -4303,7 +4309,7 @@ const XSG={n:-1,g:new Map()};function xsGrid(){if(XSG.n===XSITES.length)return X
 function inExtra(x,y,m){if(m<=40){const L=xsGrid().get(Math.floor(x/128)*100003+Math.floor(y/128));if(!L)return null;for(const S of L){const dx=x-S.x,dy=y-S.y;if(Math.abs(dx*S.U[0]+dy*S.U[1])<S.L/2+m&&Math.abs(dx*S.N[0]+dy*S.N[1])<S.D/2+m)return S}return null}for(const S of XSITES){const dx=x-S.x,dy=y-S.y;if(Math.abs(dx*S.U[0]+dy*S.U[1])<S.L/2+m&&Math.abs(dx*S.N[0]+dy*S.N[1])<S.D/2+m)return S}return null}
 function xLocal(S,a,b){return [S.x+S.U[0]*a+S.N[0]*b,S.y+S.U[1]*a+S.N[1]*b]}
 function placeExtras(){if(XSITES.some(S=>!S.custom))return;const want=[["stn",40,30],["lot",44,28],["stn",40,30],["lot",44,28],["stn",40,30],["lot",44,28],["lot",44,28],["stn",40,30]];let wi=0,sd=11;const r=()=>(sd=(sd*16807)%2147483647)/2147483647;
-  const ok=(S)=>{for(let a=-S.L/2;a<=S.L/2;a+=4)for(let b=-S.D/2;b<=S.D/2+6;b+=4){const [x,y]=xLocal(S,a,b);if(inGarage(x,y))return false;const g=groundAt(x,y);if(b>-S.D/2+1&&g.kind!=="grass")return false;if(Math.abs(g.h)>0.6)return false;
+  const ok=(S)=>{for(let a=-S.L/2;a<=S.L/2;a+=4)for(let b=-S.D/2;b<=S.D/2+6;b+=4){const [x,y]=xLocal(S,a,b);if(inGarage(x,y))return false;const g=groundAt(x,y);if(b>-S.D/2+1&&g.kind!=="grass")return false;if(roadDist(x,y,3)<1.5)return false;   /* revamp: on a curve the lot's straight front edge can cut into the road */if(Math.abs(g.h)>0.6)return false;
       if(BLD_LIST.some(B=>Math.abs(x-B[0])<B[2]+3&&Math.abs(y-B[1])<B[3]+3))return false;if(XSITES.some(T=>Math.hypot(T.x-x,T.y-y)<T.L))return false}
     if((W2?Math.abs(S.y)<140&&S.x>950&&S.x<2250:Math.abs(S.y)<140&&Math.abs(S.x)>1840)||inTC(S.x,S.y,40))return false;   // keep clear of the shopping strips and the proving ground
     return Math.hypot(S.x-PAD.cx,S.y-PAD.cy)>160&&Math.hypot(S.x-car.px,S.y-car.py)>-1};
@@ -4411,8 +4417,8 @@ const STARTS={mall:{name:"Somerset Collection",desc:"The mall on Grand River Ave
   hills:{name:"Lake Rd hill",desc:"Steep two-lane road over a 26 m hill (up to 16% grades)",x:-1003,y:-420,h:-Math.PI/2},
   bridge:{name:"Rouge River",desc:"Maple Blvd over the river bridge",x:-60,y:-12,h:0}};
 /* the kit world: every start point goes downtown until its places are built */
-if(KITW&&KITMAP)for(const k in STARTS)Object.assign(STARTS[k],{x:100,y:-5.4,h:0});
-if(W2){const sOn=(ax,ay,bx,by,u,dir=1)=>{const e=ePick(ax,ay,bx,by);if(!e)return {x:ax,y:ay,h:0};const p=fpt(e,dir,u,0);return {x:p[0],y:p[1],h:p[2]}};
+if(KITW&&KITMAP)for(const k in STARTS)Object.assign(STARTS[k],KITMAP.start||{x:100,y:-5.4,h:0});   /* revamp: the layout says where a drive starts */
+if(W2){const sOn=(ax,ay,bx,by,u,dir=1)=>{if(KITW&&KITMAP&&KITMAP.start)return {...KITMAP.start};   /* revamp: until each place moves to the new map, its start is downtown */const e=ePick(ax,ay,bx,by);if(!e)return {x:ax,y:ay,h:0};const p=fpt(e,dir,u,0);return {x:p[0],y:p[1],h:p[2]}};
   for(const k in STARTS)delete STARTS[k];
   const st_=(k,name,desc,p,o)=>STARTS[k]=Object.assign({name,desc},p,o||{});
   st_("city","Downtown Westport","Main St · a boulevard with Michigan lefts, a signal every block, the parking garage on Cass Ave, the Clearwater River at the east end",sOn(-1525,0,-1450,0,12));
@@ -13721,11 +13727,26 @@ function kitShape(J,name){if(name.endsWith("!p")){const K_=kitShape.c||(kitShape
     const o={p:d.p,n:d.n,t:d.t,i:I};K_[name]=o;return o}
   const at=name.indexOf("@");if(at<0)return J.pieces[name];const K_=kitShape.c||(kitShape.c={});if(K_[name])return K_[name];const base=J.pieces[name.slice(0,at)];if(!base)return null;
   let rest=name.slice(at+1),dz=0,R=0,dw=0;const pi_=rest.indexOf("%");if(pi_>=0){dw=+rest.slice(pi_+1);rest=rest.slice(0,pi_)}let vq=0;const hi=rest.indexOf("^");if(hi>=0){const g=rest.slice(hi+1).split(",");dz=+g[0];vq=+(g[1]||0);rest=rest.slice(0,hi)}const ti=rest.indexOf("~");if(ti>=0){R=+rest.slice(ti+1);rest=rest.slice(0,ti)}
-  const L=+rest,L0=+name.slice(0,at).split("_").pop().replace(/^st/,""),k=L/L0,p=base.p.slice(),n=base.n.slice(),t=base.t.slice();
+  const L=+rest,L0=+name.slice(0,at).split("_").pop().replace(/^st/,""),k=L/L0;
   const ed=KIT_EDGE[name.slice(0,at)]||99;
-  for(let i=0;i<p.length;i+=3){let x=p[i]/100,y=p[i+1]/100,zz=p[i+2]/100*k;if(dw&&Math.abs(x)>=ed-0.02)x+=Math.sign(x)*dw;   /* kerb and sidewalk out to the road's own kerb line */{const t_=-zz/L;y+=dz*t_+4*vq*t_*(1-t_)}   /* graded, and (merge pieces) curved over a crest or dip by vq at the middle */let nx=n[i],nz=n[i+2];
-    if(R){const th=-zz/R,rr=R-x,c=Math.cos(th),sn=Math.sin(th);x=R-rr*c;zz=-rr*sn;const a=nx*c+nz*sn,b=-nx*sn+nz*c;nx=a;nz=b}p[i]=x*100;p[i+1]=y*100;p[i+2]=zz*100;n[i]=nx;n[i+2]=nz}
-  for(let i=1;i<t.length;i+=2)t[i]=t[i]*k;const out={p,n,t,i:base.i};if(Object.keys(K_).length<4000)K_[name]=out;return out}
+  /* straight: cut to length, kerb moved out (dw); one record per vertex: x, y, z (m), normal (x127), atlas u, v */
+  let V=[];for(let i=0,j=0;i<base.p.length;i+=3,j+=2){let x=base.p[i]/100;if(dw&&Math.abs(x)>=ed-0.02)x+=Math.sign(x)*dw;V.push([x,base.p[i+1]/100,base.p[i+2]/100*k,base.n[i],base.n[i+1],base.n[i+2],base.t[j],base.t[j+1]*k])}
+  let I=Array.from(base.i);
+  /* revamp: a kit straight is only two cross-sections (its two ends), so bending just the ends drew a straight chord across every curve (14 m off on a
+     64 m bend, kinks between freeway pieces). Before bending, the piece is sliced across into sections short enough that the chord stays within 5 cm
+     of the arc; every slice interpolates position, normal and atlas coordinates, so the texture runs on unbroken */
+  if(R&&L*L/(8*Math.abs(R))>0.05){const st_=Math.max(1.2,Math.sqrt(0.4*Math.abs(R))),ns=Math.ceil(L/st_),cuts=[];for(let q=1;q<ns;q++)cuts.push(-L*q/ns);
+    const lerpV=(a,b,f)=>a.map((v,j)=>v+(b[j]-v)*f),key=new Map(),NV=V.slice(),NI=[];
+    const vid=v=>{const kk=v.map(q=>Math.round(q*1000)).join(",");let id=key.get(kk);if(id===undefined){id=NV.length;NV.push(v);key.set(kk,id)}return id};
+    const clip=(poly,z0,above)=>{const o=[];for(let a=0;a<poly.length;a++){const A=poly[a],B=poly[(a+1)%poly.length],ia=above?A[2]>=z0:A[2]<=z0,ib=above?B[2]>=z0:B[2]<=z0;if(ia)o.push(A);if(ia!==ib)o.push(lerpV(A,B,(z0-A[2])/(B[2]-A[2])))}return o};
+    for(let t3=0;t3<I.length;t3+=3){const T=[V[I[t3]],V[I[t3+1]],V[I[t3+2]]],zmax=Math.max(T[0][2],T[1][2],T[2][2]),zmin=Math.min(T[0][2],T[1][2],T[2][2]),cs=cuts.filter(z=>z<zmax-1e-6&&z>zmin+1e-6);
+      if(!cs.length){NI.push(I[t3],I[t3+1],I[t3+2]);continue}
+      const bands=[zmax+1,...cs,zmin-1];for(let b=0;b<bands.length-1;b++){let poly=clip(T,bands[b+1],true);poly=clip(poly,bands[b],false);if(poly.length<3)continue;const ids=poly.map(vid);for(let f=1;f<ids.length-1;f++)NI.push(ids[0],ids[f],ids[f+1])}}
+    V=NV;I=NI}
+  const p=new Array(V.length*3),n=new Array(V.length*3),t=new Array(V.length*2);
+  for(let i=0;i<V.length;i++){let [x,y,zz,nx,ny,nz,tu,tv]=V[i];{const t_=-zz/L;y+=dz*t_+4*vq*t_*(1-t_)}   /* graded, and (merge pieces) curved over a crest or dip by vq at the middle */
+    if(R){const th=-zz/R,rr=R-x,c=Math.cos(th),sn=Math.sin(th);x=R-rr*c;zz=-rr*sn;const a=nx*c+nz*sn,b=-nx*sn+nz*c;nx=a;nz=b}p[i*3]=x*100;p[i*3+1]=y*100;p[i*3+2]=zz*100;n[i*3]=nx;n[i*3+1]=ny;n[i*3+2]=nz;t[i*2]=tu;t[i*2+1]=tv}
+  const out={p,n,t,i:I};if(Object.keys(K_).length<4000)K_[name]=out;return out}
 function kitLoad(){if(!(KITW&&KITMAP||KITOLD)||KIT.busy||KIT.ok||st.headless)return;KIT.busy=true;
   Promise.all([kitGet(KITOLD?"kitold_pieces.json":"kitmap_pieces.json"),kitGet("roadkit2_atlas.jpg",true).then(b=>typeof createImageBitmap==="function"?createImageBitmap(b):null),KITOLD?kitGet("kitold.json"):Promise.resolve(KITMAP)]).then(([J,img,LAY])=>{
     const P=[],Nn=[],C=[],I=[],PL=LAY.place;let pi=0;
@@ -14420,11 +14441,13 @@ const LKP=[],LK={d:null,busy:false,fail:0,tex:[],used:{}};
 const LKH={old:["PackCraftsman","PackCottage","PackFarmhouse","Victorian_Teal","Victorian_Rose","Cottage_White","Cottage_Blue","Cottage_Yellow","Cottage_Green","CapeCod_Blue","CapeCod_Cream","Foursquare_RedBrick","Foursquare_TanBrick","Foursquare_Green","TwoFlat_RedBrick","TwoFlat_OrangeBrick","Bungalow_Brick","Bungalow_Yellow","Colonial_White"],
   sub:["PackRanch","PackColonial","PackCraftsman","PackModernBox","Suburban_Gray","Suburban_Navy","Suburban_Cream","SplitLevel_Tan","Ranch_Brick","Colonial_White","Colonial_Brick","CapeCod_Blue","Bungalow_Gray","Bungalow_Brick","Tudor_Brick","Suburban_Gray","Townhomes_x4"],
   gated:["PackModernFlat","PackModernShed","PackModernBox","Modern_WoodWhite","Suburban_Navy","Suburban_Cream","Tudor_Brick","Victorian_Rose","Colonial_Brick","Modern_WoodWhite"]},LKH_GAR=/Suburban|SplitLevel|Ranch|Modern|Townhomes|Pack/;
+/* revamp: points every st metres round a footprint (corners included): on a curve a road can cut the middle of a side while every corner is clear */
+function rimPts(cs,st){const o=[];for(let i=0;i<cs.length;i++){const a=cs[i],b=cs[(i+1)%cs.length],n=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/st));for(let k=0;k<n;k++)o.push([a[0]+(b[0]-a[0])*k/n,a[1]+(b[1]-a[1])*k/n])}return o}
 function lkHouse(e,u,sd,walkEdge,zone,old,rnd){const L0=zone==="gated"?LKH.gated:old?LKH.old:LKH.sub,R=rnd||Math.random;
   /* v333: like a real subdivision, each street was built by one builder: three or four related models repeat along it (old-town streets mix more) */
   const L=(()=>{const n=old?5:zone==="gated"?4:3,o=[];let h=(e.i*2654435761)>>>0;for(let i=0;i<n;i++){h=(h*1103515245+12345)>>>0;const k=L0[h%L0.length];if(!o.includes(k))o.push(k)}return o.length?o:L0})();
   for(let t=0;t<3;t++){const nm="House_"+(t<2?L[Math.floor(R()*L.length)]:"Cottage_White"),k="lk_"+nm,f=LK_FP[k];if(!f)continue;const fr=walkEdge+6.5,q=ePt(e,u,sd*(fr+f[3])),rp=ePt(e,u,0),a=Math.atan2(rp[1]-q[1],rp[0]-q[0]);
-    const cs=fpRect(k,q[0],q[1],a,0);if(!cs.every(c=>roadDist(c[0],c[1],6)>3.5&&riverD(c[0],c[1])>RIVER.w/2+4))continue;if(!rectFree(k,q[0],q[1],a))continue;
+    const cs=fpRect(k,q[0],q[1],a,0);if(!rimPts(cs,2).every(c=>roadDist(c[0],c[1],6)>3.5&&riverD(c[0],c[1])>RIVER.w/2+4))continue;if(!rectFree(k,q[0],q[1],a))continue;
     const o={x:q[0],y:q[1],a};w2Put(k,q[0],q[1],a);const att=LKH_GAR.test(nm),lx=att?f[1]-3.4:f[1]+2.4,dp=w2Xf(o,lx,0,f[3]),ug=eProj(e,dp[0],dp[1]).u;let d1=fr+(att?0.3:f[3]-f[2]+1);
     if(!att&&R()<0.65){const gz=f[2]-4.6,gp=w2Xf(o,lx+1.4,0,gz);if(rectFree("lk_House_Garage_2Car",gp[0],gp[1],a)&&fpRect("lk_House_Garage_2Car",gp[0],gp[1],a,0).every(c=>roadDist(c[0],c[1],6)>3)){w2Put("lk_House_Garage_2Car",gp[0],gp[1],a);d1=fr+f[3]-(gz+4)+0.3}}
     if(R()<0.35){const b=ePt(e,ug+2.6,sd*(walkEdge+1.0));lkPut("lk_Yard_TrashBins",b[0],b[1],a)}
@@ -14506,7 +14529,7 @@ function worldScenery(){CUTO.clear();W2P.length=0;LKP.length=0;LK.sky=0;LK.used=
       const b=tree.P.length/3;tree.P.push(x,hgt+hb,z,x+c0[0]*rad,hgt*0.28+hb,z+c0[1]*rad,x+c1[0]*rad,hgt*0.28+hb,z+c1[1]*rad);
       tree.N.push(...norm([(c0[0]+c1[0])/2,0.5,(c0[1]+c1[1])/2]),...norm([c0[0],0.5,c0[1]]),...norm([c1[0],0.5,c1[1]]));tree.I.push(b,b+2,b+1)}
     boxInto(trunk,x,hgt*0.15+hb,z,0.4,hgt*0.3,0.4,0)};
-  const nearBr=(x,y)=>{for(const e of gAt(GRID.e,x,y)){if(e.ov){const p=eProj(e,x,y);if(Math.abs(p.u-e.ov.uc)<e.ov.half+Math.max(e.ov.rA,e.ov.rB)+4&&Math.abs(p.t)<e.W+14)return true}if(e.br){const p=eProj(e,x,y);if(Math.abs(p.u-e.br.uc)<e.br.half+e.br.rp*0.8&&Math.abs(p.t)<e.W+14)return true}}return riverD(x,y)<RIVER.w/2+6};
+  const nearBr=(x,y)=>{for(const e of gAt(GRID.e,x,y)){if(e.kspan){const p=eProj(e,x,y);if(p.u>e.kspan[0]-8&&p.u<e.kspan[1]+8&&Math.abs(p.t)<e.W+14)return true}   /* revamp: and the kit's river bridges */if(e.ov){const p=eProj(e,x,y);if(Math.abs(p.u-e.ov.uc)<e.ov.half+Math.max(e.ov.rA,e.ov.rB)+4&&Math.abs(p.t)<e.W+14)return true}if(e.br){const p=eProj(e,x,y);if(Math.abs(p.u-e.br.uc)<e.br.half+e.br.rp*0.8&&Math.abs(p.t)<e.W+14)return true}}return riverD(x,y)<RIVER.w/2+6};
   const SZ=(x,y)=>Math.max(hillZ(x,y),embZ(x,y));
   const clear=(x,y,m)=>roadDist(x,y,m)>m&&!nearBr(x,y)&&!inExtra(x,y,m+2)&&!(x>GAR.x0-8&&x<GAR.x1+8&&y>GAR.y0-8&&y<GAR.y1+4);
   const lamp=(x,y,h,arm,k)=>{const z=SZ(x,y);SL.list.push({k:k||"sl_single",x,y,z,h});collAdd({t:"c",x,y,r:k==="sl_sidewalk"?0.12:0.18,what:"a streetlight"})};   // the owner's streetlight models, drawn by slDraw
@@ -14514,7 +14537,7 @@ function worldScenery(){CUTO.clear();W2P.length=0;LKP.length=0;LK.sky=0;LK.used=
   // ---- the new world's shops, dealerships, service centres, fast-food lots and the gated community's gatehouse (the owner's models)
   if(W2){
     const corners=(k,x,y,a)=>{const f=W2_FP[k],o={x,y,a,z:0};return [[f[0],f[2]],[f[1],f[2]],[f[0],f[3]],[f[1],f[3]],[0,0]].map(([lx,lz])=>w2Xf(o,lx,0,lz))};
-    const fits=(k,x,y,a,m=0.4)=>corners(k,x,y,a).every(([cx,cy])=>roadDist(cx,cy,3)>m&&riverD(cx,cy)>RIVER.w/2+4&&!inExtra(cx,cy,1)&&!(cx>GAR.x0-8&&cx<GAR.x1+8&&cy>GAR.y0-8&&cy<GAR.y1+4)&&!nearBr(cx,cy));
+    const fits=(k,x,y,a,m=0.4)=>(cr=>rimPts([cr[0],cr[1],cr[3],cr[2]],2).concat([cr[4]]))(corners(k,x,y,a)).every(([cx,cy])=>roadDist(cx,cy,3)>m&&riverD(cx,cy)>RIVER.w/2+4&&!inExtra(cx,cy,1)&&!(cx>GAR.x0-8&&cx<GAR.x1+8&&cy>GAR.y0-8&&cy<GAR.y1+4)&&!nearBr(cx,cy));
     // shops side by side along a street, fronts at the back of the sidewalk
     const okC=(cx,cy)=>roadDist(cx,cy,6)>4.7&&riverD(cx,cy)>RIVER.w/2+4&&!inExtra(cx,cy,1)&&!(cx>GAR.x0-8&&cx<GAR.x1+8&&cy>GAR.y0-8&&cy<GAR.y1+4)&&!nearBr(cx,cy);
     const frontage=(e,ks,pk)=>streetWall(e,pk||(()=>ks[Math.floor(r()*ks.length)]),okC);
@@ -14616,7 +14639,7 @@ function worldScenery(){CUTO.clear();W2P.length=0;LKP.length=0;LK.sky=0;LK.used=
     pick=A=>A[Math.floor(r()*A.length)];
   const lkFace=(x,y)=>{let fa=(r()*4|0)*Math.PI/2,fd=1e9;for(const e of edgesNear(x,y,70)){if(e.n<1)continue;const q=eProj(e,x,y);if(q.u<0||q.u>e.L||Math.abs(q.t)>=fd)continue;fd=Math.abs(q.t);const p=ePt(e,q.u,0),to=Math.atan2(p[1]-y,p[0]-x);fa=[p[2]+Math.PI/2,p[2]-Math.PI/2].sort((A,B)=>Math.abs(wrapPi(A-to))-Math.abs(wrapPi(B-to)))[0]}return fa};
   const okD=(cx,cy,e)=>roadDist(cx,cy,6)>(e&&e.kit?2.5:4.7)&&!siteIn(cx,cy,5)&&!nearBr(cx,cy)&&!inExtra(cx,cy,2)&&!(cx>GAR.x0-8&&cx<GAR.x1+8&&cy>GAR.y0-8&&cy<GAR.y1+4)&&!(cx>PARKB[0]-3&&cx<PARKB[1]+3&&cy>PARKB[2]-3&&cy<PARKB[3]+3)&&cx>X0+1&&cx<X1-1&&cy>Y0+1&&cy<Y1-1&&riverD(cx,cy)>RIVER.w/2+8;
-  const lkTry=(k,x,y)=>{if(!W2)return false;const fa=lkFace(x,y),fr=fpRect(k,x,y,fa,0);if(!fr.every(([cx,cy])=>okD(cx,cy)))return false;
+  const lkTry=(k,x,y)=>{if(!W2)return false;const fa=lkFace(x,y),fr=fpRect(k,x,y,fa,0);if(!rimPts(fr,2).every(([cx,cy])=>okD(cx,cy)))return false;
     {const xs=fr.map(p=>p[0]),ys=fr.map(p=>p[1]);if(Math.min(...xs)<GAR.x1+8&&Math.max(...xs)>GAR.x0-8&&Math.min(...ys)<GAR.y1+4&&Math.max(...ys)>GAR.y0-8)return false}   /* v340: a footprint bigger than the garage used to pass with all its corners outside it, and the parking garage ended up inside a 222 m tower */
 if(!rectFree(k,x,y,fa))return false;w2Put(k,x,y,fa,0);return true};
   if(W2){const c0=main?[-925,0]:hp?[3700,-650]:[(X0+X1)/2,(Y0+Y1)/2],cR=main?330:hp?470:220;let nS=0;
@@ -14633,7 +14656,7 @@ if(!rectFree(k,x,y,fa))return false;w2Put(k,x,y,fa,0);return true};
         for(const [F,G,dF,dG] of (r()<0.5?[[A,Bq,dA,dB],[Bq,A,dB,dA]]:[[Bq,A,dB,dA],[A,Bq,dA,dB]])){if(put)break;const uf=F===A?ua:ub,ug=F===A?ub:ua,a=Math.atan2(-ug[1],-ug[0]),lx=[-Math.sin(a),Math.cos(a)],pos=lx[0]*uf[0]+lx[1]*uf[1]>0;
           /* the kerb sweeps round the corner on a wide radius, so a square-cornered building steps back off the corner (a little corner plaza in front) until it clears the walk */
           for(const k of CAND){if(put)break;const f=W2_FP[k];for(const st_ of [0,1.5,3,4.5,6,8,10]){const along=(pos?dG-f[0]:dG+f[1])+st_*0.6,back=dF+f[3]+st_*0.25,x=n.x+uf[0]*along+ug[0]*back,y=n.y+uf[1]*along+ug[1]*back,cs=fpRect(k,x,y,a,0);
-            if(!cs.every(c=>okD(c[0],c[1])))continue;if(garHit(cs)||!rectFree(k,x,y,a))break;w2Put(k,x,y,a);put=true;CORNERS.b++;
+            if(!rimPts(cs,2).every(c=>okD(c[0],c[1])))continue;if(garHit(cs)||!rectFree(k,x,y,a))break;w2Put(k,x,y,a);put=true;CORNERS.b++;
             const cx=n.x+(ua[0]+ub[0])*0.5*(dA+dB)*0.5+(ua[0]+ub[0])*2.5,cy=n.y+(ua[1]+ub[1])*0.5*(dA+dB)*0.5+(ua[1]+ub[1])*2.5;void cx;void cy;break}}}
         /* whatever concrete is left on the corner becomes a small plaza: trees in planters and benches, never on the walk or inside a building */
         {const inB=(x,y)=>W2P.some(o=>{const g=W2_FP[o.k];if(!g||Math.hypot(o.x-x,o.y-y)>Math.hypot(Math.max(-g[0],g[1]),Math.max(-g[2],g[3]))+2)return false;const c=Math.cos(o.a),s_=Math.sin(o.a),dx=x-o.x,dy=y-o.y,lz=dx*c+dy*s_,lx=-dx*s_+dy*c;return lx>g[0]-1.6&&lx<g[1]+1.6&&lz>g[2]-1.6&&lz<g[3]+1.6});

@@ -135,6 +135,8 @@ PROF = {"CITY2": ("col", {}), "CITY4": ("art", {}), "CITY5": ("art", {"m": 3.6})
         "RURAL2": ("road", {}), "RURAL2P": ("road", {}), "FOREST2": ("road", {}), "RAMP1": ("ramp", {}), "RAMP2": ("ramp", {"n": 2, "m": -7.2}),
         "ONEWAY3": ("sd", {"n": 3, "m": -10.8}), "SVC3": ("sd", {"n": 3, "m": -10.8}), "SVC2": ("sd", {}), "FWY3G": ("fwyc", {}), "FWY3B": ("fwyc", {"m": 0.6})}
 LANES = {"CITY2": 1, "RES2": 1, "RES2P": 1, "RURAL2": 1, "CITY4": 2, "CITY5": 2, "CITY6D": 3, "CITY8D": 4, "BLVD6D": 3, "RAMP1": 1, "RAMP2": 2}
+# revamp: each two-way kit profile's real paved half-width (curb, lawn and sidewalk included, measured off the pieces): builders keep clear of it
+KW = {"CITY2": 6.75, "CITY4": 9.9, "CITY5": 11.85, "CITY6D": 15.75, "BLVD6D": 22.05, "RES2": 7.35, "RES2P": 9.2, "RURAL2": 6.15, "FOREST2": 4.25}
 ONEWAY = {"RAMP1", "RAMP2", "ONEWAY3", "SVC3", "SVC2", "FWY2G", "FWY3G", "FWY4G", "FWY5G", "FWY2B", "FWY3B", "FWY4B", "FWY5B"}
 
 
@@ -175,7 +177,10 @@ def graph(K, names=None):
     jpos = {}; jin = {}        # jin[(piece, connector)]: points from the junction's node out to that connector (the ramp's own path)
     # freeway exits and entrances: the node sits on the median line where the ramp leaves / joins, the ramp curves away along the
     # deceleration / acceleration lane to its connector (kit local X right, Z back; exits leave near the start, entrances join near the end)
-    RAMPJ = {"fwy3g_exit_336": (-140, [(21.6, -200), (25.0, -290)]), "fwy3g_entrance_432": (-310, [(21.6, -230), (24.0, -80)]),
+    # revamp: the ramp's own line, traced from the kit piece's pavement every 20 m (ramp1's lane centre is 0.6 m left of its pavement's
+    # centre; after the gore it runs down the middle of the acceleration / deceleration lane at 21.75 m). The old points sat in the gore.
+    RAMPJ = {"fwy3g_exit_336": (-140, [(21.75, -185), (22.75, -196), (24.49, -216), (27.01, -236), (29.58, -256), (32.1, -276), (34.24, -296), (35.74, -316)]),
+             "fwy3g_entrance_432": (-310, [(21.75, -240), (21.75, -160), (22.75, -140), (24.49, -120), (27.02, -100), (29.58, -80), (32.1, -60), (34.24, -40), (35.74, -20)]),
              "fwy3g_exit_2lane_480": (-200, [(23.4, -270), (27.0, -400)]), "fwy3g_entrance_2lane_528": (-400, [(23.4, -300), (26.0, -100)])}
     for i, cs in byp.items():
         if i in linear: continue
@@ -226,6 +231,8 @@ def graph(K, names=None):
         # one-way roads run the way the traffic flows: a junction's "in" connector takes traffic into the junction, an open end's "out" lets it leave
         if prof in ONEWAY and ((s["pi"] not in linear and s.get("flow") == "in") or (s["pi"] in linear and s.get("flow") == "out")): P = P[::-1]
         o = dict(o)
+        kws = [KW[q] for q in profs_seen if q in KW]
+        if kws: o["kw"] = max(kws)          # clear of the widest stretch (a five-lane approach narrowing to four)
         if any(abs(p[2]) > 0.01 for p in P): o["kz"] = [round(p[2], 3) for p in P]   # heights at each point (bridges, ramps)
         edges.append([typ, (names or {}).get(len(edges), ""), [[round(p[0], 3), round(p[1], 3)] for p in P], o])
     return nodes, edges
@@ -260,7 +267,24 @@ if __name__ == "__main__":
     joints, bad, opn = K.check()
     # a layout that only dresses an existing road graph (the old map rebuilt in kit pieces) sets K.nograph
     nodes, edges = ([], []) if getattr(K, "nograph", False) else graph(K, getattr(K, "names", None))
-    json.dump({"place": K.place, "kj": getattr(K, "kj", []), "knet": getattr(K, "knet", None), "water": getattr(K, "water", []), "city": getattr(K, "city", None), "nodes": nodes, "edges": edges, "joints": joints, "bad": bad, "open": opn}, open(out, "w"), separators=(",", ":"))
+    # revamp: boxes round every kit piece that isn't a plain road (junctions, interchange terminals, merges, transitions, bridges):
+    # [x, y, heading deg, half length, half width] of its paved surface, so the builders keep clear of the whole piece
+    ex = []
+    if os.environ.get("KIT_PIECES"):
+        J = json.load(open(os.environ["KIT_PIECES"]))["pieces"]; bb = {}
+        for name, x, y, h, z in K.place:
+            b = name
+            while b[-2:] in ("!f", "!p", "!l"): b = b[:-2]
+            b = b.split("%")[0].split("@")[0]
+            if "_st" in b and "_to_" not in b and "flyover" not in b and b.rsplit("_st", 1)[1].isdigit(): continue
+            if b not in J: continue
+            if b not in bb:
+                P = J[b]["p"]; xs = [P[i] / 100 for i in range(0, len(P), 3) if P[i + 1] / 100 >= -0.06]; zs = [P[i + 2] / 100 for i in range(0, len(P), 3) if P[i + 1] / 100 >= -0.06]
+                bb[b] = (min(xs), max(xs), min(zs), max(zs))
+            x0, x1, z0, z1 = bb[b]; cx, cz = (x0 + x1) / 2, (z0 + z1) / 2
+            wx, wy = K.tw(cx, cz, x, y, h)
+            ex.append([round(wx, 1), round(wy, 1), round(h, 1), round((z1 - z0) / 2, 1), round((x1 - x0) / 2, 1)])
+    json.dump({"place": K.place, "ex": ex, "start": getattr(K, "start_pt", None), "kj": getattr(K, "kj", []), "knet": getattr(K, "knet", None), "water": getattr(K, "water", []), "city": getattr(K, "city", None), "nodes": nodes, "edges": edges, "joints": joints, "bad": bad, "open": opn}, open(out, "w"), separators=(",", ":"))
     print(f"graph: {len(nodes)} junctions, {len(edges)} edges")
     print(f"{len(K.place)} pieces, {len(joints)} joints, {len(bad)} BAD joints, {len(opn)} open ends")
     for b in bad[:20]: print("  BAD", b)

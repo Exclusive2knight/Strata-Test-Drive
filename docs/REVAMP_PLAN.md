@@ -39,7 +39,13 @@ proving ground, real 3D highway interchanges. Built region by region, each playa
 - [x] Animated water (wave trains, swell, ripples, Fresnel sky reflection, sun glints, rain).
 - [ ] Bring every existing place across: stores and dealers, gas stations, the mall, the airport, the Fort St garage, the car wash,
       Tread Center, the proving ground, service plaza, parallel-parking block, start points.
-- [ ] Mountain, small town, second city (need the kit's rural/mountain/bridge pieces: ask the owner for the full road kit folder).
+- [x] Full road kit received (473 pieces). The 47 pieces in use are byte-identical to it (the fixed versions). River crossings now use
+      `bridge_river_city4_144` / `city2_144` (street-level steel girder bridges) instead of overpass decks with 7 m ramps.
+- [x] Freeway merges: ramp paths traced from the kit pieces' pavement (they cut across the gore before).
+- [x] Bent kit straights are sliced before bending (they drew as straight chords: up to 14 m off on tight bends, kinks on the freeway).
+- [x] Builders keep off the kit's real pavement: per-road kit widths (kw) and boxes round junctions / terminals / merges / bridges (ex);
+      footprints checked all the way round, not just at the corners. World bounds follow the layout. Drives start downtown.
+- [ ] Mountain, small town, second city (the kit has the pieces now: crest/sag, rural2 curves, forest roads, tunnels, viaducts, freeway river bridges).
 
 ### Road rules (owner's requirement, checked on every region before it lands)
 Every road is built from the road kit with a layout script in `tools/kit_map.py` (pieces snap at their connectors), never drawn freehand.
@@ -47,7 +53,8 @@ A region doesn't land until all of these pass:
 - **Perfect connections:** `kit_map.py` reports **0 bad joints** (every joint within 2 cm / 0.5°, same road profile) and **0 open ends**.
 - **No overlaps:** `tools/tests/tovl.js` finds **0** places where one road's pavement lies on another road's at the same level (away from a shared junction).
 - **No grass in the road:** `tools/tests/tgr.js` reports **bad 0**.
-- **Nothing standing in the road:** `tools/tests/tkitclr.js` lists **no** building, pole, sign or lot on the driving surface.
+- **Nothing standing in the road:** `tools/tests/tkitclr.js` lists **no** building, pole, sign or lot on the kit surface (driveway aprons meet the road by design).
+- **Merges:** `tools/tests/tmerge.js`: ramp cars never inside the through lanes, no sideways jumps.
 - **Ground follows the kit:** `tools/tests/tkit.js` worst gap under 0.2 m on every ramp and overpass.
 - AI traffic: `tools/tests/tai.js` 0 stuck in 5 minutes.
 - **No road in the water:** `tools/tests/twater.js` reports **0** (except over a kit bridge span).
