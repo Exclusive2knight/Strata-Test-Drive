@@ -3912,7 +3912,8 @@ for(const e of EDGES){let mx=0;for(let u=0;u<=e.L;u+=10)mx=Math.max(mx,Math.abs(
 // each other, each climbing two tiers per lap; crossovers in the middle of the gap join A and B at equal height so you can switch threads.
 // Six tiers, 288 stalls. In from Cass Ave at the west end (the up thread), out onto Park Ave at the east end (the down thread).
 const GAR={cx:-773.2,cy:-195,H:3.6,T:6};   // local X = metres east of cx, local Z = metres north of cy
-GAR.x0=GAR.cx-51;GAR.x1=GAR.cx+51;GAR.y0=GAR.cy-20.6;GAR.y1=GAR.cy+20.6;GAR.top=GAR.T*GAR.H;GAR.wEdge=-840.2;GAR.eEdge=-706.2;
+if(KITW&&KITMAP&&KITMAP.garage){GAR.cx=KITMAP.garage.cx;GAR.cy=KITMAP.garage.cy}   /* revamp: the new world puts the garage where its layout says */
+GAR.x0=GAR.cx-51;GAR.x1=GAR.cx+51;GAR.y0=GAR.cy-20.6;GAR.y1=GAR.cy+20.6;GAR.top=GAR.T*GAR.H;GAR.wEdge=GAR.cx-67;GAR.eEdge=GAR.cx+67;
 const garF=X=>{const u=clamp((X+24)/48,0,1),e=0.1;return u<e?u*u/(2*e*(1-e)):u>1-e?1-(1-u)*(1-u)/(2*e*(1-e)):(u-e/2)/(1-e)};
 const garZ=(side,n,X)=>GAR.H*(n+(side>0?garF(X):1-garF(X)));   // deck height: side +1 = bay A (north), -1 = bay B (south), tier n = 0..5
 const garSl=(side,X)=>(garZ(side,0,X+0.05)-garZ(side,0,X-0.05))/0.1;
@@ -6923,7 +6924,7 @@ function brainPanel(){let d=$("brainPanel");if(!d){d=document.createElement("div
   try{brainMap($("bpMap"))}catch(e){}}
 // do two paths through a junction cross (within about 2.4 m)? Used so drivers going opposite ways straight through an all-way stop can go together
 function pathsCross(P,a0,Q,b0){if(!P||!Q)return true;for(let a=Math.max(0,a0);a<=P.L;a+=2){const p=pathAt(P,a);for(let b=Math.max(0,b0);b<=Q.L;b+=2){const q=pathAt(Q,b);if((p[0]-q[0])**2+(p[1]-q[1])**2<5.8)return true}}return false}
-function boxConf(n,c){let P=null;for(const o of cars){if(o===c)continue;/* revamp: a car that has already been given its turn (goC) but hasn't reached the box yet counts too: at the kit's wide junctions the stop line sits well back from the box, and two cars used to set off together */if(!o.jn&&o.mvNode===n&&o.goC>0&&o.mv&&o.v>0.5){if(!P){try{P=mvP(c)}catch(e){return true}}let Q=null;try{Q=mvP(o)}catch(e){}if(Q&&pathsCross(P,0,Q,0))return true;continue}if(!o.jn||o.jn.n!==n)continue;if(!P){try{P=mvP(c)}catch(e){return true}}if(pathsCross(P,0,o.jn.P,o.jn.d))return true}
+function boxConf(n,c,mov){let P=null;for(const o of cars){if(o===c)continue;/* revamp: a car that has already been given its turn (goC) but hasn't reached the box yet counts too: at the kit's wide junctions the stop line sits well back from the box, and two cars used to set off together */if(!o.jn&&o.mvNode===n&&o.goC>0&&o.mv&&o.v>0.5){if(!P){try{P=mvP(c)}catch(e){return true}}let Q=null;try{Q=mvP(o)}catch(e){}if(Q&&pathsCross(P,0,Q,0))return true;continue}if(!o.jn||o.jn.n!==n)continue;if(mov&&o.v<0.5)continue;if(!P){try{P=mvP(c)}catch(e){return true}}if(pathsCross(P,0,o.jn.P,o.jn.d))return true}
   return c&&c.kind!=="fsd"&&Math.hypot(car.px-n.x,car.py-n.y)<Math.max(n.pr,10)+2}
 const withinFor=e=>(e.lim/2.23694*5.5+14)*BRAIN.gapK*brainCondK();
 function approaching(n,leg,within,except){const dir=leg.end===1?1:-1,e=leg.e,meToo=!(except&&except.kind==="fsd");
@@ -7011,6 +7012,7 @@ function ctrlGap0(c,dStop,dt){const n=c.mvNode,mv=c.mv,L=c.mvLeg;if(!mv)return d
       if(S==="red"){if(mv.t==="R"){fullStop();if(c.stopDone){c.waitT+=dt;if(gapClear(c,n,L,mv)&&!boxBusy(n,c)&&exitClear(c))return Infinity}}return at}
       if(S==="yellow"&&!c.goYellow){if(!(c.pers&&c.pers.reck&&dStop<c.v*3.2)&&dStop>c.v*c.v/(2*3.2)+1.5)return at;c.goYellow=true}
       if(mv.t==="L"&&!oppClear(c,n,L)){if(stopped)c.waitT+=dt;return at}
+      if(!c.jn&&boxConf(n,c,true))return at;   /* revamp: on green, wait for anyone still moving through the junction (a left turn finishing on the change); not for a car stopped in it (that could lock up) */
       if(!exitClear(c))return at;return Infinity}
     case "allstop":{if(!c.stopDone){fullStop();return at}if(c.goC>0){c.goC-=dt;return Infinity}c.waitT+=dt;
       if(boxConf(n,c)||(!firstInLine(c,n)&&c.waitT<(c.kind==="fsd"?2.5:BRAIN.stopWait))||!exitClear(c))return at;c.goC=2.5;if(c.kind==="ai")brainLearn("stop",c.waitT);return Infinity}   // FSD doesn't sit behind a car that's waiting for it
@@ -14543,6 +14545,10 @@ function worldScenery(){CUTO.clear();W2P.length=0;LKP.length=0;LK.sky=0;LK.used=
   const M_=()=>({P:[],N:[],I:[]});
   const tree=M_(),trunk=M_(),bld=[M_(),M_(),M_(),M_(),M_()],post=M_(),head=M_(),xl=SCN.stopLB,pole=M_(),pad=M_(),chg=M_(),stall=M_(),zebra=SCN.zebraB,
     plate=M_(),green=SCN.greenB,signW=M_(),signK=M_(),signG=M_(),signGW=M_(),house=M_(),roofs=M_(),patchD=M_(),patchL=M_(),crack=M_(),stopR=M_(),sigH=M_(),lens=M_(),sigPole=M_(),sigBP=M_(),sigY=M_(),lot=M_(),drive=M_(),furn=M_();
+  /* revamp: a driveway off a kit street (kerb line e.W, walk e.kwalk): a dropped kerb ramp, paved across the lawn and walk at walk height, sloping
+     down 3 m to the drive and on to tEnd metres from the road's centre line; the physics follows it (e.drv). False where the road isn't a kit street */
+  const kitDrv=(e,sd,u0,u1,tEnd)=>{if(!(KITW&&e.kwalk!=null))return false;const W=e.W,we=W+0.45+e.kwalk;rampInto(drive,e,sd*(W-0.6),sd*(W+0.02),0.004,0.158,u0,u1);stripInto(drive,e,sd*(W+0.02),sd*we,0.158,u0,u1);
+    if(tEnd>we+0.1){rampInto(drive,e,sd*we,sd*Math.min(tEnd,we+3),0.158,0.004,u0,u1);if(tEnd>we+3)stripInto(drive,e,sd*(we+3),sd*tEnd,0.003,u0,u1)}(e.drv||(e.drv=[])).push([sd*(W-0.6),sd*Math.max(tEnd,we),u0,u1]);return true};
   collReset();SL.list=[];for(const e of EDGES)e.drv=null;
   if(typeof W2_RB!=="undefined"&&W2)for(const b of W2_RB)if(!b.cul&&b.R>=20){SL.list.push({k:"sl_double",x:b.x,y:b.y,z:hillZ(b.x,b.y),h:(b.x*0.013+b.y*0.007)%Math.PI});collAdd({t:"c",x:b.x,y:b.y,r:0.2,what:"a streetlight"})}   // a double-arm light on each big roundabout's island
   const B=(m,x,y,z0,h,w,d,a)=>boxInto(m,x,z0+h/2,-y,w,h,d,a||0);
@@ -14588,7 +14594,7 @@ function worldScenery(){CUTO.clear();W2P.length=0;LKP.length=0;LK.sky=0;LK.used=
       if(!fits(k,c[0],c[1],a,0.3)||!w2Free(c[0],c[1],22))continue;ffi++;w2Put(k,c[0],c[1],a);
       const S={kind:"lot",custom:true,ff:true,x:c[0],y:c[1],L:f[1]-f[0],D:f[3]-f[2],U,N,stalls:[]};XSITES.push(S);W2C.ffLots.push(S);
       // the apron: from the edge of the road (across the sidewalk) to the front of the lot
-      const ap=ePt(e,best.q.u,sd*(hwOf(e)+(W+3-hwOf(e))/2)),z=hillZ(c[0],c[1]);boxInto(drive,ap[0],z+0.012,-ap[1],f[1]-f[0]-2,0.03,W+3-hwOf(e)+0.4,hh);
+      const ap=ePt(e,best.q.u,sd*(hwOf(e)+(W+3-hwOf(e))/2)),z=hillZ(c[0],c[1]);if(!kitDrv(e,sd,best.q.u-(f[1]-f[0]-2)/2,best.q.u+(f[1]-f[0]-2)/2,W+3))boxInto(drive,ap[0],z+0.012,-ap[1],f[1]-f[0]-2,0.03,W+3-hwOf(e)+0.4,hh);
       XSITES.push({kind:"lot",custom:true,drive:true,ex:true,x:ap[0],y:ap[1],L:f[1]-f[0]-2,D:W+3-hwOf(e)+0.6,U,N,stalls:[]})}
     /* v333: the dealership pack, placed the way dealers cluster in real life: an "auto mile" of the mass-market brands on Route 20 east of Fairhaven
        (sister brands side by side: Ford-Lincoln, the GM stores, Toyota-Lexus, Honda-Acura, Nissan-Infiniti, Hyundai-Genesis...), a luxury row on
@@ -14602,7 +14608,7 @@ function worldScenery(){CUTO.clear();W2P.length=0;LKP.length=0;LK.sky=0;LK.used=
         if(!okLot(k,p[0],p[1],a)||!rectFree(k,p[0],p[1],a))return false;const o=w2Put(k,p[0],p[1],a,hillZ(p[0],p[1])+0.06);const hh=ePt(e,u,0)[2],U=[Math.cos(hh),Math.sin(hh)],N=[-Math.sin(hh)*sd,Math.cos(hh)*sd];
         const stalls=d.st.map(([lx,lz,fc])=>{const q=w2Xf(o,lx,0,lz);return {p:[q[0],q[1]],h:a+(fc>0?0:Math.PI),w:2.7,d:6}});
         XSITES.push({kind:"lot",custom:true,dealer:d.key,x:p[0],y:p[1],L:f[1]-f[0],D:f[3]-f[2],U,N,stalls});
-        for(const [x0,x1] of d.dr){const c=w2Xf(o,(x0+x1)/2,0,f[3]),ue=eProj(e,c[0],c[1]).u,ap=ePt(e,ue,sd*(ww+(back-f[3]-ww)/2)),z=hillZ(ap[0],ap[1]);boxInto(drive,ap[0],z+0.012,-ap[1],Math.abs(x1-x0)+1,0.03,back-f[3]-ww+0.4,hh);
+        for(const [x0,x1] of d.dr){const c=w2Xf(o,(x0+x1)/2,0,f[3]),ue=eProj(e,c[0],c[1]).u,ap=ePt(e,ue,sd*(ww+(back-f[3]-ww)/2)),z=hillZ(ap[0],ap[1]);if(!kitDrv(e,sd,ue-(Math.abs(x1-x0)+1)/2,ue+(Math.abs(x1-x0)+1)/2,back-f[3]))boxInto(drive,ap[0],z+0.012,-ap[1],Math.abs(x1-x0)+1,0.03,back-f[3]-ww+0.4,hh);
           XSITES.push({kind:"lot",custom:true,drive:true,ex:true,x:ap[0],y:ap[1],L:Math.abs(x1-x0)+1,D:back-f[3]-ww+0.6,U,N,stalls:[]})}
         W2C.dealers.push({key:d.key,brand:d.brand,x:p[0],y:p[1],a,o,road:e.name});return true};
       for(const [rn,keys] of ROWS){const es=EDGES.filter(e=>e.name===rn&&e.n>=1&&!e.ow).sort((x,y)=>(x.a.x+x.b.x)-(y.a.x+y.b.x));let i=0;
@@ -14789,6 +14795,8 @@ if(!rectFree(k,x,y,fa))return false;w2Put(k,x,y,fa,0);return true};
         const s2=e.L-(l.r||8)-45;if(s2>12){const g2=fpt(e,dir,s2,rOff(s2));sgPut({x:g2[0],y:g2[1],z:W2?SZ(g2[0],g2[1]):0,f:g2[2]+Math.PI,plates:[{shape:"rect",w:1.5,h:0.9,cy:2.1+0.45,face:sgFace("mleft",1.5,0.9,SG_PAINT.mleft)}],posts:[-0.45,0.45]})}}}
     if(n.kind==="xo")for(const l of n.legs){const e=l.e,dir=l.end===1?1:-1,B=e.bay&&e.bay[dir];if(!B)continue;const s=dir>0?B.f0+4:e.L-B.f0+4,u=dir>0?s:e.L-s,q=fpt(e,dir,s,mAt(e,u)/2-LANE-0.9-shiftOf(e,u));   /* on the median kerb beside the bay, as it opens */
       sgPut({x:q[0],y:q[1],z:W2?SZ(q[0],q[1]):0,f:q[2]+Math.PI,plates:[{shape:"rect",w:0.76,h:0.9,cy:2.1+0.45,face:sgFace("uturn",0.76,0.9,SG_PAINT.uturn)}]})}}
+  if(KITW)for(const [x,y] of [[GAR.wEdge,GAR.cy+12],[GAR.eEdge,GAR.cy-12]]){let best=null;for(const e of edgesNear(x,y,40)){if(e.kwalk==null)continue;const p=eProj(e,x,y);if(p.u<5||p.u>e.L-5)continue;const t=Math.abs(p.t);if(t<e.W+e.kwalk+20&&(!best||t<best.t))best={e,p,t}}
+    if(best)kitDrv(best.e,Math.sign(best.p.t),best.p.u-4.2,best.p.u+4.2,best.t)}   /* revamp: the garage's way in and way out, off the kit street */
   // ---- where a parking lot's driveway meets the street: a white stop bar across the exit lane and a STOP sign on the right as you leave
   for(const S of XSITES){if(!S.ex||!S.N||!S.U)continue;   /* the fast-food driveways (the shopping strips paint their own) */
     const N=S.N,dx=-N[0],dy=-N[1],rx=dy,ry=-dx,half=S.L/2,c=[S.x-N[0]*(S.D/2-1.1),S.y-N[1]*(S.D/2-1.1)],lw=Math.min(half-0.3,4.2);if(lw<1.5)continue;

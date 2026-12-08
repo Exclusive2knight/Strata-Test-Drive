@@ -71,11 +71,17 @@ def facing(c, d):
     best = min(c.values(), key=lambda v: abs(((v["h"] - d + 180) % 360) - 180))
     return best
 
-# ---------------------------------------------------------------- downtown: a grid turned 12 degrees off north, split by a winding river
-TH = 12.0; CT, ST = math.cos(TH * D2R), math.sin(TH * D2R)
+# ---------------------------------------------------------------- downtown: a grid split by a winding river
+TH = 0.0   # due north: the airport, mall, garage and the old map's places were all built for an unturned grid
+CT, ST = math.cos(TH * D2R), math.sin(TH * D2R)
 def rot(x, y): return (x * CT + y * ST, -x * ST + y * CT)              # local grid -> world (clockwise by TH)
 def loc(x, y): return (x * CT - y * ST, x * ST + y * CT)
-P = 180.0; CM = 4; COLS = range(-CM, CM + 1); NORTH = [540.0, 360.0, 180.0, 0.0, -180.0]; SOUTH = [-800.0, -980.0, -1160.0, -1340.0]; ROWS = NORTH + SOUTH
+P = 180.0; CM = 4; COLS = range(-CM, CM + 1)
+# column positions: every 180 m, except that the block between -360 and -206.4 is exactly the old Fort St garage's block (153.6 m between street
+# centres), so the garage's ways in and out meet the streets as they did
+XS_ = {i: i * P for i in COLS}; XS_[-1] = -206.4
+def XS(i): return XS_[i]
+NORTH = [540.0, 360.0, 180.0, 0.0, -180.0]; SOUTH = [-800.0, -980.0, -1160.0, -1340.0]; ROWS = NORTH + SOUTH
 RIVER_Y = -490.0; BRIDGES = (-3, 0, 3)
 OUT = {(CM, 0.0): {90}, (-CM, 0.0): {270}, (0, NORTH[0]): {0}, (0, SOUTH[-1]): {180}}
 def p_ns(i): return "CITY4" if i == 0 else "CITY2"
@@ -94,7 +100,7 @@ def dirs(i, y):
 X = {}; CORNERS = []
 for y in ROWS:
     for i in COLS:
-        d = dirs(i, y); wx, wy = rot(i * P, y)
+        d = dirs(i, y); wx, wy = rot(XS(i), y)
         if len(d) == 2: CORNERS.append((i, y, d)); continue
         if len(d) == 4:
             ns, ew = p_ns(i), p_ew(y)
@@ -113,7 +119,7 @@ for (i, y, d) in CORNERS:
     if (a + 270) % 360 != b: a, b = b, a
     nb = lambda dd: (i + (1 if dd == 90 else -1), y) if dd in (90, 270) else (i, north_of(y) if dd == 0 else south_of(y))
     la = leg(*nb(a), (a + 180) % 360); lb = leg(*nb(b), (b + 180) % 360)
-    cx, cy = rot(i * P, y)
+    cx, cy = rot(XS(i), y)
     c = run(la, "city2_st96", math.hypot(cx - la["x"], cy - la["y"]) - 18)
     c = K.add("city2_c90r18", c)["out"]; fill(c, lb, "city2_st96")
 for i in BRIDGES:
@@ -123,6 +129,8 @@ for i in BRIDGES:
     c = run(n, base_of(n), (loc(n["x"], n["y"])[1] - RIVER_Y) - 72)
     c = K.add(br, c)["out"]
     fill(c, s, base_of(s))
+# the Fort St parking garage: in the block north of Main St between the streets at x = -360 and -206.4, 45 m south of the street above it
+K.garage = {"cx": (XS(-2) + XS(-1)) / 2, "cy": NORTH[2] - 45.0}
 DT_OUT = {"N": leg(0, NORTH[0], 0), "E": leg(CM, 0.0, 90), "S": leg(0, SOUTH[-1], 180), "W": leg(-CM, 0.0, 270)}
 
 # the river: through the gap, crossing under each bridge square-on and wandering between them, then curving off to the lakes
@@ -146,13 +154,13 @@ K.city = []
 for half in (NORTH, SOUTH):
     for r in range(len(half) - 1):
         for i in range(-CM, CM):
-            K.city.append(bbox([rot(x, y) for x in (i * P, (i + 1) * P) for y in (half[r], half[r + 1])], 6))
+            K.city.append(bbox([rot(x, y) for x in (XS(i), XS(i + 1)) for y in (half[r], half[r + 1])], 6))
 # strips along the outside of the outer streets (shopfronts face them), never on the river side
 for (y0, y1) in ((NORTH[0], NORTH[0] + 40), (SOUTH[-1] - 40, SOUTH[-1])):
-    for i in range(-CM, CM): K.city.append(bbox([rot(x, y) for x in (i * P, (i + 1) * P) for y in (y0, y1)], 0))
+    for i in range(-CM, CM): K.city.append(bbox([rot(x, y) for x in (XS(i), XS(i + 1)) for y in (y0, y1)], 0))
 for half in (NORTH, SOUTH):
     for r in range(len(half) - 1):
-        for (x0, x1) in ((-CM * P - 40, -CM * P), (CM * P, CM * P + 40)):
+        for (x0, x1) in ((XS(-CM) - 40, XS(-CM)), (XS(CM), XS(CM) + 40)):
             K.city.append(bbox([rot(x, y) for x in (x0, x1) for y in (half[r], half[r + 1])], 0))
 
 
