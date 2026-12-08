@@ -6902,7 +6902,7 @@ function brainPanel(){let d=$("brainPanel");if(!d){d=document.createElement("div
   try{brainMap($("bpMap"))}catch(e){}}
 // do two paths through a junction cross (within about 2.4 m)? Used so drivers going opposite ways straight through an all-way stop can go together
 function pathsCross(P,a0,Q,b0){if(!P||!Q)return true;for(let a=Math.max(0,a0);a<=P.L;a+=2){const p=pathAt(P,a);for(let b=Math.max(0,b0);b<=Q.L;b+=2){const q=pathAt(Q,b);if((p[0]-q[0])**2+(p[1]-q[1])**2<5.8)return true}}return false}
-function boxConf(n,c){let P=null;for(const o of cars){if(o===c||!o.jn||o.jn.n!==n)continue;if(!P){try{P=mvP(c)}catch(e){return true}}if(pathsCross(P,0,o.jn.P,o.jn.d))return true}
+function boxConf(n,c){let P=null;for(const o of cars){if(o===c)continue;/* revamp: a car that has already been given its turn (goC) but hasn't reached the box yet counts too: at the kit's wide junctions the stop line sits well back from the box, and two cars used to set off together */if(!o.jn&&o.mvNode===n&&o.goC>0&&o.mv&&o.v>0.5){if(!P){try{P=mvP(c)}catch(e){return true}}let Q=null;try{Q=mvP(o)}catch(e){}if(Q&&pathsCross(P,0,Q,0))return true;continue}if(!o.jn||o.jn.n!==n)continue;if(!P){try{P=mvP(c)}catch(e){return true}}if(pathsCross(P,0,o.jn.P,o.jn.d))return true}
   return c&&c.kind!=="fsd"&&Math.hypot(car.px-n.x,car.py-n.y)<Math.max(n.pr,10)+2}
 const withinFor=e=>(e.lim/2.23694*5.5+14)*BRAIN.gapK*brainCondK();
 function approaching(n,leg,within,except){const dir=leg.end===1?1:-1,e=leg.e,meToo=!(except&&except.kind==="fsd");

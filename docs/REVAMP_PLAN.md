@@ -31,6 +31,16 @@ Owner's rules that still apply:
 Big city with river and bridges, second city, East Coast-style small town, farmland, the mountain,
 proving ground, real 3D highway interchanges. Built region by region, each playable when it lands.
 
+### Progress
+- [x] Organic layout v2 (`tools/kitmaps/world3.py`, open with `?world=kit`): irregular six-sided freeway loop, a diamond on every side,
+      downtown turned 12 degrees and split by a winding river between two irregular lakes (three kit bridges), curving connectors,
+      two neighbourhoods inside the loop, a winding country loop with villages outside. `join()` links any two road ends with two
+      circular arcs of bent kit straights. 1520 pieces, 0 bad joints, 0 open ends; tgr 0, tovl 0, twater 0, tkit 0.15 m, tai 0 stuck.
+- [x] Animated water (wave trains, swell, ripples, Fresnel sky reflection, sun glints, rain).
+- [ ] Bring every existing place across: stores and dealers, gas stations, the mall, the airport, the Fort St garage, the car wash,
+      Tread Center, the proving ground, service plaza, parallel-parking block, start points.
+- [ ] Mountain, small town, second city (need the kit's rural/mountain/bridge pieces: ask the owner for the full road kit folder).
+
 ### Road rules (owner's requirement, checked on every region before it lands)
 Every road is built from the road kit with a layout script in `tools/kit_map.py` (pieces snap at their connectors), never drawn freehand.
 A region doesn't land until all of these pass:
@@ -40,6 +50,7 @@ A region doesn't land until all of these pass:
 - **Nothing standing in the road:** `tools/tests/tkitclr.js` lists **no** building, pole, sign or lot on the driving surface.
 - **Ground follows the kit:** `tools/tests/tkit.js` worst gap under 0.2 m on every ramp and overpass.
 - AI traffic: `tools/tests/tai.js` 0 stuck in 5 minutes.
+- **No road in the water:** `tools/tests/twater.js` reports **0** (except over a kit bridge span).
 
 ## Stage 4 · Working city systems
 ### Power grid
