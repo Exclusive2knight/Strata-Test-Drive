@@ -4,13 +4,12 @@
 "Playing Mission Strata" with what you are doing (main menu, building a car, driving which car on which road at what speed).
 
 The game writes its state into a hidden `<div id="pmd" data-st="{...}">` every 2 seconds (see `presence.ts` for the fields);
-the activity reads it. `logo.png` (512x512) and `thumbnail.jpg` are served from GitHub Pages for the activity.
+the activity reads it. `presence.js` is the same code as `presence.ts` in plain JavaScript, for loading the folder straight into the extension; keep the two in step. `logo.png` (512x512) and `thumbnail.jpg` are served from GitHub Pages for the activity.
 
-## Before it works
+## IDs
 
-1. Create a Discord application named "Mission Strata" at https://discord.com/developers/applications and put its
-   Application ID in `presence.ts` (`clientId`). Discord shows the application's name as "Playing ...".
-2. Put your Discord user ID in `metadata.json` (`author.id`).
+- Discord application "Mission Strata": `1558359402992636014` (`clientId` in `presence.ts` / `presence.js`). Discord shows its name as "Playing ...".
+- Author Discord user ID: `1415798452578811924` (`author.id` in `metadata.json`).
 
 ## Running it on your own Discord (developer mode)
 
