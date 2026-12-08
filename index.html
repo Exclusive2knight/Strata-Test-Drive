@@ -3094,7 +3094,13 @@ void main(){
    float n=n2(vW.xz*0.37)*0.6+n2(vW.xz*2.3)*0.4;float de=length(uEye-vW);
    float ag=uPat>1.5?(h(floor(vW.xz*22.0))-0.5)*0.16*(1.0-smoothstep(6.0,30.0,de))+(n2(vW.xz*7.0)-0.5)*0.08*(1.0-smoothstep(20.0,80.0,de)):0.0;
 #endif
-   base*=uPat>1.5?(0.86+0.28*n+ag):(0.7+0.6*n);}
+   base*=uPat>1.5?(0.86+0.28*n+ag):(0.7+0.6*n);
+#ifndef LITE
+    if(uPat<1.5){float dn=n2(vW.xz*0.012)*0.65+n2(vW.xz*0.045)*0.35;   /* revamp: grass isn't one green: drier yellow patches, lusher dark ones, clumps up close */
+      base=mix(base,base*vec3(1.28,1.12,0.62),smoothstep(0.58,0.82,dn)*0.5);base=mix(base,base*vec3(0.78,0.95,0.72),smoothstep(0.42,0.18,dn)*0.45);
+      float cl=n2(vW.xz*0.9)*n2(vW.xz*3.1);base*=0.92+0.16*cl*(1.0-smoothstep(10.0,60.0,de));}
+#endif
+  }
  if(uTy.x>0.5){float r=length(vL.yz);if(r>uTy.y*0.86){float s=atan(vL.y,vL.z)*uTy.y,l=vL.x,g=0.0;
    if(uTy.x<1.5){g=max(step(0.84,fract(l/0.055+0.5)),step(0.9,fract(s/0.03+l*4.0)));}
    else if(uTy.x<2.5){g=step(0.86,fract(l/0.075+0.5))+step(0.94,fract(s/0.05))*step(0.3,abs(l)/0.12);}
@@ -3151,6 +3157,9 @@ void main(){
    float k=uSh>=130.0?1.0:0.85;
    col=mix(col+env*fr*k,env*base*1.15+vec3(sp),met*0.85);
    if(alpha<0.99)alpha=clamp(alpha+fr*0.55,0.0,1.0);}   /* glass gets more opaque (more reflective) at glancing angles */
+ if(uWX.y>0.01&&(uPat>1.5&&uPat<2.5||uPat>9.5&&uPat<10.5)&&N.y>0.7){vec3 R=reflect(-V,N);float fr=0.02+0.98*pow(1.0-max(dot(N,V),0.0),5.0);   /* revamp: wet asphalt mirrors the sky, more in the puddles */
+   float pud=smoothstep(0.45,0.7,n2(vW.xz*0.35)+0.25*uWX.y);vec3 env=mix(uFog*1.05,uFog*vec3(0.6,0.72,0.95),clamp(R.y*1.6,0.0,1.0))+sunC*pow(max(dot(R,uSun),0.0),600.0)*4.0;
+   col=mix(col,env,clamp(fr*(0.5+0.5*pud)+pud*0.25,0.0,0.85)*uWX.y*(1.0-tun));}
  float f=1.0-exp(-uFD*length(uEye-vW));
  vec3 fogC=uFog+uSunC*0.22*pow(max(dot(-V,uSun),0.0),6.0)*(1.0-tun);   /* haze picks up the sun's colour looking toward the sun */
  col=mix(col,fogC,clamp(f,0.0,1.0));
@@ -3192,8 +3201,20 @@ precision mediump float;
 varying vec2 vQ;uniform mat4 uIVP;uniform vec3 uEye,uSky,uSun,uSunC,uAmb;uniform vec4 uP;uniform vec2 uDr;uniform sampler2D uN;
 float fb(vec2 p){vec4 a=texture2D(uN,p),b=texture2D(uN,p*2.37+vec2(0.31,0.17));return a.r*0.62+b.g*0.38;}
 void main(){vec4 w=uIVP*vec4(vQ,1.0,1.0);vec3 d=normalize(w.xyz/w.w-uEye);float cov=uP.x,day=uP.y,oc=uP.z;
- float h=max(d.y,0.0);vec3 col=mix(uSky*1.06+vec3(0.015)*day,uSky*vec3(0.80,0.88,1.0),pow(h,0.55));
- float sd=max(dot(d,uSun),0.0);col+=uSunC*(pow(sd,48.0)*0.35+pow(sd,6.0)*0.06)*day*(1.0-oc*0.8);
+ float h=max(d.y,0.0);
+ vec3 zen=uSky*mix(vec3(0.80,0.88,1.0),vec3(0.46,0.64,1.05),day*(1.0-oc));   /* revamp: a deeper blue overhead on clear days */
+ vec3 col=mix(uSky*1.06+vec3(0.015)*day,zen,pow(h,0.5));
+ float sd=max(dot(d,uSun),0.0);
+ float low=clamp(1.0-abs(day-0.42)*3.2,0.0,1.0)*(1.0-oc*0.7);   /* sunrise and sunset */
+ vec2 az=normalize(d.xz+vec2(1e-5)),saz=normalize(uSun.xz+vec2(1e-5));float azf=max(dot(az,saz),0.0);
+ col+=vec3(1.0,0.42,0.12)*low*0.55*pow(azf,3.0)*exp(-h*7.0);   /* warm band along the horizon on the sun's side */
+ col+=vec3(0.35,0.18,0.42)*low*0.18*exp(-h*3.0)*(1.0-azf);      /* purple on the far side */
+ col+=uSunC*(pow(sd,48.0)*0.35+pow(sd,6.0)*0.06)*day*(1.0-oc*0.8);
+ col+=uSunC*smoothstep(0.99955,0.9998,sd)*5.0*day*(1.0-oc)*step(0.0,d.y);   /* the sun's disc */
+ float nt=clamp(1.0-day*3.0,0.0,1.0)*(1.0-oc);   /* night: stars and the moon */
+ if(nt>0.0&&d.y>0.0){vec2 sp=d.xz/(d.y+0.35)*260.0,ci=floor(sp);float r=fract(sin(dot(ci,vec2(12.9898,78.233)))*43758.5453);vec2 fo=fract(sp)-0.5;
+   col+=vec3(0.9,0.93,1.0)*step(0.9965,r)*smoothstep(0.32,0.0,length(fo))*(0.4+0.6*fract(r*97.0))*nt*smoothstep(0.02,0.25,d.y)*1.2;
+   vec3 md=normalize(vec3(-0.35,0.55,-0.6));float mc=dot(d,md);col+=vec3(0.85,0.87,0.9)*smoothstep(0.99935,0.99955,mc)*nt*1.4+vec3(0.10,0.12,0.18)*pow(max(mc,0.0),60.0)*nt*0.5;}
  if(d.y>0.004){float t=(1600.0-uEye.y)/d.y;vec2 p=(uEye.xz+d.xz*t)/7000.0+uDr;
   float f=fb(p),c=smoothstep(1.0-cov,1.0-cov+0.22+0.25*oc,f);
   float f2=fb(p+uSun.xz*0.012);float sh=clamp((f2-f)*5.0+0.45,0.0,1.0);
