@@ -4355,13 +4355,16 @@ function groundAt0(x,y){
   for(const e of gAt(GRID.e,x,y)){const p=eProj(e,x,y);if(p.u<e.p0-0.5||p.u>e.L-e.p1+0.5)continue;
     if(e.gap&&p.u>e.gap[0]&&p.u<e.gap[1]){if(Math.abs(p.t)>hwOf(e)+(e.T.walk||0)+0.5)continue;const hh=dbLeafH(e,p.u);if(hh!==null)pick({h:hh,mu:0.95,kind:"road"});continue}
     const mm=mAt(e,p.u),a=Math.abs(p.t),m2=mm/2,outer=m2+e.n*LANE+e.side+auxW(e,p.u,p.t),inner=mm>0.8?m2-e.shL-(e.bay?bayW(e,p.u,p.t<0?1:-1):0):-1;
+    const dv=e.drv&&KITW?drvAt(e,p.u,p.t):null;   /* revamp: a house driveway crosses the kerb here (dropped kerb ramp, paved over the lawn and walk) */
     if(a<=outer&&a>=inner){const rum=(e.T.rumble||e.type==="road"&&!e.T.kerb)&&(Math.abs(a-(m2+e.n*LANE+0.5))<0.2||Math.abs(a-(m2-0.6))<0.2)&&(p.u%0.6)<0.3;
       {const hb=roadBumps(e,p.u,p.t)+(e.br&&e.br.style?brJank(e,p.u,p.t):0);if(e.T.dirt){const fd=e.ford&&Math.abs(p.u-e.ford.uc)<e.ford.half;pick({h:(e.hz||e.ford?ez(e,p.u):0)+hb+dirtH(e,p.u,p.t),mu:fd?0.5:0.74,kind:fd?"ford":"dirt",hole:RB_HOLE});continue}
-        pick({h:(e.hz?ez(e,p.u):0)+hb+(rum?0.006:0),mu:1.15,kind:"road",rum,hole:RB_HOLE,deck:overDeck(e,p.u)});continue}}
+        pick({h:(e.hz?ez(e,p.u):0)+hb+(rum?0.006:0)+(dv?0.155*clamp((a-(outer-0.6))/0.6,0,1):0),mu:1.15,kind:"road",rum,hole:RB_HOLE,deck:overDeck(e,p.u)});continue}}
+    if(dv&&a>outer&&a<outer+0.45+(e.kwalk??e.T.walk??0)){pick({h:(e.hz?ez(e,p.u):0)+0.155,mu:1.05,kind:"drive"});continue}
+    if(dv&&a>=outer+0.45+(e.kwalk??e.T.walk??0)&&a<Math.abs(dv[1])){const we=outer+0.45+(e.kwalk??e.T.walk??0);pick({h:(e.hz?ez(e,p.u):0)+0.155-0.152*clamp((a-we)/3,0,1),mu:1.05,kind:"drive"});continue}   /* sloping down off the walk to the drive */
     if(inner>0&&a<inner&&(e.br&&onBridge(e,p.u)||e.ov&&onOver(e,p.u))){pick({h:ez(e,p.u),mu:1.0,kind:"pavement",deck:overDeck(e,p.u)});continue}     // bridge deck between the carriageways
     const kOK=!(e.T.kerb||e.T.walk)||(p.u>=kerbTrim(e,0)&&p.u<=e.L-kerbTrim(e,1));
     if(kOK&&e.T.kerb&&((a>outer&&a<outer+0.45)||(inner>0&&a<inner&&(a>inner-0.45||rkMedUp(e,p.u))))){if(e.ov&&onOver(e,p.u))pick({h:ez(e,p.u)+0.04,mu:1.0,kind:"kerb",deck:overDeck(e,p.u)});else{const zz=e.hz?ez(e,p.u):0;if(!kerb||Math.abs(zz-GREF)<Math.abs(kz-GREF))kz=zz;kerb=true;kl=Math.max(kl,inner>0&&a<inner?(rkMedUp(e,p.u)?0.15:0):rkLift(e,p.u,p.t))}}
-    else if(kOK&&e.T.walk&&a>outer&&a<outer+0.45+e.T.walk){if(e.ov&&onOver(e,p.u))pick({h:ez(e,p.u),mu:0.95,kind:"pavement",deck:overDeck(e,p.u)});else{const zz=e.hz?ez(e,p.u):0;if(!(walk||kerb)||Math.abs(zz-GREF)<Math.abs(kz-GREF))kz=zz;walk=true;kl=Math.max(kl,rkLift(e,p.u,p.t))}}   /* two levels of sidewalk (a deck over a street): the one you're on */
+    else if(kOK&&e.T.walk&&a>outer&&a<outer+0.45+(e.kwalk??e.T.walk)){if(e.ov&&onOver(e,p.u))pick({h:ez(e,p.u),mu:0.95,kind:"pavement",deck:overDeck(e,p.u)});else{const zz=e.hz?ez(e,p.u):0;if(!(walk||kerb)||Math.abs(zz-GREF)<Math.abs(kz-GREF))kz=zz;walk=true;kl=Math.max(kl,rkLift(e,p.u,p.t))}}   /* two levels of sidewalk (a deck over a street): the one you're on */
     dmin=Math.min(dmin,a>outer?a-outer:inner-a)}
   if(hits){if(hits.length===1&&!kerb&&!walk&&!hits[0].deck)return hits[0];if(kerb)hits.push({h:kz+Math.max(0.04,kl),mu:1.0,kind:"kerb"});else if(walk)hits.push({h:kz+kl,mu:0.95,kind:"pavement"});
     let best=null,low=null;for(const g of hits){if(!low||g.h<low.h)low=g;if(g.h<=GREF+1.2&&(!best||g.h>best.h))best=g}
@@ -6654,7 +6657,7 @@ function planMove(c,prefer){const n=endNode(c.e,c.dir),inL=arrLeg(c.e,c.dir);c.m
   if(pick&&c.route&&c.mind&&c.mind.lost&&ms.length>1&&c.mind.R()<(TM.lostP??0.08)){const alt=ms.filter(m=>m!==pick&&m.t!=="U"&&!/xway/.test(m.e.type));if(alt.length){pick=alt[Math.floor(c.mind.R()*alt.length)];try{tmEvent(c,"missed")}catch(e){}c.mind.missed=(c.mind.missed||0)+1}}
   if(!pick){const W=c.kind==="bike"?{S:5,R:2.5,L:0.8,U:0}:n.rbt&&inL.major?{S:1.3,R:1.8,L:0,U:0}:{S:6,R:1.8,L:1.4,U:0.05};let tot=0;for(const m of ms)tot+=W[m.t];let x=rnd()*tot;for(const m of ms){x-=W[m.t];if(x<=0){pick=m;break}}pick=pick||ms[0]}
   if(pick.e.type==="rbt"&&c.e.type!=="rbt"&&pick.e.n>1){let k=0;if(c.route){let ee=pick.e,dd=pick.dir;for(let g=0;g<12;g++){const nk=c.route.next.get(skey(ee,dd));if(nk==null)break;const e2=EDGES[nk>>1];if(e2.type!=="rbt")break;k++;ee=e2;dd=nk&1?1:-1}}c.rbLane=c.route?(k>=1?1:0):(rnd()<0.4?1:0)}
-  c.avoidL=inL.ltl&&pick.t!=="L"&&pick.t!=="U"?c.e.n-1:null;  c.mv=pick;c.mvNode=n;c.mvLeg=inL;c.lanePinned=false;{const sl=splitLane(n,inL,pick,c.e.n,(()=>{try{return laneIdx(c)}catch(e){return null}})());c.needLane=c.e.type==="rbt"&&pick.e.type!=="rbt"?null:sl!==undefined?sl:pick.t==="R"?0:(pick.t==="L"||pick.t==="U")?c.e.n-1:null}
+  c.avoidL=inL.ltl&&pick.t!=="L"&&pick.t!=="U"?c.e.n-1:null;  c.mv=pick;c.mvNode=n;c.sneakN=null;c.mvLeg=inL;c.lanePinned=false;{const sl=splitLane(n,inL,pick,c.e.n,(()=>{try{return laneIdx(c)}catch(e){return null}})());c.needLane=c.e.type==="rbt"&&pick.e.type!=="rbt"?null:sl!==undefined?sl:pick.t==="R"?0:(pick.t==="L"||pick.t==="U")?c.e.n-1:null}
   /* v38: straight on through a light onto a short block where the route turns or U-turns: get into the right lane before the light (no room after it) */
   if(c.needLane===null&&pick.t==="S"&&c.route&&pick.e.L<220&&pick.e.n===c.e.n&&c.e.n>1){const k2=c.route.next.get(skey(pick.e,pick.dir)),L2=arrLeg(pick.e,pick.dir);if(k2!=null&&L2){const n2=endNode(pick.e,pick.dir),e2=EDGES[k2>>1],d2=k2&1?1:-1,m2=movesFrom(n2,L2).find(m=>m.e===e2&&m.dir===d2);if(m2&&m2.t!=="S")c.needLane=m2.t==="R"?0:c.e.n-1}}
   if(c.needLane===null&&pick.e.n<c.e.n&&pick.t==="S"&&n.drop)c.needLane=c.e.n-1;   // right lane ends: merge left before the join
@@ -6927,8 +6930,11 @@ function rbClear(c,n){const I=n.legs.find(l=>l.major&&l.end===1);if(!I)return tr
 const oppLeg=(n,L)=>n.legs.find(l=>l!==L&&Math.abs(wrapPi(l.h-L.h-Math.PI))<0.5);
 // a left turn needs a gap in oncoming traffic: anyone arriving within about 4.5 s blocks it, but an oncoming car that is
 // itself waiting to turn left does not (the two turn left in front of each other, as people really do)
+/* revamp: is it safe to finish a left turn as the light changes? nothing oncoming in the box going straight or right, nothing oncoming still rolling in */
+function sneakClear(c,n,L){const O=oppLeg(n,L);if(!O)return true;const dir=O.end===1?1:-1,e=O.e;for(const o of cars){if(o===c)continue;if(o.jn){if(o.jn.n===n&&o.jn.inLeg===O&&o.jn.mv.t!=="L")return false;continue}
+    if(o.e!==e||o.dir!==dir)continue;const d=e.L-o.s;if(d<0||d>60)continue;if(o.v>2&&d/Math.max(o.v,0.1)<3.5)return false}return true}
 function oppClear(c,n,L){const O=oppLeg(n,L);if(!O)return true;const dir=O.end===1?1:-1,e=O.e;
-  for(const o of cars){if(o===c)continue;if(o.jn){if(o.jn.n===n&&o.jn.inLeg===O&&o.jn.mv.t!=="L")return false;continue}
+  for(const o of cars){if(o===c)continue;if(o.jn){if(o.jn.n===n&&o.jn.inLeg===O){if(o.jn.mv.t!=="L")return false;let P=null;try{P=mvP(c)}catch(e){}if(P&&pathsCross(P,0,o.jn.P,o.jn.d))return false}continue}   /* revamp: an opposing left turn is only clear if the two turns really pass in front of each other */
     if(o.e!==e||o.dir!==dir)continue;const d=e.L-o.s;if(d<0||d>90)continue;if(o.mv&&(o.mv.t==="L"||o.mv.t==="U")&&o.v<2)continue;
     if(o.v<0.8){if(d<rEnd(e,dir)+3&&!(o.mv&&o.mv.t==="L"))return false;continue}if(d/o.v<4.5)return false}
   const M=me();if(c.kind!=="fsd"&&!st.walk&&M.e===e&&M.dir===dir){const d=M.L-M.s;if(d>-2&&d<90&&car.vx>0.8&&d/car.vx<4.5)return false}
@@ -6988,6 +6994,8 @@ function ctrlGap0(c,dStop,dt){const n=c.mvNode,mv=c.mv,L=c.mvLeg;if(!mv)return d
         if(SL==="red")return at;if(SL==="yellow"&&!c.goYellow){if(dStop>c.v*c.v/(2*3.2)+1.5)return at;c.goYellow=true}
         if(SL==="green"||SL==="yellow")return exitClear(c)?Infinity:at}
       if(S==="red"&&c.pers&&c.pers.reck&&c.v>7&&dStop<c.v*1.3&&sigState(n,L.grp,st.clock-2.2)!=="red"&&!c.noRun){if(c.runRed===undefined)c.runRed=rnd()<0.55;if(c.runRed)return Infinity}
+      if(c.sneakN===n)return Infinity;   /* revamp: a left turn that set off on the change finishes */
+      if(mv.t==="L"&&c.waitT>4&&dStop<6&&(S==="yellow"||S==="red"&&sigState(n,L.grp,st.clock-2.5)!=="red")&&sneakClear(c,n,L)&&!boxConf(n,c)&&exitClear(c)){c.sneakN=n;return Infinity}   /* on the change: the left turner who has waited goes as the light changes, once oncoming traffic has stopped */
       if(S==="red"){if(mv.t==="R"){fullStop();if(c.stopDone){c.waitT+=dt;if(gapClear(c,n,L,mv)&&!boxBusy(n,c)&&exitClear(c))return Infinity}}return at}
       if(S==="yellow"&&!c.goYellow){if(!(c.pers&&c.pers.reck&&dStop<c.v*3.2)&&dStop>c.v*c.v/(2*3.2)+1.5)return at;c.goYellow=true}
       if(mv.t==="L"&&!oppClear(c,n,L)){if(stopped)c.waitT+=dt;return at}
@@ -13797,6 +13805,9 @@ const MCUT=[];let LAST_EYE=null;function mcutBuild(){MCUT.length=0;const box=(P,
   for(const n of NODES)if(n.xo){const c=Math.cos(n.xo.h),s_=Math.sin(n.xo.h),a=n.xo.len/2,w=n.xo.w/2+0.3;box([[n.x+c*a-s_*w,n.y+s_*a+c*w],[n.x-c*a+s_*w,n.y-s_*a-c*w],[n.x+c*a+s_*w,n.y+s_*a-c*w],[n.x-c*a-s_*w,n.y-s_*a+c*w]],n.z||0)}
   for(const e of EDGES){if(!e.bay)continue;for(const dir of [1,-1]){const B=e.bay[dir],nd=dir>0?e.b:e.a;if(!B||nd.kind!=="xo")continue;const u0=dir>0?B.f0:0,u1=dir>0?e.L:B.f0,m2=e.m/2-e.shL;
     for(let u=u0;u<u1-0.01;u+=12){const ub=Math.min(u1,u+12),t0=dir*-(m2+0.3),t1=dir*-(m2-LANE-0.05);box([ePt(e,u,t0),ePt(e,u,t1),ePt(e,ub,t0),ePt(e,ub,t1)],0)}}}}
+function drvAt(e,u,t){for(const d of e.drv)if(u>d[2]&&u<d[3]&&t*d[0]>0)return d;return null}
+function rampInto(B,e,t0,t1,y0,y1,u0,u1){if(u1-u0<0.05)return;const us=uSamples(e,u0,u1,3);let k=B.P.length/3;
+  us.forEach((u,q)=>{const a=ePt(e,u,t0),b=ePt(e,u,t1),z=e.hz?ez(e,u):0;B.P.push(a[0],z+y0,-a[1],b[0],z+y1,-b[1]);B.N.push(0,1,0,0,1,0);if(B.C)B.C.push(t0,u/12,200,t1,u/12,200);if(q>0)B.I.push(k-2,k-1,k,k-1,k+1,k);k+=2})}
 function stripInto(B,e,t0,t1,y,u0,u1){if(u1-u0<0.05)return;if(e.gap&&u1>e.gap[0]&&u0<e.gap[1]){stripInto(B,e,t0,t1,y,u0,Math.min(u1,e.gap[0]));stripInto(B,e,t0,t1,y,Math.max(u0,e.gap[1]),u1);return}const us=uSamples(e,u0,u1,e.tp||e.hz?4:3);let k=B.P.length/3;const T0=typeof t0==="function"?t0:()=>t0,T1=typeof t1==="function"?t1:()=>t1;
   us.forEach((u,q)=>{const a=ePt(e,u,T0(u)),b=ePt(e,u,T1(u)),yy=y+(e.hz?ez(e,u):0);const yo=B.C&&B.kind===undefined?RKY:0;B.P.push(a[0],yy+yo,-a[1],b[0],yy+yo,-b[1]);B.N.push(0,1,0,0,1,0);if(B.C){const z=B.kind!==undefined?B.kind*10000+200:RKE?RKE(u):200,v=u/12;B.C.push(T0(u),v,z,T1(u),v,z)}if(q>0)B.I.push(k-2,k-1,k,k-1,k+1,k);k+=2})}
 let RKE=null,RKY=0;   /* road kit: the current edge's texture code (kind, lanes, half median) for stripInto */
@@ -14695,9 +14706,11 @@ if(!rectFree(k,x,y,fa))return false;w2Put(k,x,y,fa,0);return true};
         if(!clear(p[0],p[1],Math.hypot(w,d)/2+3)||W2&&!w2Free(p[0],p[1],Math.hypot(w,d)/2))continue;
         const hh=3.2+(r()<0.4?2.8:0);if(!W2||hh<4&&HOUSE_N%4===3&&OPEN_HOUSES.length<12)B(roofs,p[0],p[1],hh-0.05,1.7,w*0.92,d*0.72,a);BLD_LIST.push([p[0],p[1],w/2,d/2,1]);
         let openH=false;if(hh<4&&(++HOUSE_N)%4===0&&OPEN_HOUSES.length<12){const rp=ePt(e,u,0);openHouseInto(p[0],p[1],w,d,a,hh,rp,{name:e.name,u,gs:sd>0?1:-1});openH=true}
-        else if(W2){BLD_LIST.pop();lkDr=lkHouse(e,u,sd,W+T.walk,zn_,p[1]>2000,r)||{none:1}}
+        else if(W2){BLD_LIST.pop();lkDr=lkHouse(e,u,sd,W+(e.kwalk!=null?0.45+e.kwalk:T.walk),zn_,p[1]>2000,r)||{none:1}}
         else{B(house,p[0],p[1],-0.05,hh,w,d,a);collAdd({t:"b",x:p[0],y:p[1],h:a,hl:w/2,hw:d/2,what:"a house"})}
-        if(lkDr){const D_=lkDr;lkDr=null;if(D_.none)continue;stripInto(drive,e,sd*(W+T.walk+0.4),sd*D_.d1,0.003,D_.u0,D_.u1);(e.drv||(e.drv=[])).push([sd*(W+T.walk+0.4),sd*D_.d1,D_.u0,D_.u1]);continue}
+        if(lkDr){const D_=lkDr;lkDr=null;if(D_.none)continue;
+          if(KITW&&e.kwalk!=null){const we=W+0.45+e.kwalk;rampInto(drive,e,sd*(W-0.6),sd*(W+0.02),0.004,0.158,D_.u0,D_.u1);stripInto(drive,e,sd*(W+0.02),sd*we,0.158,D_.u0,D_.u1);rampInto(drive,e,sd*we,sd*(we+3),0.158,0.004,D_.u0,D_.u1);stripInto(drive,e,sd*(we+3),sd*D_.d1,0.003,D_.u0,D_.u1);(e.drv||(e.drv=[])).push([sd*(W-0.6),sd*D_.d1,D_.u0,D_.u1]);continue}   /* revamp: a real driveway from the street: dropped kerb, across the lawn and walk, up to the garage */
+          stripInto(drive,e,sd*(W+T.walk+0.4),sd*D_.d1,0.003,D_.u0,D_.u1);(e.drv||(e.drv=[])).push([sd*(W+T.walk+0.4),sd*D_.d1,D_.u0,D_.u1]);continue}
         const dr0=W+T.walk+0.4,dr1=back-d/2;if(openH){stripInto(drive,e,sd*(W+0.1),sd*(back-d/2+0.35),0.003,u+w/2+0.3,u+w/2+6.3);const H=OPEN_HOUSES[OPEN_HOUSES.length-1],c=ePt(e,u+w/2+3.3,sd*((W+back-d/2)/2));
           XSITES.push({kind:"lot",custom:true,x:c[0],y:c[1],L:6,D:back-d/2-W+0.3,U:[Math.cos(c[2]),Math.sin(c[2])],N:[-Math.sin(c[2])*sd,Math.cos(c[2])*sd],stalls:[]})}else stripInto(drive,e,sd*dr0,sd*dr1,0.003,u+w/2-3.4,u+w/2-0.4);(e.drv||(e.drv=[])).push(openH?[sd*(W+0.1),sd*(back-d/2+0.35),u+w/2+0.3,u+w/2+6.3]:[sd*dr0,sd*dr1,u+w/2-3.4,u+w/2-0.4]);
         if(r()<0.7){const q=ePt(e,u-w/2-3,sd*(W+T.walk+5+r()*3));if(W2&&(q[1]>2000||zn_==="gated")){const TK=["t_maple_street","t_autumn_maple","t_oak_large","t_ornamental_tree"];w2Put(TK[Math.floor(r()*TK.length)],q[0],q[1],r()*6.28,SZ(q[0],q[1]))}else{treeAt(q[0],q[1],SZ(q[0],q[1]),r()<0.5);collAdd({tree:1,t:"c",x:q[0],y:q[1],r:0.3})}}}}}
@@ -14872,7 +14885,7 @@ if(!rectFree(k,x,y,fa))return false;w2Put(k,x,y,fa,0);return true};
     for(const e of shuf(rural)){if(!BIZ.length)break;for(const end of [0,1]){const n=end?e.b:e.a;if(!n.legs||n.legs.length<3||!BIZ.length)continue;const k=BIZ[0],f=W2_FP[k],u=end?e.L-45-(f[1]-f[0])/2:45+(f[1]-f[0])/2,sd=r()<0.5?1:-1,p=ePt(e,u,0);
         if(bizAt.some(q=>Math.hypot(q[0]-p[0],q[1]-p[1])<900))continue;const P=place(k,e,u,sd,k===K("Rural_FarmStand")?3:9,true);if(!P)continue;bizAt.push(p);BIZ.shift();
         if(k===K("Rural_Motel")||k===K("Rural_UsedCarLot")){const sp=ePt(e,u+(P.f[1]-P.f[0])/2+3,sd*(hwOf(e)+4));lkPut(k===K("Rural_Motel")?"lk_Sign_Pole_Motel":"lk_Sign_Pole_UsedCars",sp[0],sp[1],P.a)}
-        if(k===K("Rural_GrainElevator")){const g=w2Xf(P.o,P.f[1]+18,0,0);if(rectFree("lk_Rural_GrainBins_x3",g[0],g[1],P.a))w2Put("lk_Rural_GrainBins_x3",g[0],g[1],P.a)}break}}
+        if(k===K("Rural_GrainElevator")){const g=w2Xf(P.o,P.f[1]+18,0,0);if(rectFree("lk_Rural_GrainBins_x3",g[0],g[1],P.a)&&rimPts(fpRect("lk_Rural_GrainBins_x3",g[0],g[1],P.a,0),2).every(c=>roadDist(c[0],c[1],6)>3))w2Put("lk_Rural_GrainBins_x3",g[0],g[1],P.a)}break}}
     /* houses along the county roads */
     const RES=["Rural_RanchHouse","Rural_RanchHouse","Rural_MobileHome","House_Ranch_Brick","House_CapeCod_Cream","House_Colonial_White","Farm_Farmhouse","House_Foursquare_Green","House_Cottage_Blue","House_SplitLevel_Tan"].map(K);
     for(const e of rural)for(let u=60+r()*120;u<e.L-60;u+=180+r()*270){const sd=r()<0.5?1:-1,k=pick(RES),P=place(k,e,u,sd,24+r()*20,false);if(!P)continue;

@@ -137,6 +137,7 @@ PROF = {"CITY2": ("col", {}), "CITY4": ("art", {}), "CITY5": ("art", {"m": 3.6})
 LANES = {"CITY2": 1, "RES2": 1, "RES2P": 1, "RURAL2": 1, "CITY4": 2, "CITY5": 2, "CITY6D": 3, "CITY8D": 4, "BLVD6D": 3, "RAMP1": 1, "RAMP2": 2}
 # revamp: each two-way kit profile's real paved half-width (curb, lawn and sidewalk included, measured off the pieces): builders keep clear of it
 KW = {"CITY2": 6.75, "CITY4": 9.9, "CITY5": 11.85, "CITY6D": 15.75, "BLVD6D": 22.05, "RES2": 7.35, "RES2P": 9.2, "RURAL2": 6.15, "FOREST2": 4.25}
+CURB = {"CITY2": 4.2, "RES2": 4.2, "CITY4": 7.35, "CITY5": 9.3, "RES2P": 6.05}      # the kerb line of each kerbed profile (measured off the pieces)
 ONEWAY = {"RAMP1", "RAMP2", "ONEWAY3", "SVC3", "SVC2", "FWY2G", "FWY3G", "FWY4G", "FWY5G", "FWY2B", "FWY3B", "FWY4B", "FWY5B"}
 
 
@@ -231,6 +232,10 @@ def graph(K, names=None):
         # one-way roads run the way the traffic flows: a junction's "in" connector takes traffic into the junction, an open end's "out" lets it leave
         if prof in ONEWAY and ((s["pi"] not in linear and s.get("flow") == "in") or (s["pi"] in linear and s.get("flow") == "out")): P = P[::-1]
         o = dict(o)
+        # revamp: curbs where the kit has them. side puts the game's curb on the kit's curb line; kwalk is the kit's curb-top + lawn + sidewalk
+        # beyond the game's 0.45 m curb band. Lanes per side (LANES) and the half median (o["m"]) are the game's own.
+        if prof in CURB:
+            mm = o.get("m", 0); o["side"] = round(CURB[prof] - max(mm, 0) / 2 - LANES[prof] * 3.6, 3); o["kwalk"] = round(KW[prof] - CURB[prof] - 0.45, 3)
         kws = [KW[q] for q in profs_seen if q in KW]
         if kws: o["kw"] = max(kws)          # clear of the widest stretch (a five-lane approach narrowing to four)
         if any(abs(p[2]) > 0.01 for p in P): o["kz"] = [round(p[2], 3) for p in P]   # heights at each point (bridges, ramps)
