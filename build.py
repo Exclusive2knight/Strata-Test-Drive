@@ -16,7 +16,7 @@ import os as _os
 if _os.path.exists("props/kitmap.json"):
     import json as _json
     _k = _json.load(open("props/kitmap.json"))
-    html = html.replace("/*KIT_MAP*/null", _json.dumps({"nodes": _k["nodes"], "edges": _k["edges"], "place": _k["place"]}, separators=(",", ":")))
+    html = html.replace("/*KIT_MAP*/null", _json.dumps({"nodes": _k["nodes"], "edges": _k["edges"], "place": _k["place"], "water": _k.get("water") or [], "city": _k.get("city")}, separators=(",", ":")))
 if _os.path.exists("props/kitold.json"):
     _kj = json.load(open("props/kitold.json")).get("kj", [])
     _j = [round(v, 2) for q in _kj for v in q]
