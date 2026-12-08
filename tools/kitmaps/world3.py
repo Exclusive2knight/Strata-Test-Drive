@@ -217,7 +217,17 @@ def ang_from(p, q): return hd(q[0] - p[0], q[1] - p[1])
 left = set(DIAM); link = {}
 for nm, hdg in (("N", TH), ("E", TH + 90), ("S", TH + 180), ("W", TH + 270)):
     k = min(left, key=lambda k: abs(((ang_from(C0, DIAM[k]["c"]) - hdg + 180) % 360) - 180)); left.discard(k); link[k] = nm
+# the Somerset Collection mall, on the road from downtown to the west interchange. Its six-lane Grand River Ave runs due east-west through the
+# middle of it (the mall model can't turn) and is the game's own road (the model was made round it): the kit brings a road to each end.
+# Old map: mall centre (-3100, 0), the boulevard from x = -2710 (east end) to -3600 (west end). Here the centre is MC.
+MC = (-1520.0, 470.0); K.mall = {"cx": MC[0], "cy": MC[1]}
+ME = (MC[0] + 390.0, MC[1]); MW = (MC[0] - 500.0, MC[1])
+K.stubs = []
 for k, nm in link.items():
+    if nm == "W":
+        t = K.add("city4_to_city5_turnlane_48", DT_OUT[nm]); end = join(t["out"], ME[0], ME[1], 270.0, "city5_st96"); K.stubs.append(end)
+        end = join(DIAM[k]["in"], MW[0], MW[1], 90.0, "city5_st96"); K.stubs.append(end)
+        continue
     t = K.add("city4_to_city5_turnlane_48", DT_OUT[nm]); a = DIAM[k]["in"]; b = t["out"]
     mx, my = (a["x"] + b["x"]) / 2, (a["y"] + b["y"]) / 2
     join_to(a, b, "city5_st96", via=[(mx, my, hd(b["x"] - a["x"], b["y"] - a["y"]))])
@@ -286,7 +296,6 @@ SD = (-1800.0 + AO[0], -3300.0 + AO[1]); SR = (3700.0 + AO[0], -3300.0 + AO[1])
 jl = J[SOUTH_K]["leg_N"]                              # out of the southern crossroads, on toward the airport
 M = K.start("x_city4_res2_T", jl["x"] + rnd.uniform(-60, 60), SD[1] + 260, 270)   # County Rd 40 through it east-west, its stem (leg_E) pointing north
 join_to(jl, M["leg_E"], "rural2_st96", via=wiggle(jl, M["leg_E"], 1, 80))
-K.stubs = []
 w = M["leg_N"]                                        # heading west: the four-lane road curving round to arrive at Dingell Dr heading south
 c = join(w, SD[0] + 360, w["y"], 270.0, "city4_st96"); end = join(c, SD[0], SD[1], 180.0, "city4_st96"); K.stubs.append(end)   # straight along, then one curve south
 e_ = M["leg_S"]                                       # heading east to Rogell Dr: narrowing to two lanes before it

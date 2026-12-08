@@ -33,6 +33,8 @@ for w in L.get("water", []):
 ax.add_collection(PolyCollection(polys, facecolors="#555", edgecolors="none"))
 if L.get("airport"):
     A = L["airport"]; ax.add_patch(matplotlib.patches.Rectangle((A["cx"] - 2500, A["cy"] - 1150), 5000, 2600, fill=False, ec="#c33", lw=2)); ax.text(A["cx"], A["cy"], "AIRPORT", color="#c33", ha="center")
+if L.get("mall"):
+    A = L["mall"]; ax.add_patch(matplotlib.patches.Rectangle((A["cx"] - 480, A["cy"] - 345), 906, 681, fill=False, ec="#93c", lw=2)); ax.text(A["cx"], A["cy"] + 60, "MALL", color="#93c", ha="center")
 for st_ in L.get("stubs", []): ax.plot(st_[0], st_[1], "s", color="#c33", ms=7)
 for n in L["nodes"]: ax.plot(n[0], n[1], "o", ms=2, color="#e8b400" if n[2] == "signal" else "#fff")
 for o in L["open"]: ax.plot(o[3], o[4], "ro", ms=6)

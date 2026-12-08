@@ -3191,6 +3191,7 @@ const siteIn=(x,y,m)=>{for(const S of SITES){const X=x-S.cx,Z=S.cy-y,mm=m||0;if(
 /* terrain grid cells over a ramp opening are left out (the opening is under the slab otherwise) */
 function siteHole(x0,x1,y0,y1){if(!W2)return false;for(const S of SITES)for(const [a,b,c,d] of S.holes){const X0=S.cx+a,X1=S.cx+b,Y0=S.cy-d,Y1=S.cy-c;if(x1>X0&&x0<X1&&y1>Y0&&y0<Y1)return true}return false}
 const MALL={cx:-3100,cy:0,z:-0.12,X0:-480,X1:426,Z0:-336,Z1:345,d:null,busy:false,fail:0,grid:null,coll:false,m:null};
+if(KITW&&KITMAP&&KITMAP.mall){MALL.cx=KITMAP.mall.cx;MALL.cy=KITMAP.mall.cy}   /* revamp: the new world puts the mall where its layout says */
 const inMall=(x,y,m)=>{const X=x-MALL.cx,Z=MALL.cy-y,mm=m||0;return X>MALL.X0-mm&&X<MALL.X1+mm&&Z>MALL.Z0-mm&&Z<MALL.Z1+mm};
 function mallW(x,y){const X=x-MALL.cx,Z=MALL.cy-y,dx=Math.max(MALL.X0-X,X-MALL.X1,0),dz=Math.max(MALL.Z0-Z,Z-MALL.Z1,0);if(dx>160||dz>160)return 0;const d=Math.hypot(dx,dz);return d>=160?0:1-smooth01(0,160,d)}
 function mallGround(x,y){const g=MALL.grid;if(g){const X=x-MALL.cx,Z=MALL.cy-y,i=Math.floor((X-g.x0)/g.s),j=Math.floor((Z-g.z0)/g.s);if(i>=0&&j>=0&&i<g.w&&j<g.h){const v=g.d[j*g.w+i];if(v>-128)return {h:Math.max(MALL.z,v/100),mu:1.05,kind:"pad"}}}else{const X=x-MALL.cx,Z=MALL.cy-y;if(X>-306&&X<300&&Z>-282&&Z<178&&Math.abs(Z)>21||X>-345&&X<-295)return {h:0,mu:1.05,kind:"pad"}}return {h:MALL.z,mu:MAP.offMu,kind:"grass"}}   /* before the model has loaded: the site and Coolidge are paved */
@@ -3649,7 +3650,9 @@ function buildNetKit(){const K=KITMAP;for(const [x,y,ctrl,z] of K.nodes){const o
     if(kz){const D=[0];for(let i=1;i<P.length;i++)D.push(D[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]));const k=e.L/(D[D.length-1]||1),zp=[];
       for(let u=0;u<=e.L+4;u+=4){const d=Math.min(u/k,D[D.length-1]);let i=0;while(i<D.length-2&&D[i+1]<d)i++;const f=D[i+1]>D[i]?(d-D[i])/(D[i+1]-D[i]):0;zp.push(kz[i]+(kz[i+1]-kz[i])*clamp(f,0,1))}e.zp=zp;e.kitZ=1}}
   /* revamp: the airport's own roads, built round where the layout put it; County Rd 40 (kit) arrives where Dingell and Rogell start */
-  if(K.airport)aptNet((t,nm,pts,o)=>mkRoad(t,nm,fitR0(pts),o),[APT.cx-1000,APT.cy+5000])}
+  if(K.airport)aptNet((t,nm,pts,o)=>mkRoad(t,nm,fitR0(pts),o),[APT.cx-1000,APT.cy+5000]);
+  /* the mall's six-lane Grand River Ave through its middle (the model was made round it), the same three stretches as the old map, moved with the mall */
+  if(K.mall){const S=(x,y)=>[x+MALL.cx+3100,y+MALL.cy];mkRoad("blvd","Grand River Ave",[S(-2710,0),S(-2950,0)],{lim:45,tp:[5,150]});mkRoad("blvd","Grand River Ave",[S(-2950,0),S(-3360,0)],{lim:45});mkRoad("blvd","Grand River Ave",[S(-3600,0),S(-3360,0)],{lim:45,tp:[5,150]})}}
 /* v40: the regions planned from the road kit (tools/kitmaps/knet.py): the old roads they replace come out (matched by their end points) and the
    planned ones go in, with their kit lane widths, medians and crossovers. Edges and nodes are renumbered after */
 function kitNetApply(){const K=KIT_NET;if(!(KITOLD&&K))return;
