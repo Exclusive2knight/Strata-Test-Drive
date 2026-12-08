@@ -13,9 +13,10 @@ Owner's rules that still apply:
 - [x] Sky/ground ambient light instead of one flat ambient.
 - [x] Clear-coat paint, glass and chrome reflect the sky and horizon (Fresnel).
 - [x] Haze tinted by the sun; soft highlight roll-off.
+- [x] Sky: deeper blue overhead, sunrise/sunset glow, the sun's disc, stars and the moon at night.
+- [x] Grass colour variation (dry and lush patches, clumps up close); wet roads mirror the sky with puddles.
 - [ ] Cascaded shadows: a second, wider shadow map for buildings far away (High/Ultra).
 - [ ] Night: headlights and streetlights cast shadows; wet roads mirror lights.
-- [ ] Better sky: physically based scattering (blue overhead, warm sunsets), sun disc, stars and moon at night.
 - [ ] Car paint options: metallic flake, matte, pearl (uses the existing paint list).
 - [ ] Brake lights/headlights glow (lens flare and bloom tuned per lamp).
 
@@ -29,6 +30,16 @@ Owner's rules that still apply:
 ## Stage 3 · New world (see `NEW_WORLD_PLAN.md`)
 Big city with river and bridges, second city, East Coast-style small town, farmland, the mountain,
 proving ground, real 3D highway interchanges. Built region by region, each playable when it lands.
+
+### Road rules (owner's requirement, checked on every region before it lands)
+Every road is built from the road kit with a layout script in `tools/kit_map.py` (pieces snap at their connectors), never drawn freehand.
+A region doesn't land until all of these pass:
+- **Perfect connections:** `kit_map.py` reports **0 bad joints** (every joint within 2 cm / 0.5°, same road profile) and **0 open ends**.
+- **No overlaps:** `tools/tests/tovl.js` finds **0** places where one road's pavement lies on another road's at the same level (away from a shared junction).
+- **No grass in the road:** `tools/tests/tgr.js` reports **bad 0**.
+- **Nothing standing in the road:** `tools/tests/tkitclr.js` lists **no** building, pole, sign or lot on the driving surface.
+- **Ground follows the kit:** `tools/tests/tkit.js` worst gap under 0.2 m on every ramp and overpass.
+- AI traffic: `tools/tests/tai.js` 0 stuck in 5 minutes.
 
 ## Stage 4 · Working city systems
 ### Power grid
