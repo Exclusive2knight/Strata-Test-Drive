@@ -125,7 +125,7 @@ Current gig jobs (delivery, food, packages, rideshare, valet) get reworked, and 
 - [x] Two freight terminals in the kit world (warehouse, 8 dock doors, staging row, paved yard).
 - [x] Garbage routes (Strata Sanitation) and street cleaning (sweeper); careers: a level per service, +5% pay a level; semi loads have a delivery deadline (+$40 on time, −20% late).
 - [x] (already in) tow, repo, roadside, plow gigs; AI plows in snow; crosswind on tall vehicles.
-- [ ] City bus driving (the bus model has no usable cab view yet), weigh stations.
+- [x] Drivable city bus (windows made glass by `tools/bus_glass.py`) and Strata Transit bus routes; the Strata County Weigh Station on semi runs; paved access drives to the terminals, yard and weigh station.
 
 ## Stage 6 · New UI
 - Redesigned HUD, menus, map, phone, garage and dealer; one consistent style for PC and phone.
