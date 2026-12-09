@@ -53,7 +53,11 @@ proving ground, real 3D highway interchanges. Built region by region, each playa
       (street bridges leave ~1.1 m). `BOATS.br[i].open = true` (a raised drawbridge) lets them through once `boatsBuild()` is rerun:
       that's the hook for the owner's drawbridge. Positions are a function of the clock (same for every player).
 - [x] River and lakes dug to a proper bed (hills used to poke up through the water inside the river).
-- [ ] Drawbridge: the owner is building it.
+- [x] Drawbridge (owner's Chicago-style double-leaf bascule, `tools/import_drawbridge.sh` -> `props/db/`) on Woodward Ave over the
+      Harbor River. The kit lays a hidden straight (`!x`) for traffic and physics; the game draws the model, its leaves (72 deg), barrier
+      arms, sidewalk gates and flashing lenses from the old DBR cycle (bells, gates, lift, hold, lower), every 8 minutes on the real clock.
+      Gate stop lines, leaf physics (a gap past the tips) and AI stops are the DBR code. One boat waits 150 m off and goes through each lift.
+- [x] Town welcome signs in the kit world: one on each road out of downtown (they were going on every block edge, one in the river).
 - [ ] Start points (Spawn menu) other than downtown; the Jefferson Ave drawbridge (no lifting bridge in the kit world yet).
 - [x] New test `tcoll.js`: obstacles standing on a road's driving surface (0 outside work zones and the airport deck's columns).
 - [x] Full road kit received (473 pieces). The 47 pieces in use are byte-identical to it (the fixed versions). River crossings now use

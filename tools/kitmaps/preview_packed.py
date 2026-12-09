@@ -6,7 +6,7 @@ from matplotlib.collections import PolyCollection
 L = json.load(open(sys.argv[1])); J = json.load(open(sys.argv[2]))["pieces"]
 def shape(name):
     flags = ""; 
-    while name[-2:] in ("!f", "!p", "!l"): flags += name[-2:]; name = name[:-2]
+    while name[-2:] in ("!f", "!p", "!l", "!x"): flags += name[-2:]; name = name[:-2]
     if "%" in name: name = name[:name.index("%")]
     if "@" not in name: d = J[name]; return [(d["p"][k] / 100, d["p"][k + 2] / 100) for k in range(0, len(d["p"]), 3)], d["i"]
     base, rest = name.split("@"); R = 0.0

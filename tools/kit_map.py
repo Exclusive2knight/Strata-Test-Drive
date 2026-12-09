@@ -64,6 +64,8 @@ class Kit:
         if "%" in name:                       # kerb moved sideways: same joints
             i = name.index("%"); rest = name[i + 1:]; tail = "!f" if rest.endswith("!f") else ""
             v = dict(self.piece(name[:i] + tail)); v["name"] = name; self.man[name] = v; return v
+        if name.endswith("!x"):            # revamp: hidden (a model of the game's own draws here, e.g. the drawbridge): same joints
+            v = dict(self.piece(name[:-2])); v["name"] = name; self.man[name] = v; return v
         if name.endswith("!l"):            # v38.1: no sidewalk on its left (a boulevard carriageway beside a narrow median): same joints
             v = dict(self.piece(name[:-2])); v["name"] = name; self.man[name] = v; return v
         if name.endswith("!p"):            # flyover deck without its pier: same joints
@@ -284,7 +286,7 @@ if __name__ == "__main__":
         J = json.load(open(os.environ["KIT_PIECES"]))["pieces"]; bb = {}
         for name, x, y, h, z in K.place:
             b = name
-            while b[-2:] in ("!f", "!p", "!l"): b = b[:-2]
+            while b[-2:] in ("!f", "!p", "!l", "!x"): b = b[:-2]
             b = b.split("%")[0].split("@")[0]
             if "_st" in b and "_to_" not in b and "flyover" not in b and b.rsplit("_st", 1)[1].isdigit(): continue
             if b not in J: continue
@@ -294,7 +296,7 @@ if __name__ == "__main__":
             x0, x1, z0, z1 = bb[b]; cx, cz = (x0 + x1) / 2, (z0 + z1) / 2
             wx, wy = K.tw(cx, cz, x, y, h)
             ex.append([round(wx, 1), round(wy, 1), round(h, 1), round((z1 - z0) / 2, 1), round((x1 - x0) / 2, 1)])
-    json.dump({"place": K.place, "ex": ex, "start": getattr(K, "start_pt", None), "airport": getattr(K, "airport", None), "mall": getattr(K, "mall", None), "garage": getattr(K, "garage", None), "park": getattr(K, "park", None), "pad": getattr(K, "pad", None), "citypark": getattr(K, "citypark", None), "tc": getattr(K, "tc", None), "stubs": stubs if "stubs" in dir() else [], "kj": getattr(K, "kj", []), "knet": getattr(K, "knet", None), "water": getattr(K, "water", []), "city": getattr(K, "city", None), "nodes": nodes, "edges": edges, "joints": joints, "bad": bad, "open": opn}, open(out, "w"), separators=(",", ":"))
+    json.dump({"place": K.place, "ex": ex, "start": getattr(K, "start_pt", None), "airport": getattr(K, "airport", None), "mall": getattr(K, "mall", None), "garage": getattr(K, "garage", None), "park": getattr(K, "park", None), "pad": getattr(K, "pad", None), "citypark": getattr(K, "citypark", None), "tc": getattr(K, "tc", None), "drawbridge": getattr(K, "drawbridge", None), "stubs": stubs if "stubs" in dir() else [], "kj": getattr(K, "kj", []), "knet": getattr(K, "knet", None), "water": getattr(K, "water", []), "city": getattr(K, "city", None), "nodes": nodes, "edges": edges, "joints": joints, "bad": bad, "open": opn}, open(out, "w"), separators=(",", ":"))
     print(f"graph: {len(nodes)} junctions, {len(edges)} edges")
     print(f"{len(K.place)} pieces, {len(joints)} joints, {len(bad)} BAD joints, {len(opn)} open ends, {len(getattr(K, 'stubs', []))} hand-overs to the game's own roads")
     for b in bad[:20]: print("  BAD", b)

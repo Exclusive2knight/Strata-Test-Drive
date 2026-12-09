@@ -126,6 +126,13 @@ for i in BRIDGES:
     # the kit's steel-girder river bridge (144 m, deck level with the street, piers in the river), centred over the water
     n = leg(i, NORTH[-1], 180); s = leg(i, SOUTH[0], 0)
     br = "bridge_river_city4_144" if n["prof"] == "CITY4" else "bridge_river_city2_144"
+    if i == 0:
+        # Woodward Ave crosses on the Chicago-style double-leaf drawbridge (props/db): 110 m from road end to road end. The kit lays a plain
+        # straight there that it doesn't draw (!x): the road for traffic and physics; the game draws the bridge model on it
+        c = run(n, base_of(n), (loc(n["x"], n["y"])[1] - RIVER_Y) - 55)
+        K.drawbridge = {"x": c["x"] + dirv(c["h"])[0] * 55, "y": c["y"] + dirv(c["h"])[1] * 55, "h": c["h"]}
+        c = K.add("city4_st96@110.0000!x", c)["out"]
+        fill(c, s, base_of(s)); continue
     c = run(n, base_of(n), (loc(n["x"], n["y"])[1] - RIVER_Y) - 72)
     c = K.add(br, c)["out"]
     fill(c, s, base_of(s))

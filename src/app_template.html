@@ -3900,7 +3900,11 @@ for(const e of EDGES){if(W2){if(e.kit){let u0=-1,u1=-1;for(let u=0;u<=e.L;u+=2){
   let prev=null;for(let u=0;u<=e.L;u+=2){const p=eAt(e,u),sg=Math.sign(p.x-riverX(p.y));if(prev!==null&&sg!==prev){e.br={uc:u-1,half:BRIDGE_HALF,H:BRIDGE_H,rp:BRIDGE_RAMP};break}prev=sg}}
 /* v40: a bridge whose approach ramp would start before its own road does (a crossover node sits just short of the river) jumped 2.2 m at that node and threw cars in the air: the ramps get steeper instead */
 for(const e of EDGES)if(e.br){const r=Math.min(e.br.rp,e.br.uc-e.br.half-2,e.L-e.br.uc-e.br.half-2);if(r<e.br.rp)e.br.rp=Math.max(20,r)}
-if(W2){const e=EDGES.find(e=>e.name==="Jefferson Ave"&&e.br);if(e){e.gap=[e.br.uc-13,e.br.uc+13];const c=eAt(e,e.br.uc);W2C.db={e,cx:c.x,cy:c.y}}}   // the Jefferson Ave drawbridge: two 13 m leaves over the river
+/* revamp: the kit world's drawbridge, Woodward Ave over the Harbor River (the owner's Chicago-style double-leaf bascule, props/db).
+   Its trunnions are 54 m apart, so each leaf is 27 m from hinge to tip; the kit road under it is a hidden plain straight at deck level */
+if(KITW&&KITMAP&&KITMAP.drawbridge){const B=KITMAP.drawbridge;let be=null,bd=1e9,bu=0;for(const e of EDGES){if(!e.kit||!e.kspan)continue;const p=eProj(e,B.x,B.y);if(p.u<0||p.u>e.L)continue;const q=eAt(e,p.u),d=Math.hypot(q.x-B.x,q.y-B.y);if(d<bd){bd=d;be=e;bu=p.u}}
+  if(be&&bd<5){be.gap=[bu-27,bu+27];const h0=Math.atan2(eAt(be,bu+1).y-eAt(be,bu-1).y,eAt(be,bu+1).x-eAt(be,bu-1).x);W2C.db={e:be,cx:B.x,cy:B.y,model:true,h:Math.sin(h0)<0?h0+Math.PI:h0}   /* (the model's north end to the north)*/}}
+if(W2&&!KITW){const e=EDGES.find(e=>e.name==="Jefferson Ave"&&e.br);if(e){e.gap=[e.br.uc-13,e.br.uc+13];const c=eAt(e,e.br.uc);W2C.db={e,cx:c.x,cy:c.y}}}   // the Jefferson Ave drawbridge: two 13 m leaves over the river
 function ez(e,u){const z=ez0(e,u);const F=e.zfx;if(!F)return z;const f=clamp(u,0,e.L)/2,i=Math.min(F.length/2-2,Math.floor(f)),a=f-i,w=F[2*i]*(1-a)+F[2*i+2]*a;if(w<=0)return z;const zx=F[2*i+1]*(1-a)+F[2*i+3]*a;return z+(zx-z)*w}
 function ez0(e,u){let z;if(e.zp){const f=clamp(u,0,e.L)/4,i=Math.min(e.zp.length-2,Math.floor(f)),a=f-i;z=e.zp[i]*(1-a)+e.zp[i+1]*a}else{const p=eAt(e,clamp(u,0,e.L));z=hillZ(p.x,p.y)}
   // raised roads (the new world): a profile of its own, or a smooth climb between raised junctions
@@ -7784,7 +7788,7 @@ function rwPropsDraw0(){if(!RW.pl){RW.pl=1;let i=0;const nx=()=>{if(i<RW_PROPS.l
   for(const z of RW.zones){if((z.x-ex)**2+(z.y-ey)**2>380*380)continue;for(const q of z.props||[])if(PROPS[q.k]||/^(item|boat)_/.test(q.k))propDraw(q.k,carMatrix(q.x,q.y,q.h,gz(q.x,q.y),0,0),{head:0});
     const m=z.mb;if(m&&PROPS[m.k]){const M=carMatrix(m.x,m.y,m.h,gz(m.x,m.y),0,0);propDraw(m.k,M,{head:0});const pi=Math.floor(performance.now()/2000)%2;
       if(st.mbMsg&&st.mbMsg.length)mbLed(m,M,st.mbMsg[pi%st.mbMsg.length],night);else{const pg=m.k+"_"+(1+pi);if(PROPS[pg])propDraw(pg,M,{glow:1.6+night})}}}
-  try{boatsDraw(ex,ey)}catch(er){console.error(er)}
+  try{boatsDraw(ex,ey)}catch(er){console.error(er)}try{dbModelDraw(ex,ey,night)}catch(er){console.error(er)}
   if(window.WS_SHOW)for(const q of WS_SHOW){const M=carMatrix(q.x,q.y,q.h,(q.z??gz(q.x,q.y)),0,0);if(WS_DEF[q.k])wsDraw(q.k,M,q.pose||wsPose(q.k,0,performance.now()/1000));else{const T=wsM(q.k);if(T)txDraw(T,M)}}   /* (tools: a line-up of worksite models) */
   try{rw2Draw(ex,ey,night)}catch(er){console.error(er)}try{rdDraw(night)}catch(er){console.error(er)}
   bbDraw(ex,ey,night);slDraw(ex,ey,night);try{chgDraw(ex,ey,night)}catch(e){}try{emoDraw()}catch(e){}}
@@ -8610,14 +8614,14 @@ function wzTick(){const Z=W2L.wz;if(!Z||st.walk)return;const M=me();if(M.e!==Z.e
   if(!W2L.wzIn){W2L.wzIn=true;W2L.wzT=false;toast("🚧 Work zone ahead · 45 mph · fines doubled")}
   if(!W2L.wzT&&M.s>Z.s0-20&&Math.abs(car.vx)*2.237>56){W2L.wzT=true;const mph=Math.round(Math.abs(car.vx)*2.237),fine=300;ECON.cash-=fine;try{bankTx(`Work zone speeding · ${mph} in a 45`,-fine);bankSave()}catch(e){}toast(`📸 Work zone speed camera: ${mph} mph in a 45 · ${money(fine)} (fines doubled)`)}}
 // ---- the Jefferson Ave drawbridge: every 4 minutes the bells ring, the gates drop, both leaves lift and a boat goes through
-var DBR={a:0,ph:"down",cones:[],t0:0};
+var DBR={a:0,ph:"down",cones:[],t0:0};const DB_P=480;   /* revamp: the Woodward Ave bridge lifts every 8 minutes (real clock, so the boats and every player agree) */
 function dbTick(dt){const D=W2C.db;if(!D)return;const e=D.e,c=eAt(e,(e.gap[0]+e.gap[1])/2),near=Math.hypot(car.px-c.x,car.py-c.y)<1300;
-  const T=near?((st.clock%240)+240)%240:100,ph=T<10?"bells":T<16?"gates":T<34?"up":T<58?"open":T<78?"down2":T<84?"gatesUp":"down";
-  const tgt=ph==="up"||ph==="open"?1.15:0;DBR.a=ph==="up"?Math.min(tgt,DBR.a+dt*0.07):ph==="down2"?Math.max(0,DBR.a-dt*0.07):ph==="open"?tgt:ph==="down"?0:DBR.a;
+  const T=D.model?(window.DB_T??((Date.now()/1000)%DB_P+DB_P)%DB_P):near?((st.clock%240)+240)%240:100,ph=T<10?"bells":T<16?"gates":T<34?"up":T<58?"open":T<78?"down2":T<84?"gatesUp":"down";
+  const tgt=ph==="up"||ph==="open"?(D.model?1.2566:1.15):0;DBR.a=ph==="up"?Math.min(tgt,DBR.a+dt*0.07):ph==="down2"?Math.max(0,DBR.a-dt*0.07):ph==="open"?tgt:ph==="down"?0:DBR.a;
   const closed=ph!=="down"&&ph!=="bells";
   if(closed&&!DBR.cones.length){for(const dir of [1,-1]){const s0=dir>0?e.gap[0]-26:e.L-e.gap[1]-26;for(let t=-1.2;t<=1.2;t+=0.8)DBR.cones.push(evStatic("cone",e,dir,s0,t*LANE))}}
   if(!closed&&DBR.cones.length){const S=new Set(DBR.cones);cars=cars.filter(c=>!S.has(c));DBR.cones=[]}
-  if(near&&ph==="bells"&&!DBR.told){DBR.told=true;if(Math.hypot(car.px-c.x,car.py-c.y)<400)toast("🔔 Jefferson Ave drawbridge opening: stop at the gates")}if(ph==="down")DBR.told=false;
+  if(near&&ph==="bells"&&!DBR.told){DBR.told=true;if(Math.hypot(car.px-c.x,car.py-c.y)<400)toast("🔔 "+(D.model?e.name:"Jefferson Ave")+" drawbridge opening: stop at the gates")}if(ph==="down")DBR.told=false;
   const gDown=ph==="gates"||ph==="up"||ph==="open"||ph==="down2";DBR.gA=clamp((DBR.gA||0)+(gDown?dt:-dt)*0.35,0,1);DBR.ph=ph;DBR.T=T;if(ph==="bells"||ph==="gates"){DBR.bell=(DBR.bell||0)-dt;if(DBR.bell<=0&&Math.hypot(car.px-c.x,car.py-c.y)<250){DBR.bell=0.6;beep(1750,.05,"square",.06)}}}
 // how far ahead the drawbridge's stop line is, for a car on (e, dir) at s, while the gates are down (or the bells ring and there's room to stop); else Infinity
 function dbGateDs(e,dir,s,v){const D=W2C.db;if(!D||e!==D.e||!DBR||DBR.ph==="down"||DBR.ph==="gatesUp"&&DBR.gA<0.2)return Infinity;const g=dir>0?e.gap[0]-28:e.L-e.gap[1]-28,d=g-s;if(d<-1)return Infinity;
@@ -8630,7 +8634,7 @@ function obbInto(B,c,ax,ay,az){const k=B.P.length/3,s=[-1,1],V=[];for(const i of
   for(const [a,b,c2,d,n,sg] of F){const L=Math.hypot(...n)||1,nn=[n[0]/L*sg,n[1]/L*sg,n[2]/L*sg],q=B.P.length/3;for(const v of [a,b,c2,d]){B.P.push(...V[v]);B.N.push(...nn)}B.I.push(q,q+1,q+2,q,q+2,q+3,q,q+2,q+1,q,q+3,q+2)}}
 // moving things drawn each frame: the bridge leaves and the boat, barrier arms, the school buses, the flagger
 function w2Dyn(near){
-  const D=W2C.db;if(D&&near(D.cx,D.cy,700)){const e=D.e,g=e.gap,hl=(g[1]-g[0])/2,W=hwOf(e)+(e.T.walk||0)+0.4;
+  const D=W2C.db;if(D&&!D.model&&near(D.cx,D.cy,700)){const e=D.e,g=e.gap,hl=(g[1]-g[0])/2,W=hwOf(e)+(e.T.walk||0)+0.4;
     for(const left of [true,false]){const u=left?g[0]:g[1],p=eAt(e,u),zh=ez(e,u),sd=left?1:-1,fx=Math.cos(p.h)*sd,fy=Math.sin(p.h)*sd,ca=Math.cos(DBR.a),sa=Math.sin(DBR.a),len=hl;
       const mid=[p.x+fx*len/2*ca,zh+len/2*sa-0.15,-(p.y+fy*len/2*ca)],ax=[fx*len/2*ca,len/2*sa,-fy*len/2*ca],ay=[-Math.sin(DBR.a)*fx*0.15,ca*0.15,Math.sin(DBR.a)*fy*0.15],az=[-fy*W,0,-fx*W];
       obbInto(dB("dbDeck"),mid,ax,ay,az)}
@@ -8695,7 +8699,7 @@ function w2NavPlaces(add){
   for(const o of W2P){if(o.k[0]==="f")add(DT_NAME[o.k],"Fast food · drive-thru",o.x,o.y,0,"🍔");else if(DEAL_BR[o.k])add(`${DEAL_BR[o.k]} dealership`,"Shop, test drive, trade in · Route 20",o.x,o.y,0,"🚗");else if(o.k==="b_auto_service_4_bay")add("Route 20 Auto Service","Recalls, software updates, alignment",o.x,o.y,0,"🔧")}
   if(W2C.meet)add("Fairhaven Blvd lot","Car meet · nightly after 8 PM",W2C.meet.x,W2C.meet.y,0,"🏁");
   if(W2C.hc)add("Kestrel Hill Climb","Timed run to the summit",W2C.hc.nav[0],W2C.hc.nav[1],0,"⏱️");
-  if(W2C.db)add("Jefferson Ave drawbridge","Opens every 4 minutes for boats",W2C.db.cx,W2C.db.cy,0,"🌉")}
+  if(W2C.db)add(W2C.db.model?W2C.db.e.name+" drawbridge":"Jefferson Ave drawbridge",W2C.db.model?"Lifts every 8 minutes for boats on the Harbor River":"Opens every 4 minutes for boats",W2C.db.cx,W2C.db.cy,0,"🌉")}
 
 // ---- start / stop button: the car can be switched off (in P, stopped) and on again
 st.power=true;
@@ -13801,7 +13805,8 @@ function kitGet(f,bin){const g=u=>fetch(u).then(r=>{if(!r.ok)throw new Error("HT
   return g("props/"+f+"?v="+BUILD_VER).catch(e=>{if(/github\.io$/.test(location.hostname))throw e;return g("https://cdn.jsdelivr.net/gh/Exclusive2knight/Strata-Test-Drive@/*ASSET_REF*/main/props/"+f+"?v="+BUILD_VER)})}
 /* a kit straight cut to L metres, graded dz and bent to radius R ("city4_st96@37.5~-220^0.8"): positions and the atlas V scale along the road */
 const KIT_EDGE={res2p_st96:6.05,city4_st96:7.35,city2_st96:4.2,res2_st96:4.2,rural2_st96:4.35,blvd6d_st96:18.3,forest2_st96:3.6};
-function kitShape(J,name){if(name.endsWith("!p")){const K_=kitShape.c||(kitShape.c={});if(K_[name])return K_[name];const d=kitShape(J,name.slice(0,-2));if(!d)return null;
+function kitShape(J,name){if(name.endsWith("!x"))return null;   /* revamp: a stretch the game draws its own model on (the drawbridge) */
+  if(name.endsWith("!p")){const K_=kitShape.c||(kitShape.c={});if(K_[name])return K_[name];const d=kitShape(J,name.slice(0,-2));if(!d)return null;
     /* a flyover deck without its own pier (the flyover's piers are built by the game): triangles more than 2.6 m below the deck go */const I=[],n0=name.slice(0,-2),a0=n0.indexOf("@"),Y=(a0<0?d:J.pieces[n0.slice(0,a0)]||d).p;for(let i=0;i<d.i.length;i+=3){const a=d.i[i],b=d.i[i+1],c=d.i[i+2];if(Y[a*3+1]>-260&&Y[b*3+1]>-260&&Y[c*3+1]>-260)I.push(a,b,c)}
     const o={p:d.p,n:d.n,t:d.t,i:I};K_[name]=o;return o}
   if(name.endsWith("!l")){const K_=kitShape.c||(kitShape.c={});if(K_[name])return K_[name];const d=kitShape(J,name.slice(0,-2));if(!d)return null;
@@ -14991,7 +14996,12 @@ if(!rectFree(k,x,y,fa))return false;w2Put(k,x,y,fa,0);return true};
     {const fw=shuf(EDGES.filter(e=>e.type==="xway"&&!e.ow&&e.L>500&&!inApt(e.a.x,e.a.y,300)));let i=0;for(const nm of shuf(["Motors","CiderMill","Diner","CarWash","Lawyer","YourAdHere"])){for(;i<fw.length;i++){const e=fw[i],sd=r()<0.5?1:-1,u=e.L*(0.3+r()*0.4),q=ePt(e,u,sd*(hwOf(e)+22));
         if(!okR(q[0],q[1]))continue;lkPut("lk_Sign_Billboard_"+nm,q[0],q[1],q[2]+(sd>0?-1:1)*0.35+(sd>0?Math.PI:0));i++;break}}}
     /* welcome signs where the roads come into the towns */
-    for(const [x0,x1,y0,y1,zn] of FLAT){if(zn!=="city")continue;let n_=0;for(const e of EDGES){if(n_>=2||e.type==="xway"||e.type==="ramp"||e.ow)continue;const ia=e.a.x>x0&&e.a.x<x1&&e.a.y>y0&&e.a.y<y1,ib=e.b.x>x0&&e.b.x<x1&&e.b.y>y0&&e.b.y<y1;if(ia===ib)continue;
+    /* revamp: the kit world's downtown is many small block boxes: a sign on each road out of the whole of downtown, 40 m past its edge, never in the river */
+    if(KITW){let X0=1e9,X1=-1e9,Y0=1e9,Y1=-1e9;for(const [x0,x1,y0,y1,zn] of FLAT){if(zn!=="city")continue;X0=Math.min(X0,x0);X1=Math.max(X1,x1);Y0=Math.min(Y0,y0);Y1=Math.max(Y1,y1)}
+      const inD=(x,y)=>x>X0&&x<X1&&y>Y0&&y<Y1;for(const e of EDGES){if(e.type==="xway"||e.type==="ramp"||e.ow||e.L<80)continue;const ia=inD(e.a.x,e.a.y),ib=inD(e.b.x,e.b.y);if(ia===ib)continue;
+        let u=ia?0:e.L;const st_=ia?2:-2;while(u>=0&&u<=e.L){const p=eAt(e,u);if(!inD(p.x,p.y))break;u+=st_}u+=st_*20;if(u<5||u>e.L-5)continue;const sp=ePt(e,u,(ia?1:-1)*(hwOf(e)+(e.kwalk??e.T.walk??0)+3));
+        if(w2WaterD(sp[0],sp[1],40)<12||roadDist(sp[0],sp[1],6)<2)continue;lkPut("lk_Sign_TownWelcome",sp[0],sp[1],Math.atan2(e.b.y-e.a.y,e.b.x-e.a.x)+(ia?0:Math.PI))}}
+    else for(const [x0,x1,y0,y1,zn] of FLAT){if(zn!=="city")continue;let n_=0;for(const e of EDGES){if(n_>=2||e.type==="xway"||e.type==="ramp"||e.ow)continue;const ia=e.a.x>x0&&e.a.x<x1&&e.a.y>y0&&e.a.y<y1,ib=e.b.x>x0&&e.b.x<x1&&e.b.y>y0&&e.b.y<y1;if(ia===ib)continue;
         const out=ia?e.L:0,u=ia?Math.min(e.L-20,e.L*0.5):Math.max(20,e.L*0.5),dir=ia?-1:1,q=fpt(e,dir,dir>0?u:e.L-u,0),sp=ePt(e,u,(ia?1:-1)*(hwOf(e)+(e.T.walk||0)+3));if(!okR(sp[0],sp[1])&&roadDist(sp[0],sp[1],6)<2)continue;void out;void q;
         lkPut("lk_Sign_TownWelcome",sp[0],sp[1],Math.atan2(e.b.y-e.a.y,e.b.x-e.a.x)+(ia?0:Math.PI));n_++}}}
   for(let n=0;n<(W2?0:400);n++){const x=WORLD.x0+r()*(WORLD.x1-WORLD.x0),y=WORLD.y0+r()*(WORLD.y1-WORLD.y0);if(cityW(x,y)>0.05||W2&&inApt(x,y,60)||riverD(x,y)<RIVER.w/2+20||inTC(x,y,40)||inOR(x,y,40)||W2&&inFarm(x,y,15))continue;const d=dfAt(x,y);if(d<45||d>160)continue;if(W2&&W2C.ICX.some(q=>Math.hypot(x-q[0],y-q[1])<q[2]))continue;   /* nothing built inside the interchanges */
@@ -23275,12 +23285,16 @@ function boatsBuild(){BOATS.list=[];if(!(KITW&&W2_WATER.length))return;const R=W
     const cut=[0,...BOATS.br.filter(b=>!b.open&&b.clr<4.5).map(b=>b.s),BOATS.riv.L];let n=0;
     for(let i=0;i<cut.length-1;i++){const a=cut[i]+(i?38:0),b=cut[i+1]-(i<cut.length-2?38:0);if(b-a<120)continue;const outer=i===0||i===cut.length-2;
       for(let k=0;k<(outer?2:1);k++){const j=n++;BOATS.list.push({kind:"riv",a,b,v:4+((j*37)%30)/10,ph:(j*0.37+k*0.5)%1,m:j%3})}}}
+  /* the drawbridge: one boat waits 150 m off it, and goes through while the leaves are up (the bridge's 4-minute cycle runs on the same clock),
+     then waits on the other side for the next opening */
+  const D=W2C.db;if(D&&D.model&&BOATS.riv){const b=BOATS.br.reduce((a,q)=>{const p=rivAt(q.s),d=Math.hypot(p.x-D.cx,p.y-D.cy);return !a||d<a.d?{q,d}:a},null);if(b&&b.d<60){b.q.draw=true;BOATS.list.push({kind:"transit",sb:b.q.s,m:2})}}
   for(const name of [...new Set(W2_WATER.filter(b=>b.k==="lake").map(b=>b.name))]){const B=W2_WATER.filter(b=>b.k==="lake"&&b.name===name).sort((a,b)=>b.rx*b.ry-a.rx*a.ry)[0];
     const j=BOATS.list.length;BOATS.list.push({kind:"lake",x:B.x,y:B.y,rx:B.rx*0.62,ry:B.ry*0.62,v:5+(j%3),ph:j*1.7,m:(j+1)%3})}}
 function rivAt(s){const R=BOATS.riv,P=R.P,S=R.S;let i=1;while(i<S.length-1&&S[i]<s)i++;const f=clamp((s-S[i-1])/((S[i]-S[i-1])||1),0,1),x=P[i-1][0]+(P[i][0]-P[i-1][0])*f,y=P[i-1][1]+(P[i][1]-P[i-1][1])*f;
   /* heading eased across the joint so the boats don't snap at each bend */const h0=Math.atan2(P[i][1]-P[i-1][1],P[i][0]-P[i-1][0]),j=Math.min(i+1,P.length-1),h1=j>i?Math.atan2(P[j][1]-P[i][1],P[j][0]-P[i][0]):h0;return {x,y,h:h0+wrapPi(h1-h0)*Math.max(0,f-0.5)}}
 /* the boat's place and heading at time t: a run up its stretch on the right, a U-turn, the run back, a U-turn */
-function boatAt(B,t){if(B.kind==="lake"){const a=B.ph+t*B.v/((B.rx+B.ry)/2);return {x:B.x+Math.cos(a)*B.rx,y:B.y+Math.sin(a)*B.ry,h:Math.atan2(Math.cos(a)*B.ry,-Math.sin(a)*B.rx)}}
+function boatAt(B,t){if(B.kind==="transit"){const T=((t%DB_P)+DB_P)%DB_P,dir=Math.floor(t/DB_P)%2?-1:1,f=clamp((T-24)/44,0,1),e_=f*f*(3-2*f)*0.3+f*0.7,s_=B.sb+dir*(-150+300*e_),p=rivAt(s_);return {x:p.x,y:p.y,h:p.h+(dir<0?Math.PI:0)}}
+  if(B.kind==="lake"){const a=B.ph+t*B.v/((B.rx+B.ry)/2);return {x:B.x+Math.cos(a)*B.rx,y:B.y+Math.sin(a)*B.ry,h:Math.atan2(Math.cos(a)*B.ry,-Math.sin(a)*B.rx)}}
   const R=7,Ls=B.b-B.a,C=2*Ls+2*Math.PI*R;let u=((t*B.v+B.ph*C)%C+C)%C;
   const at=(s_,o,back)=>{const p=rivAt(s_),nx=-Math.sin(p.h),ny=Math.cos(p.h);return {x:p.x+nx*o,y:p.y+ny*o,h:p.h+(back?Math.PI:0),p,nx,ny}};
   if(u<Ls)return at(B.a+u,-R,false);u-=Ls;
@@ -23290,6 +23304,19 @@ function boatAt(B,t){if(B.kind==="lake"){const a=B.ph+t*B.v/((B.rx+B.ry)/2);retu
 function boatsDraw(ex,ey){if(!BOATS.list)boatsBuild();const t=Date.now()/1000;
   for(let i=0;i<BOATS.list.length;i++){const B=BOATS.list[i],q=boatAt(B,t);B.x_=q.x;B.y_=q.y;B.h_=q.h;if((q.x-ex)**2+(q.y-ey)**2>900*900)continue;const T=wsM(BOAT_K[B.m]);if(!T)continue;
     /* riding the swell: a slow bob, a little pitch and roll */const w=t*1.1+i*2.3,M=carMatrix(q.x,q.y,q.h,RIVER.water+0.06*Math.sin(w),0.012*Math.sin(w*0.8+1),0.02*Math.sin(w*0.6));txDraw(T,M)}}
+/* revamp: the drawbridge model. Leaves turn about their trunnions (X axis, opposite ways), barrier arms swing down about Z and the sidewalk gates
+   about Y as DBR lowers its gates, and the warning lenses flash left/right while the bells ring and the gates are down */
+const DBM=["body","leaf_n","leaf_s","arm_South_In","arm_South_Exit","arm_North_In","arm_North_Exit","ped_-1_-1","ped_-1_1","ped_1_-1","ped_1_1","lens_l","lens_r"];
+const dbM=n=>txLoad("db_"+n,"props/db/"+n+".json");
+function dbModelDraw(ex,ey,night){const D=W2C.db;if(!D||!D.model||(D.cx-ex)**2+(D.cy-ey)**2>1400*1400)return;let ok=true;for(const n of DBM)ok=!!dbM(n)&&ok;if(!ok)return;
+  const B=dbM("body"),N=B.nodes,M=carMatrix(D.cx,D.cy,D.h,0,0,0),about=(piv,R)=>{const p=N[piv]||[0,0,0];return chain(M,M4.T(p[0],p[1],p[2]),R,M4.T(-p[0],-p[1],-p[2]))};
+  if(!(window.DB_HIDE||{}).body)txDraw(B,M);const a=DBR.a||0,g=DBR.gA||0;
+  if(!(window.DB_HIDE||{}).leaf){txDraw(dbM("leaf_n"),about("Leaf_North_Pivot",M4.rX(-a)));txDraw(dbM("leaf_s"),about("Leaf_South_Pivot",M4.rX(a)))}
+  /* barrier arms: raised at rest; down = 88 degrees about their own Z (the sign each arm's animation uses) */
+  for(const [nm,sg] of [["South_In",1],["South_Exit",-1],["North_In",-1],["North_Exit",1]])txDraw(dbM("arm_"+nm),about("BarrierArm_"+nm,M4.rZ(sg*g*88*Math.PI/180)));
+  for(const [nm,sg] of [["-1_-1",-1],["-1_1",1],["1_-1",1],["1_1",-1]])txDraw(dbM("ped_"+nm),about("Pedestrian_Gate_"+nm,M4.rY(sg*g*Math.PI/2)));
+  /* warning lenses: dim red, or lit in turn (one side, then the other, once a second) */
+  const on=DBR.ph&&DBR.ph!=="down",side=Math.floor(Date.now()/500)%2;for(const [n,k] of [["lens_l",0],["lens_r",1]]){const T=dbM(n);for(const G_ of T.G)G_.m.role="Beacon";txDraw(T,M,{lit:{Beacon:on&&side===k?6:0}})}}
 /* a machine at work: the excavator digs and swings to load, the loader lifts and dumps, the others idle with their engines running */
 function wsPose(kind,seed,t){const ph=t*0.35+seed*7.3;
   if(kind==="exc"){const c=(ph%6)/6,sw=c<0.5?0:Math.sin((c-0.5)*2*Math.PI)*0.8,dig=c<0.5?Math.sin(c*2*Math.PI):0;return {slew:sw,boom:-0.25+dig*0.45,stick:-0.4-dig*0.7,bucket:-0.6+(c<0.5?dig*0.9:-0.4)}}
