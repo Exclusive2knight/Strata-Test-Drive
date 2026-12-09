@@ -227,6 +227,14 @@ for k in range(NV):
     s0, h, L = SIDES[k]; ux, uy = dirv(h)
     DIAM[k] = {"in": inner, "out": outer, "c": (s0[0] + ux * L / 2, s0[1] + uy * L / 2)}
 
+# ---------------------------------------------------------------- the Clinton River: in from the north-east edge of the map, under
+# the country road, the railroad and I-38 (between two interchanges, clear of the ramps), into Clinton Lake inside the loop
+_ra = 18.0 * D2R
+def _rp(r, off=0.0): return (C0[0] + math.cos(_ra) * r - math.sin(_ra) * off, C0[1] + math.sin(_ra) * r + math.cos(_ra) * off)
+K.water.append({"k": "river", "name": "Clinton River", "w": 36, "bh": 6.0, "rp": 0, "pts": [[round(v, 2) for v in _rp(r, 22 * math.sin(r / 260.0) * min(1.0, abs(r - 2860) / 220.0, abs(r - 3500) / 220.0))] for r in range(2330, 5420, 30)]})
+K.water += [{"k": "lake", "name": "Clinton Lake", "x": round(_rp(2250)[0], 1), "y": round(_rp(2250)[1], 1), "rx": 150, "ry": 105},
+            {"k": "lake", "name": "Clinton Lake", "x": round(_rp(2180, 70)[0], 1), "y": round(_rp(2180, 70)[1], 1), "rx": 110, "ry": 85}]
+
 # ---------------------------------------------------------------- inside the loop: four interchanges lead downtown, two to neighbourhoods
 def ang_from(p, q): return hd(q[0] - p[0], q[1] - p[1])
 left = set(DIAM); link = {}
