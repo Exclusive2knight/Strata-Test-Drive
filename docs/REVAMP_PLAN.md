@@ -44,6 +44,16 @@ proving ground, real 3D highway interchanges. Built region by region, each playa
       Parkside, a subdivision off Woodward Ave north (island-divided entrance, res2p ring with parking both sides, cul-de-sac).
 - [x] Street names for kit roads (`kitNames`): straight-through edges chained into streets; I-38, downtown keeps the Westport names,
       arterials, County Rds, village streets, County Rd 40 by the airport, Park Ln / Parkside Dr.
+- [x] Worksite pack imported (`tools/import_worksite.sh` -> `props/ws/`): Cat 320 excavator, Cat 950 loader, Cat CB13 roller, Cat AP655
+      paver (they replace the old roadwork machines; the backhoe, on-road dump truck, generator and site office stay), Volvo A40 hauler
+      (for off-road sites and the construction job), three boats, eight roadwork items. Machines are split at their joints (`WS_DEF`,
+      `wsDraw(kind, M, pose)`: slew/boom/stick/bucket, lift/tilt, bed, hopper, wheel/drum roll) so they can be driven and worked later.
+      Work-zone excavators dig and loaders lift on a loop; the utility trench has the pump, pipe, saw, rammer and real steel plates.
+- [x] Boats (not driveable): cruise the river on the right and loop both lakes, U-turning before any bridge they can't fit under
+      (street bridges leave ~1.1 m). `BOATS.br[i].open = true` (a raised drawbridge) lets them through once `boatsBuild()` is rerun:
+      that's the hook for the owner's drawbridge. Positions are a function of the clock (same for every player).
+- [x] River and lakes dug to a proper bed (hills used to poke up through the water inside the river).
+- [ ] Drawbridge: the owner is building it.
 - [ ] Start points (Spawn menu) other than downtown; the Jefferson Ave drawbridge (no lifting bridge in the kit world yet).
 - [x] New test `tcoll.js`: obstacles standing on a road's driving surface (0 outside work zones and the airport deck's columns).
 - [x] Full road kit received (473 pieces). The 47 pieces in use are byte-identical to it (the fixed versions). River crossings now use

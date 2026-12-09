@@ -7756,8 +7756,8 @@ function slkTick(dt){SLK.t-=dt;if(SLK.t<=0){SLK.t=1;let sn=0,wt=0;try{sn=Math.ma
 /* v352: the roadwork machines pack (paver, rollers, excavator, loaders, dump truck, generator, site module) works inside the closed lane */
 /* v41 operating weights (lb, typical for the size class; each maker's spec sheet for a machine like it) and footprint (half length, half width, m).
    Each machine gets a collider: at these weights a car hitting one barely moves it, so it acts as a wall with the car's own share of the damage. */
-const RW_MASS={rwv_asphalt_paver:[37000,3.0,1.5,"an asphalt paver"],rwv_tandem_road_roller:[22000,2.4,1.1,"a road roller"],rwv_tracked_excavator:[50000,2.4,1.6,"an excavator"],
-  rwv_wheel_loader:[41000,3.9,1.4,"a wheel loader"],rwv_backhoe_loader:[24000,3.6,1.2,"a backhoe"],rwv_dump_truck:[27000,4.2,1.25,"a dump truck"]};   // dump truck empty; it hauls about 30,000 lb more loaded
+const RW_MASS={rwv_asphalt_paver:[37000,3.3,1.69,"an asphalt paver"],rwv_tandem_road_roller:[22000,2.4,1.22,"a road roller"],rwv_tracked_excavator:[50000,2.4,1.6,"an excavator"],
+  rwv_wheel_loader:[41000,3.6,1.5,"a wheel loader"],rwv_backhoe_loader:[24000,3.6,1.2,"a backhoe"],rwv_dump_truck:[27000,4.2,1.25,"a dump truck"]};   // dump truck empty; it hauls about 30,000 lb more loaded
 const RW_MACH=["rwv_asphalt_paver","rwv_tandem_road_roller","rwv_tracked_excavator","rwv_wheel_loader","rwv_backhoe_loader","rwv_dump_truck"];
 const RW_PROPS=[...RW_MACH,"rw_pcb","rw_water","rwv_portable_generator","rwv_roadwork_site_module","rw_cone28","rw_drum","rw_road_work","rw_lane_closed","rw_detour_left","rw_detour_right","rw_detour_ahead","rw_mb_roadwork","rw_mb_roadwork_1","rw_mb_roadwork_2","rw_mb_detour","rw_mb_detour_1","rw_mb_detour_2"];
 // your own words on the amber message boards: each page is drawn once as dot-matrix LED text and reused
@@ -7779,11 +7779,13 @@ function rwPropsDraw0(){if(!RW.pl){RW.pl=1;let i=0;const nx=()=>{if(i<RW_PROPS.l
   const e=CULL.eye,ex=e[0],ey=-e[2],night=clamp(1-(GT.D??1)*1.4,0,1),gz=(x,y)=>groundAt(x,y).h||0;
   // every cone and drum out there (road work, crash scenes, breakdowns): drawn here as the 3D model (crash-scene and breakdown cones used to be skipped, so they were invisible but still solid)
   for(const c of cars){if(c.kind!=="cone"||c.down||c.inv||Math.abs(c.wx-ex)>180||Math.abs(c.wy-ey)>180)continue;const k=c.rwK||"rw_cone28",M=carMatrix(c.wx,c.wy,c.wh,c.wz||0,0,0);if(PROPS[k])propDraw(k,M,{head:0})}   // (until the model loads, coneInto draws a simple cone)
-  if(RW.xz){const Z=RW.xz;if(ex>Z.box[0]-600&&ex<Z.box[1]+600&&ey>Z.box[2]-600&&ey<Z.box[3]+600){for(const q of Z.props)if(PROPS[q.k])propDraw(q.k,carMatrix(q.x,q.y,q.h,gz(q.x,q.y),0,0),{head:0});
+  if(RW.xz){const Z=RW.xz;if(ex>Z.box[0]-600&&ex<Z.box[1]+600&&ey>Z.box[2]-600&&ey<Z.box[3]+600){for(const q of Z.props)if(PROPS[q.k]||/^(item|boat)_/.test(q.k))propDraw(q.k,carMatrix(q.x,q.y,q.h,gz(q.x,q.y),0,0),{head:0});
       if(Z.mesh){gl.uniformMatrix4fv(U.uM,false,M4.id());gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(-1,-1);mat([0.09,0.09,0.095],null,0.2,30);draw(Z.mesh);gl.polygonOffset(-3,-3);const nt=st.night?[0.03,0.03,0.025]:null;if(Z.paintW){mat([0.8,0.8,0.77],nt,0.1,10);draw(Z.paintW)}if(Z.paintY){mat([0.8,0.58,0.1],nt,0.1,10);draw(Z.paintY)}gl.polygonOffset(0,0)}}}
-  for(const z of RW.zones){if((z.x-ex)**2+(z.y-ey)**2>380*380)continue;for(const q of z.props||[])if(PROPS[q.k])propDraw(q.k,carMatrix(q.x,q.y,q.h,gz(q.x,q.y),0,0),{head:0});
+  for(const z of RW.zones){if((z.x-ex)**2+(z.y-ey)**2>380*380)continue;for(const q of z.props||[])if(PROPS[q.k]||/^(item|boat)_/.test(q.k))propDraw(q.k,carMatrix(q.x,q.y,q.h,gz(q.x,q.y),0,0),{head:0});
     const m=z.mb;if(m&&PROPS[m.k]){const M=carMatrix(m.x,m.y,m.h,gz(m.x,m.y),0,0);propDraw(m.k,M,{head:0});const pi=Math.floor(performance.now()/2000)%2;
       if(st.mbMsg&&st.mbMsg.length)mbLed(m,M,st.mbMsg[pi%st.mbMsg.length],night);else{const pg=m.k+"_"+(1+pi);if(PROPS[pg])propDraw(pg,M,{glow:1.6+night})}}}
+  try{boatsDraw(ex,ey)}catch(er){console.error(er)}
+  if(window.WS_SHOW)for(const q of WS_SHOW){const M=carMatrix(q.x,q.y,q.h,(q.z??gz(q.x,q.y)),0,0);if(WS_DEF[q.k])wsDraw(q.k,M,q.pose||wsPose(q.k,0,performance.now()/1000));else{const T=wsM(q.k);if(T)txDraw(T,M)}}   /* (tools: a line-up of worksite models) */
   try{rw2Draw(ex,ey,night)}catch(er){console.error(er)}try{rdDraw(night)}catch(er){console.error(er)}
   bbDraw(ex,ey,night);slDraw(ex,ey,night);try{chgDraw(ex,ey,night)}catch(e){}try{emoDraw()}catch(e){}}
 // billboards: big ones along the freeway, smaller ones on the main streets, set back on open ground
@@ -7980,7 +7982,12 @@ function rw2Make(day,work,offFw){
       const sJ=e.L-rEnd(e,dir)-25,sw1=sJ,sw0=sJ-35,lo=loOf(e.n),oc=lo*LANE,tap=20,Z=zone("trench",e,{dir,sw0,sw1});
       for(let d=0;d<=tap;d+=tap/5)cone(Z,e,dir,sw0-tap+d,oc-LANE/2-0.2+(LANE-0.2)*d/tap,"rw_drum");for(let s=sw0;s<=sw1;s+=5)cone(Z,e,dir,s,oc+LANE/2-0.25,"rw_drum");
       prop(Z,e,dir,(sw0+sw1)/2,oc,"rwv_tracked_excavator");prop(Z,e,dir,sw0+4,oc-LANE/2-2.4,"rwv_portable_generator");
+      /* revamp: the crew's kit beside the trench (the worksite pack): a dewatering pump, the new pipe on its dunnage, concrete pipe sections, a plate
+         compactor and the asphalt saw that cut the road; steel plates over the bit of trench under the next lane */
+      {const sh=oc-LANE/2-2.4;prop(Z,e,dir,sw0+9,sh,"item_road_saw");prop(Z,e,dir,sw0+14,sh,"item_utility_pipe_bundle");prop(Z,e,dir,sw0+19,sh,"item_concrete_drain_pipe",Math.PI/2);prop(Z,e,dir,sw0+20.6,sh,"item_concrete_drain_pipe",Math.PI/2);
+        prop(Z,e,dir,sw1-9,sh,"item_tamping_rammer");prop(Z,e,dir,sw1-4,sh,"item_dewatering_pump")}
       const P=wzCol(),pa=sw0+8,pb=sw0+14;wzStrip(P,e,dir,pa,pb,oc+LANE/2+0.1,oc+LANE*1.5-0.3,0.035,1);wzPaint([0.33,0.32,0.3],P,1);Z.plates=[[pa,pb,oc+LANE/2+0.1,oc+LANE*1.5-0.3]];
+      for(const ds of [1,3,5])prop(Z,e,dir,pa+ds,oc+LANE-0.1,"item_road_plate_lifting_eyes");   /* the real plates (3 x 2 m, 32 mm steel) over the painted bed */
       const Dg=wzCol();wzStrip(Dg,e,dir,sw0+2,sw1-2,oc-1.2,oc+1.2,0.04,2);wzPaint([0.22,0.17,0.12],Dg,1);
       wzSign(Z,e,dir,sw0-tap-A_(e)*2,"rwa",{stand:true});wzSign(Z,e,dir,sw0-tap-A_(e),"rlc",{stand:true});wzSign(Z,e,dir,sw0-tap-A_(e)*0.4,"plate",{stand:true});
       break}}
@@ -13957,7 +13964,7 @@ function drawGroundFar(){const G_=SCN.groundFar;if(!G_||!G_.chunks)return;const 
   for(const c of G_.chunks){const d=Math.hypot(c.c[0]-e[0],c.c[1]-e[1],c.c[2]-e[2])-c.r;if(d<near||d>far)continue;let ok=true;if(CULL.pl)for(const p of CULL.pl)if(p[0]*c.c[0]+p[1]*c.c[1]+p[2]*c.c[2]+p[3]<-c.r){ok=false;break}if(ok)draw(c)}}
 function terrainMesh(){CUTO.clear();try{TUN.zrA=null;TUN.g=false;tunGeo()}catch(e){console.error(e);TUN.on=false}const N=W2?800:360,X0=WORLD.x0,X1=WORLD.x1,Y0=WORLD.y0,Y1=WORLD.y1,P=[],Nn=[],I=[];const NY=Math.round(N*(Y1-Y0)/(X1-X0));
   const onPad=(x,y)=>Math.abs(x-PAD.cx)<PAD.rad+8&&Math.abs(y-PAD.cy)<PAD.rad+8&&[[0,0],[7,0],[-7,0],[0,7],[0,-7]].some(([a,b])=>padHit(x+a,y+b));
-  const H2=(x,y)=>{{const tz=tunH(x,y);if(tz!==null)return tz-0.08}if(inApt(x,y,-6)){const X=x-APT.cx,Z=APT.cy-y;if(Math.abs(X-APT.TX)<APT.TH&&APT.TZ.some(z=>Math.abs(Z-z)<APT.TW+14))return APT.z+aptDz(X)-0.6;return APT.z-1.2}   /* the tunnel trench: the land under it is sunk to the road (the airport's own ground hides it outside the walls) */if(inCity(x,y)||inTC(x,y,4)||inExtra(x,y,6)||onPad(x,y))return -0.14;const d=dfAt(x,y);let z=Math.max(d<45?hillZ(x,y)+riverCut(x,y):terrainH(x,y,d),embZ(x,y));z=Math.min(z,cutZ(x,y));if(d<40)z=w2Blend(x,y,z);return z-0.08};
+  const H2=(x,y)=>{{const tz=tunH(x,y);if(tz!==null)return tz-0.08}if(inApt(x,y,-6)){const X=x-APT.cx,Z=APT.cy-y;if(Math.abs(X-APT.TX)<APT.TH&&APT.TZ.some(z=>Math.abs(Z-z)<APT.TW+14))return APT.z+aptDz(X)-0.6;return APT.z-1.2}   /* the tunnel trench: the land under it is sunk to the road (the airport's own ground hides it outside the walls) */if(inCity(x,y)||inTC(x,y,4)||inExtra(x,y,6)||onPad(x,y))return -0.14;const d=dfAt(x,y);let z=Math.max(d<45?hillZ(x,y)+riverCut(x,y):terrainH(x,y,d),embZ(x,y));z=Math.min(z,cutZ(x,y));if(KITW){const wd=w2WaterD(x,y,40);if(wd<16){const bed=RIVER.water-2.4;if(z>bed)z=bed+(z-bed)*smooth01(-3,16,wd)}}   /* revamp: the river and lakes are dug down to a proper bed however high the land round them is (hills used to poke up through the water, and boats ran aground) */if(d<40)z=w2Blend(x,y,z);return z-0.08};
   const H=W2?H2:(x,y)=>{if(inCity(x,y)||inTC(x,y,4)||inExtra(x,y,6)||onPad(x,y))return -0.14;const d=dfAt(x,y);let z=Math.max(d<45?hillZ(x,y)+riverCut(x,y):terrainH(x,y,d),embZ(x,y));
     for(const n of gAt(GRID.n,x,y)){if(n.pr){const dn=Math.hypot(x-n.x,y-n.y)-n.pr;if(dn<14)z=Math.min(z,n.z-0.25+Math.max(0,dn)*0.12)}}
     if(d<70){let best=1e9,rz=null,zc=1e9;for(const e of edgesNear(x,y,34)){const p=eProj(e,x,y);if(p.u<-6||p.u>e.L+6)continue;const dd=Math.abs(p.t)-e.W-auxW(e,p.u,p.t),zz=e.hz?ez(e,clamp(p.u,0,e.L)):0;
@@ -23231,7 +23238,64 @@ function hotKey(k){if(!HOT.on)return;
       setTimeout(()=>{if(cars.indexOf(c)<0)return;c.pers={k:"truck",v:0.8,T:3,lc:40,a:0.5,b:2};c.v0=Math.min(c.v0,25);c.semi.warned=true;bankMsg("Sim Fleet",`Report #${Math.floor(10000+Math.random()*89999)}: thanks for reporting unit ${c.semi.unit} (${why}). The driver has been spoken to.`)},9000);HOT.step=9;return}
     if(HOT.kind==="praise"&&k==="1"){hotSay(`Lovely. We'll pass that on to the driver of unit ${c.semi.unit}. Have a good drive.`);setTimeout(()=>{if(cars.indexOf(c)<0)return;c.haz=true;setTimeout(()=>{c.haz=false},2600);bankMsg("Sim Fleet",`The driver of unit ${c.semi.unit} says thanks! 🚛`)},8000);HOT.step=9;return}}}
 // draw a prop with model matrix M; lit = {head, brake} light strengths
-function propDraw(k,M,lit){const P=PROPS[k];if(!P)return;const cf_=gl.isEnabled(gl.CULL_FACE);gl.disable(gl.CULL_FACE);gl.uniform1f(U.uBackOn,/^(rw_|bb_|sl_)/.test(k)?0:1);   // road work / billboard props are open shapes: no dark "inside" faces
+/* revamp: the worksite pack (props/ws, tools/import_worksite.sh): textured construction machines split at their joints, boats and roadwork items.
+   A machine is its body plus parts that turn about the pivots named in the body's nodes (model space, +Y up, forward -Z like carMatrix),
+   chained (each part rides on the one before), and wheels or drums that spin. pose: {slew, boom, stick, bucket, lift, tilt, bed, hopper (rad), roll (m)} */
+const WS_X=[1,0,0],WS_Y=[0,1,0],WS_Z=[0,0,1];
+const WS_DEF={
+  exc:{body:"exc_body",chain:[["exc_house","Slew_Pivot",WS_Y,"slew"],["exc_boom","Boom_Pivot",WS_X,"boom"],["exc_stick","Stick_Pivot",WS_X,"stick"],["exc_bucket","Bucket_Pivot",WS_X,"bucket"]]},
+  ldr:{body:"ldr_body",chain:[["ldr_arm","Loader_Lift_Pivot",WS_X,"lift"],["ldr_bucket","Bucket_Pivot.001",WS_X,"tilt"]],wheels:{L:"ldr_wl",R:"ldr_wr",rL:"Wheel_Front_L",rR:"Wheel_Front_R",at:["Wheel_Front_L","Wheel_Front_R","Wheel_Rear_L","Wheel_Rear_R"],r:0.75}},
+  rol:{body:"rol_body",spin:[["rol_drumf","Drum_Front",0.67],["rol_drumr","Drum_Rear",0.67]]},
+  pav:{body:"pav_body",chain:[["pav_hopper","Hopper_Pivot",WS_Z,"hopper"]],fixed:["pav_screed"]},
+  hau:{body:"hau_body",chain:[["hau_bed","Dump_Bed_Pivot",WS_X,"bed"]],wheels:{L:"hau_wl",R:"hau_wr",rL:"Wheel_3.1_L",rR:"Wheel_3.1_R",at:["Wheel_3.1_L","Wheel_3.1_R","Wheel_-1_L","Wheel_-1_R","Wheel_-2.8_L","Wheel_-2.8_R"],r:0.86}}};
+/* the old roadwork machines that the new models take over (the backhoe, generator and site office stay; on-road dump trucks stay too: the A40 is an off-road hauler) */
+const WS_FOR={rwv_tracked_excavator:"exc",rwv_wheel_loader:"ldr",rwv_tandem_road_roller:"rol",rwv_asphalt_paver:"pav"};
+const wsM=n=>txLoad("ws_"+n,"props/ws/"+n+".json");
+const wsRot=(ax,a)=>ax===WS_Y?M4.rY(a):ax===WS_Z?M4.rZ(a):M4.rX(a);
+function wsReady(kind){const D=WS_DEF[kind];if(!D)return false;let ok=!!wsM(D.body);for(const c of D.chain||[])ok=!!wsM(c[0])&&ok;for(const c of D.spin||[])ok=!!wsM(c[0])&&ok;for(const n of D.fixed||[])ok=!!wsM(n)&&ok;if(D.wheels)ok=!!wsM(D.wheels.L)&&!!wsM(D.wheels.R)&&ok;return ok}
+function wsDraw(kind,M,pose){if(!wsReady(kind))return false;const D=WS_DEF[kind],B=wsM(D.body),N=B.nodes,P=pose||{};txDraw(B,M);
+  for(const n of D.fixed||[])txDraw(wsM(n),M);
+  let C=M;for(const [nm,piv,ax,k] of D.chain||[]){const p=N[piv]||[0,0,0];C=chain(C,M4.T(p[0],p[1],p[2]),wsRot(ax,P[k]||0),M4.T(-p[0],-p[1],-p[2]));txDraw(wsM(nm),C)}
+  const roll=P.roll||0;
+  for(const [nm,piv,r] of D.spin||[]){const p=N[piv]||[0,0,0];txDraw(wsM(nm),chain(M,M4.T(p[0],p[1],p[2]),M4.rX(-roll/r),M4.T(-p[0],-p[1],-p[2])))}
+  if(D.wheels){const W=D.wheels;for(const w of W.at){const L=/_L$/.test(w),ref=N[L?W.rL:W.rR],p=N[w];if(!p||!ref)continue;txDraw(wsM(L?W.L:W.R),chain(M,M4.T(p[0],p[1],p[2]),M4.rX(-roll/W.r),M4.T(-ref[0],-ref[1],-ref[2])))}}
+  return true}
+/* revamp: boats (not driveable). They cruise the river and loop the lakes, keeping to the right, and swing round before a bridge they can't
+   fit under (the kit's street bridges leave about 1.5 m over the water). A bridge in BOATS.br with open:true (a raised drawbridge) lets them
+   through; until then the river is split into stretches between bridges. Where a boat is is a pure function of the clock, so every copy
+   of the game (and every player online) sees the same boats in the same places. */
+const BOATS={list:null,br:[],riv:null};
+const BOAT_K=["boat_boston_whaler_280","boat_yamaha_252se","boat_sea_ray_sundancer_320"],BOAT_H=[3.5,2.4,3.3];
+function boatsBuild(){BOATS.list=[];if(!(KITW&&W2_WATER.length))return;const R=W2_WATER.find(b=>b.k==="river");
+  if(R){const P=R.pts,S=[0];for(let i=1;i<P.length;i++)S.push(S[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]));BOATS.riv={P,S,L:S[S.length-1]};
+    const sOf=(x,y)=>{let best=0,bd=1e9;for(let i=1;i<P.length;i++){const ax=P[i-1][0],ay=P[i-1][1],dx=P[i][0]-ax,dy=P[i][1]-ay,l2=dx*dx+dy*dy||1,f=clamp(((x-ax)*dx+(y-ay)*dy)/l2,0,1),d=Math.hypot(ax+dx*f-x,ay+dy*f-y);if(d<bd){bd=d;best=S[i-1]+f*Math.sqrt(l2)}}return [best,bd]};
+    for(const e of EDGES){if(!e.kspan)continue;const m=eAt(e,(e.kspan[0]+e.kspan[1])/2),[s_,d]=sOf(m.x,m.y);if(d<R.w)BOATS.br.push({s:s_,name:e.name,clr:(e.zp?ez(e,(e.kspan[0]+e.kspan[1])/2):0)-RIVER.water-0.4,open:false})}
+    BOATS.br.sort((a,b)=>a.s-b.s);BOATS.br=BOATS.br.filter((b,i,A)=>!i||b.s-A[i-1].s>20);   /* (each bridge is two edges) */
+    /* stretches of river between the bridges no boat can pass, each with its boats (two on the long outer ones, which run out into the lakes) */
+    const cut=[0,...BOATS.br.filter(b=>!b.open&&b.clr<4.5).map(b=>b.s),BOATS.riv.L];let n=0;
+    for(let i=0;i<cut.length-1;i++){const a=cut[i]+(i?38:0),b=cut[i+1]-(i<cut.length-2?38:0);if(b-a<120)continue;const outer=i===0||i===cut.length-2;
+      for(let k=0;k<(outer?2:1);k++){const j=n++;BOATS.list.push({kind:"riv",a,b,v:4+((j*37)%30)/10,ph:(j*0.37+k*0.5)%1,m:j%3})}}}
+  for(const name of [...new Set(W2_WATER.filter(b=>b.k==="lake").map(b=>b.name))]){const B=W2_WATER.filter(b=>b.k==="lake"&&b.name===name).sort((a,b)=>b.rx*b.ry-a.rx*a.ry)[0];
+    const j=BOATS.list.length;BOATS.list.push({kind:"lake",x:B.x,y:B.y,rx:B.rx*0.62,ry:B.ry*0.62,v:5+(j%3),ph:j*1.7,m:(j+1)%3})}}
+function rivAt(s){const R=BOATS.riv,P=R.P,S=R.S;let i=1;while(i<S.length-1&&S[i]<s)i++;const f=clamp((s-S[i-1])/((S[i]-S[i-1])||1),0,1),x=P[i-1][0]+(P[i][0]-P[i-1][0])*f,y=P[i-1][1]+(P[i][1]-P[i-1][1])*f;
+  /* heading eased across the joint so the boats don't snap at each bend */const h0=Math.atan2(P[i][1]-P[i-1][1],P[i][0]-P[i-1][0]),j=Math.min(i+1,P.length-1),h1=j>i?Math.atan2(P[j][1]-P[i][1],P[j][0]-P[i][0]):h0;return {x,y,h:h0+wrapPi(h1-h0)*Math.max(0,f-0.5)}}
+/* the boat's place and heading at time t: a run up its stretch on the right, a U-turn, the run back, a U-turn */
+function boatAt(B,t){if(B.kind==="lake"){const a=B.ph+t*B.v/((B.rx+B.ry)/2);return {x:B.x+Math.cos(a)*B.rx,y:B.y+Math.sin(a)*B.ry,h:Math.atan2(Math.cos(a)*B.ry,-Math.sin(a)*B.rx)}}
+  const R=7,Ls=B.b-B.a,C=2*Ls+2*Math.PI*R;let u=((t*B.v+B.ph*C)%C+C)%C;
+  const at=(s_,o,back)=>{const p=rivAt(s_),nx=-Math.sin(p.h),ny=Math.cos(p.h);return {x:p.x+nx*o,y:p.y+ny*o,h:p.h+(back?Math.PI:0),p,nx,ny}};
+  if(u<Ls)return at(B.a+u,-R,false);u-=Ls;
+  if(u<Math.PI*R){const th=u/R,q=rivAt(B.b),nx=-Math.sin(q.h),ny=Math.cos(q.h),tx=Math.cos(q.h),ty=Math.sin(q.h);return {x:q.x+tx*R*Math.sin(th)-nx*R*Math.cos(th),y:q.y+ty*R*Math.sin(th)-ny*R*Math.cos(th),h:q.h+th}}u-=Math.PI*R;
+  if(u<Ls)return at(B.b-u,R,true);u-=Ls;
+  {const th=u/R,q=rivAt(B.a),nx=-Math.sin(q.h),ny=Math.cos(q.h),tx=Math.cos(q.h),ty=Math.sin(q.h);return {x:q.x-tx*R*Math.sin(th)+nx*R*Math.cos(th),y:q.y-ty*R*Math.sin(th)+ny*R*Math.cos(th),h:q.h+Math.PI+th}}}
+function boatsDraw(ex,ey){if(!BOATS.list)boatsBuild();const t=Date.now()/1000;
+  for(let i=0;i<BOATS.list.length;i++){const B=BOATS.list[i],q=boatAt(B,t);B.x_=q.x;B.y_=q.y;B.h_=q.h;if((q.x-ex)**2+(q.y-ey)**2>900*900)continue;const T=wsM(BOAT_K[B.m]);if(!T)continue;
+    /* riding the swell: a slow bob, a little pitch and roll */const w=t*1.1+i*2.3,M=carMatrix(q.x,q.y,q.h,RIVER.water+0.06*Math.sin(w),0.012*Math.sin(w*0.8+1),0.02*Math.sin(w*0.6));txDraw(T,M)}}
+/* a machine at work: the excavator digs and swings to load, the loader lifts and dumps, the others idle with their engines running */
+function wsPose(kind,seed,t){const ph=t*0.35+seed*7.3;
+  if(kind==="exc"){const c=(ph%6)/6,sw=c<0.5?0:Math.sin((c-0.5)*2*Math.PI)*0.8,dig=c<0.5?Math.sin(c*2*Math.PI):0;return {slew:sw,boom:-0.25+dig*0.45,stick:-0.4-dig*0.7,bucket:-0.6+(c<0.5?dig*0.9:-0.4)}}
+  if(kind==="ldr"){const c=(ph%5)/5,up=c<0.5?Math.sin(c*2*Math.PI):0;return {lift:up*0.9,tilt:c>0.3&&c<0.5?0.6:-0.15}}
+  return {}}
+function propDraw(k,M,lit){if(k.startsWith("item_")||k.startsWith("boat_")){const T=wsM(k);if(T)txDraw(T,M);return}if(WS_FOR[k]&&propDraw.ws!==false){const kd=WS_FOR[k];if(wsDraw(kd,M,wsPose(kd,(M[12]*0.013+M[14]*0.007)%1,performance.now()/1000)))return}const P=PROPS[k];if(!P)return;const cf_=gl.isEnabled(gl.CULL_FACE);gl.disable(gl.CULL_FACE);gl.uniform1f(U.uBackOn,/^(rw_|bb_|sl_)/.test(k)?0:1);   // road work / billboard props are open shapes: no dark "inside" faces
   for(const o of P.objs){bind(o);gl.uniformMatrix4fv(U.uM,false,M);for(const [mi,start,count] of o.groups){const m=P.mats[mi],c=[m[0],m[1],m[2]],nm=m[7]||"",sp=0.25+m[5]*1.1*(1-m[6]*0.6),sh=12+(1-m[6])*110;
       let e=null;if(lit&&lit.glow)e=c.map(v=>v*lit.glow);else if(m[4]||/diffuser/i.test(nm)){const k_=/Brake/.test(nm)?(lit&&lit.brake)||0:/Indicator/.test(nm)?0:(lit&&lit.head)||0;if(k_>0)e=c.map(v=>v*k_*3)}
       mat(c,e,sp,sh,m[3]<0.99?Math.max(0.25,m[3]):undefined);gl.drawElements(gl.TRIANGLES,count,gl.UNSIGNED_SHORT,start*2)}}
