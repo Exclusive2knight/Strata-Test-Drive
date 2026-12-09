@@ -3679,7 +3679,7 @@ function buildNetKit(){const K=KITMAP;for(const [x,y,ctrl,z] of K.nodes){const o
     /* bridges and ramps: the kit's heights at each point, resampled every 4 m along the edge (e.zp, read by ez) */
     if(kz){const D=[0];for(let i=1;i<P.length;i++)D.push(D[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]));const k=e.L/(D[D.length-1]||1),zp=[];
       for(let u=0;u<=e.L+4;u+=4){const d=Math.min(u/k,D[D.length-1]);let i=0;while(i<D.length-2&&D[i+1]<d)i++;const f=D[i+1]>D[i]?(d-D[i])/(D[i+1]-D[i]):0;zp.push(kz[i]+(kz[i+1]-kz[i])*clamp(f,0,1))}e.zp=zp;e.kitZ=1}}
-  kitNames(K);
+  kitNames(K);if(K.mtn)for(const e of EDGES)if(e.kitZ&&e.zp&&Math.max(...e.zp)>30){e.name="Strata Peak Rd";e.lim=30}
   /* revamp: the airport's own roads, built round where the layout put it; County Rd 40 (kit) arrives where Dingell and Rogell start */
   if(K.airport)aptNet((t,nm,pts,o)=>mkRoad(t,nm,fitR0(pts),o),[APT.cx-1000,APT.cy+5000]);
   /* the mall's six-lane Grand River Ave through its middle (the model was made round it), the same three stretches as the old map, moved with the mall */
@@ -3825,14 +3825,30 @@ function pathAt(P,d){const c=P.cum;if(P.L<1e-3)return [P.pts[0][0],P.pts[0][1],P
 // ---- height: steep hills (Lake Rd and Oak St climb over two of them), the Rouge River and its five bridges. Roads stay level across; junctions stay flat
 const HILLS=[[-930,-720,26,140],[-80,640,24,130],[-2050,700,28,200],[2000,-850,22,180],[-400,-1450,18,160],
   [1500,-1560,24,170],[-1550,-1600,26,160],[-700,1380,20,140],[2230,650,20,150],[1700,1430,16,140],[-2280,1150,22,170],[2300,-1250,18,150]];
-function hillZ(x,y){if(KITW)return 0;let z=0;for(const h of (W2?HILLS2:HILLS)){const dx=x-h[0],dy=y-h[1],d2=dx*dx+dy*dy,s2=h[3]*h[3];if(d2<12*s2)z+=h[2]*Math.exp(-d2/s2)}if(W2){const w=aptW(x,y);if(w>0)z+=(APT.z-z)*w;const wm=mallW(x,y);if(wm>0)z+=(MALL.z-z)*wm;const wt=tcW(x,y);if(wt>0)z+=(-0.1-z)*wt}return z}
+/* revamp: Strata Peak, the kit world's mountain. The layout (tools/kitmaps/world3.py) gives its foot and the uphill heading; the land is a
+   shape of its own (a slope up to the ridge the switchbacks climb, a peak behind it) pulled to the height of every road on it, so the
+   switchback legs sit on benches cut into the face. Baked once into an 8 m grid in the mountain's own frame */
+var MTN={g:null};
+function mtnShape(u,v){const ramp=50*smooth01(-90,290,u),pk=105*Math.exp(-((u-470)**2/170**2+v*v/270**2));return (ramp+pk)*(1-smooth01(560,900,u))*(1-smooth01(400,760,Math.abs(v)))}
+function mtnBuild(){MTN.g=null;const M=KITMAP&&KITMAP.mtn;if(!KITW||!M)return;const h=M.h*Math.PI/180,ux=Math.sin(h),uy=Math.cos(h),vx=Math.cos(h),vy=-Math.sin(h);
+  const U0=-260,U1=900,V0=-800,V1=800,S=8,NU=Math.round((U1-U0)/S),NV=Math.round((V1-V0)/S),loc=(x,y)=>{const dx=x-M.x,dy=y-M.y;return [dx*ux+dy*uy,dx*vx+dy*vy]};
+  const smp=[],B=new Map(),bk=(u,v)=>Math.floor(u/60)+","+Math.floor(v/60);
+  for(const e of EDGES){for(let u=0;u<=e.L;u+=5){const p=eAt(e,Math.min(u,e.L)),[a,b]=loc(p.x,p.y);if(a<U0-150||a>U1+150||b<V0-150||b>V1+150)continue;const z=ez(e,u),q=[a,b,z-0.3-mtnShape(a,b)];smp.push(q);const k=bk(a,b);(B.get(k)||B.set(k,[]).get(k)).push(q)}}
+  if(!smp.length)return;const G=new Float32Array((NU+1)*(NV+1));
+  for(let j=0;j<=NV;j++)for(let i=0;i<=NU;i++){const u=U0+i*S,v=V0+j*S;let sw=1/3600,sr=0;const cu=Math.floor(u/60),cv=Math.floor(v/60);
+    for(let a=-3;a<=3;a++)for(let b=-3;b<=3;b++){const L=B.get((cu+a)+","+(cv+b));if(!L)continue;for(const q of L){const w=1/((q[0]-u)**2+(q[1]-v)**2+16);sw+=w;sr+=w*q[2]}}
+    G[j*(NU+1)+i]=Math.max(0,mtnShape(u,v)+sr/sw)}
+  MTN.g=G;Object.assign(MTN,{loc,U0,V0,S,NU,NV,M})}
+function mtnZ(x,y){const T=MTN;if(!T.g)return 0;const [u,v]=T.loc(x,y),fi=(u-T.U0)/T.S,fj=(v-T.V0)/T.S;if(fi<=0||fj<=0||fi>=T.NU||fj>=T.NV)return 0;const i=Math.floor(fi),j=Math.floor(fj),a=fi-i,b=fj-j,W=T.NU+1,G=T.g;
+  return (G[j*W+i]*(1-a)+G[j*W+i+1]*a)*(1-b)+(G[(j+1)*W+i]*(1-a)+G[(j+1)*W+i+1]*a)*b}
+function hillZ(x,y){if(KITW)return MTN.g?mtnZ(x,y):0;let z=0;for(const h of (W2?HILLS2:HILLS)){const dx=x-h[0],dy=y-h[1],d2=dx*dx+dy*dy,s2=h[3]*h[3];if(d2<12*s2)z+=h[2]*Math.exp(-d2/s2)}if(W2){const w=aptW(x,y);if(w>0)z+=(APT.z-z)*w;const wm=mallW(x,y);if(wm>0)z+=(MALL.z-z)*wm;const wt=tcW(x,y);if(wt>0)z+=(-0.1-z)*wt}return z}
 const RIVER={x:150,w:44,water:-1.5};const riverX=y=>RIVER.x+25*Math.sin(y/400),riverD=W2?((x,y)=>w2WaterD(x,y)+RIVER.w/2):((x,y)=>Math.abs(x-riverX(y)));   // in the new world: distance from the nearest water, offset so that < RIVER.w/2 is in the water
 function riverCut(x,y){const d=riverD(x,y);return d<RIVER.w/2+14?-3.4*(1-smooth01(RIVER.w/2-6,RIVER.w/2+14,d)):0}
 const BRIDGE_H=5.2,BRIDGE_RAMP=125,BRIDGE_HALF=RIVER.w/2+8;
 // where a street crosses the freeway, the freeway dips into a shallow cut (2.4 m) and the street climbs onto a bridge (3.4 m): 5.8 m clearance
 const OV_H=3.4,OV_HALF=29,DIP_H=2.4,DIP_HALF=24,DIP_RAMP=100;
 // the new world's mountain roads: heights follow the ground, smoothed along the road (about 70 m either way) so the hairpins are not walls
-function w2Profiles(){const ok=e=>e.mtn||/^(road|lane|dirt|xway)$/.test(e.type),done=new Set();
+function w2Profiles(){const ok=e=>!e.kitZ&&(e.mtn||/^(road|lane|dirt|xway)$/.test(e.type)),done=new Set();   /* (kit roads keep the heights their pieces give them) */
   for(const e0 of EDGES){if(!ok(e0)||done.has(e0))continue;const inC=new Set([e0]);
     // the whole run of country road through plain bends and joins (not through junctions), in driving order
     const step=(n,from)=>{if(n.legs.length!==2)return null;const l=n.legs.find(l=>l.e!==from);return l&&ok(l.e)&&!inC.has(l.e)?l:null};
@@ -14338,7 +14354,7 @@ function fwAccelI(e,sg,l0,l1){const R=[];let a0=null;for(let u=l0;u<=l1+3;u+=3){
     if(on&&a0===null)a0=uu;else if(!on&&a0!==null){if(uu-a0>12)R.push([a0-2,uu+2]);a0=null}}return R}
 const HOUSE_MATS=["sofa","pillow","rug","wood","plant","pot","tv","art","white","tile","stove","steel","lamp","bin","bin2","prodR","prodB","prodY","prodG"];
 const SCN_TMP={};      // signal heads: lamp positions for drawing the lit lenses each frame
-function buildWorld(){try{gridSites()}catch(e){console.error(e)}try{yardSite()}catch(e){console.error(e)}try{frtSites()}catch(e){console.error(e)}retailSites();placeExtras();
+function buildWorld(){try{mtnBuild()}catch(e){console.error(e)}try{gridSites()}catch(e){console.error(e)}try{yardSite()}catch(e){console.error(e)}try{frtSites()}catch(e){console.error(e)}retailSites();placeExtras();
   const M_=()=>({P:[],N:[],I:[]}),mf=m=>meshFrom(m.P,m.N,m.I);
   const JN={p:{P:[],N:[],I:[],C:[],jk:4},k:M_(),w:M_()};   /* (the paved part carries road-kit texture coordinates: asphalt like the roads round it) */
   const road={c:M_(),h:M_(),d:M_()},wear={c:M_(),h:M_(),d:M_()},bikeL=M_(),white=M_(),yellow=M_(),kerb=M_(),walk=M_(),rumble=M_(),zebra=M_(),stopL=M_(),green=M_();
@@ -15220,6 +15236,10 @@ if(!rectFree(k,x,y,fa))return false;w2Put(k,x,y,fa,0);return true};
     if(W2&&Math.hypot(x-W2C.MT[0],y-W2C.MT[1])<1150){if(W2P.length<4000&&r()<0.55&&w2Free(x,y,4)){w2Put(r()<0.6?"t_pine_tall":"t_pine_small",x,y,r()*6.28,terrainH(x,y,d)-0.25);nt++}continue}
     if(r()<0.55&&d>30){const cx=x,cy=y;for(let k=0;k<4;k++){const tx=cx+(r()-0.5)*30,ty=cy+(r()-0.5)*30;if(dfAt(tx,ty)<14||riverD(tx,ty)<RIVER.w/2+8||orNoTree(tx,ty)||W2&&inFarm(tx,ty,6))continue;treeAt(tx,ty,terrainH(tx,ty,dfAt(tx,ty))-0.3,true);nt++;if(dfAt(tx,ty)<40||inOR(tx,ty))collAdd({tree:1,t:"c",x:tx,y:ty,r:0.35})}}
     else{treeAt(x,y,terrainH(x,y,d)-0.3,true);nt++;if(d<40||inOR(x,y))collAdd({tree:1,t:"c",x,y,r:0.35})}}
+  /* revamp: Strata Peak is wooded: pines over the slopes, thinning out toward the top, clear of the road and its benches */
+  if(KITW&&MTN.g){const M=MTN.M,h=M.h*Math.PI/180,ux=Math.sin(h),uy=Math.cos(h),vx=Math.cos(h),vy=-Math.sin(h);let np=0;
+    for(let n=0;n<14000&&np<1600;n++){const u=-60+r()*820,v=(r()-0.5)*1400,x=M.x+ux*u+vx*v,y=M.y+uy*u+vy*v,z=mtnZ(x,y);if(z<3||r()>0.35+0.65*(1-smooth01(70,120,z)))continue;
+      const d=dfAt(x,y);if(d<14||!clear(x,y,8)||W2&&inFarm(x,y,8))continue;if(W2P.length<6000&&w2Free(x,y,3.5)){w2Put(r()<0.6?"t_pine_tall":"t_pine_small",x,y,r()*6.28,terrainH(x,y,d)-0.25);np++}}}
   if(W2){   /* v333: the countryside, from the Strata Lite kit. Houses stand along the county roads (not dotted at random in the fields), every 180-450 m on either side,
      25-45 m back with a driveway and a mailbox at the road; a dozen roadside businesses (gas station, general store, diner, white church, motel, auto repair,
      used-car lot, self storage, cider mill, antique barn, farm stand, bait shop) each once, by crossroads and well apart; one of each civic landmark in the towns;
