@@ -12,11 +12,12 @@ def dist(a, b): return math.hypot(a["x"] - b["x"], a["y"] - b["y"])
 def dirv(h): return (math.sin(h * D2R), math.cos(h * D2R))
 def hd(dx, dy): return math.degrees(math.atan2(dx, dy)) % 360
 
+GR = [0.0]      # revamp: climb per metre for the pieces being laid (a ramp graded between two levels), see graded()
 def run(a, base, L):
     cur = a
     while L > 96.0005:
-        cur = K.add(base, cur)["out"]; L -= 96
-    if L > 0.05: cur = K.add(f"{base}@{L:.4f}", cur)["out"]
+        cur = K.add(f"{base}@96^{GR[0] * 96:.4f}" if GR[0] else base, cur)["out"]; L -= 96
+    if L > 0.05: cur = K.add(f"{base}@{L:.4f}" + (f"^{GR[0] * L:.4f}" if GR[0] else ""), cur)["out"]
     return cur
 
 def fill(a, b, base): return run(a, base, dist(a, b))
@@ -35,7 +36,7 @@ def arc(cur, base, P, T, Q):
     if R < MINR.get(base, 20): raise ValueError(f"{base}: radius {R:.1f} m too tight at {P[0]:.0f},{P[1]:.0f}")
     ARCS.append((base, R))
     n = max(1, math.ceil(L / 96 - 1e-9))
-    for _ in range(n): cur = K.add(f"{base}@{L / n:.4f}~{Rk:.4f}", cur)["out"]
+    for _ in range(n): cur = K.add(f"{base}@{L / n:.4f}~{Rk:.4f}" + (f"^{GR[0] * L / n:.4f}" if GR[0] else ""), cur)["out"]
     return cur
 
 def join(a, x, y, h_arrive, base):
@@ -53,6 +54,14 @@ def join_to(a, b, base, via=()):
     cur = a
     for (x, y, h) in via: cur = join(cur, x, y, h, base)
     join(cur, b["x"], b["y"], (b["h"] + 180) % 360, base)
+
+def graded(a, b, base, via=()):
+    """join_to from a to b, climbing evenly from a's height to b's: laid once to measure, taken up, and laid again graded"""
+    n_p, n_c, n_a = len(K.place), len(K.conns), len(ARCS)
+    join_to(a, b, base, via)
+    L = sum(float(nm.split("@")[1].split("~")[0].split("^")[0]) for nm, *_ in K.place[n_p:])
+    del K.place[n_p:]; del K.conns[n_c:]; del ARCS[n_a:]; a["used"] = False
+    GR[0] = (b["z"] - a["z"]) / L; join_to(a, b, base, via); GR[0] = 0.0
 
 def wiggle(a, b, n, amp):
     """n waypoints between a and b, pushed sideways at random up to amp metres, headings along the way"""
@@ -196,12 +205,18 @@ def carriageway(rev):
         if rev: ux, uy = dirv(h); s0 = (s0[0] + ux * L, s0[1] + uy * L); h = (h + 180) % 360
         if cur is None: st = K.start("fwy3g_st96@48", s0[0], s0[1], h); first = st["in"]; cur = st["out"]; done = 48
         else: cur = join(cur, s0[0], s0[1], h, "fwy3g_st96"); done = 0
+        if k == CL:          # the cloverleaf: exit, up 7 m over M-59 on the weaving section between the two loops, down, entrance
+            cur = run(cur, "fwy3g_st96", L / 2 - 804 - done); ex = K.add("fwy3g_exit_336", cur); cur = K.add("fwy3g_rise7_240", ex["out"])["out"]
+            W = K.add("fwy3g_weave_aux_lane_456", cur); cur = K.add("fwy3g_fall7_240", W["out"])["out"]
+            en = K.add("fwy3g_entrance_432", cur); cur = run(en["out"], "fwy3g_st96", L - L / 2 - 900)
+            ramps[k] = (ex["ramp"], en["ramp"], W["ramp_in"], W["ramp_out"]); continue
         pre = L / 2 - 755.8 - done
         cur = run(cur, "fwy3g_st96", pre); ex = K.add("fwy3g_exit_336", cur); cur = run(ex["out"], "fwy3g_st96", 839.6)
         en = K.add("fwy3g_entrance_432", cur); cur = run(en["out"], "fwy3g_st96", L - L / 2 - 419.8 - 432)
         ramps[k] = (ex["ramp"], en["ramp"])
     join(cur, first["x"], first["y"], (first["h"] + 180) % 360, "fwy3g_st96")
     return ramps
+CL = 5          # the east side: a full cloverleaf with M-59 instead of a diamond
 RA = carriageway(False); RB = carriageway(True)
 
 def terminal(exit_ramp, entr_ramp):
@@ -215,7 +230,50 @@ def terminal(exit_ramp, entr_ramp):
 def centroid(): return (sum(v[0] for v in V) / NV, sum(v[1] for v in V) / NV)
 GC = centroid()
 DIAM = {}
+def cloverleaf(k):
+    """I-38 (up on the weaving section) over M-59, a short four-lane freeway: a loop ramp in each quadrant for the left turns,
+    an outer ramp round it for the right turns, each freeway weaving between its two loops. M-59 hands over to the game's own
+    road at each end (60 m), then a five-lane street carries on. Local frame: y along I-38's A carriageway, x to its right."""
+    s0, h, L = SIDES[k]; F = dirv(h); R = dirv(h + 90); P0 = (s0[0] + F[0] * L / 2, s0[1] + F[1] * L / 2)
+    W = lambda x, y: (P0[0] + x * R[0] + y * F[0], P0[1] + x * R[1] + y * F[1])
+    H = lambda vx, vy: hd(vx * R[0] + vy * F[0], vx * R[1] + vy * F[1])
+    gB = 150.0; XE = 228 + gB + 432
+    def fwy(x0, sg):      # one M-59 carriageway from x0 heading sg (+1 inward, along +x): st, exit, st, weave, st, entrance
+        st = K.start("fwy2b_st96", *W(x0, 0), H(sg, 0)); c = K.add("fwy2b_exit_336", st["out"]); ex = c["ramp"]
+        c = run(c["out"], "fwy2b_st96", gB); w = K.add("fwy2b_weave_aux_lane_456", c); c = run(w["out"], "fwy2b_st96", gB)
+        en = K.add("fwy2b_entrance_432", c); return st["in"], en["out"], ex, en["ramp"], w["ramp_in"], w["ramp_out"]
+    eb = fwy(-XE, 1); wb = fwy(XE, -1)
+    # the north-east quadrant in local terms (x, y, direction): the loop from I-38 A to M-59 westbound, the outer ramp from M-59
+    # westbound to I-38 A; the other three are this turned round and mirrored
+    LOOP = [(96.35, 288, 1, 0), (228, 288, 1, 0), (288, 228, 0, -1), (288, 86.75, 0, -1)]
+    OUTR = [(318, 86.75, 0, 1), (318, 318, 0, 1), (258, 378, -1, 0), (126.35, 378, -1, 0)]
+    def tf(P, sx, sy, rev):
+        Q = [(x * sx, y * sy, vx * sx, vy * sy) for (x, y, vx, vy) in P]
+        if rev: Q = [(x, y, -vx, -vy) for (x, y, vx, vy) in Q[::-1]]
+        return [(*W(x, y), H(vx, vy)) for (x, y, vx, vy) in Q]
+    A, B = RA[k], RB[k]
+    # (from, to, waypoints): A = I-38 A (+y), B = I-38 B (-y); eb = M-59 inward (+x), wb = outward (-x)
+    graded(A[3], wb[4], "ramp1_st96", tf(LOOP, 1, 1, False))        # NE loop: A -> wb
+    graded(B[3], eb[4], "ramp1_st96", tf(LOOP, -1, -1, False))      # SW loop: B -> eb
+    graded(eb[5], A[2], "ramp1_st96", tf(LOOP, 1, -1, True))        # SE loop: eb -> A
+    graded(wb[5], B[2], "ramp1_st96", tf(LOOP, -1, 1, True))        # NW loop: wb -> B
+    join_to(wb[2], A[1], "ramp1_st96", tf(OUTR, 1, 1, False))       # NE outer: wb -> A
+    join_to(eb[2], B[1], "ramp1_st96", tf(OUTR, -1, -1, False))     # SW outer: eb -> B
+    join_to(A[0], eb[3], "ramp1_st96", tf(OUTR, 1, -1, True))       # SE outer: A -> eb
+    join_to(B[0], wb[3], "ramp1_st96", tf(OUTR, -1, 1, True))       # NW outer: B -> wb
+    # the hand-overs: M-59's ends (both carriageways meet on the median line), 60 m of the game's road, then a five-lane street
+    ends = {}; K.clover = {"name": "M-59", "c": [round(P0[0], 2), round(P0[1], 2)], "r": XE + 80, "links": []}
+    for sg in (1, -1):
+        P = W(sg * XE, 0); Q = W(sg * (XE + 60), 0); st = K.start("city5_st96@24", *Q, H(sg, 0))
+        CLS.extend([st["in"]] + [c for c in K.conns if c["used"] is False and abs(c["x"] - P[0]) < 0.05 and abs(c["y"] - P[1]) < 0.05])
+        K.clover["links"].append([round(P[0], 3), round(P[1], 3), round(Q[0], 3), round(Q[1], 3)]); ends[sg] = st["out"]
+    inner = min((1, -1), key=lambda sg: math.hypot(ends[sg]["x"] - GC[0], ends[sg]["y"] - GC[1]))
+    K.clover["out"] = [round(v, 2) for v in W(-inner * (XE + 84), 0)]
+    return {"in": ends[inner], "out": ends[-inner], "c": P0}
+
+CLS = []          # the cloverleaf's hand-overs (listed with K.stubs below)
 for k in range(NV):
+    if k == CL: DIAM[k] = cloverleaf(k); continue
     TA = terminal(*RA[k]); TB = terminal(*RB[k])
     la, lb = [TA["leg_E"], TA["leg_W"]], [TB["leg_E"], TB["leg_W"]]
     ia, ib = min(((a, b) for a in la for b in lb), key=lambda q: dist(*q))
@@ -261,7 +319,7 @@ def suburb(entry, D=160.0):
 # Old map: mall centre (-3100, 0), the boulevard from x = -2710 (east end) to -3600 (west end). Here the centre is MC.
 MC = (-1520.0, 470.0); K.mall = {"cx": MC[0], "cy": MC[1]}
 ME = (MC[0] + 390.0, MC[1]); MW = (MC[0] - 500.0, MC[1])
-K.stubs = []
+K.stubs = list(CLS)
 for k, nm in link.items():
     if nm == "W":
         t = K.add("city4_to_city5_turnlane_48", DT_OUT[nm]); end = join(t["out"], ME[0], ME[1], 270.0, "city5_st96"); K.stubs.append(end)
@@ -392,6 +450,7 @@ NORTH_K = max(DIAM, key=lambda k: DIAM[k]["c"][1])                 # the interch
 J = {}
 for k in order:
     cx, cy = DIAM[k]["c"]; h_out = ang_from(C0, (cx, cy)) + rnd.uniform(-8, 8); ux, uy = dirv(h_out); r = rnd.uniform(950, 1250)
+    if k == CL: r += 550                              # the cloverleaf reaches further out: its crossroads too
     J[k] = K.start("x_rural2_4way", cx + ux * r, cy + uy * r, h_out % 360)       # leg_S faces back to the interchange, leg_N out
     a = DIAM[k]["out"]; c = K.add("city5_to_city4_48", a)["out"]; c = K.add("city4_to_city2_narrow_48", c)["out"]
     b = J[k]["leg_S"]; join_to(c, b, "rural2_st96", via=wiggle(c, b, 1, 90))

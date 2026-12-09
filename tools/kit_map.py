@@ -135,7 +135,7 @@ class Kit:
 PROF = {"CITY2": ("col", {}), "CITY4": ("art", {}), "CITY5": ("art", {"m": 3.6}), "CITY6D": ("blvd", {"m": 5.1, "shL": 0.2}),
         "CITY8D": ("blvd", {"n": 4, "m": 5.1, "shL": 0.2}), "BLVD6D": ("blvd", {"m": 14.0}), "RES2": ("res", {}), "RES2P": ("st", {}),
         "RURAL2": ("road", {}), "RURAL2P": ("road", {}), "FOREST2": ("road", {}), "RAMP1": ("ramp", {}), "RAMP2": ("ramp", {"n": 2, "m": -7.2}),
-        "ONEWAY3": ("sd", {"n": 3, "m": -10.8}), "SVC3": ("sd", {"n": 3, "m": -10.8}), "SVC2": ("sd", {}), "FWY3G": ("fwyc", {}), "FWY3B": ("fwyc", {"m": 0.6})}
+        "ONEWAY3": ("sd", {"n": 3, "m": -10.8}), "SVC3": ("sd", {"n": 3, "m": -10.8}), "SVC2": ("sd", {}), "FWY3G": ("fwyc", {}), "FWY3B": ("fwyc", {"m": 6.3}), "FWY2B": ("fwyc", {"n": 2, "m": 6.3})}
 LANES = {"CITY2": 1, "RES2": 1, "RES2P": 1, "RURAL2": 1, "CITY4": 2, "CITY5": 2, "CITY6D": 3, "CITY8D": 4, "BLVD6D": 3, "RAMP1": 1, "RAMP2": 2, "RURAL2P": 1}
 # revamp: each two-way kit profile's real paved half-width (curb, lawn and sidewalk included, measured off the pieces): builders keep clear of it
 KW = {"CITY2": 6.75, "CITY4": 9.9, "CITY5": 11.85, "CITY6D": 15.75, "BLVD6D": 22.05, "RES2": 7.35, "RES2P": 9.2, "RURAL2": 6.15, "RURAL2P": 6.15, "FOREST2": 4.25}
@@ -185,13 +185,21 @@ def graph(K, names=None):
     RAMPJ = {"fwy3g_exit_336": (-140, [(21.75, -185), (22.75, -196), (24.49, -216), (27.01, -236), (29.58, -256), (32.1, -276), (34.24, -296), (35.74, -316)]),
              "fwy3g_entrance_432": (-310, [(21.75, -240), (21.75, -160), (22.75, -140), (24.49, -120), (27.02, -100), (29.58, -80), (32.1, -60), (34.24, -40), (35.74, -20)]),
              "fwy3g_exit_2lane_480": (-200, [(23.4, -270), (27.0, -400)]), "fwy3g_entrance_2lane_528": (-400, [(23.4, -300), (26.0, -100)])}
+    # revamp: the weaving section between two loops (one node 40 m past its middle, so the nodes of the four carriageways of a cloverleaf,
+    # whose weaving sections are all centred on the crossing, stay apart: the loop in joins the auxiliary lane, the loop out leaves it)
+    RAMPJ["fwy3g_weave_aux_lane_456"] = (-268, {"ramp_in": [(21.75, -200), (21.75, -160), (22.75, -140), (24.49, -120), (27.02, -100), (29.58, -80), (32.1, -60), (34.24, -40), (35.74, -20)],
+                                                "ramp_out": [(21.75, -305), (22.75, -316), (24.49, -336), (27.01, -356), (29.58, -376), (32.1, -396), (34.24, -416), (35.74, -436)]})
+    # the two-lane barrier-median carriageway (M-59): the same ramps 9.6 m nearer the median (lanes from 3.15 m instead of 9.15 m, one fewer)
+    sh = lambda V: [(x - 9.6, z) for x, z in V]
+    for a_, b_ in (("fwy3g_exit_336", "fwy2b_exit_336"), ("fwy3g_entrance_432", "fwy2b_entrance_432")): RAMPJ[b_] = (RAMPJ[a_][0], sh(RAMPJ[a_][1]))
+    RAMPJ["fwy2b_weave_aux_lane_456"] = (-268, {c: sh(v) for c, v in RAMPJ["fwy3g_weave_aux_lane_456"][1].items()})
     for i, cs in byp.items():
         if i in linear: continue
         nm, px, py, ph, pz = K.place[i]
         if nm in RAMPJ:
             zn, via = RAMPJ[nm]; jx, jy = K.tw(0, zn, px, py, ph); jz = pz
             for c in cs:
-                if c["prof"].startswith("RAMP"): jin[(i, c["name"])] = [K.tw(vx, vz, px, py, ph) + (pz,) for vx, vz in via] + [(c["x"], c["y"], c["z"])]
+                if c["prof"].startswith("RAMP"): jin[(i, c["name"])] = [K.tw(vx, vz, px, py, ph) + (pz,) for vx, vz in (via[c["name"]] if isinstance(via, dict) else via)] + [(c["x"], c["y"], c["z"])]
             jpos[i] = (jx, jy, jz); nodes.append([round(jx, 3), round(jy, 3), "merge", round(jz, 3)]); continue
         jx = sum(c["x"] for c in cs) / len(cs); jy = sum(c["y"] for c in cs) / len(cs); jz = sum(c["z"] for c in cs) / len(cs)
         ctrl = "signal" if nm.startswith("x_city") or nm.startswith("x_blvd") or nm.startswith("x_oneway") or nm.startswith("x_svc") else None
@@ -297,7 +305,7 @@ if __name__ == "__main__":
             x0, x1, z0, z1 = bb[b]; cx, cz = (x0 + x1) / 2, (z0 + z1) / 2
             wx, wy = K.tw(cx, cz, x, y, h)
             ex.append([round(wx, 1), round(wy, 1), round(h, 1), round((z1 - z0) / 2, 1), round((x1 - x0) / 2, 1)])
-    json.dump({"place": K.place, "ex": ex, "start": getattr(K, "start_pt", None), "airport": getattr(K, "airport", None), "mall": getattr(K, "mall", None), "garage": getattr(K, "garage", None), "park": getattr(K, "park", None), "pad": getattr(K, "pad", None), "citypark": getattr(K, "citypark", None), "tc": getattr(K, "tc", None), "drawbridge": getattr(K, "drawbridge", None), "mtn": getattr(K, "mtn", None), "town": getattr(K, "town", None), "city2": getattr(K, "city2", None), "stubs": stubs if "stubs" in dir() else [], "kj": getattr(K, "kj", []), "knet": getattr(K, "knet", None), "water": getattr(K, "water", []), "city": getattr(K, "city", None), "nodes": nodes, "edges": edges, "joints": joints, "bad": bad, "open": opn}, open(out, "w"), separators=(",", ":"))
+    json.dump({"place": K.place, "ex": ex, "start": getattr(K, "start_pt", None), "airport": getattr(K, "airport", None), "mall": getattr(K, "mall", None), "garage": getattr(K, "garage", None), "park": getattr(K, "park", None), "pad": getattr(K, "pad", None), "citypark": getattr(K, "citypark", None), "tc": getattr(K, "tc", None), "drawbridge": getattr(K, "drawbridge", None), "mtn": getattr(K, "mtn", None), "town": getattr(K, "town", None), "city2": getattr(K, "city2", None), "clover": getattr(K, "clover", None), "stubs": stubs if "stubs" in dir() else [], "kj": getattr(K, "kj", []), "knet": getattr(K, "knet", None), "water": getattr(K, "water", []), "city": getattr(K, "city", None), "nodes": nodes, "edges": edges, "joints": joints, "bad": bad, "open": opn}, open(out, "w"), separators=(",", ":"))
     print(f"graph: {len(nodes)} junctions, {len(edges)} edges")
     print(f"{len(K.place)} pieces, {len(joints)} joints, {len(bad)} BAD joints, {len(opn)} open ends, {len(getattr(K, 'stubs', []))} hand-overs to the game's own roads")
     for b in bad[:20]: print("  BAD", b)
