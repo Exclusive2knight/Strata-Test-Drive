@@ -19122,7 +19122,11 @@ function gigDone(){try{if(achCount("gigs")>=10)achHit("gigs10")}catch(e){}const 
   else if(J.svc==="tow"&&J.hits){pay*=0.8;note=" (you damaged the customer's car: -20%)"}
   else if(J.svc==="ride"){const stars=Math.max(1,5-J.hits*2-Math.min(2,Math.floor(J.hard/2)));GIG.rating=(GIG.rating*GIG.ratings+stars)/(GIG.ratings+1);GIG.ratings++;tip=stars===5?Math.round((1+Math.random()*5)*100)/100:0;note=` · ${J.stops[0].who} rated you ${"★".repeat(stars)}${"☆".repeat(5-stars)}`}
   else if(J.hits){tip=0;note+=" (damaged order: no tip)"}
+  /* revamp: careers. Every service has its own level: each finished job is experience in it, and each level pays 5% more (up to +45% at level 10) */
+  const LV=GIG.lv||(GIG.lv={}),n0=LV[J.svc]||0,lv0=gigLevel(n0);LV[J.svc]=n0+1;const lv1=gigLevel(n0+1);pay*=1+0.05*(lv0-1);if(lv0>1)note+=` · level ${lv0} (+${(lv0-1)*5}%)`;
+  if(lv1>lv0)setTimeout(()=>{beep(1760,.12,"sine",.12);toast(`⭐ ${GIG_SVC[J.svc].name}: level ${lv1}. Jobs pay ${(lv1-1)*5}% more`)},2500);
   const tot=Math.round((pay+tip)*liveCash()*100)/100;ECON.cash+=tot;bankTx(`${GIG_SVC[J.svc].name} payout${liveCash()>1?" ("+liveCash()+"× cash event)":""}`,tot);GIG.earned+=tot;GIG.trips++;if(GIG.trips===5)setTimeout(()=>txt("Dana · Westport Freight","Saw your ratings on the app. If you've got a van or truck, try Freight: it pays more"),5000);if(GIG.earned>1000)setTimeout(()=>txt("Marcus","you made a grand doing gigs?? lunch is on you","gig1k"),4000);bankSave();beep(1568,.15,"sine",.14);gigEnd(`${GIG_SVC[J.svc].ic} Job done: +${money2(tot)}${note}`)}
+function gigLevel(n){return Math.min(10,1+Math.floor(Math.sqrt((n||0)/2)))}   /* 2 jobs: level 2, 8: level 3, 18: 4, ... 162: 10 */
 function gigTick(dt){if(!st.started)return;const now=performance.now();
   if(GIG.online&&!GIG.job&&GIG.svc!=="valet"){if(GIG.offer&&now>GIG.offer.exp){GIG.offer=null;if(PHONE.open&&PHONE.app==="gig")phRender(true)}if(!GIG.offer){GIG.nextT=(GIG.nextT??3)-dt;if(GIG.nextT<=0){GIG.nextT=5+Math.random()*6;try{gigOffer()}catch(e){}if(!GIG.offer&&!GIG.job)GIG.nextT=2}}}
   const J=GIG.job;if(!J)return;const S=J.stops[J.i],px=st.walk?st.walk.x:car.px,py=st.walk?st.walk.y:car.py;
