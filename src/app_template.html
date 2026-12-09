@@ -4398,7 +4398,7 @@ function retailSites(){if(XSITES.some(S=>S.custom))return;
   XSITES.push({kind:"lot",custom:true,drive:true,x:(GAR.wEdge+GAR.x0+0.6)/2,y:GAR.cy+12,L:GAR.x0+0.6-GAR.wEdge,D:8,U:[1,0],N:[0,1],stalls:[]});
   XSITES.push({kind:"lot",custom:true,drive:true,x:(GAR.x1-0.6+GAR.eEdge)/2,y:GAR.cy-12,L:GAR.eEdge-GAR.x1+0.6,D:8,U:[1,0],N:[0,1],stalls:[]});
   for(const T of RETAIL_STN)XSITES.push({kind:"stn",custom:true,x:T.x,y:T.s*(RB0+15.5),L:40,D:30,U:[1,0],N:[0,T.s],name:T.name})}
-function fluidBaseGroundAt(x,y){if(SITE_ON){const g=siteGround(x,y);if(g)return g}if(typeof RWX_ON!=="undefined"&&RWX_ON.z){const g=rwXGround(x,y);if(g)return g}if(TUN.on&&TUN.g&&Math.abs(x-TUN.xc)<TUN.Wc+40&&y>=TUN.yc0&&y<=TUN.yc1&&!tunIn(x,y,0.3))return {h:hillZ(x,y),mu:MAP.offMu,kind:"grass"};   /* on the ridge or above the cut walls */
+function fluidBaseGroundAt(x,y){if(UCUT&&UCUT.list.length){const g=ucutGround(x,y);if(g)return g}if(SITE_ON){const g=siteGround(x,y);if(g)return g}if(typeof RWX_ON!=="undefined"&&RWX_ON.z){const g=rwXGround(x,y);if(g)return g}if(TUN.on&&TUN.g&&Math.abs(x-TUN.xc)<TUN.Wc+40&&y>=TUN.yc0&&y<=TUN.yc1&&!tunIn(x,y,0.3))return {h:hillZ(x,y),mu:MAP.offMu,kind:"grass"};   /* on the ridge or above the cut walls */
   if(TUN.on&&tunIn(x,y,0.3)){const g=groundAt0(x,y);if(g.kind==="road")return g;const zr=tunZr(y);return {h:zr,mu:Math.abs(x-TUN.xc)<TUN.tI?0.7:1.0,kind:Math.abs(x-TUN.xc)<TUN.tI?"grass":"pavement"}}if(inTC(x,y))return tcH(x,y);if(ORP.ready&&inOR(x,y))return orH(x,y,groundAt0(x,y));return groundAt0(x,y)}
 function groundAt0(x,y){
   {const S=XSITES.length&&inExtra(x,y,0);if(S)return S.kind==="stn"?G_PAD:G_LOT}
@@ -7366,7 +7366,7 @@ function weatherTick(dt){
   if(wxOn()&&WX.next==="snow"&&ambF()>36)WX.next="rain";else if(wxOn()&&st.tempF!=null&&st.tempF!=="auto"&&WX.next==="rain"&&ambF()<30)WX.next="snow";   // too warm to snow: it rains; set it below freezing and rain turns to snow
   if(WX.next!==WX.cur){WX.w=Math.max(0,WX.w-dt/10);if(WX.w<=0.001)WX.cur=WX.next}
   else WX.w=WX.cur==="clear"?Math.max(0,WX.w-dt/10):Math.min(1,WX.w+dt/14);
-  try{wtrTick(dt)}catch(e){}try{wxWheels()}catch(e){}try{gridTick(dt)}catch(e){console.error(e)}
+  try{wtrTick(dt)}catch(e){}try{wxWheels()}catch(e){}try{gridTick(dt)}catch(e){console.error(e)}try{ucutTick(dt)}catch(e){console.error(e)}
   try{wxRealTick(dt)}catch(e){}try{eqTick(dt);snmTick(dt);plowAiTick(dt)}catch(e){console.error(e)}
   const sl=wxOn()?snowHere(car.px,car.py):0,surf=wxOn()?(sl>0.3?"snow":WXR.wet>0.3||(WXR.snow>0.1&&snmSaltAt(car.px,car.py)>0.2)?"wet":"dry"):WX.cur==="rain"&&WX.w>0.35?"wet":WX.cur==="snow"&&WX.w>0.45?"snow":"dry";
   if(st.surface!==surf&&!(TUN.g&&tunAt(car.px,car.py)&&Math.abs(car.px-TUN.xc)<TUN.Wc&&car.py>TUN.y0+30&&car.py<TUN.y1-30))st.surface=surf;else if(TUN.g&&car.py>TUN.y0+30&&car.py<TUN.y1-30&&Math.abs(car.px-TUN.xc)<TUN.Wc)st.surface="dry";   /* dry deep inside the tunnel */
@@ -7374,6 +7374,58 @@ function weatherTick(dt){
   if(au.ctx){const c=au.ctx;if(!au.rain){const b=c.createBuffer(1,c.sampleRate*2,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
       const s=c.createBufferSource();s.buffer=b;s.loop=true;const f=c.createBiquadFilter();f.type="bandpass";f.frequency.value=2600;f.Q.value=0.4;const g=c.createGain();g.gain.value=0;s.connect(f);f.connect(g);g.connect(au.master);s.start();au.rain={g,f}}
     const v=WX.cur==="rain"&&!tunAt(car.px,car.py)?WX.w*(st.cam===1?0.09:0.05):0;au.rain.g.gain.setTargetAtTime(v,c.currentTime,0.4);au.rain.f.frequency.setTargetAtTime(st.cam===1?1500:2800,c.currentTime,0.3)}}
+// ======================================================================= revamp: what's under the streets (kit world)
+/* Every street outside the freeways has a water main under one side and a gas main under the other (a sewer down the middle); hydrants
+   stand behind the kerb. Now and then a main breaks: water bubbles up through the asphalt and floods the lane (slippery, deep enough to
+   throw spray), or gas hisses out of a crack. A crew comes: cones close the lane, the asphalt saw cuts a rectangle, the excavator digs
+   down to the pipe (the hole really goes into the road), the pump keeps it dry, the pipe is clamped, the hole is filled and paved over.
+   The fresh patch stays in the road for good (saved). Knock a hydrant over and it gushes until the water department shuts it off. */
+var UCUT={list:[],t:240,patch:[]};try{UCUT.patch=JSON.parse(localStorage.getItem("mstrata.patch")||"[]")}catch(e){}
+const UC_PH=[["break",90],["crew",30],["saw",25],["dig",70],["repair",60],["fill",40],["pave",30]];
+function ucutPhase(C){let t=C.t;for(const [k,d] of UC_PH){if(t<d)return {k,f:t/d};t-=d}return {k:"done",f:1}}
+function ucutMake(e,u,kind){const sd=kind==="gas"?-1:1,t=sd*Math.max(1.8,laneOff(e,0)+0.2),p=ePt(e,u,t),hl=kind==="hydrant"?0:1.8,hw=kind==="hydrant"?0:1.1;
+  return {e,u,kind,x:p[0],y:p[1],h:p[2],z:ez(e,u),hl,hw,t:0,depth:0,cones:[],tside:t}}
+/* a new break somewhere near you every few minutes (more often below freezing: frozen ground cracks old mains) */
+function ucutTick(dt){if(!KITW)return;UCUT.t-=dt*(ambF()<28?2.2:1);if(UCUT.t<=0&&UCUT.list.length<2){UCUT.t=360+Math.random()*360;
+    const E=EDGES.filter(e=>e.kit&&!e.ow&&!e.kspan&&!e.gap&&/^(col|res|st|art|road)$/.test(e.type)&&e.L>120);for(let k=0;k<20;k++){const e=E[Math.floor(Math.random()*E.length)];const m=eAt(e,e.L/2),d=Math.hypot(m.x-car.px,m.y-car.py);
+      if(d<250||d>1100)continue;if(UCUT.list.some(C=>C.e===e))continue;UCUT.list.push(ucutMake(e,40+Math.random()*(e.L-80),Math.random()<0.7?"water":"gas"));break}}
+  for(let i=UCUT.list.length-1;i>=0;i--){const C=UCUT.list[i];C.t+=dt;const P=ucutPhase(C);
+    if(P.k!=="break"&&!C.cones.length&&C.kind!=="hydrant"){/* the crew closes the lane: a taper of cones, the work area coned off */const e=C.e,dir=C.tside>0?-1:1,s_=dir>0?C.u:e.L-C.u;
+      for(let d=-34;d<=8;d+=4){const c=evStatic("cone",e,dir,s_+d,d<-14?laneOff(e,0)-1.6+1.6*(d+34)/20:laneOff(e,0));c.rwK="rw_drum";C.cones.push(c)}}
+    C.depth=P.k==="dig"?1.8*P.f:P.k==="repair"?1.8:P.k==="fill"?1.8*(1-P.f):0;
+    if(C.kind==="hydrant"&&C.t>150){UCUT.list.splice(i,1);continue}
+    if(P.k==="done"){const S=new Set(C.cones);cars=cars.filter(c=>!S.has(c));if(C.kind!=="hydrant"){UCUT.patch.push([+C.x.toFixed(2),+C.y.toFixed(2),+C.h.toFixed(3),+(C.z||0).toFixed(2),C.hl+0.4,C.hw+0.4]);if(UCUT.patch.length>80)UCUT.patch.shift();try{localStorage.setItem("mstrata.patch",JSON.stringify(UCUT.patch))}catch(e){}}UCUT.list.splice(i,1);continue}
+    const d=Math.hypot(C.x-car.px,C.y-car.py);if(d<160&&!C.told){C.told=true;toast(C.kind==="gas"?"⚠️ Gas leak ahead: the street smells of gas, a crew is on the way":C.kind==="hydrant"?"💦 A hydrant's gushing":"💧 Water main break ahead: the lane's flooded")}}}
+/* the open hole and the flood, for the ground under the wheels */
+function ucutGround(x,y){for(const C of UCUT.list){const dx=x-C.x,dy=y-C.y;if(dx*dx+dy*dy>400)continue;const c=Math.cos(C.h),s_=Math.sin(C.h),lx=dx*c+dy*s_,ly=-dx*s_+dy*c,P=ucutPhase(C);
+    if(C.depth>0.05&&Math.abs(lx)<C.hl&&Math.abs(ly)<C.hw)return {h:C.z-C.depth,mu:0.6,kind:"dirt"};
+    if((C.kind==="water"&&(P.k==="break"||P.k==="crew"||P.k==="saw"))||C.kind==="hydrant"){const R=C.kind==="hydrant"?6:3+Math.min(1,C.t/60)*6,Rw=Math.min(R,ucutHalf(C));if((lx/R)**2+(ly/Rw)**2<1)return {h:C.z+0.01,mu:0.45,kind:"road",flood:1}}}return null}
+/* water spreads along the gutter, not over the kerb: half its width is about a lane and a half */
+function ucutHalf(C){return C.kind==="hydrant"?5:LANE*0.95}
+/* the holes as cut-outs of the road and the ground (the shader's cut boxes) */
+function pitUniforms(){const L=UCUT.list.filter(C=>C.depth>0.05);if(!L.length)return false;const A=new Float32Array(32),B=new Float32Array(32);L.slice(0,8).forEach((C,i)=>{A.set([C.x,C.y,C.hl,C.hw],i*4);B.set([C.z-C.depth,Math.cos(C.h),Math.sin(C.h),C.z+0.25],i*4)});gl.uniform4fv(U.uMC,A);gl.uniform4fv(U.uMC2,B);return true}
+function ucutHydrant(o){const e=[...edgesNear(o.x,o.y,20)][0];if(!e)return;const p=eProj(e,o.x,o.y);const C=ucutMake(e,p.u,"hydrant");C.x=o.x;C.y=o.y;C.z=groundAt(o.x,o.y).h||0;UCUT.list.push(C);toast("💦 You knocked over a fire hydrant: it's gushing! The water department will shut it off")}
+/* drawing: the crew's kit (worksite models), the hole's walls and floor, the pipe, the dirt pile, the water */
+function ucutDraw(ex,ey){const t=performance.now()/1000;
+  for(const P of UCUT.patch){if((P[0]-ex)**2+(P[1]-ey)**2>250*250)continue;dBox("patchN",P[0],P[1],P[3]+0.012,P[4]*2,0.012,P[5]*2,-P[2])}
+  for(const C of UCUT.list){if((C.x-ex)**2+(C.y-ey)**2>500*500)continue;const P=ucutPhase(C),c=Math.cos(C.h),s_=Math.sin(C.h),W=(a,b)=>[C.x+c*a-s_*b,C.y+s_*a+c*b],z=C.z;
+    if(C.kind==="water"&&(P.k==="break"||P.k==="crew"||P.k==="saw")||C.kind==="hydrant"){const R=C.kind==="hydrant"?6:3+Math.min(1,C.t/60)*6,Rw=Math.min(R,ucutHalf(C));for(let k=-4;k<=4;k++){const f=k/5,w=Math.sqrt(Math.max(0,1-f*f)),q=[C.x+c*R*f,C.y+s_*R*f];dBox("flood",q[0],q[1],z+0.015+Math.abs(k)*0.0004,R*0.24,0.012,Rw*2*w+0.4,-C.h)}
+      const H=C.kind==="hydrant"?4+Math.sin(t*9)*0.6:0.4+Math.abs(Math.sin(t*3))*0.5;for(let k=0;k<4;k++)dBox("spray",C.x+Math.sin(t*5+k)*0.15,C.y+Math.cos(t*4+k)*0.15,z,0.3-k*0.05,H*(1-k*0.18),0.3-k*0.05,t+k)}
+    if(C.kind==="gas"&&(P.k==="break"||P.k==="crew")&&Math.sin(t*11)>0)dBox("haze",C.x,C.y,z,1.2,0.6,1.2,t);
+    if(C.kind==="hydrant")continue;
+    if(P.k==="saw"||P.k==="dig"){for(const [a,b,w,d] of [[0,C.hw,C.hl*2,0.05],[0,-C.hw,C.hl*2,0.05],[C.hl,0,0.05,C.hw*2],[-C.hl,0,0.05,C.hw*2]]){const q=W(a,b);dBox("cut",q[0],q[1],z+0.012,w,0.01,d,-C.h)}}
+    if(C.depth>0.05){const D=C.depth;for(const [a,b,w,d] of [[0,C.hw,C.hl*2,0.06],[0,-C.hw,C.hl*2,0.06],[C.hl,0,0.06,C.hw*2],[-C.hl,0,0.06,C.hw*2]]){const q=W(a,b);dBox("pitW",q[0],q[1],z-D,w,D,d,-C.h)}
+      dBox("pitF",C.x,C.y,z-D-0.05,C.hl*2,0.05,C.hw*2,-C.h);
+      if(D>1.2){/* the main, along the street, at the bottom of the hole: a break, then a clamp */const q=W(0,0);dBox("pipe",q[0],q[1],z-D+0.15,C.hl*2+0.2,0.42,0.42,-C.h);if(P.k==="repair")dBox(P.f>0.4?"clamp":"cut",q[0],q[1],z-D+0.1,0.5,0.52,0.52,-C.h)}
+      /* the spoil pile beside the hole */const pl=Math.min(1,D/1.8),q=W(0,-(C.hw+1.8));for(let k=0;k<3;k++)dBox("spoil",q[0],q[1],z,2.8-k*0.7,0.45*pl,2.2-k*0.6,-C.h+k)}
+    if(P.k==="pave"||P.k==="fill"&&P.f>0.9)dBox("patchN",C.x,C.y,z+0.012,C.hl*2+0.8,0.012,C.hw*2+0.8,-C.h)}}
+/* the crew's machines and kit, drawn with the props */
+function ucutProps(ex,ey,gz){const t=performance.now()/1000;for(const C of UCUT.list){if(C.kind==="hydrant"||(C.x-ex)**2+(C.y-ey)**2>400*400)continue;const P=ucutPhase(C);if(P.k==="break")continue;const c=Math.cos(C.h),s_=Math.sin(C.h),at=(a,b,k,turn=0,pose)=>{const x=C.x+c*a-s_*b,y=C.y+s_*a+c*b;const M=carMatrix(x,y,C.h+turn,gz(x,y),0,0);if(WS_DEF[k])wsDraw(k,M,pose);else{const T=wsM(k);if(T)txDraw(T,M)}};
+    const sd=C.tside>0?1:-1;
+    if(P.k==="saw")at(-C.hl+(C.hl*2)*P.f,C.hw*sd*0,"item_road_saw");else at(-C.hl-3,-(C.hw+1.4)*sd,"item_road_saw");
+    at(C.hl+6,0,"exc",Math.PI,P.k==="dig"?wsPose("exc",C.x,t):{slew:0,boom:-0.1,stick:-0.2,bucket:-0.4});
+    at(C.hl+2,(C.hw+2.2)*sd,"item_dewatering_pump");at(-C.hl-5,(C.hw+2.6)*sd,"item_utility_pipe_bundle");at(-C.hl-8,(C.hw+2.2)*sd,"item_tamping_rammer");
+    if(P.k==="repair"||P.k==="fill")at(0,C.hw+0.4,"item_road_plate_lifting_eyes",Math.PI/2)}}
 // ======================================================================= revamp: the power grid (kit world)
 /* Wooden utility poles carry three phase wires and a neutral along the roads outside downtown (downtown's lines are underground). Every
    pole, traffic light, streetlight, pump and charger is fed from the nearest substation, so the map is split into circuits round them.
@@ -7415,6 +7467,11 @@ function gridBuild(M_,SZ){const out={pole:M_(),wire:M_(),xf:M_(),ins:M_(),yard:M
       if(prev&&Math.hypot(prev.x-p[0],prev.y-p[1])<75){const L=Math.hypot(prev.x-p[0],prev.y-p[1]),sag=0.012*L;
         for(const k of [-1.1,0,1.1])ribbon(out.wire,[prev.x+cx*k,prev.y+cy*k,prev.z+10.45],[p[0]+cx*k,p[1]+cy*k,z+10.45],sag);ribbon(out.wire,[prev.x,prev.y,prev.z+8.6],[p[0],p[1],z+8.6],sag*1.2)}
       prev=P}}
+  /* fire hydrants behind the kerb on every kerbed street (downtown too), about every 110 m, alternating sides */
+  out.hyd=M_();for(const e of EDGES){if(!e.kit||e.ow||e.kwalk==null||!/^(col|res|st|art)$/.test(e.type)||e.L<60)continue;let k=0;
+    for(let u=30;u<e.L-30;u+=110){const sd=(k++ +e.i)%2?1:-1,t=sd*((e.W||hwOf(e))+0.45+0.55),p=ePt(e,u,t);if(inExtra(p[0],p[1],0.5)||!ptClear(p[0],p[1],0.6)||(e.drv||[]).some(d=>u>Math.min(d[2],d[3])-4&&u<Math.max(d[2],d[3])+4))continue;
+      const z=SZ(p[0],p[1]);bx(out.hyd,p[0],p[1],z,0.26,0.62,0.26,p[2]);bx(out.hyd,p[0],p[1],z+0.62,0.32,0.08,0.32,p[2]);bx(out.hyd,p[0],p[1],z+0.7,0.2,0.12,0.2,p[2]);bx(out.hyd,p[0],p[1],z+0.38,0.5,0.1,0.12,p[2]);
+      collAdd({t:"c",x:p[0],y:p[1],r:0.11,hyd:true,what:null})}}
   return out}
 /* a car took a pole down: its circuit goes out until a crew has replaced the pole; the wires lie across the road, sparking */
 function gridPoleDown(P){if(!P||P.dn)return;P.dn=true;const until=(st.clock||0)+420;PWR.down.set(P.c,{until,why:"a car hit a utility pole",x:P.x,y:P.y});
@@ -7850,7 +7907,7 @@ function rwPropsDraw0(){if(!RW.pl){RW.pl=1;let i=0;const nx=()=>{if(i<RW_PROPS.l
   for(const z of RW.zones){if((z.x-ex)**2+(z.y-ey)**2>380*380)continue;for(const q of z.props||[])if(PROPS[q.k]||/^(item|boat)_/.test(q.k))propDraw(q.k,carMatrix(q.x,q.y,q.h,gz(q.x,q.y),0,0),{head:0});
     const m=z.mb;if(m&&PROPS[m.k]){const M=carMatrix(m.x,m.y,m.h,gz(m.x,m.y),0,0);propDraw(m.k,M,{head:0});const pi=Math.floor(performance.now()/2000)%2;
       if(st.mbMsg&&st.mbMsg.length)mbLed(m,M,st.mbMsg[pi%st.mbMsg.length],night);else{const pg=m.k+"_"+(1+pi);if(PROPS[pg])propDraw(pg,M,{glow:1.6+night})}}}
-  try{boatsDraw(ex,ey)}catch(er){console.error(er)}try{dbModelDraw(ex,ey,night)}catch(er){console.error(er)}
+  try{boatsDraw(ex,ey)}catch(er){console.error(er)}try{ucutProps(ex,ey,gz)}catch(er){console.error(er)}try{dbModelDraw(ex,ey,night)}catch(er){console.error(er)}
   if(window.WS_SHOW)for(const q of WS_SHOW){const M=carMatrix(q.x,q.y,q.h,(q.z??gz(q.x,q.y)),0,0);if(WS_DEF[q.k])wsDraw(q.k,M,q.pose||wsPose(q.k,0,performance.now()/1000));else{const T=wsM(q.k);if(T)txDraw(T,M)}}   /* (tools: a line-up of worksite models) */
   try{rw2Draw(ex,ey,night)}catch(er){console.error(er)}try{rdDraw(night)}catch(er){console.error(er)}
   bbDraw(ex,ey,night);slDraw(ex,ey,night);try{chgDraw(ex,ey,night)}catch(e){}try{emoDraw()}catch(e){}}
@@ -8728,7 +8785,7 @@ function w2LifeTick(dt){if(!W2)return;let b=null;
   try{busTick(dt)}catch(e){console.error(e)}try{hvTick(dt)}catch(e){console.error(e)}try{hillTick()}catch(e){console.error(e)}try{wzTick()}catch(e){console.error(e)}
   try{b=dtTick(dt)||dealTick()||estGateTick(dt)}catch(e){console.error(e)}plBtn(b&&b[0],b&&b[1])}
 Object.assign(DMAT,{dbLit:[[1,0.12,0.08],[1.6,0.1,0.05]],busRL:[[1,0.12,0.08],[1.8,0.12,0.06]],busAL:[[1,0.6,0.08],[2.2,1.2,0.08]],busA:[[0.5,0.3,0.04],null,0.6,40],busR:[[0.45,0.05,0.04],null,0.6,40],busY:[[0.98,0.72,0.05],null,0.4,30],
-  boatW:[[0.93,0.93,0.9],null,0.5,40],boatB:[[0.12,0.22,0.42],null,0.4,30],vest:[[1,0.55,0.05],[0.25,0.12,0]],dbDeck:[[0.32,0.33,0.35],null,0.15,10],wireD:[[0.04,0.04,0.04],null,0.4,40],spark:[[1,0.85,0.4],[6,4.5,1.6]]});
+  boatW:[[0.93,0.93,0.9],null,0.5,40],boatB:[[0.12,0.22,0.42],null,0.4,30],vest:[[1,0.55,0.05],[0.25,0.12,0]],dbDeck:[[0.32,0.33,0.35],null,0.15,10],wireD:[[0.04,0.04,0.04],null,0.4,40],patchN:[[0.07,0.07,0.075],null,0.2,20],flood:[[0.1,0.13,0.15],null,1.6,120],spray:[[0.82,0.88,0.92],[0.15,0.18,0.2],0.8,60],haze:[[0.75,0.78,0.7],null,0.1,10],cut:[[0.04,0.04,0.04],null,0.1,10],pitW:[[0.3,0.22,0.15],null,0.05,8],pitF:[[0.22,0.16,0.11],null,0.05,8],pipe:[[0.22,0.24,0.26],null,0.6,40],clamp:[[0.75,0.76,0.78],null,1.2,90],spoil:[[0.36,0.27,0.18],null,0.05,8],spark:[[1,0.85,0.4],[6,4.5,1.6]]});
 // a plain board: lines of [text, size]
 const boardPaint=(bg,fg,lines)=>(x,W,H)=>{x.fillStyle=bg;x.fillRect(0,0,W,H);x.strokeStyle=fg;x.lineWidth=H*0.035;x.strokeRect(H*0.05,H*0.05,W-H*0.1,H-H*0.1);x.fillStyle=fg;x.textAlign="center";x.textBaseline="middle";
   const tot=lines.reduce((a,l)=>a+(l[1]||1),0);let y=H*0.08;for(const [t,k] of lines){const h=(H*0.84)*(k||1)/tot;x.font=`800 ${Math.round(h*0.72)}px system-ui,sans-serif`;x.fillText(t,W/2,y+h/2,W*0.9);y+=h}};
@@ -13368,7 +13425,7 @@ float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
 float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
 void main(){
  if(uKOn>0.5){for(int i=0;i<10;i++){vec4 k=uKO[i];if(k.z>0.0&&length(vW.xz-k.xy)<k.z&&vW.y>k.w+0.3)discard;}}
- if(uMCn>0.5){for(int i=0;i<8;i++){vec4 r=uMC[i];if(r.z>0.0&&abs(vW.x-r.x)<r.z&&abs(-vW.z-r.y)<r.w&&vW.y>uMC2[i].x+0.03)discard;}}   // v38.1: the kit's raised median is cut away at Michigan-left crossovers and U-turn bays
+ if(uMCn>0.5){for(int i=0;i<8;i++){vec4 r=uMC[i];if(r.z>0.0){vec2 q=vec2(vW.x-r.x,-vW.z-r.y),cs=uMC2[i].yz;if(cs.x==0.0&&cs.y==0.0)cs=vec2(1.0,0.0);vec2 l=vec2(q.x*cs.x+q.y*cs.y,-q.x*cs.y+q.y*cs.x);float top=uMC2[i].w==0.0?1e5:uMC2[i].w;if(abs(l.x)<r.z&&abs(l.y)<r.w&&vW.y>uMC2[i].x+0.03&&vW.y<top)discard;}}}   /* (revamp: rotated boxes too: the holes crews dig in the road) */   // v38.1: the kit's raised median is cut away at Michigan-left crossovers and U-turn bays
  vec3 N=normalize(vN),V=normalize(uEye-vW); if(dot(N,V)<0.0)N=-N;
  vec3 base=uC*vC; float alpha=uA;
  float tun=0.0,tRoof=0.0;if(uTn2.w>0.5){float wy=-vW.z;if(abs(vW.x-uTn.x)<uTn.w&&wy>uTn.y-2.0&&wy<uTn.z+2.0){float k=clamp((wy-uTn.y)/(uTn.z-uTn.y),0.0,1.0);tRoof=mix(uTn2.x,uTn2.y,k)+5.35;if(vW.y<tRoof)tun=smoothstep(uTn.y-2.0,uTn.y+40.0,wy)*(1.0-smoothstep(uTn.z-40.0,uTn.z+2.0,wy));}}   // inside the Kestrel Tunnel: no sun, no snow or rain on the road, its own lights
@@ -13945,7 +14002,7 @@ function kitDraw(){if(!KITW&&!KITOLD)return false;kitLoad();if(!KIT.m)return KIT
   if(KIT.tex){gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,KIT.tex);const wet=st.surface==="wet";mat(st.surface==="snow"?[1.2,1.22,1.25]:wet?[0.62,0.62,0.65]:[1,1,1],null,wet?1.4:0.12,wet?90:20,1,6)}else mat([0.3,0.3,0.3],null,0.1,20);
   if(KITOLD&&U.uMC&&MCUT.length){const ex=LAST_EYE?LAST_EYE[0]:car.px,ey=LAST_EYE?-LAST_EYE[2]:car.py,L=MCUT.map(c=>[Math.max(0,Math.abs(c.x-ex)-c.hx)+Math.max(0,Math.abs(c.y-ey)-c.hy),c]).sort((a,b)=>a[0]-b[0]).slice(0,8),A=new Float32Array(32),B=new Float32Array(32);
     L.forEach(([d,c],i)=>{if(d>400)return;A.set([c.x,c.y,c.hx,c.hy],i*4);B[i*4]=c.z});gl.uniform4fv(U.uMC,A);gl.uniform4fv(U.uMC2,B);gl.uniform1f(U.uMCn,1)}
-  draw(KIT.m);if(U.uMCn)gl.uniform1f(U.uMCn,0);return true}
+  draw(KIT.m);if(U.uMCn&&!KITW)gl.uniform1f(U.uMCn,0);return true}
 /* v38.1: where the kit's raised median is cut away (Michigan-left crossovers and their U-turn bays): axis-aligned boxes, built once after the network */
 const MCUT=[];let LAST_EYE=null;function mcutBuild(){MCUT.length=0;const box=(P,z)=>{const xs=P.map(p=>p[0]),ys=P.map(p=>p[1]);MCUT.push({x:(Math.min(...xs)+Math.max(...xs))/2,y:(Math.min(...ys)+Math.max(...ys))/2,hx:(Math.max(...xs)-Math.min(...xs))/2,hy:(Math.max(...ys)-Math.min(...ys))/2,z})};
   for(const n of NODES)if(n.xo){const c=Math.cos(n.xo.h),s_=Math.sin(n.xo.h),a=n.xo.len/2,w=n.xo.w/2+0.3;box([[n.x+c*a-s_*w,n.y+s_*a+c*w],[n.x-c*a+s_*w,n.y-s_*a-c*w],[n.x+c*a+s_*w,n.y+s_*a-c*w],[n.x-c*a-s_*w,n.y-s_*a+c*w]],n.z||0)}
@@ -20241,7 +20298,7 @@ function slLights(){SLU.fill(0);const nt=clamp(1-(GT.D??1)*1.4,0,1);if(nt>0.02&&
   if(U.uSL)gl.uniform4fv(U.uSL,SLU)}
 // people (on foot, on bikes, in cars), deer, cones and falling rain / snow for this frame
 let dynFrame=-1;
-function dynBuild(eye,cm){if(dynFrame===GFX.frame)return;dynFrame=GFX.frame;CHARS=[];const ex=eye[0],ey=-eye[2],near=(x,y,r)=>(x-ex)*(x-ex)+(y-ey)*(y-ey)<r*r;try{gridDraw(ex,ey)}catch(e){console.error(e)}if(W2)try{w2Dyn(near)}catch(e){console.error(e)}
+function dynBuild(eye,cm){if(dynFrame===GFX.frame)return;dynFrame=GFX.frame;CHARS=[];const ex=eye[0],ey=-eye[2],near=(x,y,r)=>(x-ex)*(x-ex)+(y-ey)*(y-ey)<r*r;try{gridDraw(ex,ey)}catch(e){console.error(e)}try{ucutDraw(ex,ey)}catch(e){console.error(e)}if(W2)try{w2Dyn(near)}catch(e){console.error(e)}
   for(const H of OPEN_HOUSES){const g=H.gdoor;if(!g||!near(g.x,g.y,160))continue;dBox("gdoor",g.x,g.y,g.open*2.15,5.3,2.28,0.08,g.h);if(H.i!==HOME.i&&near(H.door0[0],H.door0[1],90)){const q=H.P(H.ox-1.6,H.D2+3.2);dBox("post",q[0],q[1],0,0.06,1.1,0.06,H.a);dBox("forsale",q[0],q[1],0.75,0.7,0.45,0.04,H.a)}}
   for(const p of peds)if(near(p.wx,p.wy,170)){p.dF=GFX.frame;if(p.mode!=="down"&&near(p.wx,p.wy,90)){if(p.mk===undefined){const r=Math.random();p.mk=pplPick();p.dog=Math.random()<0.18?(Math.random()<0.5?"Dog_Golden":"Dog_Brown"):null;p.sd=Math.random()}
     if(charQueue(p.mk,p.wx,p.wy,p.wz||0,p.wh,Math.abs(p.v??1.2),p.sd,p.waveT>st.clock&&Math.abs(p.v||0)<0.3?"wave":null)){if(p.dog){const c=Math.cos(p.wh),s_=Math.sin(p.wh);charQueue(p.dog,p.wx+c*0.9-s_*0.5,p.wy+s_*0.9+c*0.5,p.wz||0,p.wh,Math.abs(p.v??1.2),p.sd+0.3)}continue}}personInto(p.wx,p.wy,p.wz,p.wh,p.ph,p,p.mode==="down"?"down":"walk")}
@@ -20391,7 +20448,7 @@ function render(dt){
   gl.disable(gl.CULL_FACE);gl.uniformMatrix4fv(U.uM,false,M4.id());
   // layered flat surfaces: push lower layers back in depth so the road and paint never flicker at distance
   gl.enable(gl.POLYGON_OFFSET_FILL);
-  gl.polygonOffset(8,8);mat(st.surface==="snow"&&!wxOn()?[0.8,0.82,0.86]:MAP.ground,null,0.02,8,1,MAP.gpat);draw(SCN.ground);if(SCN.tunG)draw(SCN.tunG);if(!CULL.sec)drawGroundFar();if(!CULL.sec){grassDraw();try{rwPropsDraw()}catch(e){}}
+  gl.polygonOffset(8,8);mat(st.surface==="snow"&&!wxOn()?[0.8,0.82,0.86]:MAP.ground,null,0.02,8,1,MAP.gpat);{if(KITW&&U.uMC)gl.uniform1f(U.uMCn,pitUniforms()?1:0);draw(SCN.ground)}   /* revamp: the crews' holes are cut out of everything at road level for the rest of the frame */if(SCN.tunG)draw(SCN.tunG);if(!CULL.sec)drawGroundFar();if(!CULL.sec){grassDraw();try{rwPropsDraw()}catch(e){}}
   gl.uniformMatrix4fv(U.uM,false,M4.id());   /* road-work props above leave their own matrix set: without this the town plate got drawn moved out over the fields (the grey patches) */
   gl.polygonOffset(7,7);mat([0.33,0.33,0.32],null,0.05,10,1,2);draw(SCN.plate);
   if(SCN.tc){const T_=SCN.tc;mat([0.42,0.42,0.4],null,0.05,10,1,2);draw(T_.conc);mat([0.55,0.5,0.43],null,0.08,12,1,2);draw(T_.sec);mat([0.09,0.09,0.095],null,0.2,30,1,2);draw(T_.asph);mat([0.33,0.29,0.25],null,0.1,10,1,2);draw(T_.cob);mat([0.36,0.3,0.22],null,0.05,8,1,1);draw(T_.grav);mat([0.40,0.38,0.35],null,0.1,10,1,2);draw(T_.rock);mat([0.20,0.14,0.09],null,0.25,30,1,1);draw(T_.mud);mat([0.92,0.94,0.97],null,0.2,20,1,2);draw(T_.snow);mat([0.76,0.66,0.47],null,0.03,6,1,1);draw(T_.sand);
@@ -20442,7 +20499,7 @@ function render(dt){
   gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(1,1);if(U.uT)gl.uniform1f(U.uT,(performance.now()/1000)%3600);mat(st.surface==="snow"?[0.55,0.6,0.65]:[0.05,0.11,0.13],null,1.4,90,1,st.surface==="snow"?0:11);draw(SCN.water);if(SCN.fordW&&FLOOD.h>0.02){gl.uniformMatrix4fv(U.uM,false,M4.T(0,FLOOD.h,0));draw(SCN.fordW);gl.uniformMatrix4fv(U.uM,false,M4.id())}gl.disable(gl.POLYGON_OFFSET_FILL);mat([0.62,0.64,0.66],null,0.9,60);draw(SCN.rail);
   mat([0.9,0.9,0.88],night?[0.05,0.05,0.05]:null,0.3,30);draw(SCN.signW);mat([0.03,0.03,0.03],null,0.2,20);draw(SCN.signK);
   mat([0.02,0.24,0.12],null,0.3,30);draw(SCN.signG);mat([0.92,0.94,0.92],night?[0.25,0.25,0.25]:null,0.3,30);draw(SCN.signGW);
-  if(SCN.grid){const G_=SCN.grid;if(G_.pole){mat([0.29,0.22,0.15],null,0.1,10);draw(G_.pole)}if(G_.wire){mat([0.05,0.05,0.05],null,0.4,40);draw(G_.wire)}if(G_.xf){mat([0.46,0.48,0.47],null,0.4,40);draw(G_.xf)}if(G_.ins){mat([0.42,0.45,0.5],null,0.7,90);draw(G_.ins)}if(G_.yard){mat([0.42,0.41,0.39],null,0.1,10);draw(G_.yard)}if(G_.fence){mat([0.55,0.57,0.58],null,0.5,40);draw(G_.fence)}}   /* revamp: the power grid */
+  if(SCN.grid){const G_=SCN.grid;if(G_.pole){mat([0.29,0.22,0.15],null,0.1,10);draw(G_.pole)}if(G_.wire){mat([0.05,0.05,0.05],null,0.4,40);draw(G_.wire)}if(G_.xf){mat([0.46,0.48,0.47],null,0.4,40);draw(G_.xf)}if(G_.ins){mat([0.42,0.45,0.5],null,0.7,90);draw(G_.ins)}if(G_.yard){mat([0.42,0.41,0.39],null,0.1,10);draw(G_.yard)}if(G_.fence){mat([0.55,0.57,0.58],null,0.5,40);draw(G_.fence)}if(G_.hyd){mat([0.78,0.62,0.06],null,0.5,40);draw(G_.hyd)}}   /* revamp: the power grid */
   mat([0.2,0.2,0.21],null,0.3,30);draw(SCN.post);if(SCN.furn){mat([0.12,0.22,0.16],null,0.4,30);draw(SCN.furn)}mat([0.08,0.08,0.085],null,0.3,30);draw(SCN.pole);mat([0.05,0.05,0.048],null,0.35,30);draw(SCN.sigH);gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(-1,-4);mat([0.03,0.03,0.032],null,0.9,80);draw(SCN.lens);gl.polygonOffset(0,0);gl.disable(gl.POLYGON_OFFSET_FILL);if(SCN.sigPole){mat([0.5,0.51,0.5],null,0.5,40);draw(SCN.sigPole);mat([0.035,0.035,0.035],null,0.15,20);draw(SCN.sigBP);mat([0.95,0.78,0.06],[0.12,0.09,0],0.4,30);draw(SCN.sigY)}
   mat([0.6,0.04,0.03],null,0.3,30);draw(SCN.stopR);
   if(SCN.sg){const G_=SCN.sg;if(G_.face){gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,sgAtlas());const nb=night&&!st.headless;mat([1,1,1],nb?[0.55,0,0]:[0.04,0,0],0.25,24,1,6);draw(G_.face)}
@@ -22750,7 +22807,7 @@ function gateTick(dt){let prompt=null;
   const b=$("gateBtn");if(!b)return;if(prompt!==MP.gp){MP.gp=prompt;b.hidden=!prompt;if(prompt)b.innerHTML=prompt.startsWith("entry")?"🎫 Take ticket":`💳 Pay · ${gateFee().txt}`}}
 
 // ---- things you can knock down: signs, poles and (hit hard enough) trees. The standing one is hidden in the world mesh and a falling copy takes its place
-function knockDown(o,kind,dir){if(o.upole&&kind==="pole")try{gridPoleDown(o.upole)}catch(e){console.error(e)}if(KO.list.filter(k=>k.kind!=="sign").length>=10&&kind!=="sign")return false;const tp=kind==="tree"?TREEP.get(Math.round(o.x*2)+","+Math.round(o.y*2)):null;
+function knockDown(o,kind,dir){if(o.hyd)try{ucutHydrant(o)}catch(e){console.error(e)}if(o.upole&&kind==="pole")try{gridPoleDown(o.upole)}catch(e){console.error(e)}if(KO.list.filter(k=>k.kind!=="sign").length>=10&&kind!=="sign")return false;const tp=kind==="tree"?TREEP.get(Math.round(o.x*2)+","+Math.round(o.y*2)):null;
   const gz=tp?tp.g:(car.zb||0);o.gone=true;
   KO.list.push({x:o.x,y:o.y,g:gz,kind,dir,ang:0,w:0,h:tp?tp.h:kind==="pole"?9:2.4,r:tp?tp.r:0,hide:kind==="tree"?(tp?tp.r+0.4:3):kind==="pole"?3.3:0.9});if(KO.list.length>40)KO.list.shift();koUniforms();return true}
 function koUniforms(){KO.u.fill(0);let i=0;for(const k of KO.list){if(i>=10)break;KO.u.set([k.x,-k.y,k.hide,k.g],i*4);i++}}
