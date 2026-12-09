@@ -4017,8 +4017,22 @@ function edgesNear(x,y,m){const C=GRID.C,out=new Set();for(let i=Math.floor((x-m
 // distance from a point to the nearest paved road (exact within ~40 m, from a coarse distance field further out)
 const WORLD=KITW&&KITMAP?(()=>{let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const p of KITMAP.place){x0=Math.min(x0,p[1]);x1=Math.max(x1,p[1]);y0=Math.min(y0,p[2]);y1=Math.max(y1,p[2])}if(KITMAP.airport){x0=Math.min(x0,APT.cx+APT.X0);x1=Math.max(x1,APT.cx+APT.X1);y0=Math.min(y0,APT.cy-APT.Z1);y1=Math.max(y1,APT.cy-APT.Z0)}return {x0:Math.floor((x0-600)/100)*100,x1:Math.ceil((x1+600)/100)*100,y0:Math.floor((y0-600)/100)*100,y1:Math.ceil((y1+600)/100)*100}})()   /* revamp: the kit world is as big as its roads, plus 600 m of country */
   :W2?{x0:-4800,x1:4800,y0:-6500,y1:3600}:{x0:-2400,x1:2400,y0:-1750,y1:1750};
+/* revamp: the Strata Railroad. In the kit world the freight line runs a long loop round the map between the freeway and the country
+   loop: half way between them on every ray from the middle (smoothed), so it stays well clear of the freeway and its interchanges and
+   crosses only the six roads that run out from the interchanges to the country, each at a level crossing with gates */
+const RAILK=(()=>{if(!(KITW&&KITMAP))return null;const C0=[0,-400],near=(x,y,m,re)=>{for(const e of edgesNear(x,y,m)){if(!re.test(e.type))continue;const p=eProj(e,x,y);if(p.u<-2||p.u>e.L+2)continue;if(Math.abs(p.t)<m)return e}return null};
+  const R=[];for(let k=0;k<360;k++){const t=k*Math.PI/180,c=Math.cos(t),s_=Math.sin(t);let rf=0;for(let r=2000;r<4200;r+=10){if(near(C0[0]+c*r,C0[1]+s_*r,30,/^fwyc$/))rf=r}
+    let rc=rf+1100;for(let r=rf+250;r<rf+1600;r+=8){const x=C0[0]+c*r,y=C0[1]+s_*r;let hit=false;for(const e of edgesNear(x,y,20)){if(!/^(road|res|col)$/.test(e.type))continue;const p=eProj(e,x,y);if(p.u<0||p.u>e.L||Math.abs(p.t)>16)continue;if(Math.abs(Math.cos(p.h-t))<0.7){hit=true;break}}if(hit){rc=r;break}}R.push((rf+rc)/2)}
+  const S=R.map((_,k)=>{let a=0;for(let j=-12;j<=12;j++)a+=R[(k+j+360)%360];return a/25}),Q=[];
+  for(let k=0;k<360;k++){const t=k*Math.PI/180;Q.push([C0[0]+Math.cos(t)*S[k],C0[1]+Math.sin(t)*S[k]])}
+  /* Catmull-Rom through the 360 points, about every 5 m, running clockwise like the old loop */
+  const P=[];for(let k=0;k<360;k++){const a=Q[(k+359)%360],b=Q[k],c=Q[(k+1)%360],d=Q[(k+2)%360],L=Math.hypot(c[0]-b[0],c[1]-b[1]),n=Math.max(1,Math.round(L/5));
+    for(let i=0;i<n;i++){const t=i/n,t2=t*t,t3=t2*t,f=(p0,p1,p2,p3)=>0.5*(2*p1+(-p0+p2)*t+(2*p0-5*p1+4*p2-p3)*t2+(-p0+3*p1-3*p2+p3)*t3);P.push([f(a[0],b[0],c[0],d[0]),f(a[1],b[1],c[1],d[1])])}}
+  P.reverse();const B=new Map();for(let i=0;i<P.length;i++){const k=Math.floor(P[i][0]/50)*100003+Math.floor(P[i][1]/50);(B.get(k)||B.set(k,[]).get(k)).push(i)}return {P,B}})();
+function railD(x,y){if(!RAILK)return 1e9;const P=RAILK.P,n=P.length;let d=1e9;const i0=Math.floor(x/50),j0=Math.floor(y/50);for(let i=i0-1;i<=i0+1;i++)for(let j=j0-1;j<=j0+1;j++)for(const k of RAILK.B.get(i*100003+j)||[]){const a=P[k],b=P[(k+1)%n],dx=b[0]-a[0],dy=b[1]-a[1],L2=dx*dx+dy*dy||1,t=clamp(((x-a[0])*dx+(y-a[1])*dy)/L2,0,1);d=Math.min(d,Math.hypot(x-a[0]-dx*t,y-a[1]-dy*t))}return d}
 const DF={C:20};
 {const nx=Math.ceil((WORLD.x1-WORLD.x0)/DF.C)+1,ny=Math.ceil((WORLD.y1-WORLD.y0)/DF.C)+1,d=new Float32Array(nx*ny).fill(1e9);DF.nx=nx;DF.ny=ny;DF.d=d;
+  if(RAILK)for(const p of RAILK.P){const i=Math.round((p[0]-WORLD.x0)/DF.C),j=Math.round((p[1]-WORLD.y0)/DF.C);for(let a=i-2;a<=i+2;a++)for(let b=j-2;b<=j+2;b++){if(a<0||b<0||a>=nx||b>=ny)continue;const v=Math.max(0,Math.hypot(WORLD.x0+a*DF.C-p[0],WORLD.y0+b*DF.C-p[1])-4);if(v<d[b*nx+a])d[b*nx+a]=v}}
   for(const e of EDGES)for(let u=0;u<=e.L;u+=6){const p=eAt(e,u),i=Math.round((p.x-WORLD.x0)/DF.C),j=Math.round((p.y-WORLD.y0)/DF.C);
     for(let a=i-2;a<=i+2;a++)for(let b=j-2;b<=j+2;b++){if(a<0||b<0||a>=nx||b>=ny)continue;const x=WORLD.x0+a*DF.C,y=WORLD.y0+b*DF.C,v=Math.max(0,Math.hypot(x-p.x,y-p.y)-e.W);if(v<d[b*nx+a])d[b*nx+a]=v}}
   const D1=DF.C,D2=DF.C*1.4142;
@@ -7600,7 +7614,7 @@ function gridBuild(M_,SZ){const out={pole:M_(),wire:M_(),xf:M_(),ins:M_(),yard:M
   for(const S of PWR.subs){const z=SZ(S.x,S.y);bx(out.yard,S.x,S.y,z-0.05,S.L,0.1,S.D);for(const [dx,dy,w,d] of [[0,S.D/2,S.L,0.06],[0,-S.D/2,S.L,0.06],[S.L/2,0,0.06,S.D],[-S.L/2,0,0.06,S.D]])bx(out.fence,S.x+dx,S.y+dy,z,w,2.4,d);
     for(const dx of [-12,0,12]){bx(out.xf,S.x+dx,S.y+4,z,4.2,3.2,3.2);bx(out.ins,S.x+dx,S.y+4,z+3.2,3.6,1.1,0.4)}bx(out.xf,S.x-16,S.y-10,z,7,3.4,5);for(const dx of [-18,-6,6,18])bx(out.pole,S.x+dx,S.y-4,z,0.35,9,0.35);bx(out.pole,S.x,S.y-4,z+8.6,38,0.4,0.4);
     collAdd({t:"b",x:S.x,y:S.y,h:0,hl:S.L/2,hw:S.D/2,z0:z-1,z1:z+3,what:"a substation fence"})}
-  const ok=(x,y,e)=>!(inExtra(x,y,1.2)||w2WaterD(x,y,20)<4||!ptClear(x,y,0.9)||roadDist(x,y,3)<0.6||inTC(x,y,4)||inApt(x,y,10)||inMall(x,y,10)||cityW(x,y)>0.05);
+  const ok=(x,y,e)=>!(railD(x,y)<6||inExtra(x,y,1.2)||w2WaterD(x,y,20)<4||!ptClear(x,y,0.9)||roadDist(x,y,3)<0.6||inTC(x,y,4)||inApt(x,y,10)||inMall(x,y,10)||cityW(x,y)>0.05);
   for(const e of EDGES){if(!e.kit||e.ow||!/^(road|col|res|st|art)$/.test(e.type)||e.L<70)continue;const m=eAt(e,e.L/2);if(cityW(m.x,m.y)>0.05)continue;
     const side=((e.i*7919)%2)?1:-1,t=side*((e.kw||hwOf(e)+(e.T.walk||0)+1)+1.4);let prev=null,n=0;
     const bad=u=>(e.kspan&&u>e.kspan[0]-10&&u<e.kspan[1]+10)||(e.gap&&u>e.gap[0]-40&&u<e.gap[1]+40)||(e.drv||[]).some(d=>u>Math.min(d[2],d[3])-5&&u<Math.max(d[2],d[3])+5&&Math.sign(d[0]||d[1])===side);
@@ -14742,7 +14756,7 @@ const W2P=[];       // placed copies: {k, x, y, a (the way the front faces), z}
 // put a model down facing heading a; it also blocks that ground for anything placed later
 function w2Put(k,x,y,a,z){const f=W2_FP[k];if(!f)return null;if(W2&&inMall(x,y,15))return {k,x,y,a,z:0,off:1};const o={k,x,y,a,z:z??hillZ(x,y)};W2P.push(o);if(k.startsWith("lk_"))lkPut(k,x,y,a,o.z);if(k[0]==="b"||k[0]==="f"||k[0]==="l")BLD_LIST.push([x,y,Math.max(-f[0],f[1],-f[2],f[3]),Math.max(-f[0],f[1],-f[2],f[3])]);return o}
 // is this circle clear of every model already placed?
-function w2Free(x,y,r){for(const o of W2P){const f=W2_FP[o.k],R=Math.max(-f[0],f[1],-f[2],f[3]);if(Math.hypot(o.x-x,o.y-y)<R+r)return false}return true}
+function w2Free(x,y,r){if(RAILK&&railD(x,y)<r+7)return false;for(const o of W2P){const f=W2_FP[o.k],R=Math.max(-f[0],f[1],-f[2],f[3]);if(Math.hypot(o.x-x,o.y-y)<R+r)return false}return true}
 // local model point -> world: front (+z) along heading a, +x to its left, +y up
 const w2Xf=(o,lx,ly,lz)=>{const c=Math.cos(o.a),s=Math.sin(o.a);return [o.x-s*lx+c*lz,o.y+c*lx+s*lz,o.z+ly]};
 const PROPR={};
@@ -14835,7 +14849,7 @@ function lkHouse(e,u,sd,walkEdge,zone,old,rnd){const L0=zone==="gated"?LKH.gated
 function fpRect(k,x,y,a,g){const f=W2_FP[k];if(!f)return null;g=g||0;const o={x,y,a,z:0};return [[f[0]+g,f[2]+g],[f[1]-g,f[2]+g],[f[1]-g,f[3]-g],[f[0]+g,f[3]-g]].map(([lx,lz])=>w2Xf(o,lx,0,lz))}
 function rectHit(A,B){for(const P of [A,B])for(let i=0;i<4;i++){const p=P[i],q=P[(i+1)%4],ax=q[1]-p[1],ay=p[0]-q[0];let a0=1e9,a1=-1e9,b0=1e9,b1=-1e9;
     for(const v of A){const d=v[0]*ax+v[1]*ay;a0=Math.min(a0,d);a1=Math.max(a1,d)}for(const v of B){const d=v[0]*ax+v[1]*ay;b0=Math.min(b0,d);b1=Math.max(b1,d)}if(a1<=b0||b1<=a0)return false}return true}
-function rectFree(k,x,y,a){const R=fpRect(k,x,y,a,0.05),f=W2_FP[k],r0=Math.hypot(Math.max(-f[0],f[1]),Math.max(-f[2],f[3]));
+function rectFree(k,x,y,a){const R=fpRect(k,x,y,a,0.05),f=W2_FP[k],r0=Math.hypot(Math.max(-f[0],f[1]),Math.max(-f[2],f[3]));if(RAILK&&railD(x,y)<r0+7)return false;
   for(const o of W2P){const g=W2_FP[o.k];if(!g)continue;const r1=Math.hypot(Math.max(-g[0],g[1]),Math.max(-g[2],g[3]));if(Math.hypot(o.x-x,o.y-y)>r0+r1)continue;if(rectHit(R,fpRect(o.k,o.x,o.y,o.a,0.05)))return false}
   for(const b of BLD_LIST){if(b[4])continue;if(Math.abs(b[0]-x)>b[2]+r0||Math.abs(b[1]-y)>b[3]+r0)continue;if(!W2P.some(o=>o.x===b[0]&&o.y===b[1])&&rectHit(R,[[b[0]-b[2],b[1]-b[3]],[b[0]+b[2],b[1]-b[3]],[b[0]+b[2],b[1]+b[3]],[b[0]-b[2],b[1]+b[3]]]))return false}return true}
 /* a continuous street wall: buildings side by side along both sides of a street, fronts on the back of the sidewalk, 0.2 m apart;
@@ -23658,10 +23672,10 @@ const CONSIST=["rr01","rr02","rr03","rr04","rr05","rr06","rr07","rr08","rr09","r
 TRAIN.cars=(()=>{let d=0;return CONSIST.map(k=>{const L=CLEN[k],c={k,off:d+L/2,L,bo:Math.max(3.65,L/2-2.6)};d+=L+0.6;return c})})();TRAIN.len=TRAIN.cars.reduce((a,c)=>Math.max(a,c.off+c.L/2),0);
 function trainCarPose(c){const T=trainPath(),sc=TRAIN.s-c.off,bo=c.bo||3.65,f=trainAt(sc+bo),r=trainAt(sc-bo);const rt=q=>q.h+(q.g!==undefined&&q.h-q.g>1?0.26:0.46)-0.27;
   const x=(f.x+r.x)/2,y=(f.y+r.y)/2,z=(rt(f)+rt(r))/2,yaw=Math.atan2(f.y-r.y,f.x-r.x),pitch=Math.atan2(rt(f)-rt(r),2*bo);return {x,y,z,yaw,pitch}}var TRAIN_LOW=[[1490,-400,1510,400],[0,-960,1350,-940],[-1510,-400,-1490,400],[0,940,1350,960]];   // stretches where the line comes down to the ground and crosses roads on the level
-function trainPath(){if(TRAIN.pts)return TRAIN.pts;const a=W2?2250:1500,b=W2?90:950,r=W2?80:150,P=[],X0=W2?950:0,Y0=KITW&&KITMAP?-4300:W2?-1170:0;if(W2)TRAIN_LOW=[[-1400,-1300,-420,-1000],[330,-1300,3400,-1000]];
+function trainPath(){if(TRAIN.pts)return TRAIN.pts;const a=W2?2250:1500,b=W2?90:950,r=W2?80:150,P=RAILK?RAILK.P.map(p=>p.slice()):[],X0=RAILK?0:W2?950:0,Y0=RAILK?0:W2?-1170:0;if(W2)TRAIN_LOW=RAILK?[[-1e5,-1e5,1e5,1e5]]:[[-1400,-1300,-420,-1000],[330,-1300,3400,-1000]];
   const seg=(x0,y0,x1,y1)=>{const L=Math.hypot(x1-x0,y1-y0),n=Math.ceil(L/5);for(let i=0;i<n;i++)P.push([x0+(x1-x0)*i/n,y0+(y1-y0)*i/n])};
   const arc=(cx,cy,a0)=>{for(let i=0;i<24;i++){const t=a0+i/24*Math.PI/2;P.push([cx+Math.cos(t)*r,cy+Math.sin(t)*r])}};
-  seg(-a+r,-b,a-r,-b);arc(a-r,-b+r,-Math.PI/2);seg(a,-b+r,a,b-r);arc(a-r,b-r,0);seg(a-r,b,-a+r,b);arc(-a+r,b-r,Math.PI/2);seg(-a,b-r,-a,-b+r);arc(-a+r,-b+r,Math.PI);for(const p of P){p[0]+=X0;p[1]+=Y0}
+  if(!RAILK){seg(-a+r,-b,a-r,-b);arc(a-r,-b+r,-Math.PI/2);seg(a,-b+r,a,b-r);arc(a-r,b-r,0);seg(a-r,b,-a+r,b);arc(-a+r,b-r,Math.PI/2);seg(-a,b-r,-a,-b+r);arc(-a+r,-b+r,Math.PI)}for(const p of P){p[0]+=X0;p[1]+=Y0}
   const g=P.map(p=>groundAt(p[0],p[1]).h),n=P.length,K=P.map(p=>groundAt(p[0],p[1]).kind);
   const low=P.map(p=>TRAIN_LOW.some(([x0,y0,x1,y1])=>p[0]>=x0&&p[0]<=x1&&p[1]>=y0&&p[1]<=y1));
   const road=K.map(k=>k==="road"||k==="kerb"||k==="pavement");
@@ -23707,6 +23721,12 @@ function trainTick(dt){TRAIN.s+=TRAIN.v*dt;const T=trainPath();if(TRAIN.s>T.L)TR
   // a soft two-note horn now and then, louder when you're close
   TRAIN.hornT=(TRAIN.hornT||25)-dt;if(TRAIN.hornT<=0){TRAIN.hornT=40+Math.random()*30;const p=trainAt(TRAIN.s),d=Math.hypot(p.x-car.px,p.y-car.py);if(d<300&&au.ctx){const v=0.12*(1-d/300);beep(311,1.1,"sawtooth",v);beep(370,1.1,"sawtooth",v*0.8)}}}
 // how far the roadway reaches each way from the crossing point, along the track (+ = against the track direction): walk out until it stops being road
+/* revamp: where the road meets the track at an angle or on a bend, the approach markings and the advance sign follow the road itself:
+   app(sd,dd,lat) is the point dd metres back from the track on side sd, lat metres right of the centre line for traffic heading to
+   the track, and the heading of that traffic */
+function xingApp(x,sd,dd,lat){const ry=x.yaw+Math.PI/2,dx=Math.cos(ry)*sd,dy=Math.sin(ry)*sd;if(x.re===undefined){let b=null,bd=12;for(const e of edgesNear(x.x,x.y,12)){const p=eProj(e,x.x,x.y);if(p.u<0||p.u>e.L)continue;if(Math.abs(p.t)<bd){bd=Math.abs(p.t);b={e,u:p.u}}}x.re=b}
+  if(!x.re)return [x.x+dx*dd-Math.sin(ry)*sd*0,x.y+dy*dd,ry+(sd>0?Math.PI:0),false];const {e,u}=x.re,q=ePt(e,u,0),sg=Math.sign(Math.cos(q[2])*dx+Math.sin(q[2])*dy)||1,uu=clamp(u+sg*dd,0,e.L),c=ePt(e,uu,0),h=c[2]+(sg>0?Math.PI:0);
+  return [c[0]+Math.sin(h)*lat,c[1]-Math.cos(h)*lat,h,true]}
 function xingMeasure(x){if(x.Rp!==undefined)return;const ax=-Math.cos(x.yaw),ay=-Math.sin(x.yaw),out=sg=>{let d=0;for(;d<30;d+=0.25){const k=groundAt(x.x+ax*sg*d,x.y+ay*sg*d).kind;if(k!=="road")break}return d};x.Rp=out(1);x.Rn=out(-1);const w=x.Rp+x.Rn;x.lanes=[];for(let l=-x.Rn+LANE/2;l<x.Rp-0.4;l+=LANE)x.lanes.push(l)}
 function trainHorn(){const p=trainAt(TRAIN.s),d=Math.hypot(p.x-car.px,p.y-car.py);TRAIN.hornOn=performance.now()+9000;if(d>600||!au.ctx)return;const v=0.16*(1-d/600);let t=0;
   for(const L of [1.7,1.7,0.6,2.6]){setTimeout(()=>{beep(311,L,"sawtooth",v);beep(370,L,"sawtooth",v*0.85);beep(466,L,"sawtooth",v*0.5)},t*1000);t+=L+0.35}}
@@ -23730,11 +23750,12 @@ function trainInto(eye){const ex=eye[0],ey=-eye[2];
       oBox("xingK",px-dx*0.3-ux*0.6*ca,py-dy*0.3-uy*0.6*ca,gh-0.6*sa,0.5,0.35,0.3,Math.atan2(uy,ux),-x.a);
       for(const [d,steady] of [[armL*0.35,false],[armL*0.68,false],[armL-0.1,true]]){const lit=fl&&(steady||(d<3?ph:!ph));oBox(lit?"xingOn":"xingOff",px-dx*0.3+ux*d*ca,py-dy*0.3+uy*d*ca,gh+d*sa+0.09,0.12,0.09,0.12,0,0)}
       // advance warning sign (yellow disc with an X and R R) 110 m back, and the X / RR / stop line on the approach lane
-      const ax=x.x+dx*110+rx*(mx+1),ay=x.y+dy*110+rhy*(mx+1),ag=groundAt(ax,ay).h;if(Math.abs(ag-gz)<6){oBox("xingPost",ax,ay,ag+1.2,0.08,2.4,0.08,0,0);oBox("xingY",ax+dx*0.05,ay+dy*0.05,ag+2.45,0.04,0.95,0.95,ry,0);oBox("xingY",ax+dx*0.05,ay+dy*0.05,ag+2.45,0.04,0.95,0.95,ry,0.785);
+      const A_=xingApp(x,sd,110,mx+1),ax=A_[0],ay=A_[1],ag=groundAt(ax,ay).h;if(Math.abs(ag-gz)<6){oBox("xingPost",ax,ay,ag+1.2,0.08,2.4,0.08,0,0);oBox("xingY",ax+dx*0.05,ay+dy*0.05,ag+2.45,0.04,0.95,0.95,ry,0);oBox("xingY",ax+dx*0.05,ay+dy*0.05,ag+2.45,0.04,0.95,0.95,ry,0.785);
         for(const r of [0.62,-0.62])oBox("xingK",ax+dx*0.03,ay+dy*0.03,ag+2.45,0.04,1.15,0.08,x.yaw,r)}
-      const lx=-rx*-1.8,ly=-rhy*-1.8;for(const [dd,r] of [[40,0.45],[40,-0.45]]){const qx=x.x+dx*dd+rx*lc,qy=x.y+dy*dd+rhy*lc,qg=groundAt(qx,qy).h;oBox("xingW",qx,qy,qg+0.012,Math.min(9,2.2*half),0.012,0.4,ry+r,0)}
-      for(const [dd,k] of [[34,-1],[34,1],[47,-1],[47,1]]){const qx=x.x+dx*dd+rx*(lc+k*0.9),qy=x.y+dy*dd+rhy*(lc+k*0.9),qg=groundAt(qx,qy).h;oBox("xingW",qx,qy,qg+0.012,1.8,0.012,0.35,ry,0)}
-      {const qx=x.x+dx*9.5+rx*lc,qy=x.y+dy*9.5+rhy*lc,qg=groundAt(qx,qy).h;oBox("xingW",qx,qy,qg+0.012,0.45,0.012,Math.max(2.5,half-0.4),ry,0)}}}
+      const LC=x.re?LANE/2:null,ap=(dd,k)=>x.re?xingApp(x,sd,dd,LC+k):[x.x+dx*dd+rx*(lc+k),x.y+dy*dd+rhy*(lc+k),ry];   /* the X, the R R and the stop line in the approach lane */
+      for(const r of [0.45,-0.45]){const [qx,qy,qh]=ap(40,0),qg=groundAt(qx,qy).h;oBox("xingW",qx,qy,qg+0.012,x.re?LANE*1.6:Math.min(9,2.2*half),0.012,0.4,qh+r,0)}
+      for(const [dd,k] of [[34,-1],[34,1],[47,-1],[47,1]]){const [qx,qy,qh]=ap(dd,k*0.9),qg=groundAt(qx,qy).h;oBox("xingW",qx,qy,qg+0.012,1.8,0.012,0.35,qh,0)}
+      {const [qx,qy,qh]=ap(9.5,0),qg=groundAt(qx,qy).h;oBox("xingW",qx,qy,qg+0.012,0.45,0.012,x.re?LANE-0.4:Math.max(2.5,half-0.4),qh,0)}}}
   if(!PROPS.rr01)for(let c=0;c<4;c++){const p=trainAt(TRAIN.s-c*21-10);if((p.x-ex)**2+(p.y-ey)**2>900*900)continue;
     const hc=p.h+2.35;oBox("train",p.x,p.y,hc,19.6,3.5,3.0,p.yaw,p.pitch);oBox("trainW",p.x,p.y,hc+0.45,18.4,0.9,3.06,p.yaw,p.pitch);oBox("trainB",p.x,p.y,hc-0.75,19.62,0.35,3.04,p.yaw,p.pitch);
     if(c===0){const f=trainAt(TRAIN.s-0.3),hn=performance.now()<(TRAIN.hornOn||0),ph=performance.now()%700<350;oBox("trainL",f.x,f.y,hc+0.9,0.1,0.3,0.5,f.yaw,f.pitch);for(const k of [-1,1])if(!hn||(k>0?ph:!ph))oBox("trainL",f.x-Math.sin(f.yaw)*k*1.1,f.y+Math.cos(f.yaw)*k*1.1,hc-1.05,0.1,0.22,0.3,f.yaw,f.pitch)}}}
