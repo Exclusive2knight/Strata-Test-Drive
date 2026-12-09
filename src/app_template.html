@@ -3908,7 +3908,7 @@ for(const e of EDGES){if(e.type==="xway"||e.ow)continue;for(const x of EDGES){if
       (x.dip=x.dip||[]).push({uc:q.u,half:DIP_HALF,H:DIP_H,rA:Math.min(DIP_RAMP,q.u-DIP_HALF-5),rB:Math.min(DIP_RAMP,x.L-q.u-DIP_HALF-5)});break}pt=q.t}if(e.ov)break}}
 if(W2)for(const e of EDGES)if(e.ov&&e.type==="art"&&Math.abs(e.a.y-W2C.SD.y)<95&&Math.abs(e.b.y-W2C.SD.y)<95)e.ov.half=Math.max(e.ov.half,60);   /* the cross streets span the whole sunken cut between the service drives */
 if(W2){const e=EDGES.find(e=>e.name==="I-61"&&Math.abs(e.a.y-(W2C.CL[1]-50))<1&&Math.abs(e.b.y-(W2C.CL[1]+50))<1);if(e)e.ov={uc:50,half:31,H:0,rA:18,rB:18}}   // I-61 over I-38
-for(const e of EDGES){if(W2){if(e.kit){let u0=-1,u1=-1;for(let u=0;u<=e.L;u+=2){const p=eAt(e,u);if(w2WaterD(p.x,p.y,60)<0){if(u0<0)u0=u;u1=u}}if(u0>=0)e.kspan=[u0-14,u1+14];continue}let a=null;   /* kit roads cross water on the kit's own bridges: the span over it is marked so the land there keeps the river channel */
+for(const e of EDGES){if(W2){if(e.kit){let u0=-1,u1=-1;const hw=(e.m>0?e.m/2:0)+e.n*LANE+2;for(let u=0;u<=e.L;u+=2){const p=eAt(e,u);if(w2WaterD(p.x,p.y,80)<hw){if(u0<0)u0=u;u1=u}}if(u0>=0)e.kspan=[u0-14,u1+14];continue}let a=null;   /* kit roads cross water on the kit's own bridges: the span over it is marked so the land there keeps the river channel */
     for(let u=0;u<=e.L+2;u+=2){const p=eAt(e,Math.min(u,e.L));let B=null;for(const b of W2_WATER)if(w2BodyD(b,p.x,p.y)<2){B=b;break}
     if(B&&!a)a={u,B};if(a&&(!B||u>=e.L)){const uc=(a.u+u)/2,half=(u-a.u)/2+8;
       if(e.T.dirt)e.ford={uc,half:(u-a.u)/2+2};    // a low-water crossing: the gravel dips through the creek
@@ -7450,6 +7450,27 @@ function padAt(x,y){if(FRT.drv&&FRT.drv.length&&siteDrvAt(x,y))return true;for(c
 /* revamp: footbridges. A few pedestrian bridges carry the sidewalk over the freeway: a concrete deck 5.8 m over the lanes, green steel
    railings, piers outside the shoulders (and in a wide median), and a flight of stairs down each side running alongside the freeway */
 var FB=[];
+/* revamp: bridges for roads and the railroad where they cross water the kit has no bridge piece for (I-38 and the country road over the
+   Clinton River). The road surface is the kit's; under it a concrete deck and girders, piers standing in the water every 24 m, and a
+   parapet along each edge (which also keeps you out of the river) */
+var ABR=[];
+function abrBuild(out,SZ,bx){ABR=[];if(!(KITW&&KITMAP))return;const pcs=(KITMAP.place||[]).filter(q=>/bridge|draw|!x/.test(q[0]));
+  const segs=[];for(const e of EDGES){if(!e.kit||!e.kspan)continue;const um=(e.kspan[0]+e.kspan[1])/2,c=eAt(e,clamp(um,0,e.L));if(pcs.some(q=>Math.hypot(q[1]-c.x,q[2]-c.y)<120))continue;segs.push({e,u0:Math.max(0,e.kspan[0]+6),u1:Math.min(e.L,e.kspan[1]-6),rail:false})}
+  if(typeof RAILK!=="undefined"&&RAILK){const P=RAILK.P;let a=-1;for(let i=0;i<=P.length;i++){const p=P[i%P.length],wet=w2WaterD(p[0],p[1],40)<8;if(wet&&a<0)a=i;if(!wet&&a>=0){segs.push({rail:true,i0:Math.max(0,a-3),i1:i+3});a=-1}}}
+  for(const S of segs){const pts=[];
+    if(S.rail){for(let i=S.i0;i<=S.i1;i++){const p=RAILK.P[i%RAILK.P.length],q=RAILK.P[(i+1)%RAILK.P.length];pts.push({x:p[0],y:p[1],h:Math.atan2(q[1]-p[1],q[0]-p[0]),z:-0.05,l:2.6,r:2.6})}}
+    else for(let u=S.u0;u<=S.u1;u+=3){const p=ePt(S.e,u,0),z=ez(S.e,u),h=p[2];const nx=-Math.sin(h),ny=Math.cos(h);GREF=z;let best=null,run=null;   /* the paved run across (a freeway's centre line is the median, its carriageway off to one side) */
+      for(let t=-45;t<=45;t+=0.5){const g=groundAt(p[0]+nx*t,p[1]+ny*t),on=g.kind==="road"&&Math.abs(g.h-z)<0.6;if(on){if(!run)run=[t,t];else run[1]=t}else if(run){if(!best||run[1]-run[0]>best[1]-best[0])best=run;run=null}}
+      if(run&&(!best||run[1]-run[0]>best[1]-best[0]))best=run;GREF=0;if(!best)continue;pts.push({x:p[0],y:p[1],h,z,l:best[1]+0.6,r:-best[0]+0.6})}
+    if(pts.length<3)continue;const B={rail:S.rail,pts,e:S.e};ABR.push(B);let lastP=-99,acc=0;
+    for(let k=0;k<pts.length-1;k++){const a=pts[k],b=pts[k+1],L=Math.hypot(b.x-a.x,b.y-a.y),h=Math.atan2(b.y-a.y,b.x-a.x),mx=(a.x+b.x)/2,my=(a.y+b.y)/2,z=(a.z+b.z)/2,nx=-Math.sin(h),ny=Math.cos(h),cl=(a.l+b.l)/2,cr=(a.r+b.r)/2,cw=cl+cr,co=(cl-cr)/2,cx=mx+nx*co,cy=my+ny*co;
+      bx(out.fb,cx,cy,z-1.4,L+0.15,1.0,cw,h);                                    /* the deck under the road */
+      for(const o of [-cw/2+1.5,0,cw/2-1.5])bx(out.fb,cx+nx*o,cy+ny*o,z-2.1,L+0.15,0.95,0.7,h);   /* girders */
+      if(!S.rail)for(const [o,sd] of [[cl,1],[-cr,-1]]){const px=mx+nx*o,py=my+ny*o;bx(out.fb,px,py,z-0.15,L+0.15,1.05,0.4,h);   /* parapet */
+        collAdd({t:"b",x:px,y:py,h,hl:L/2+0.1,hw:0.2,z0:z-1,z1:z+0.9,what:"the bridge parapet"})}
+      else for(const o of [cl,-cr])bx(out.fbR,mx+nx*o,my+ny*o,z+0.6,L+0.15,0.06,0.06,h);
+      acc+=L;if(acc-lastP>=24){lastP=acc;const bed=SZ(cx,cy);if(z-2.1-bed>1.2)for(const o of S.rail?[0]:[-cw/2+3,cw/2-3]){bx(out.fb,cx+nx*o,cy+ny*o,bed-1,1.6,z-2.1-bed+1,1.6,h)}
+        if(!S.rail)bx(out.fb,cx,cy,z-2.3,1.2,0.4,cw-1,h)}}}}   /* piers in the water and the cap beam across them */
 var FB=[],FBD={};function fbBuild(out,SZ,bx){FB=[];if(!(KITW&&KITMAP))return;const onRd=(x,y)=>roadDist(x,y,2)<0.4;
   const E=EDGES.filter(e=>e.kit&&e.type==="fwyc"&&e.L>400).sort((a,b)=>(a.i*7919%97)-(b.i*7919%97));
   for(const e of E){if(FB.length>=5)break;for(const f of [0.5,0.35,0.65]){const u=e.L*f,c=ePt(e,u,0),h=c[2];
@@ -7466,16 +7487,16 @@ var FB=[],FBD={};function fbBuild(out,SZ,bx){FB=[];if(!(KITW&&KITMAP))return;con
         for(let k=0;k<=L+2;k+=1.5){const x=ox+dx*(k-1),y=oy+dy*(k-1);if(onRd(x,y)||!ptClear(x,y,1.2)||w2WaterD(x,y,6)<2)return null}return {n,L,ox,oy,dx,dy,z0}};
       const SA=st_(A,zA,1),SB=st_(B,zB,-1);if(!SA||!SB){R_("stairs");continue}
       const mx=(A[0]+B[0])/2,my=(A[1]+B[1])/2,ph=Math.atan2(B[1]-A[1],B[0]-A[0]);
-      bx(out.fb,mx,my,zd-0.6,span+3.2,0.6,3.2,-ph);for(const o of [-1.5,1.5])for(const [zz,th] of [[1.08,0.08],[0.55,0.05],[0.12,0.05]])bx(out.fbR,mx+Math.cos(ph+Math.PI/2)*o,my+Math.sin(ph+Math.PI/2)*o,zd+zz,span+3.2,th,0.06,-ph);
-      for(let k=0;k<=span+3;k+=1.6){const x=A[0]+Math.cos(ph)*(k-1.6),y=A[1]+Math.sin(ph)*(k-1.6);for(const o of [-1.5,1.5])bx(out.fbR,x+Math.cos(ph+Math.PI/2)*o,y+Math.sin(ph+Math.PI/2)*o,zd,0.06,1.15,0.06,-ph)}
-      const pier=(x,y)=>{const z=SZ(x,y);bx(out.fb,x,y,z-0.5,1.0,zd-0.6-z+0.5,1.4,-ph);collAdd({t:"b",x,y,h:ph,hl:0.5,hw:0.7,z0:z-1,z1:zd,what:"a footbridge pier"})};
+      bx(out.fb,mx,my,zd-0.6,span+3.2,0.6,3.2,ph);for(const o of [-1.5,1.5])for(const [zz,th] of [[1.08,0.08],[0.55,0.05],[0.12,0.05]])bx(out.fbR,mx+Math.cos(ph+Math.PI/2)*o,my+Math.sin(ph+Math.PI/2)*o,zd+zz,span+3.2,th,0.06,ph);
+      for(let k=0;k<=span+3;k+=1.6){const x=A[0]+Math.cos(ph)*(k-1.6),y=A[1]+Math.sin(ph)*(k-1.6);for(const o of [-1.5,1.5])bx(out.fbR,x+Math.cos(ph+Math.PI/2)*o,y+Math.sin(ph+Math.PI/2)*o,zd,0.06,1.15,0.06,ph)}
+      const pier=(x,y)=>{const z=SZ(x,y);bx(out.fb,x,y,z-0.5,1.0,zd-0.6-z+0.5,1.4,ph);collAdd({t:"b",x,y,h:ph,hl:0.5,hw:0.7,z0:z-1,z1:zd,what:"a footbridge pier"})};
       pier(A[0],A[1]);pier(B[0],B[1]);
       /* a pier in the median if there's room for it */
       for(let k=0.35;k<=0.65;k+=0.05){const x=A[0]+(B[0]-A[0])*k,y=A[1]+(B[1]-A[1])*k;if(roadDist(x,y,4)>2.2){pier(x,y);break}}
       const FBo={x:c[0],y:c[1],h,A,B,zd,e:e.name,mx,my,ph,hl:(span+3.2)/2,st:[]};
-      for(const [S,sd] of [[SA,1],[SB,-1]]){const {n,ox,oy,dx,dy,z0}=S;FBo.st.push({lx:ox-nx*sd*0.2,ly:oy-ny*sd*0.2,ox,oy,dx,dy,L:n*0.3,z0});bx(out.fb,ox-nx*sd*0.2,oy-ny*sd*0.2,zd-0.6,2.6,0.6,3.0,-h);   /* landing */
-        for(let i=0;i<n;i++){const k=1.2+i*0.3,x=ox+dx*k,y=oy+dy*k,top=zd-(i+1)*0.18;bx(out.fb,x,y,z0-0.2,0.32,Math.max(0.2,top-z0+0.2),2.0,-h)}
-        const L=n*0.3;for(const o of [-1.05,1.05])bx(out.fbR,ox+dx*(1.2+L/2)+nx*o,oy+dy*(1.2+L/2)+ny*o,(zd+z0)/2,L,0.1,0.06,-h);
+      for(const [S,sd] of [[SA,1],[SB,-1]]){const {n,ox,oy,dx,dy,z0}=S;FBo.st.push({lx:ox-nx*sd*0.2,ly:oy-ny*sd*0.2,ox,oy,dx,dy,L:n*0.3,z0});bx(out.fb,ox-nx*sd*0.2,oy-ny*sd*0.2,zd-0.6,2.6,0.6,3.0,h);   /* landing */
+        for(let i=0;i<n;i++){const k=1.2+i*0.3,x=ox+dx*k,y=oy+dy*k,top=zd-(i+1)*0.18;bx(out.fb,x,y,z0-0.2,0.32,Math.max(0.2,top-z0+0.2),2.0,h)}
+        const L=n*0.3;for(const o of [-1.05,1.05])bx(out.fbR,ox+dx*(1.2+L/2)+nx*o,oy+dy*(1.2+L/2)+ny*o,(zd+z0)/2,L,0.1,0.06,h);
         collAdd({t:"b",x:ox+dx*(1.2+L/2),y:oy+dy*(1.2+L/2),h,hl:L/2+0.1,hw:1.05,z0:z0-1,z1:zd,fbS:1,what:"the footbridge stairs"})}
       FB.push(FBo);break}}}
 /* the walkable deck, landings and stairs (only when you are up on them: cars under the bridge keep the road) */
@@ -7486,7 +7507,7 @@ function fbGround(x,y){for(const b of FB){if(Math.abs(x-b.x)>110||Math.abs(y-b.y
 function frtBuild(out,SZ,bx){for(const T of FRT.list){for(let i=-T.L/2;i<T.L/2;i+=10)for(let j=-T.D/2;j<T.D/2;j+=10){const x=T.x+i+5,y=T.y+j+5;bx(out.lot,x,y,SZ(x,y)-0.04,10.05,0.08,10.05)}
     const z=SZ(T.x,T.y+40);bx(out.whs,T.x,T.y+40,z-0.5,110,10.5,22);bx(out.whsR,T.x,T.y+40,z+10,111,0.4,23);for(const D of T.doors){bx(out.dock,D.x,D.y+0.3,z+0.9,3.0,3.1,0.3);bx(out.bump,D.x-1.3,D.y-0.1,z+0.9,0.35,0.4,0.3);bx(out.bump,D.x+1.3,D.y-0.1,z+0.9,0.35,0.4,0.3)}
     collAdd({t:"b",x:T.x,y:T.y+40,h:0,hl:55,hw:11,z0:z-1,z1:z+11,what:"the warehouse"})}
-  for(const D of FRT.drv||[]){const L=(D.x1-D.x0)*D.ux+(D.y1-D.y0)*D.uy,h=Math.atan2(D.uy,D.ux);for(let t=0;t<L;t+=8){const s_=Math.min(8,L-t),x=D.x0+D.ux*(t+s_/2),y=D.y0+D.uy*(t+s_/2);bx(out.lot,x,y,SZ(x,y)-0.03,s_+0.1,0.08,D.w,-h)}}
+  for(const D of FRT.drv||[]){const L=(D.x1-D.x0)*D.ux+(D.y1-D.y0)*D.uy,h=Math.atan2(D.uy,D.ux);for(let t=0;t<L;t+=8){const s_=Math.min(8,L-t),x=D.x0+D.ux*(t+s_/2),y=D.y0+D.uy*(t+s_/2);bx(out.lot,x,y,SZ(x,y)-0.03,s_+0.1,0.08,D.w,h)}}
   {const W=FRT.ws;if(W){for(let i=-W.L/2;i<W.L/2;i+=8)for(let j=-W.D/2;j<W.D/2;j+=8){const x=W.x+i+4,y=W.y+j+4;bx(out.lot,x,y,SZ(x,y)-0.04,8.05,0.08,8.05)}
     const z=SZ(W.x,W.y),sc=W.scale;bx(out.bump,sc.x,sc.y,z+0.01,24,0.07,3.8);for(let k=-2;k<=2;k++)bx(out.dock,sc.x+k*5.2,sc.y,z+0.06,0.12,0.03,3.6);   /* the scale deck in five plates */
     bx(out.whs,sc.x,sc.y+6.5,z-0.3,6,3.6,3.4);bx(out.whsR,sc.x,sc.y+6.5,z+3.3,7,0.3,4.2);bx(out.dock,sc.x-1.5,sc.y+4.75,z+1.1,3.2,1.1,0.08);   /* scale house with a window onto the deck */
@@ -7650,7 +7671,7 @@ function gridBuild(M_,SZ){const out={pole:M_(),wire:M_(),xf:M_(),ins:M_(),yard:M
         for(const k of [-1.1,0,1.1])ribbon(out.wire,[prev.x+cx*k,prev.y+cy*k,prev.z+10.45],[p[0]+cx*k,p[1]+cy*k,z+10.45],sag);ribbon(out.wire,[prev.x,prev.y,prev.z+8.6],[p[0],p[1],z+8.6],sag*1.2)}
       prev=P}}
   out.lot=M_();out.whs=M_();out.whsR=M_();out.dock=M_();out.bump=M_();out.gravel=M_();try{frtBuild(out,SZ,bx)}catch(e){console.error(e)}
-  out.fb=M_();out.fbR=M_();try{fbBuild(out,SZ,bx)}catch(e){console.error(e)}
+  out.fb=M_();out.fbR=M_();try{fbBuild(out,SZ,bx)}catch(e){console.error(e)}try{abrBuild(out,SZ,bx)}catch(e){console.error(e)}
   /* fire hydrants behind the kerb on every kerbed street (downtown too), about every 110 m, alternating sides */
   out.hyd=M_();for(const e of EDGES){if(!e.kit||e.ow||e.kwalk==null||!/^(col|res|st|art)$/.test(e.type)||e.L<60)continue;let k=0;
     for(let u=30;u<e.L-30;u+=110){const sd=(k++ +e.i)%2?1:-1,t=sd*((e.W||hwOf(e))+0.45+0.55),p=ePt(e,u,t);GREF=0;if(groundAt(p[0],p[1]).kind==="road"||inExtra(p[0],p[1],0.5)||!ptClear(p[0],p[1],0.6)||(e.drv||[]).some(d=>u>Math.min(d[2],d[3])-4&&u<Math.max(d[2],d[3])+4))continue;
@@ -23815,7 +23836,7 @@ function trainPath(){if(TRAIN.pts)return TRAIN.pts;const a=W2?2250:1500,b=W2?90:
   const seg=(x0,y0,x1,y1)=>{const L=Math.hypot(x1-x0,y1-y0),n=Math.ceil(L/5);for(let i=0;i<n;i++)P.push([x0+(x1-x0)*i/n,y0+(y1-y0)*i/n])};
   const arc=(cx,cy,a0)=>{for(let i=0;i<24;i++){const t=a0+i/24*Math.PI/2;P.push([cx+Math.cos(t)*r,cy+Math.sin(t)*r])}};
   if(!RAILK){seg(-a+r,-b,a-r,-b);arc(a-r,-b+r,-Math.PI/2);seg(a,-b+r,a,b-r);arc(a-r,b-r,0);seg(a-r,b,-a+r,b);arc(-a+r,b-r,Math.PI/2);seg(-a,b-r,-a,-b+r);arc(-a+r,-b+r,Math.PI)}for(const p of P){p[0]+=X0;p[1]+=Y0}
-  const g=P.map(p=>groundAt(p[0],p[1]).h),n=P.length,K=P.map(p=>groundAt(p[0],p[1]).kind);
+  const g=P.map(p=>RAILK&&w2WaterD(p[0],p[1],40)<12?0:groundAt(p[0],p[1]).h),n=P.length,K=P.map(p=>groundAt(p[0],p[1]).kind);   /* (over the river the track stays level on its bridge) */
   const low=P.map(p=>TRAIN_LOW.some(([x0,y0,x1,y1])=>p[0]>=x0&&p[0]<=x1&&p[1]>=y0&&p[1]<=y1));
   const road=K.map(k=>k==="road"||k==="kerb"||k==="pavement");
   const gs=P.map((p,i)=>{let s=0;for(let k=-5;k<=5;k++)s+=g[(i+k+n)%n];return s/11});
