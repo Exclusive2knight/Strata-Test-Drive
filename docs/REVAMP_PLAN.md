@@ -74,8 +74,16 @@ proving ground, real 3D highway interchanges. Built region by region, each playa
 - [x] Passing zones (kit RURAL2P) on two country-loop stretches; AI and FSD overtake there (test `tpass.js`).
 - [x] Strata Railroad: the train runs a 19.8 km loop between the freeway and the country loop with six level crossings (`RAILK`, test `trail.js`).
 - [x] Maple Grove suburb (3 x 3 residential grid with cul-de-sacs) off Woodward Ave north.
-- [ ] Not doable with the kit as it is: cloverleaf / stack / DDI / turbine (the `ix*` pieces are single meshes with no lane paths for the AI), a freeway river bridge (the freeway never meets the river).
-- [ ] Small town, second city (the kit has the pieces now: crest/sag, rural2 curves, forest roads, tunnels, viaducts, freeway river bridges).
+- [x] Clinton River: in from the north-east edge under County Rd 1, the railroad and I-38 into Clinton Lake. Kit roads over water get
+      a girder bridge built round them (`abrBuild`: deck, girders, parapets with colliders, piers to the bed); the railroad stays level.
+- [x] Full cloverleaf on the east side (replaces that diamond), built from modular pieces so every lane has a path: I-38 rises 7 m over
+      M-59 (a short four-lane barrier-median freeway) on a weaving section, four graded loop ramps (60 m corners, 25 mph) and four outer
+      ramps (40 mph); M-59 weaves between its loops too. Elevated stretches stand on decks with parapets and piers (`abrBuild`, kept off
+      the road below). M-59 hands over to 60 m of the game's own road and a five-lane street at each end (no U-turns there); the railroad
+      bulges round its outer end. Layout: `cloverleaf()` in `tools/kitmaps/world3.py`; weave / fwy2b ramp paths in `kit_map.py` (`RAMPJ`).
+      Test `tclover.js` (cars through loops and ramps, overlaps, stuck, height off the deck).
+- [ ] Not done: stack / DDI / turbine (the `ix*` pieces are single meshes with no lane paths for the AI).
+- [x] Small town (Millbrook) and second city (Lakeport).
 
 ### Road rules (owner's requirement, checked on every region before it lands)
 Every road is built from the road kit with a layout script in `tools/kit_map.py` (pieces snap at their connectors), never drawn freehand.
