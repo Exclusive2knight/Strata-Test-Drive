@@ -7214,6 +7214,7 @@ function rdsTick(dt){const T=TRIMS[st.trim],ok=T&&T.rds&&st.started&&!st.walk;le
 function aiStuckObj(W){if(!W||W.kind==="bike"||W.kind==="ped")return false;if(W.kind==="wreck"||W.kind==="cone"||W.kind==="parked"||W.kind==="towed")return true;
   return (W.v||0)<0.3&&!W.jn&&!(W.sbT>0)&&!W.flash&&!(W.cg<1e6)&&!(W.lw==="ctrl")&&(W.haz||(W.idle||0)>10)}
 // anything coming the other way on this road within dist metres ahead (traffic and you)?
+function aiMeOnc(c,dist){if(st.walk)return false;const F=me();if(!F||F.e!==c.e||F.dir===c.dir)return false;const ah=c.e.L-F.s-c.s;return ah>-6&&ah<dist+Math.abs(car.vx)*5}
 function aiOncoming(c,dist){const e=c.e,L=e.L;for(const o of cars){if(o===c||o.e!==e||o.dir===c.dir||o.jn||o.kind==="cone"||o.kind==="parked")continue;const sc=L-o.s,ah=sc-c.s;if(ah>-6&&ah<dist+(o.v||0)*5)return true}
   if(!st.walk){const M=me();if(M&&M.e===e&&M.dir!==c.dir){const ah=(L-M.s)-c.s;if(ah>-6&&ah<dist+Math.abs(car.vx)*5)return true}}return false}
 // an AI car's front wheels turn with the road: the steering angle that gives its turning rate at its speed (bicycle model), smoothed
@@ -7316,13 +7317,17 @@ function updateTraffic(dt){try{tmTick(dt)}catch(e){console.error(e)}try{gpkTick(
     // lane is clear, swing out across the line and go round it, backing up a little first if it's too tight to turn out
     if(c.kind==="ai"&&!c.jn&&(!c.emv||c.emv.run)&&c.e.n===1&&!c.e.ow){const W=L.who;
       if(c.ovt){const o=c.ovt.o,ah=o&&o.wx!==undefined?(o.wx-c.wx)*Math.cos(c.wh)+(o.wy-c.wy)*Math.sin(c.wh):-99;
-        if(ah<-((c.len||CARLEN)+4)||o.kind==="ai"&&o.v>2){c.offT=c.ovt.home;c.ovt=null;c.sig=1;c.sigT=2}
+        if(ah<-((c.len||CARLEN)+(c.ovt.mv?7:4))||!c.ovt.mv&&o.kind==="ai"&&o.v>2||c.ovt.mv&&(c.ovt.t=(c.ovt.t||0)+dt)>16){c.offT=c.ovt.home;c.ovt=null;c.sig=1;c.sigT=2}
         else if(ah>4&&aiOncoming(c,ah+20)){c.offT=c.ovt.home;c.ovt=null;c.sig=0}
         else if(W===o||W==="me"&&o===EMV_ME)L={gap:1e9,v:0,who:null}}
       else if(W&&W!=="ctrl"&&L.gap<22&&c.v<1.5&&(W==="me"?!!(c.emv&&c.emv.run)&&Math.abs(car.vx)<0.5:aiStuckObj(W))){c.passW=(c.passW||0)+dt;
         const pk=c.pers?c.pers.reck?0:c.pers.k:"normal",pw=pk===0?0.8:pk==="aggr"?1.4:pk==="calm"?4.5:2.5,pg=pk===0?22:pk==="aggr"?32:pk==="calm"?70:45;if(c.passW>pw-1&&c.passW<pw-0.95&&pk!=="calm"&&rnd()<0.6)aiHonk(c,0.4);
         if(c.passW>pw&&!aiOncoming(c,L.gap+pg)){if(L.gap<2.2&&!c.backed){c.backT=1.8;c.backed=true;c.passW=1.5}else if(!(c.backT>0)){c.ovt={o:W==="me"?EMV_ME:W,home:c.offT};c.offT=-laneOff(c.e,0)-0.3;c.sig=-1;c.passT=4;c.passW=0;c.backed=false;L={gap:1e9,v:0,who:null}}}}
-      else c.passW=0}
+      /* revamp: in a passing zone (the kit's dashed centre line) a driver held up by a slower car pulls out and overtakes it when the
+         other lane is clear far enough ahead, then moves back in with room to spare. Calm drivers don't bother */
+      else if(c.e.pz&&W&&W!=="me"&&W!=="ctrl"&&W.kind==="ai"&&!(c.pers&&c.pers.k==="calm")&&L.gap<30&&W.v>3&&W.v<c.v0-3.5&&c.e.L-c.s>340&&!aiOncoming(c,340)&&!aiMeOnc(c,340)){c.passPz=(c.passPz||0)+dt;
+        if(c.passPz>2.5){c.ovt={o:W,home:c.offT,mv:1,t:0};c.offT=c.offT-2*shiftOf(c.e,c.dir>0?c.s:c.e.L-c.s);c.sig=-1;c.passT=9;c.passPz=0;L={gap:1e9,v:0,who:null}}}
+      else{c.passW=0;c.passPz=0}}
     c.lw=L.who;c.lg=L.gap;
     const PR=c.kind==="ai"?aiVsPlayer(c,L,dt):null,hurry=c.honkT>0||c.passT>0;
     let a=c.v0<=0?-9:idm(c.v,vc,L.gap,L.v,(c.pers?c.pers.T:1.3)*BX_RT.ct*(L.who==="me"?BX_RT.mek:1)*(hurry?0.75:1)*(1+0.7*Math.min(1,c.fear||0))*(c.rageT>0?0.7:1)*(1+0.7*SLK.v),(c.pers?c.pers.a:1.6)*(hurry?1.4:1)*(1-0.4*SLK.v),(c.pers?c.pers.b:2.8)*(1-0.4*SLK.v));a=clamp(a,-8.5,hurry?3.2:2.2);if(c.hardT>0){c.hardT-=dt;a=-7.5}
@@ -9556,7 +9561,7 @@ function fsdDrive(dt,M,S){const prof={sloth:[0.96,1.7,1.9],chill:[1.0,2.0,1.6],s
   // passing slow traffic on a two-lane road, only where the centre line is dashed (no double yellow, no junction coming up),
   // and only when the oncoming lane is clear for the whole pass. Mad Max goes sooner, faster and with less room to spare.
   {const c=Math.cos(car.psi),sn=Math.sin(car.psi),rel=(x,y)=>{const dx=x-car.px,dy=y-car.py;return [dx*c+dy*sn,-dx*sn+dy*c]};
-   const okRoad=!A.jn&&A.e.n===1&&!(M.m>0)&&A.e.T.cl==="yd"&&!A.e.tp&&st.autoLC!==false&&!FSD.around;
+   const okRoad=!A.jn&&A.e.n===1&&!(M.m>0)&&(A.e.T.cl==="yd"||A.e.pz)&&!A.e.tp&&st.autoLC!==false&&!FSD.around;
    const W_=G.who,mover=W_&&W_!=="me"&&W_!=="ctrl"&&W_.wx!==undefined&&(W_.v||0)>1&&W_.kind!=="ped";
    if(!FSD.over&&okRoad&&mover&&G.gap<50&&W_.v<M.limit*prof[0]-(MAD?1.5:3.5))FSD.slowT=(FSD.slowT||0)+dt;else if(!FSD.over)FSD.slowT=0;
    if(!FSD.over&&FSD.slowT>(MAD?1:HUR?3:5)){
