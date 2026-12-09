@@ -92,6 +92,12 @@ A region doesn't land until all of these pass:
 ### Weather that affects things
 - Already in: rain, snow, fog, storm, blizzard, wet/snowy grip. Adding: ice on bridges first, black ice at night, standing water and hydroplaning, flooding of low crossings, wind pushing tall trucks and trailers, hail dents, visibility for AI drivers, school closures/traffic changes, snow plows and salt trucks out in snow, outages from storms (power grid above).
 
+### Progress
+- [x] Power grid (`PWR`, test `tpwr.js`): poles and wires on every kit street, 7 substations, transformers, insulators. Storms, ice and pole knock-downs trip circuits: signals go dark (all-way stop), streetlights off, pumps and chargers stop, downed lines spark and jolt. A crew restores it.
+- [x] Pipes (`UCUT`, test `tucut.js`): water/gas main breaks (twice as often in a freeze), crew phases break, cones, saw, dig, repair, backfill, pave; flood is slippery; patches saved for good; hydrants on kerbed streets gush when hit.
+- [x] Weather: kit bridges and overpass decks freeze first (black ice); hail in warm storms dents panels unless under cover.
+- [ ] Hydroplaning in standing water, wind on tall trucks, plows and salt trucks.
+
 ## Stage 5 · Jobs (realistic) and drivable work vehicles
 Current gig jobs (delivery, food, packages, rideshare, valet) get reworked, and new careers are added. Each job has real steps, tools and pay, and you level up in it.
 - **Construction:** drive the excavator, backhoe, wheel loader, dump truck, road roller, paver (the `rwv_*` models) with working arms/buckets/drums. Dig trenches (ties to pipes), load dump trucks, pave and roll roads, set up work zones with cones and flaggers.
@@ -102,6 +108,13 @@ Current gig jobs (delivery, food, packages, rideshare, valet) get reworked, and 
 - **Snow plow / salt truck:** clear routes in winter storms.
 - **City bus, garbage truck, street sweeper:** fixed routes with stops.
 - Existing gig jobs made more realistic: ratings, tips, traffic-dependent timing, package sizes that need the right vehicle.
+
+### Progress
+- [x] Construction machines you operate (`MACH`, test `tmach.js`): Strata Earthworks yard with the excavator, A40 hauler, loader, roller, paver; dig, load, tip, $45 a bucket; touch buttons on phones.
+- [x] Drivable semi tractor (Freightliner Cascadia day cab, Work Trucks > Semi Trucks).
+- [x] Gigs (tests `tsemi.js`, `tjobs.js`): Strata Freight Lines (hook a loaded 53-ft trailer at one freight terminal, back it into a dock door at the other, +$35 for a clean dock), line crew (restore an outage), water crew (run a main-break job), earthworks (haul N buckets).
+- [x] Two freight terminals in the kit world (warehouse, 8 dock doors, staging row, paved yard).
+- [ ] Tow truck, snow plow, bus/garbage/sweeper routes, weigh stations and hours of service, job levels.
 
 ## Stage 6 · New UI
 - Redesigned HUD, menus, map, phone, garage and dealer; one consistent style for PC and phone.
