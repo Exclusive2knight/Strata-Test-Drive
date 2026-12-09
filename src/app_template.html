@@ -6985,8 +6985,8 @@ function brainPanel(){let d=$("brainPanel");if(!d){d=document.createElement("div
   try{brainMap($("bpMap"))}catch(e){}}
 // do two paths through a junction cross (within about 2.4 m)? Used so drivers going opposite ways straight through an all-way stop can go together
 function pathsCross(P,a0,Q,b0){if(!P||!Q)return true;for(let a=Math.max(0,a0);a<=P.L;a+=2){const p=pathAt(P,a);for(let b=Math.max(0,b0);b<=Q.L;b+=2){const q=pathAt(Q,b);if((p[0]-q[0])**2+(p[1]-q[1])**2<5.8)return true}}return false}
-function boxConf(n,c,mov){let P=null;for(const o of cars){if(o===c)continue;/* revamp: a car that has already been given its turn (goC) but hasn't reached the box yet counts too: at the kit's wide junctions the stop line sits well back from the box, and two cars used to set off together */if(!o.jn&&o.mvNode===n&&o.goC>0&&o.mv&&o.v>0.5){if(!P){try{P=mvP(c)}catch(e){return true}}let Q=null;try{Q=mvP(o)}catch(e){}if(Q&&pathsCross(P,0,Q,0))return true;continue}if(!o.jn||o.jn.n!==n)continue;if(mov&&o.v<0.5)continue;if(!P){try{P=mvP(c)}catch(e){return true}}if(pathsCross(P,0,o.jn.P,o.jn.d))return true}
-  return c&&c.kind!=="fsd"&&Math.hypot(car.px-n.x,car.py-n.y)<Math.max(n.pr,10)+2}
+function boxConf(n,c,mov,noMe){let P=null;for(const o of cars){if(o===c)continue;/* revamp: a car that has already been given its turn (goC) but hasn't reached the box yet counts too: at the kit's wide junctions the stop line sits well back from the box, and two cars used to set off together */if(!o.jn&&o.mvNode===n&&o.goC>0&&o.mv&&o.v>0.5){if(!P){try{P=mvP(c)}catch(e){return true}}let Q=null;try{Q=mvP(o)}catch(e){}if(Q&&pathsCross(P,0,Q,0))return true;continue}if(!o.jn||o.jn.n!==n)continue;if(mov&&o.v<0.5&&(o.jnStop||0)>8)continue;if(!P){try{P=mvP(c)}catch(e){return true}}if(pathsCross(P,0,o.jn.P,o.jn.d))return true}
+  return !noMe&&c&&c.kind!=="fsd"&&Math.hypot(car.px-n.x,car.py-n.y)<Math.max(n.pr,10)+2}
 const withinFor=e=>(e.lim/2.23694*5.5+14)*BRAIN.gapK*brainCondK();
 function approaching(n,leg,within,except){const dir=leg.end===1?1:-1,e=leg.e,meToo=!(except&&except.kind==="fsd");
   for(const o of cars){if(o===except||o.jn||o.e!==e||o.dir!==dir)continue;const d=e.L-o.s;if(d<within&&(o.v>0.8||d<rEnd(e,dir)+7))return true}
@@ -7061,7 +7061,7 @@ function ctrlGap(c,dStop,dt){const dg=c.e?dbGateDs(c.e,c.dir,c.s,c.v):Infinity;c
 function ctrlGap0(c,dStop,dt){const n=c.mvNode,mv=c.mv,L=c.mvLeg;if(!mv)return dStop+2;if(dStop>75)return Infinity;
   const at=Math.max(0,dStop-0.15),stopped=(c.v<0.3||c.pers&&c.pers.reck&&c.v<2.6&&n.ctrl!=="signal")&&dStop<(c.kind==="fsd"?5:4);   /* reckless drivers roll their stop signs */   // FSD keeps a little more room to the line
   const fullStop=()=>{if(stopped){c.stopT+=dt;if(c.stopT>0.8){c.stopDone=true;c.arrT=st.clock}}};
-  if(c.waitT>25&&!c.inBay)return Infinity;           // nobody waits forever (v38: except in a turn bay, out of everyone's way: there they wait for a real gap)
+  if(c.waitT>25&&!c.inBay&&!boxConf(n,c,true,true))return Infinity;           // nobody waits forever (revamp: but not into a car that is crossing in front) (v38: except in a turn bay, out of everyone's way: there they wait for a real gap)
   switch(n.ctrl){
     case "signal":{const S=sigState(n,L.grp,st.clock);
       if(mv.t==="L"&&n.cyc.L&&n.cyc.L[L.grp]){const SL=sigLeft(n,L.grp,st.clock);   // protected left: go on the green arrow (no need to yield), stop on red; on the flashing yellow arrow yield as usual
@@ -7073,7 +7073,7 @@ function ctrlGap0(c,dStop,dt){const n=c.mvNode,mv=c.mv,L=c.mvLeg;if(!mv)return d
       if(S==="red"){if(mv.t==="R"){fullStop();if(c.stopDone){c.waitT+=dt;if(gapClear(c,n,L,mv)&&!boxBusy(n,c)&&exitClear(c))return Infinity}}return at}
       if(S==="yellow"&&!c.goYellow){if(!(c.pers&&c.pers.reck&&dStop<c.v*3.2)&&dStop>c.v*c.v/(2*3.2)+1.5)return at;c.goYellow=true}
       if(mv.t==="L"&&!oppClear(c,n,L)){if(stopped)c.waitT+=dt;return at}
-      if(!c.jn&&boxConf(n,c,true))return at;   /* revamp: on green, wait for anyone still moving through the junction (a left turn finishing on the change); not for a car stopped in it (that could lock up) */
+      if(!c.jn&&boxConf(n,c,true))return at;   /* revamp: on green, wait for anyone still in the junction across our path: moving (a left turn finishing on the change) or held there a moment (waiting for room on its way out, which used to let the next car drive straight into it); one that has sat there over 8 s is let be, so nothing can lock up */
       if(!exitClear(c))return at;return Infinity}
     case "allstop":{if(!c.stopDone){fullStop();return at}if(c.goC>0){c.goC-=dt;return Infinity}c.waitT+=dt;
       if(boxConf(n,c)||(!firstInLine(c,n)&&c.waitT<(c.kind==="fsd"?2.5:BRAIN.stopWait))||!exitClear(c))return at;c.goC=2.5;if(c.kind==="ai")brainLearn("stop",c.waitT);return Infinity}   // FSD doesn't sit behind a car that's waiting for it
@@ -7338,7 +7338,7 @@ function updateTraffic(dt){try{tmTick(dt)}catch(e){console.error(e)}try{gpkTick(
           if(t!==null&&laneSafe(c,t)){c.lcTarget=t;c.lcPending=3+rnd()*1.5;c.sig=t>li?-1:1}}}}
     // nowhere to go at the end of the road (a dead end), or the road is closed off with cones right in front: turn round after a moment instead of sitting there for ever
     if((c.kind==="ai"||c.kind==="bike")&&!c.jn&&c.v<0.3&&!c.e.ow&&(!c.mv&&c.s>c.e.L-rEnd(c.e,c.dir)-8||c.lw&&c.lw.kind==="cone"&&c.lg<9&&(c.e.n<2||RW.closed.has(c.e)))){c.endT=(c.endT||0)+dt;if(c.endT>2.5){c.endT=0;c.dir=-c.dir;c.s=Math.max(rStart(c.e,c.dir)+1,c.e.L-c.s);c.off=c.offT=c.kind==="bike"?bikeOff(c.e):laneOff(c.e,0);c.head=0;try{planMove(c)}catch(e){}}}else c.endT=0;
-    c.spin+=c.v/0.36*dt;c.idle=c.v<0.1?(c.idle||0)+dt:0;
+    c.spin+=c.v/0.36*dt;c.idle=c.v<0.1?(c.idle||0)+dt:0;c.jnStop=c.jn&&c.v<0.5?(c.jnStop||0)+dt:0;
     carPose(c);aiSusp(c,dt);{const yr=c.pwh===undefined?0:wrapPi(c.wh-c.pwh)/Math.max(dt,1e-3);c.pwh=c.wh;c.yr=(c.yr||0)+(yr-(c.yr||0))*Math.min(1,dt*6)}   // how fast it's turning, for the front wheels
     if(!isFinite(c.wx)||!isFinite(c.wy)||!isFinite(c.v))c.dead=true}
   /* v337 gridlock breaker: a dense downtown grid can lock up (every block's exit full, so nobody may enter the next box). A car that hasn't moved
