@@ -7888,7 +7888,7 @@ function wxWheels(){const rain=WTR.lvl>0.3&&!WTR.ice,snow=WTR.ice,hi=summitIce()
   if(aq&&now-(PUD.seen.a||0)>8000){PUD.seen.a=now;toast("💦 Aquaplaning! Ease off, don't brake hard");try{rNoiseFx(au.ctx.currentTime,0.5,0.35)}catch(e){}}
   if(ice&&now-(PUD.seen.i||0)>12000){PUD.seen.i=now;toast("🧊 Black ice")}}
 /* revamp: Millbrook, the small town off the south-west interchange: a welcome as you drive in */
-function townTick(){const T=KITW&&KITMAP&&KITMAP.town;if(!T||st.walk)return;const d=Math.hypot(car.px-T.x,car.py-T.y),inn=d<230;if(inn&&!townTick.in&&Math.abs(car.vx)>2)toast(`🏘️ Welcome to ${T.name}`);townTick.in=inn}
+function townTick(){if(!(KITW&&KITMAP)||st.walk)return;for(const [T,r,ic] of [[KITMAP.town,230,"🏘️"],[KITMAP.city2,330,"🏙️"]]){if(!T)continue;const inn=Math.hypot(car.px-T.x,car.py-T.y)<r;if(inn&&!T._in&&Math.abs(car.vx)>2)toast(`${ic} Welcome to ${T.name}`);T._in=inn}}
 /* revamp: the road surface, simulated. A 64 x 64 m patch of ground round you (0.5 m cells) carries real water, ice and snow:
    - water: rain lands on every cell and runs downhill over the actual ground (pipe-model shallow water), gathering in dips, potholes and
      along the kerbs, soaking into grass and draining down the grates; tyres throw it aside (bow waves, spray) and deep enough water at speed
@@ -15134,7 +15134,8 @@ function worldScenery(){CUTO.clear();W2P.length=0;LKP.length=0;LK.sky=0;LK.used=
     for(const [x0,x1,y0,y1] of R)B(plate,(x0+x1)/2,(y0+y1)/2,-0.05,0.04,x1-x0,y1-y0)}
   const PARKB=KITW&&KITMAP&&KITMAP.citypark?KITMAP.citypark:[-1140,-1010,160,290];  {const g=M_();B(g,(PARKB[0]+PARKB[1])/2,(PARKB[2]+PARKB[3])/2,-0.03,0.03,PARKB[1]-PARKB[0],PARKB[3]-PARKB[2]);green.P.push(...g.P);const k0=green.P.length/3-g.P.length/3;green.N.push(...g.N);green.I.push(...g.I.map(i=>i+k0))}
   if(main)for(let n=0;n<30;n++){const x=PARKB[0]+6+r()*(PARKB[1]-PARKB[0]-12),y=PARKB[2]+6+r()*(PARKB[3]-PARKB[2]-12);treeAt(x,y,0,true);collAdd({tree:1,t:"c",x,y,r:0.35})}
-  const core=main?[-925,0]:[(X0+X1)/2,(Y0+Y1)/2],big=main?1:0.25,coreR=main?330:220;
+  const LP=!main&&KITW&&KITMAP&&KITMAP.city2&&Math.hypot((X0+X1)/2-KITMAP.city2.x,(Y0+Y1)/2-KITMAP.city2.y)<420?KITMAP.city2:null;   /* revamp: Lakeport, the second city, has its own centre: a few towers, offices round them */
+  const core=main?[-925,0]:LP?[LP.x,LP.y]:[(X0+X1)/2,(Y0+Y1)/2],big=main?1:LP?0.6:0.25,coreR=main?330:LP?260:220;
   /* the Lite Kit: skyscrapers in the core first, then offices and apartment blocks round them; the grid below fills in brick walk-ups, brownstones, corner markets and shop rows. Each faces its nearest street */
   const LK_SKY=["lk_sky_setback","lk_sky_deco","lk_sky_round","lk_sky_slim","lk_sky_hq","lk_Sky_ArtDecoBrick_150m","lk_Sky_SteppedStone_175m","lk_Sky_GlassCylinderComplex_222m","lk_Sky_GlassWedge_200m","lk_Sky_GabledSpires_190m","lk_Sky_ConcreteGrid_95m"],
     LK_MID=["lk_office","lk_glass","lk_apts","lk_office","lk_City_BrickWarehouse_6F","lk_City_ParkingDeck_6L"],LK_LOW=["lk_walkup","lk_brown","lk_market","lk_walkup","lk_strip","lk_apts","lk_City_Shop_JazzClub_3F","lk_City_Shop_PartyStoreBar_5F","lk_City_Shop_ThriftFitness_6F","lk_City_BrickWarehouse_6F"],
@@ -15146,9 +15147,9 @@ function worldScenery(){CUTO.clear();W2P.length=0;LKP.length=0;LK.sky=0;LK.used=
   const lkTry=(k,x,y)=>{if(!W2)return false;const fa=lkFace(x,y),fr=fpRect(k,x,y,fa,0);if(!rimPts(fr,2).every(([cx,cy])=>okD(cx,cy)))return false;
     {const xs=fr.map(p=>p[0]),ys=fr.map(p=>p[1]);if(Math.min(...xs)<GAR.x1+8&&Math.max(...xs)>GAR.x0-8&&Math.min(...ys)<GAR.y1+4&&Math.max(...ys)>GAR.y0-8)return false}   /* v340: a footprint bigger than the garage used to pass with all its corners outside it, and the parking garage ended up inside a 222 m tower */
 if(!rectFree(k,x,y,fa))return false;w2Put(k,x,y,fa,0);return true};
-  if(W2){const c0=main?[-925,0]:hp?[3700,-650]:[(X0+X1)/2,(Y0+Y1)/2],cR=main?330:hp?470:220;let nS=0;
+  if(W2){const c0=main?[-925,0]:hp?[3700,-650]:LP?[LP.x,LP.y]:[(X0+X1)/2,(Y0+Y1)/2],cR=main?330:hp?470:LP?300:220;let nS=0;
     /* street walls first: every street in the block, towers in the core (up to 10), offices and glass round them, walk-ups, brownstones, markets and shop rows further out */
-    const pk=(e,u,sd)=>{const p=ePt(e,u,sd*20),cd=Math.hypot(p[0]-c0[0],p[1]-c0[1])/cR;if(hp)return cd<1.35&&r()<0.78?pick(LK_SKY):r()<0.75?pick(LK_MID):pick(LK_LOW);   /* v37.5: Harbor Point is towers */if(main&&cd<0.85&&r()<0.5){const q=LK_SKY.filter(k=>!LK.used[k]);if(q.length)return pick(q)}if(main&&cd>0.5&&cd<1.6&&r()<0.12){const q=LK_LMK.filter(k=>!LK.used[k]);if(q.length)return q[0]}if(!main)return pick(LK_TOWN);if(cd<1.0)return pick(r()<0.7?LK_MID:LK_LOW);if(cd<1.5&&r()<0.3)return pick(LK_MID);return pick(LK_LOW)};   /* v333 zoning: towers and mid-rises only in downtown Westport; the other blocks stay 2-4 storeys */
+    const pk=(e,u,sd)=>{const p=ePt(e,u,sd*20),cd=Math.hypot(p[0]-c0[0],p[1]-c0[1])/cR;if(hp)return cd<1.35&&r()<0.78?pick(LK_SKY):r()<0.75?pick(LK_MID):pick(LK_LOW);   /* v37.5: Harbor Point is towers */if(main&&cd<0.85&&r()<0.5){const q=LK_SKY.filter(k=>!LK.used[k]);if(q.length)return pick(q)}if(main&&cd>0.5&&cd<1.6&&r()<0.12){const q=LK_LMK.filter(k=>!LK.used[k]);if(q.length)return q[0]}if(LP){if(cd<0.85&&r()<0.55)return pick(["lk_sky_setback","lk_sky_slim","lk_sky_round","lk_Sky_ConcreteGrid_95m"]);return cd<1.0?pick(r()<0.6?LK_MID:LK_LOW):pick(r()<0.25?LK_MID:LK_LOW)}if(!main)return pick(LK_TOWN);if(cd<1.0)return pick(r()<0.7?LK_MID:LK_LOW);if(cd<1.5&&r()<0.3)return pick(LK_MID);return pick(LK_LOW)};   /* v333 zoning: towers and mid-rises only in downtown Westport; the other blocks stay 2-4 storeys */
     for(const e of EDGES){if(!e.T.walk||e.type==="res")continue;const m=eAt(e,e.L/2);if(m.x<X0||m.x>X1||m.y<Y0||m.y>Y1)continue;streetWall(e,pk,okD)}
     /* v365: the corners. The street walls stop short of each junction, so every downtown corner was an empty square of concrete.
        Now each corner between two square-on streets gets a corner building (front on one street, its side on the back of the other
@@ -15174,7 +15175,7 @@ if(!rectFree(k,x,y,fa))return false;w2Put(k,x,y,fa,0);return true};
     if(x>PARKB[0]-6-rad&&x<PARKB[1]+6+rad&&y>PARKB[2]-6-rad&&y<PARKB[3]+6+rad)continue;if(x>GAR.x0-6-rad&&x<GAR.x1+6+rad&&y>GAR.y0-6-rad&&y<GAR.y1+6+rad)continue;if(!clear(x,y,5.5+rad))continue;
     if(W2&&(riverD(x,y)<RIVER.w/2+rad+12||!w2Free(x,y,rad+1)))continue;
     const cd=Math.hypot(x-core[0],y-core[1]),tall=cd<coreR,h=tall?(16*big+r()*26*Math.max(big,0.4)+Math.pow(1-cd/coreR,1.4)*r()*130*big):(8+r()*20*Math.max(big,0.5)),mi=Math.floor(r()*5);
-    if(W2){const cand=hp?[pick(LK_SKY),pick(LK_SKY),pick(LK_MID)]:!main?[pick(LK_TOWN),pick(LK_TOWN),"lk_walkup"]:h>34?[pick(LK_MID),pick(LK_LOW)]:[pick(LK_LOW),pick(LK_LOW),"lk_walkup"];for(const k of cand)if(lkTry(k,x,y))break;continue}
+    if(W2){const cand=hp?[pick(LK_SKY),pick(LK_SKY),pick(LK_MID)]:LP?(cd<coreR*0.7&&r()<0.6?[pick(["lk_sky_setback","lk_sky_slim","lk_sky_round","lk_Sky_ConcreteGrid_95m"]),pick(LK_MID),pick(LK_LOW)]:cd<coreR*1.2&&r()<0.6?[pick(LK_MID),pick(LK_LOW)]:[pick(LK_LOW),pick(LK_TOWN),"lk_walkup"]):!main?[pick(LK_TOWN),pick(LK_TOWN),"lk_walkup"]:h>34?[pick(LK_MID),pick(LK_LOW)]:[pick(LK_LOW),pick(LK_LOW),"lk_walkup"];for(const k of cand)if(lkTry(k,x,y))break;continue}
     if(h>48){B(bld[mi],x,y,0,15,w,d);B(bld[(mi+2)%5],x,y,15,h-15,w*0.72,d*0.72);B(roofs,x,y,h,2.5,w*0.3,d*0.3)}else{B(bld[mi],x,y,0,h,w,d);B(roofs,x,y,h,0.6,w*0.92,d*0.92)}
     collAdd({t:"b",x,y,h:0,hl:w/2,hw:d/2});BLD_LIST.push([x,y,w/2,d/2])}}
   // ---- along every road: lamps, street trees, houses in the subdivisions, trees in the boulevard medians
