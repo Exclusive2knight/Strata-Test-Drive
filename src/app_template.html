@@ -7408,7 +7408,7 @@ function weatherTick(dt){
   if(wxOn()&&WX.next==="snow"&&ambF()>36)WX.next="rain";else if(wxOn()&&st.tempF!=null&&st.tempF!=="auto"&&WX.next==="rain"&&ambF()<30)WX.next="snow";   // too warm to snow: it rains; set it below freezing and rain turns to snow
   if(WX.next!==WX.cur){WX.w=Math.max(0,WX.w-dt/10);if(WX.w<=0.001)WX.cur=WX.next}
   else WX.w=WX.cur==="clear"?Math.max(0,WX.w-dt/10):Math.min(1,WX.w+dt/14);
-  try{wtrTick(dt)}catch(e){}try{wxWheels()}catch(e){}try{gridTick(dt)}catch(e){console.error(e)}try{ucutTick(dt)}catch(e){console.error(e)}
+  try{wtrTick(dt)}catch(e){}try{surfTick(dt)}catch(e){console.error(e)}try{wxWheels()}catch(e){}try{gridTick(dt)}catch(e){console.error(e)}try{ucutTick(dt)}catch(e){console.error(e)}
   try{wxRealTick(dt)}catch(e){}try{eqTick(dt);snmTick(dt);plowAiTick(dt)}catch(e){console.error(e)}
   const sl=wxOn()?snowHere(car.px,car.py):0,surf=wxOn()?(sl>0.3?"snow":WXR.wet>0.3||(WXR.snow>0.1&&snmSaltAt(car.px,car.py)>0.2)?"wet":"dry"):WX.cur==="rain"&&WX.w>0.35?"wet":WX.cur==="snow"&&WX.w>0.45?"snow":"dry";
   if(st.surface!==surf&&!(TUN.g&&tunAt(car.px,car.py)&&Math.abs(car.px-TUN.xc)<TUN.Wc&&car.py>TUN.y0+30&&car.py<TUN.y1-30))st.surface=surf;else if(TUN.g&&car.py>TUN.y0+30&&car.py<TUN.y1-30&&Math.abs(car.px-TUN.xc)<TUN.Wc)st.surface="dry";   /* dry deep inside the tunnel */
@@ -7878,15 +7878,98 @@ function pudBuild(){const G_=new Map(),GR=new Map();let n=0;const put=(M,q)=>{co
 function pudAt(x,y){if(!PUD.grid)return null;const sc=pudScale();if(sc<0.05)return null;const cx=Math.floor(x/25),cy=Math.floor(y/25);for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){const L=PUD.grid.get((cx+i)+","+(cy+j));if(!L)continue;for(const q of L){const rq=q.r*sc;if((q.x-x)**2+(q.y-y)**2<rq*rq)return q}}return null}
 function onDeckAt(x,y){for(const e of gAt(GRID.e,x,y)){if(e.kit&&(e.kspan||e.kitZ)){const p=eProj(e,x,y);if(Math.abs(p.t)<(e.kw||e.W||8)+1&&(e.kspan&&p.u>e.kspan[0]&&p.u<e.kspan[1]||e.kitZ&&ez(e,p.u)>2.5))return true;continue}   /* revamp: the kit's bridges and overpass decks freeze first too */
   if(!e.br&&!e.ov)continue;const p=eProj(e,x,y);if(Math.abs(p.t)<e.W+1&&(e.br?Math.abs(p.u-e.br.uc)<e.br.half+20:overDeck(e,p.u)))return true}return false}
-function wxWheels(){const rain=WTR.lvl>0.3&&!WTR.ice,snow=WTR.ice,hi=summitIce();car.wxMu=car.wxMu||[1,1,1,1];if(TUN.g&&!st.walk&&Math.abs(car.px-TUN.xc)<TUN.Wc&&car.py>TUN.y0+20&&car.py<TUN.y1-20){car.wxMu.fill(1);car.aqua=0;return}if(hi&&!st.walk){car.wxMu.fill(hi);car.aqua=0;const now=performance.now();if(now-(PUD.seen.s||0)>20000){PUD.seen.s=now;toast(hi<0.4?"🧊 Ice on the summit road: chains or winter tyres, and go gently":"❄️ Frost on the mountain this early: careful on the bends")}return}if(!rain&&!snow||st.walk){car.wxMu.fill(1);car.aqua=0;return}if(!PUD.grid)pudBuild();
+function wxWheels(){const rain=WTR.lvl>0.3&&!WTR.ice,snow=WTR.ice,hi=summitIce();car.wxMu=car.wxMu||[1,1,1,1];if(TUN.g&&!st.walk&&Math.abs(car.px-TUN.xc)<TUN.Wc&&car.py>TUN.y0+20&&car.py<TUN.y1-20){car.wxMu.fill(1);car.aqua=0;return}if(hi&&!st.walk){car.wxMu.fill(hi);car.aqua=0;const now=performance.now();if(now-(PUD.seen.s||0)>20000){PUD.seen.s=now;toast(hi<0.4?"🧊 Ice on the summit road: chains or winter tyres, and go gently":"❄️ Frost on the mountain this early: careful on the bends")}return}if(!rain&&!snow&&!SURF.on||st.walk){car.wxMu.fill(1);car.aqua=0;return}if(!PUD.grid)pudBuild();
   const c=Math.cos(car.psi),s_=Math.sin(car.psi),v=Math.abs(car.vx);let aq=0,ice=0;
-  for(let i=0;i<4;i++){const [x,y]=WPOS[i],wx=car.px+c*x-s_*y,wy=car.py+s_*x+c*y,q=pudAt(wx,wy);let m=1;
+  for(let i=0;i<4;i++){const [x,y]=WPOS[i],wx=car.px+c*x-s_*y,wy=car.py+s_*x+c*y,sm=surfMu(wx,wy,v);if(sm){car.wxMu[i]=sm.m;if(sm.aq)aq++;if(sm.icy)ice++;continue}const q=pudAt(wx,wy);let m=1;
     if(rain&&q){m=v>17?Math.max(0.1,1-(v-17)/9*WX.w):0.88;if(m<0.6)aq++}
     if(snow){if(q){m=0.35;ice++}else if(i===0&&onDeckAt(wx,wy)){m=0.42;ice++}else if(i>0&&car.wxMu[0]===0.42&&onDeckAt(wx,wy)){m=0.42}}
     car.wxMu[i]=m}
   car.aqua=aq;const now=performance.now();
   if(aq&&now-(PUD.seen.a||0)>8000){PUD.seen.a=now;toast("💦 Aquaplaning! Ease off, don't brake hard");try{rNoiseFx(au.ctx.currentTime,0.5,0.35)}catch(e){}}
   if(ice&&now-(PUD.seen.i||0)>12000){PUD.seen.i=now;toast("🧊 Black ice")}}
+/* revamp: the road surface, simulated. A 64 x 64 m patch of ground round you (0.5 m cells) carries real water, ice and snow:
+   - water: rain lands on every cell and runs downhill over the actual ground (pipe-model shallow water), gathering in dips, potholes and
+     along the kerbs, soaking into grass and draining down the grates; tyres throw it aside (bow waves, spray) and deep enough water at speed
+     lifts that tyre off the road (aquaplaning)
+   - ice: below freezing the water that's left freezes where it lies; above freezing, or salted, it melts back
+   - snow: it settles to the depth the storm has laid down, tyres pack it into ruts (and clear it where traffic runs), plows scrape it,
+     warmth melts it into water that then runs off like rain
+   The patch follows you; outside it the old, cheaper puddles are drawn. The shader gets it all as one texture (R water, G ice, B snow, A packed) */
+const SURF={N:128,cs:0.5,ox:0,oy:0,on:false,init:false,b:null,w:null,f:null,ice:null,sn:null,pk:null,rd:null,px:null,tex:null,dirty:true,pend:[],t:0,acc:0,sp:[],aqT:0,stats:{}};
+function surfAlloc(){const n=SURF.N*SURF.N;SURF.b=new Float32Array(n).fill(NaN);SURF.w=new Float32Array(n);SURF.f=new Float32Array(n*4);SURF.ice=new Float32Array(n);SURF.sn=new Float32Array(n);SURF.pk=new Float32Array(n);SURF.rd=new Uint8Array(n);SURF.px=new Uint8Array(n*4);SURF.init=true}
+function surfHash(x,y){let h=(Math.floor(x)*374761393+Math.floor(y)*668265263)|0;h=(h^(h>>>13))*1274126177|0;return ((h^(h>>>16))>>>0)/4294967296}
+function surfNoise(x,y){const i=Math.floor(x),j=Math.floor(y),a=x-i,b=y-j,s=t=>t*t*(3-2*t),u=s(a),v=s(b);return (surfHash(i,j)*(1-u)+surfHash(i+1,j)*u)*(1-v)+(surfHash(i,j+1)*(1-u)+surfHash(i+1,j+1)*u)*v}
+function surfSnowTarget(){return Math.max(0,WXR.snow||0)*0.12}
+/* fill one cell from the world: ground height plus a little micro-relief (worn ruts, dips, the low spots the puddle map knows about) */
+function surfSample(k){const N=SURF.N,i=k%N,j=(k/N)|0,x=SURF.ox+(i+0.5)*SURF.cs,y=SURF.oy+(j+0.5)*SURF.cs;const G0=GREF;GREF=(car.zb||car.z||0);const g=groundAt(x,y);GREF=G0;
+  const kd=g&&g.kind||"grass",soft=/grass|dirt|sand|mud|gravel|water|snow/.test(kd),road=/road|deck|bridge/.test(kd),amp=road?1:0.45;let z=(g?g.h:0)+((surfNoise(x*0.55,y*0.55)-0.5)*0.008+(surfNoise(x*2.1,y*2.1)-0.5)*0.003)*amp,rd=soft?0:road?1:3;   /* 3: sidewalks and lots, built to shed water */
+  const q=typeof pudAt==="function"&&PUD.grid?pudNear(x,y):null;if(q){const r=q.r*1.45,d2=((q.x-x)**2+(q.y-y)**2)/(r*r);if(d2<1){z-=0.018*(1-d2);if(q.k==="drain"&&d2<0.3)rd=2}}
+  SURF.b[k]=z;SURF.rd[k]=rd;SURF.f.fill(0,k*4,k*4+4);
+  const sc=pudScale?pudScale():0;SURF.w[k]=q&&sc>0.05&&!WTR.ice?0.012*sc*(1-Math.min(1,((q.x-x)**2+(q.y-y)**2)/((q.r*1.45)**2))):rd&&WTR.flow>0.3?0.0003:0;
+  SURF.ice[k]=WTR.ice&&q?0.0025:0;const cl=snmIdx(x,y)>=0?SNM.cl[snmIdx(x,y)]:0;SURF.sn[k]=surfSnowTarget()*(1-cl);SURF.pk[k]=0}
+function pudNear(x,y){const cx=Math.floor(x/25),cy=Math.floor(y/25);let best=null;for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){const L=PUD.grid.get((cx+i)+","+(cy+j));if(!L)continue;for(const q of L){const r=q.r*1.45;if((q.x-x)**2+(q.y-y)**2<r*r)best=q}}return best}
+function surfRecentre(force){const N=SURF.N,cs=SURF.cs,half=N*cs/2,nx=Math.round((car.px-half)/cs)*cs,ny=Math.round((car.py-half)/cs)*cs,di=Math.round((nx-SURF.ox)/cs),dj=Math.round((ny-SURF.oy)/cs);
+  if(force||Math.abs(di)>=N||Math.abs(dj)>=N){SURF.ox=nx;SURF.oy=ny;SURF.b.fill(NaN);SURF.f.fill(0);SURF.pend=[];for(let k=0;k<N*N;k++)SURF.pend.push(k);surfSortPend();return}
+  if(!di&&!dj)return;const A=["b","w","ice","sn","pk","rd"];for(const nm of A){const src=SURF[nm],dst=src.slice();dst.fill(nm==="b"?NaN:0);for(let j=0;j<N;j++){const sj=j+dj;if(sj<0||sj>=N)continue;for(let i=0;i<N;i++){const si=i+di;if(si<0||si>=N)continue;dst[j*N+i]=src[sj*N+si]}}SURF[nm]=dst}
+  SURF.f=new Float32Array(N*N*4);SURF.ox+=di*cs;SURF.oy+=dj*cs;SURF.pend=SURF.pend.map(k=>{const i=k%N-di,j=((k/N)|0)-dj;return i>=0&&j>=0&&i<N&&j<N?j*N+i:-1}).filter(k=>k>=0);
+  for(let k=0;k<N*N;k++)if(Number.isNaN(SURF.b[k])&&!SURF.pend.includes(k))SURF.pend.push(k);surfSortPend()}
+function surfSortPend(){const N=SURF.N,c=N/2;SURF.pend.sort((a,b)=>Math.hypot(b%N-c,((b/N)|0)-c)-Math.hypot(a%N-c,((a/N)|0)-c))}   /* nearest last: pop() takes them first */
+function surfActive(){return !TUN.g&&G().label!=="Lowest"&&(WX.cur==="rain"&&WX.w>0.05||WTR.lvl>0.02||WTR.flow>0.03||(WXR.snow||0)>0.01||WTR.ice)}
+function surfTick(dt){const was=SURF.on;SURF.on=surfActive();if(!SURF.on){SURF.sp.length=0;return}if(!SURF.init)surfAlloc();if(!was||!SURF.b)surfRecentre(true);
+  if(!PUD.grid)pudBuild();const N=SURF.N,cs=SURF.cs;if(Math.hypot(car.px-(SURF.ox+N*cs/2),car.py-(SURF.oy+N*cs/2))>6)surfRecentre(false);
+  for(let n=0;n<700&&SURF.pend.length;n++){const k=SURF.pend.pop();if(Number.isNaN(SURF.b[k]))surfSample(k)}
+  const b=SURF.b,w=SURF.w,f=SURF.f,ice=SURF.ice,sn=SURF.sn,pk=SURF.pk,rd=SURF.rd,A=cs*cs,tF=ambF(),cold=tF<31,warm=tF>33,rain=WX.cur==="rain"&&!cold?WX.w*(1+(WXR.storm||0)):0;
+  /* the water: pipe-model shallow flow. Each cell keeps an outflow to each neighbour that speeds up with the difference in water level */
+  const steps=Math.min(4,Math.max(1,Math.ceil(dt/0.025))),h=Math.min(dt,0.1)/steps,src=rain*2e-5,G=9.81*cs*0.5;let tot=0;
+  for(let s=0;s<steps;s++){
+    for(let j=0;j<N;j++)for(let i=0;i<N;i++){const k=j*N+i,bk=b[k];if(bk!==bk){f[4*k]=f[4*k+1]=f[4*k+2]=f[4*k+3]=0;continue}const H=bk+w[k];let o=0;
+      for(let d=0;d<4;d++){const ii=i+(d===0?1:d===1?-1:0),jj=j+(d===2?1:d===3?-1:0);let fl;if(ii<0||jj<0||ii>=N||jj>=N)fl=Math.max(0,f[4*k+d]*0.98+h*G*Math.min(w[k],0.01));else{const kk=jj*N+ii,bn=b[kk];fl=bn!==bn?0:Math.max(0,f[4*k+d]*0.98+h*G*(H-bn-w[kk]))}f[4*k+d]=fl;o+=fl}
+      if(o>0){const K=Math.min(1,w[k]*A/(o*h));if(K<1)for(let d=0;d<4;d++)f[4*k+d]*=K}}
+    for(let j=0;j<N;j++)for(let i=0;i<N;i++){const k=j*N+i;if(b[k]!==b[k])continue;let inn=0;
+      if(i>0)inn+=f[4*(k-1)+0];if(i<N-1)inn+=f[4*(k+1)+1];if(j>0)inn+=f[4*(k-N)+2];if(j<N-1)inn+=f[4*(k+N)+3];
+      let v=Math.min(0.06,w[k]+h*(inn-f[4*k]-f[4*k+1]-f[4*k+2]-f[4*k+3])/A+h*src);
+      v-=h*(rd[k]===0?2.5e-4:rd[k]===2?0.04:rd[k]===3?(v>0.0004?5e-5:0):(v>0.002?1.4e-5:0)+(rain>0?0:1.2e-6*(st.night?0.5:1)));   /* grass soaks it up, grates swallow it, the unseen inlets along every street take a little everywhere */w[k]=v>0?v:0;if(s===steps-1)tot+=w[k]}}
+  /* ice and snow, once a frame */
+  const tgt=surfSnowTarget(),snowing=WX.cur==="snow"&&WX.w>0.05&&tF<=34;
+  for(let k=0;k<N*N;k++){if(b[k]!==b[k])continue;
+    if(cold&&w[k]>0){const fr=Math.min(w[k],dt*2.5e-5*Math.min(1,(31-tF)/6+0.3));w[k]-=fr;ice[k]+=fr}else if(warm&&ice[k]>0){const m=Math.min(ice[k],dt*2e-6*(tF-31));ice[k]-=m;w[k]+=m}
+    if(snowing&&sn[k]<tgt*(1-pk[k]*0.6))sn[k]+=dt*Math.max(2e-5,(tgt-sn[k])*0.08);if(sn[k]>tgt+0.004&&!snowing){const m=Math.min(sn[k]-tgt,dt*(warm?3e-5:2e-6));sn[k]-=m;if(warm)w[k]+=m*0.25}
+    if(tgt<0.002&&sn[k]>0){const m=Math.min(sn[k],dt*4e-5);sn[k]-=m;w[k]+=m*0.25;if(sn[k]<1e-4)pk[k]=0}}
+  /* plows and salt from the snow map: scraped lanes lose their snow, salt melts ice */
+  if(SNM&&SURF.t%4<1)for(let j=0;j<N;j+=2)for(let i=0;i<N;i+=2){const x=SURF.ox+(i+0.5)*cs,y=SURF.oy+(j+0.5)*cs,q=snmIdx(x,y);if(q<0)continue;const cl=SNM.cl[q],sa=SNM.sa[q];if(cl<0.3&&sa<0.2)continue;
+    for(const kk of [j*N+i,j*N+i+1,(j+1)*N+i,(j+1)*N+i+1]){if(kk>=N*N)continue;if(cl>0.3)sn[kk]=Math.min(sn[kk],tgt*(1-cl));if(sa>0.2&&ice[kk]>0){const m=Math.min(ice[kk],dt*2e-5*sa);ice[kk]-=m;w[kk]+=m}}}
+  SURF.t++;
+  /* tyres: yours and the traffic round you */
+  surfTyres(dt);
+  /* spray */
+  for(const p of SURF.sp){p.t+=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.z+=p.vz*dt;p.vz-=9.81*dt}SURF.sp=SURF.sp.filter(p=>p.t<0.9&&p.z>-0.2);
+  SURF.stats={tot:tot*A,pend:SURF.pend.length};SURF.acc+=dt;if(SURF.acc>0.1){SURF.acc=0;surfPack()}}
+function surfIdx(x,y){const i=Math.floor((x-SURF.ox)/SURF.cs),j=Math.floor((y-SURF.oy)/SURF.cs);return i<0||j<0||i>=SURF.N||j>=SURF.N?-1:j*SURF.N+i}
+/* one tyre on the surface: water is shoved aside (and sprayed up at speed), snow is packed into a rut */
+function surfTyre(x,y,hx,hy,v,wid,dt,me){const N=SURF.N,cs=SURF.cs,nx=-hy,ny=hx,n=Math.max(1,Math.round(wid/cs));
+  for(let a=0;a<n;a++){const off=(a-(n-1)/2)*cs,px=x+nx*off,py=y+ny*off,k=surfIdx(px,py);if(k<0||SURF.b[k]!==SURF.b[k])continue;const w=SURF.w[k];
+    if(w>0.0002&&v>0.5){const push=Math.min(w,w*Math.min(1,v*dt*1.6));SURF.w[k]-=push;const sd=off>=0?1:-1,k1=surfIdx(px+nx*sd*cs*1.5,py+ny*sd*cs*1.5),k2=surfIdx(px-hx*cs,py-hy*cs);if(k1>=0)SURF.w[k1]+=push*0.7;if(k2>=0)SURF.w[k2]+=push*0.3;
+      if(v>6&&w>0.00015&&SURF.sp.length<(me?260:420)&&Math.random()<Math.min(1,w*1500)*(me?1:0.5)){const sp=v*0.18,z0=(SURF.b[k]||0)+0.05;SURF.sp.push({x:px,y:py,z:z0,vx:nx*sd*sp*(0.5+Math.random())-hx*v*0.08,vy:ny*sd*sp*(0.5+Math.random())-hy*v*0.08,vz:1.2+Math.random()*v*0.12,t:0})}}
+    const s=SURF.sn[k];if(s>0.004){SURF.sn[k]=Math.max(s*0.35,0.003);SURF.pk[k]=Math.min(1,SURF.pk[k]+0.6)}
+    if(SURF.ice[k]>0&&v>12)SURF.ice[k]=Math.max(0,SURF.ice[k]-dt*1e-6)}}
+function surfTyres(dt){const c=Math.cos(car.psi),s_=Math.sin(car.psi),v=Math.abs(car.vx);
+  if(!st.walk)for(let i=0;i<4;i++){const [x,y]=WPOS[i];surfTyre(car.px+c*x-s_*y,car.py+s_*x+c*y,c,s_,v,0.25,dt,true)}
+  const cx=SURF.ox+SURF.N*SURF.cs/2,cy=SURF.oy+SURF.N*SURF.cs/2;
+  for(const o of cars){if(o.wx===undefined||o.kind==="parked"||o.kind==="cone"||o.kind==="xing"||o.kind==="bike"||Math.abs(o.wx-cx)>31||Math.abs(o.wy-cy)>31)continue;const hc=Math.cos(o.wh),hs=Math.sin(o.wh),L=(o.len||4.6)*0.32,W=(o.wid||1.85)*0.42,ov=Math.abs(o.v||0);
+    for(const [a,b] of [[L,W],[L,-W],[-L,W],[-L,-W]])surfTyre(o.wx+hc*a-hs*b,o.wy+hs*a+hc*b,hc,hs,ov,0.24,dt,false)}}
+/* grip for one tyre from what's under it: null when the patch doesn't cover it (the old puddle map decides then) */
+function surfMu(x,y,v){if(!SURF.on)return null;const k=surfIdx(x,y);if(k<0||SURF.b[k]!==SURF.b[k])return null;const d=SURF.w[k]*1000,ic=SURF.ice[k]*1000,sn=SURF.sn[k],pk=SURF.pk[k];let m=1,aq=false,icy=false;
+  if(d>0.4)m=0.9;if(d>2.5&&v>13){m=Math.min(m,Math.max(0.1,1-(v-13)/9*clamp((d-2.5)/3.5,0,1)));aq=m<0.6}
+  if(ic>0.4){m=Math.min(m,0.16+Math.min(0.2,sn*2));icy=true}
+  if(sn>0.003&&pk>0.5&&!icy)m=Math.min(m,0.8);
+  return {m,aq,icy}}
+function surfPack(){const N=SURF.N,P=SURF.px;for(let k=0;k<N*N;k++){const q=4*k;if(SURF.b[k]!==SURF.b[k]){P[q]=P[q+1]=0;P[q+2]=Math.min(255,surfSnowTarget()/0.15*255);P[q+3]=0;continue}
+  P[q]=Math.min(255,SURF.w[k]/0.02*255);P[q+1]=Math.min(255,SURF.ice[k]/0.004*255);P[q+2]=Math.min(255,SURF.sn[k]/0.15*255);P[q+3]=SURF.pk[k]*255}SURF.dirty=true}
+function surfBind(){if(!U.uSfO)return;if(!SURF.on||!SURF.px){gl.uniform4f(U.uSfO,0,0,1,0);return}gl.activeTexture(gl.TEXTURE5);if(!SURF.tex){SURF.tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,SURF.tex);
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,SURF.N,SURF.N,0,gl.RGBA,gl.UNSIGNED_BYTE,SURF.px);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);SURF.dirty=false}
+  else{gl.bindTexture(gl.TEXTURE_2D,SURF.tex);if(SURF.dirty){gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,SURF.N,SURF.N,gl.RGBA,gl.UNSIGNED_BYTE,SURF.px);SURF.dirty=false}}
+  gl.activeTexture(gl.TEXTURE0);gl.uniform1i(U.uSfT,5);gl.uniform4f(U.uSfO,SURF.ox,SURF.oy,SURF.N*SURF.cs,1);if(U.uSfP)gl.uniform4f(U.uSfP,performance.now()/1000%1000,WX.cur==="rain"&&ambF()>=31?WX.w:0,0,0)}
 const wxSpeed=()=>1-WX.w*({rain:0.12,snow:0.32,fog:0.15}[WX.cur]||0);
 
 // ---- dynamic geometry rebuilt every frame (people, bikes, deer, cones, rain): one buffer per material
@@ -13613,7 +13696,7 @@ precision mediump float;
 #endif
 varying vec3 vW,vN,vL,vC;varying float vDent;uniform vec2 uTy;uniform vec3 uC,uE,uSun,uSunC,uAmb,uEye,uFog,uTP;uniform vec4 uTn,uTn2;uniform vec3 uLP[3];uniform vec3 uLD[3];uniform float uLI[3];uniform vec2 uLC[3];uniform vec4 uMask[6];uniform vec4 uSL[6];uniform float uHigh;uniform float uSp,uSh,uA,uFD,uPat,uTail;uniform vec4 uLm,uLs,uLg,uLw;
 
-uniform vec2 uShC,uShF,uWX;uniform float uWetT;uniform float uNt;uniform sampler2D uSnT;uniform vec3 uSnO;uniform vec4 uKO[10];uniform float uKOn;uniform vec4 uMC[8],uMC2[8];uniform float uMCn;uniform float uBackOn;uniform sampler2D uTex;uniform vec3 uSO,uSU,uSV;uniform sampler2D uShT;uniform mat4 uShM;uniform vec4 uShP;uniform float uT;
+uniform vec2 uShC,uShF,uWX;uniform float uWetT;uniform float uNt;uniform sampler2D uSnT;uniform vec3 uSnO;uniform sampler2D uSfT;uniform vec4 uSfO,uSfP;uniform vec4 uKO[10];uniform float uKOn;uniform vec4 uMC[8],uMC2[8];uniform float uMCn;uniform float uBackOn;uniform sampler2D uTex;uniform vec3 uSO,uSU,uSV;uniform sampler2D uShT;uniform mat4 uShM;uniform vec4 uShP;uniform float uT;
 vec4 pk(float d){vec4 e=fract(d*vec4(1.0,255.0,65025.0,16581375.0));e-=e.yzww*vec4(1.0/255.0,1.0/255.0,1.0/255.0,0.0);return e;}
 float upk(vec4 c){return dot(c,vec4(1.0,1.0/255.0,1.0/65025.0,1.0/16581375.0));}
 float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
@@ -13673,8 +13756,10 @@ void main(){
    else if(uTy.x<3.5){g=max(step(0.8,fract(l/0.045+0.5)),step(0.82,fract(s/0.022+abs(fract(l/0.03)-0.5)*1.4)));}
    else{float row=floor(l/0.05);g=max(step(0.7,fract(s/0.075+row*0.5)),step(0.78,fract(l/0.05)));}
    base*=mix(1.0,0.28,clamp(g,0.0,1.0));}}
- if(uWX.x>0.003){float up=smoothstep(0.35,0.8,N.y);float nz=n2(vL.xz*0.8)*0.6+n2(vL.xz*5.0)*0.4;float cov=clamp((uWX.x*1.8-0.12-nz*0.5)*(uPat>1.5&&uPat<2.5||uPat>9.5&&uPat<10.5?0.95:1.0),0.0,1.0)*up*(1.0-tun);vec2 sq=(vec2(vW.x,-vW.z)-uSnO.xy)/uSnO.z;if(uSnO.z>0.0&&sq.x>0.0&&sq.y>0.0&&sq.x<1.0&&sq.y<1.0){vec4 sm=texture2D(uSnT,sq);cov*=1.0-sm.r;base=mix(base,base*vec3(0.78,0.74,0.7),sm.a*up*0.6);}base=mix(base,vec3(0.86,0.88,0.92),cov);}   // snow cover on anything facing up (roads less: tyre tracks)
+ vec4 sfx=vec4(0.0);float sfe=0.0;if(uSfO.w>0.5&&N.y>0.6){vec2 sq2=(vec2(vW.x,-vW.z)-uSfO.xy)/uSfO.z;if(sq2.x>0.0&&sq2.y>0.0&&sq2.x<1.0&&sq2.y<1.0){sfx=texture2D(uSfT,sq2);sfe=smoothstep(0.0,0.06,min(min(sq2.x,sq2.y),min(1.0-sq2.x,1.0-sq2.y)));}}   /* revamp: the simulated surface round you */
+ if(uWX.x>0.003){float up=smoothstep(0.35,0.8,N.y);float nz=n2(vL.xz*0.8)*0.6+n2(vL.xz*5.0)*0.4;float cov=clamp((uWX.x*1.8-0.12-nz*0.5)*(uPat>1.5&&uPat<2.5||uPat>9.5&&uPat<10.5?0.95:1.0),0.0,1.0)*up*(1.0-tun);vec2 sq=(vec2(vW.x,-vW.z)-uSnO.xy)/uSnO.z;if(uSnO.z>0.0&&sq.x>0.0&&sq.y>0.0&&sq.x<1.0&&sq.y<1.0){vec4 sm=texture2D(uSnT,sq);cov*=1.0-sm.r;base=mix(base,base*vec3(0.78,0.74,0.7),sm.a*up*0.6);}if(sfe>0.0)cov=mix(cov,smoothstep(0.03,0.32,sfx.b)*up*(1.0-tun),sfe);base=mix(base,vec3(0.86,0.88,0.92),cov);if(sfe>0.0)base=mix(base,base*vec3(0.8,0.78,0.75),sfx.a*sfe*cov*0.7);}   // snow cover on anything facing up (roads less: tyre tracks)
  if(uWX.y>0.01&&(uPat>1.5&&uPat<2.5||uPat>9.5&&uPat<10.5||uWetT>0.5))base*=1.0-0.32*uWX.y*(1.0-tun);   // wet asphalt is darker
+ float wd=sfx.r*sfe,wi=sfx.g*sfe;if(wd>0.01)base*=1.0-0.55*smoothstep(0.0,0.2,wd)*(1.0-tun);if(wi>0.05)base=mix(base,base*0.8+vec3(0.06,0.08,0.1),smoothstep(0.05,0.4,wi));   // standing water and ice from the surface simulation
  vec3 em=vec3(0.0);float gls=0.0;
  if(uPat>3.5&&uPat<4.5&&abs(N.y)<0.5){vec2 hz=normalize(vec2(-N.z,N.x));float u=dot(vW.xz,hz);float fl=vW.y/3.6;float wx=fract(u/3.2),wy=fract(fl);
    float win=step(0.16,wx)*step(wx,0.84)*step(0.24,wy)*step(wy,0.84);
@@ -13741,9 +13826,10 @@ void main(){
    col=mix(col+env*fr*k,env*base*1.15+vec3(sp),met*0.85);
    if(alpha<0.99)alpha=clamp(alpha+fr*0.55,0.0,1.0);}   /* glass gets more opaque (more reflective) at glancing angles */
  }
- if(uWX.y>0.01&&(uPat>1.5&&uPat<2.5||uPat>9.5&&uPat<10.5||uWetT>0.5)&&N.y>0.7){vec3 R=reflect(-V,N);float fr=0.02+0.98*pow(1.0-max(dot(N,V),0.0),5.0);   /* revamp: wet asphalt mirrors the sky, more in the puddles */
-   float pud=smoothstep(0.45,0.7,n2(vW.xz*0.35)+0.25*uWX.y);vec3 env=mix(uFog*1.05,uFog*vec3(0.6,0.72,0.95),clamp(R.y*1.6,0.0,1.0))+sunC*pow(max(dot(R,uSun),0.0),600.0)*4.0;
-   col=mix(col,env,clamp(fr*(0.5+0.5*pud)+pud*0.25,0.0,0.85)*uWX.y*(1.0-tun)*(uWetT>0.5?0.7:1.0));}
+ if((uWX.y>0.01&&(uPat>1.5&&uPat<2.5||uPat>9.5&&uPat<10.5||uWetT>0.5)||wd>0.04||wi>0.08)&&N.y>0.7){vec3 Nw=N;if(wd>0.05&&uSfP.y>0.0){vec2 cc=floor(vW.xz*1.6),fp=fract(vW.xz*1.6)-0.5-vec2(n2(cc*0.71)-0.5,n2(cc*1.37+3.1)-0.5)*0.6;float ph=fract(uSfP.x*0.9+n2(cc*0.53+7.0)),dd=length(fp),rg=sin((dd-ph*0.5)*55.0)*(1.0-ph)*smoothstep(0.5,0.0,dd)*step(dd,ph*0.5+0.04);Nw=normalize(N+vec3(fp.x,0.0,fp.y)/max(dd,0.01)*rg*0.12*uSfP.y);}   /* raindrop rings on standing water */
+   vec3 R=reflect(-V,Nw);float fr=0.02+0.98*pow(1.0-max(dot(N,V),0.0),5.0);   /* revamp: wet asphalt mirrors the sky, more in the puddles */
+   float pud=max(smoothstep(0.45,0.7,n2(vW.xz*0.35)+0.25*uWX.y)*step(0.01,uWX.y),max(smoothstep(0.03,0.22,wd)*1.6,smoothstep(0.08,0.6,wi)*0.9));vec3 env=mix(uFog*1.05,uFog*vec3(0.6,0.72,0.95),clamp(R.y*1.6,0.0,1.0))+sunC*pow(max(dot(R,uSun),0.0),600.0)*4.0;
+   col=mix(col,env,clamp(fr*(0.5+0.5*min(pud,1.0))+pud*0.35,0.0,0.9)*max(uWX.y,max(smoothstep(0.03,0.3,wd),smoothstep(0.08,0.5,wi)*0.8))*(1.0-tun)*(uWetT>0.5&&wd<0.05?0.7:1.0));}
  float f=1.0-exp(-uFD*length(uEye-vW));
  vec3 fogC=uFog+uSunC*0.22*pow(max(dot(-V,uSun),0.0),6.0)*(1.0-tun);   /* haze picks up the sun's colour looking toward the sun */
  col=mix(col,fogC,clamp(f,0.0,1.0));
@@ -13760,7 +13846,7 @@ void main(){
 function sh(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(s));return s}
 function mkProg(lite){const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,VS));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,(lite?"#define LITE\n":"")+FS));gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw new Error("link: "+gl.getProgramInfoLog(p));return p}
 let prog;try{prog=mkProg(GFX_LITE)}catch(e){console.warn("full shader failed, using the light one",e);prog=mkProg(true)}gl.useProgram(prog);
-const U={};["uWetT","uM","uVP","uC","uE","uSun","uSunC","uAmb","uEye","uFog","uTP","uHigh","uSp","uSh","uA","uFD","uPat","uTail","uShC","uShF","uNt","uBackOn","uTex","uSO","uSU","uSV","uTy","uKOn","uMCn","uDentOn","uFl","uFlD","uLm","uLs","uLg","uLw","uWX","uGr","uSnT","uSnO","uTn","uTn2","uShT","uShM","uShP","uT"].forEach(n=>U[n]=gl.getUniformLocation(prog,n));U.uDent=gl.getUniformLocation(prog,"uDent");U.uKO=gl.getUniformLocation(prog,"uKO");U.uMC=gl.getUniformLocation(prog,"uMC");U.uMC2=gl.getUniformLocation(prog,"uMC2");
+const U={};["uWetT","uM","uVP","uC","uE","uSun","uSunC","uAmb","uEye","uFog","uTP","uHigh","uSp","uSh","uA","uFD","uPat","uTail","uShC","uShF","uNt","uBackOn","uTex","uSO","uSU","uSV","uTy","uKOn","uMCn","uDentOn","uFl","uFlD","uLm","uLs","uLg","uLw","uWX","uGr","uSnT","uSnO","uSfT","uSfO","uSfP","uTn","uTn2","uShT","uShM","uShP","uT"].forEach(n=>U[n]=gl.getUniformLocation(prog,n));U.uDent=gl.getUniformLocation(prog,"uDent");U.uKO=gl.getUniformLocation(prog,"uKO");U.uMC=gl.getUniformLocation(prog,"uMC");U.uMC2=gl.getUniformLocation(prog,"uMC2");
 ["uLP","uLD","uLI","uLC","uMask","uSL"].forEach(n=>U[n]=gl.getUniformLocation(prog,n+"[0]"));
 
 const aP=gl.getAttribLocation(prog,"aP"), aN=gl.getAttribLocation(prog,"aN"), aC=gl.getAttribLocation(prog,"aC");if(aC>=0){gl.disableVertexAttribArray(aC);gl.vertexAttrib3f(aC,1,1,1)}
@@ -20587,14 +20673,17 @@ function dynBuild(eye,cm){if(dynFrame===GFX.frame)return;dynFrame=GFX.frame;CHAR
     const nc=(VEH.width||1.9)>1.86?3:2,nb=Math.min(nc*2,Math.round((st.cargoKg||0)/40)),tz=(VEH.tail?VEH.tail[2]:2.3)-0.5,fy=(VEH.eye?VEH.eye[1]-0.55:0.75);for(let i=0;i<nb;i++){const col=i%nc,row=Math.floor(i/nc);dBoxM(i%2?"cargoA":"cargoB",cm,car.psi,[(col-(nc-1)/2)*0.4,fy+0.14,tz-row*0.4],0.36,0.28,0.36)}}
   if(st.walk&&!FOOT.inH&&!UBER.ride&&!MPW.ride&&!st.walk.hide){const W=st.walk;if(!charQueue(PLAYER_MK,W.x,W.y,W.z,W.h,Math.abs(W.v||0),0))personInto(W.x,W.y,W.z,W.h,W.ph,{skin:1,shirt:7,pants:0,hair:1,sc:1,v:Math.abs(W.v)},"walk")}
   // precipitation around the camera
+  // spray off the tyres (the surface simulation)
+  if(SURF.on)for(const p of SURF.sp){const a=1-p.t/0.9;dBox("rain",p.x,p.y,p.z,0.09*a+0.03,0.09*a+0.03,0.09*a+0.03,p.t*7)}
   // puddles (rain) and ice patches (snow) on the road near you
   if(WTR.lvl>0.04||WTR.flow>0.04){if(!PUD.grid)pudBuild();const icy=WTR.ice,sc=pudScale(),cx=Math.floor(ex/25),cy=Math.floor(ey/25),tn=performance.now()/1000;
     if(sc>0.12)for(let i=-5;i<=5;i++)for(let j=-5;j<=5;j++){const L=PUD.grid.get((cx+i)+","+(cy+j));if(!L)continue;
-      for(const q of L){const d=q.r*1.45*sc,m=icy?"icep":"puddle",el=q.k==="drain"||q.k==="blocked"||q.k==="sag"?1.5:1;   /* gutter ponds are long and thin along the kerb */
+      for(const q of L){if(SURF.on&&Math.abs(q.x-SURF.ox-32)<30&&Math.abs(q.y-SURF.oy-32)<30)continue;   /* inside the simulated patch the real water is drawn instead */
+        const d=q.r*1.45*sc,m=icy?"icep":"puddle",el=q.k==="drain"||q.k==="blocked"||q.k==="sag"?1.5:1;   /* gutter ponds are long and thin along the kerb */
         for(let k=0;k<4;k++){const a=q.h+k*0.393,f=k%2?0.86:1;dBox(m,q.x,q.y,q.z+0.03+k*0.0008,d*el*f*(k===2?0.8:1),0.008,d*0.8*f,a*(el>1?0:1)+(el>1?q.h+(k-1.5)*0.12:0))}   /* overlapping rotated slabs: a rounded, uneven pond */}}
     // streams along the gutters, flowing downhill into each grate
     if(WTR.flow>0.04&&!icy&&PUD.gr){const fw=WTR.flow,wd=0.16+0.3*fw;for(let i=-4;i<=4;i++)for(let j=-4;j<=4;j++){const L=PUD.gr.get((cx+i)+","+(cy+j));if(!L)continue;
-      for(const g of L){if((g.x-ex)**2+(g.y-ey)**2>95*95)continue;const e=g.e;
+      for(const g of L){if((g.x-ex)**2+(g.y-ey)**2>95*95||SURF.on&&Math.abs(g.x-SURF.ox-32)<30&&Math.abs(g.y-SURF.oy-32)<30)continue;const e=g.e;
         for(const side of [-1,1]){if(g.from&&side!==g.from)continue;const run=g.from?34:22;
           for(let k=0;k<run;k+=3){const u0=g.u+side*(k+1.5);if(u0<1||u0>e.L-1)continue;const q=ePt(e,u0,g.tt),z=(e.hz?ez(e,u0):0)+0.03;dBox("gutter",q[0],q[1],z,3.05,0.006,wd*(1-k/run*0.45),q[2])}
           for(let k=0;k<4;k++){const ph=((tn*(0.5+fw*0.7)+k*run/4)%run),u0=g.u+side*(run-ph);if(u0<1||u0>e.L-1)continue;const q=ePt(e,u0,g.tt),z=(e.hz?ez(e,u0):0)+0.034;dBox("flowHi",q[0],q[1],z,0.45,0.004,0.06,q[2])}}}}}}
@@ -20694,7 +20783,7 @@ function render(dt){
   gl.uniformMatrix4fv(U.uVP,false,VP); gl.uniform3fv(U.uEye,eye);LAST_EYE=eye;cullSet(VP,eye);
   {const az=(GT.min/1440)*Math.PI*2-Math.PI/2,e=Math.max(0.12,GT.el??0.8);gl.uniform3fv(U.uSun,POST.sun=norm(D_<0.15?[0.3,0.5,0.2]:[Math.cos(az)*0.8,e+0.1,Math.sin(az)*0.6+0.25]))}
   gl.uniform3fv(U.uSunC,[0.03,0.035,0.05].map((v,i)=>lerp(v,[1.05,1.0,0.92][i]*[1,0.78+0.22*D_,0.55+0.45*D_][i],D_)).map(v=>v*(1-(wsky?ww*0.55:0)))); gl.uniform3fv(U.uAmb,[0.014,0.016,0.024].map((v,i)=>lerp(v,[0.30,0.34,0.40][i],D_)));
-  gl.uniform3fv(U.uFog,sky);if(U.uTn2){if(TUN.g)gl.uniform4f(U.uTn,TUN.xc,TUN.y0,TUN.y1,TUN.Wc+0.6),gl.uniform4f(U.uTn2,tunZr(TUN.y0),tunZr(TUN.y1),1,1);else gl.uniform4f(U.uTn2,0,0,0,0)}gl.uniform1f(U.uNt,clamp(1-(GT.D??(night?0:1))*1.4,0,1));gl.uniform1i(U.uTex,0);WXR.u=[WXR.snow,WXR.wet*(1-WXR.snow)];gl.uniform2f(U.uWX,WXR.u[0],WXR.u[1]);snmBind();gl.uniform4f(U.uGr,0,0,0,0);if(WXR.flash>0.02)gl.uniform3fv(U.uAmb,[0.014,0.016,0.024].map((v,i)=>lerp(v,[0.30,0.34,0.40][i],D_)+WXR.flash*[0.9,0.95,1.1][i])); {const fd=(night?0.004:0.0011)+(wsky?ww*{rain:0.0032,snow:0.0055,fog:0.021}[wk]*(1+WXR.storm*(wk==="snow"?2.2:0.8)):0);gl.uniform1f(U.uFD,fd);CULL.fogD=3.6/Math.max(1e-4,fd);CULL.maxD=Math.min(G().cullD||4800,CULL.fogD)}
+  gl.uniform3fv(U.uFog,sky);if(U.uTn2){if(TUN.g)gl.uniform4f(U.uTn,TUN.xc,TUN.y0,TUN.y1,TUN.Wc+0.6),gl.uniform4f(U.uTn2,tunZr(TUN.y0),tunZr(TUN.y1),1,1);else gl.uniform4f(U.uTn2,0,0,0,0)}gl.uniform1f(U.uNt,clamp(1-(GT.D??(night?0:1))*1.4,0,1));gl.uniform1i(U.uTex,0);WXR.u=[WXR.snow,WXR.wet*(1-WXR.snow)];gl.uniform2f(U.uWX,WXR.u[0],WXR.u[1]);surfBind();snmBind();gl.uniform4f(U.uGr,0,0,0,0);if(WXR.flash>0.02)gl.uniform3fv(U.uAmb,[0.014,0.016,0.024].map((v,i)=>lerp(v,[0.30,0.34,0.40][i],D_)+WXR.flash*[0.9,0.95,1.1][i])); {const fd=(night?0.004:0.0011)+(wsky?ww*{rain:0.0032,snow:0.0055,fog:0.021}[wk]*(1+WXR.storm*(wk==="snow"?2.2:0.8)):0);gl.uniform1f(U.uFD,fd);CULL.fogD=3.6/Math.max(1e-4,fd);CULL.maxD=Math.min(G().cullD||4800,CULL.fogD)}
   const lampsOn=hlOn(),parkL=!lampsOn&&st.park&&st.power!==false;
   /* other drivers switch their own lights on: after dark, at dusk and dawn, and in rain, snow or fog (not when you switch yours on) */
   const aiL=night||(()=>{const h=(GT.min/60)%24;return h>=19||h<7})()||(WX.cur==="rain"||WX.cur==="snow"||WX.cur==="fog")&&(WX.w||0)>0.25;
