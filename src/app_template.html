@@ -7374,6 +7374,61 @@ function weatherTick(dt){
   if(au.ctx){const c=au.ctx;if(!au.rain){const b=c.createBuffer(1,c.sampleRate*2,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
       const s=c.createBufferSource();s.buffer=b;s.loop=true;const f=c.createBiquadFilter();f.type="bandpass";f.frequency.value=2600;f.Q.value=0.4;const g=c.createGain();g.gain.value=0;s.connect(f);f.connect(g);g.connect(au.master);s.start();au.rain={g,f}}
     const v=WX.cur==="rain"&&!tunAt(car.px,car.py)?WX.w*(st.cam===1?0.09:0.05):0;au.rain.g.gain.setTargetAtTime(v,c.currentTime,0.4);au.rain.f.frequency.setTargetAtTime(st.cam===1?1500:2800,c.currentTime,0.3)}}
+// ======================================================================= revamp: construction machines you can operate (kit world)
+/* Walk up to a machine and climb in. W/S drive, A/D steer (the excavator's tracks turn it on the spot), and work the gear:
+     excavator: J/L swing the house, I/K boom down/up, U/O stick in/out, N/M bucket curl/dump (teeth into the dirt, then curl)
+     wheel loader: I/K lift arms down/up, N/M bucket curl/dump
+     hauler: I/K tip the bed up/down
+   At the construction yard: dig in the pit (the bucket's teeth below ground while you curl it fills it), swing over the hauler's bed or the
+   loader's spot and dump it in; drive the hauler to the spoil heap and tip the bed. The crew boss pays for every load delivered. */
+const MACH={list:[],cur:null,yard:null,btn:{}};
+const MSPEC={exc:{name:"Cat 320 excavator",v:1.6,turn:0.55,track:true,R:2.4,W:1.6},ldr:{name:"Cat 950 wheel loader",v:9,turn:0.6,R:3.4,W:1.5},hau:{name:"Volvo A40 hauler",v:14,turn:0.42,R:4.6,W:1.8},rol:{name:"Cat CB13 roller",v:3.3,turn:0.5,R:2.4,W:1.2},pav:{name:"Cat AP655 paver",v:1.2,turn:0.25,track:true,R:3.3,W:1.7}};
+function yardSite(){if(!(KITW&&KITMAP))return;for(const c of [[-1400,-2500],[1600,-1600],[-2600,600],[2400,2000],[-600,3000]]){for(let r=0;r<700;r+=30)for(let a=0;a<6.283;a+=0.4){const x=c[0]+Math.cos(a)*r,y=c[1]+Math.sin(a)*r,rd=roadDist(x,y,80);
+      if(rd<30||rd>70||cityW(x,y)>0.01||w2WaterD(x,y,90)<60||inExtra(x,y,60)||inTC(x,y,80)||inApt(x,y,100)||inMall(x,y,80))continue;let ok=true;const z0=hillZ(x,y);
+      for(let dx=-60;dx<=60&&ok;dx+=15)for(let dy=-45;dy<=45;dy+=15)if(roadDist(x+dx,y+dy,10)<8||Math.abs(hillZ(x+dx,y+dy)-z0)>3){ok=false;break}if(!ok)continue;
+      const Y={kind:"yard",custom:true,x,y,L:120,D:90,U:[1,0],N:[0,1],name:"Strata Earthworks yard"};XSITES.push(Y);MACH.yard=Y;return}}}
+/* the machines: parked at the yard; the crews' machines at road work don't take passengers */
+function machSpawn(){MACH.list=[];const Y=MACH.yard;if(!Y)return;const z=x=>0;const put=(kind,dx,dy,h)=>{const M={kind,x:Y.x+dx,y:Y.y+dy,h,pose:{},load:0,v:0};MACH.list.push(M);machColl(M,true)};
+  put("exc",-38,-14,-Math.PI/2);put("hau",-31,-23,-Math.PI/2);put("ldr",8,-18,Math.PI);put("rol",30,22,0);put("pav",42,22,0);
+  Y.pit={x:Y.x-38,y:Y.y-28,r:9};Y.heap={x:Y.x+40,y:Y.y-26,r:8,n:0};Y.stock={x:Y.x+20,y:Y.y-32,r:6}}
+function machColl(M,on){if(M.co){collDel(M.co);M.co=null}if(!on)return;const S=MSPEC[M.kind];GREF=0;const z=groundAt(M.x,M.y).h||0;M.co={t:"b",x:M.x,y:M.y,h:M.h,hl:S.R,hw:S.W,z0:z-0.3,z1:z+3,what:"a "+S.name.replace(/^Cat |^Volvo /,"").toLowerCase(),m:30000};collAdd(M.co)}
+function machNear(){if(!st.walk||MACH.cur)return null;const W=st.walk;let b=null,bd=6;for(const M of MACH.list){const d=Math.hypot(M.x-W.x,M.y-W.y);if(d<bd){bd=d;b=M}}return b}
+function machBtn(){if(MACH.cur)return ["🚜 Climb down",()=>machExit()];const M=machNear();if(M)return ["🚜 Operate the "+MSPEC[M.kind].name,()=>machEnter(M)];return null}
+function machEnter(M){MACH.cur=M;machColl(M,false);st.walk.hide=true;look.yaw=0;look.pitch=0.25;machHelp(M);if(MACH.yard&&!MACH.told){MACH.told=true;toast("👷 Crew boss: dig from the pit, load the hauler, take it to the spoil heap. $45 a bucket delivered")}}
+function machHelp(M){toast({exc:"W/S drive · A/D turn · J/L swing · I/K boom · U/O stick · N/M bucket",ldr:"W/S drive · A/D steer · I/K lift · N/M bucket",hau:"W/S drive · A/D steer · I/K tip the bed",rol:"W/S drive · A/D steer · it vibrates as it rolls",pav:"W/S drive · A/D steer"}[M.kind])}
+function machExit(){const M=MACH.cur;if(!M)return;MACH.cur=null;machColl(M,true);const W=st.walk;W.hide=false;W.x=M.x-Math.sin(M.h)*(MSPEC[M.kind].W+1.4);W.y=M.y+Math.cos(M.h)*(MSPEC[M.kind].W+1.4);W.v=0;W.vx=W.vy=0}
+/* the world position of the excavator's bucket teeth (the pose chain, like the drawing) */
+function excTip(M){const B=wsM("exc_body");if(!B)return null;const N=B.nodes,P=M.pose,mat=carMatrix(M.x,M.y,M.h,M.z||0,0,0),about=(C,piv,R)=>{const p=N[piv]||[0,0,0];return chain(C,M4.T(p[0],p[1],p[2]),R,M4.T(-p[0],-p[1],-p[2]))};
+  let C=about(mat,"Slew_Pivot",M4.rY(P.slew||0));C=about(C,"Boom_Pivot",M4.rX(P.boom||0));C=about(C,"Stick_Pivot",M4.rX(P.stick||0));C=about(C,"Bucket_Pivot",M4.rX(P.bucket||0));const q=M4.p(C,[0.25,0.25,-5.35]);return {x:q[0],y:-q[2],z:q[1]}}
+function machUpdate(dt,W){const M=MACH.cur,S=MSPEC[M.kind],K=inp.keys||{},B=MACH.btn,[jx,jy]=footInput(),P=M.pose;
+  /* driving */const vt=jy*S.v;M.v+= (vt-M.v)*Math.min(1,dt*(S.track?2.5:1.2));const turn=-jx*S.turn*(S.track?1:clamp(Math.abs(M.v)/2,0,1)*Math.sign(M.v||1));
+  const nh=M.h+turn*dt,nx=M.x+Math.cos(nh)*M.v*dt,ny=M.y+Math.sin(nh)*M.v*dt;let free=true;for(const o of collNear(nx,ny)){if(o===M.co||o.gone)continue;const d=o.t==="c"?Math.hypot(o.x-nx,o.y-ny)-o.r:Math.max(Math.abs((nx-o.x)*Math.cos(o.h||0)+(ny-o.y)*Math.sin(o.h||0))-(o.hl||0),Math.abs(-(nx-o.x)*Math.sin(o.h||0)+(ny-o.y)*Math.cos(o.h||0))-(o.hw||0));if(d<S.W*0.8){free=false;break}}
+  for(const O of MACH.list)if(O!==M&&Math.hypot(O.x-nx,O.y-ny)<MSPEC[O.kind].W+S.W+0.6)free=false;
+  if(free){M.x=nx;M.y=ny;M.h=nh}else{M.v=0;M.h=nh}GREF=0;M.z=groundAt(M.x,M.y).h||0;M.roll=(M.roll||0)+M.v*dt;P.roll=M.roll;
+  /* the gear */const key=(a,b)=>(K[a]||B[a]?1:0)-(K[b]||B[b]?1:0),rate=dt*0.6;
+  if(M.kind==="exc"){P.slew=(P.slew||0)+key("j","l")*dt*0.5;P.boom=clamp((P.boom||0)+key("k","i")*rate,-0.75,1.2);P.stick=clamp((P.stick||0)+key("o","u")*rate*1.3,-0.7,1.9);P.bucket=clamp((P.bucket||0)+key("n","m")*rate*1.6,-1.0,1.9)}
+  if(M.kind==="ldr"){P.lift=clamp((P.lift||0)+key("k","i")*rate,-0.2,1.1);P.tilt=clamp((P.tilt||0)+key("m","n")*rate*1.5,-0.7,1.0)}
+  if(M.kind==="hau"){P.bed=clamp((P.bed||0)+key("k","i")*rate*0.6,0,1.2)}
+  machWork(M,dt);
+  /* the camera rides with the operator */W.x=M.x;W.y=M.y;W.z=M.z+(M.kind==="exc"?2.6:M.kind==="hau"?3.2:2.2);W.h=M.h;W.v=Math.abs(M.v)}
+/* the work: buckets out of the pit, into the hauler; the hauler's load to the spoil heap; pay per load */
+function machWork(M,dt){const Y=MACH.yard;if(!Y||!Y.pit)return;const P=M.pose;
+  if(M.kind==="exc"){const T=excTip(M);if(!T)return;GREF=0;const g=groundAt(T.x,T.y).h||0;const inPit=Math.hypot(T.x-Y.pit.x,T.y-Y.pit.y)<Y.pit.r;
+    /* teeth in the ground in the pit, then curl the bucket in: a full bucket */if(inPit&&T.z<g+0.25&&M.dig==null)M.dig=P.bucket||0;if(T.z>g+1.5||!inPit)M.dig=null;
+    if(!M.load&&M.dig!=null&&(P.bucket||0)-M.dig>0.7){M.load=1;M.dig=null;beep(160,.25,"sawtooth",.08);toast("🪣 Bucket full: swing over the hauler's bed and dump it")}
+    if(M.load&&(P.bucket||0)<-0.4){const H=MACH.list.find(o=>o.kind==="hau"&&Math.hypot(T.x-o.x,T.y-o.y)<5.2);M.load=0;if(H&&T.z>(H.z||0)+2.2){H.load=Math.min(12,(H.load||0)+1);toast(`🚛 ${H.load} bucket${H.load>1?"s":""} in the hauler${H.load>=8?": that's a full load, drive it to the spoil heap":""}`)}else toast("The dirt went on the ground: dump it over the hauler's bed")}}
+  if(M.kind==="ldr"){const c=Math.cos(M.h),s_=Math.sin(M.h),bx=M.x-c*-0,fx=M.x+c*3.8,fy=M.y+s_*3.8,inS=Math.hypot(fx-Y.stock.x,fy-Y.stock.y)<Y.stock.r+2||Math.hypot(fx-Y.pit.x,fy-Y.pit.y)<Y.pit.r;void bx;
+    if(!M.load&&inS&&(P.lift||0)<0.1&&(P.tilt||0)<-0.3&&Math.abs(M.v)>0.3){M.load=1;toast("🪣 Bucket full: lift it over the hauler's bed and dump")}
+    if(M.load&&(P.tilt||0)>0.6){const H=MACH.list.find(o=>o.kind==="hau"&&Math.hypot(fx-o.x,fy-o.y)<5);M.load=0;if(H&&(P.lift||0)>0.8){H.load=Math.min(12,(H.load||0)+2);toast(`🚛 ${H.load} buckets in the hauler`)}else toast("The dirt went on the ground")}}
+  if(M.kind==="hau"&&M.load>0&&(P.bed||0)>0.9){const d=Math.hypot(M.x-Y.heap.x,M.y-Y.heap.y);if(d<Y.heap.r+6){const n=M.load,pay=n*45;M.load=0;Y.heap.n+=n;ECON.cash+=pay;try{bankTx(`Strata Earthworks · ${n} buckets hauled`,pay);bankSave()}catch(e){}toast(`💵 ${n} buckets on the spoil heap · paid ${money(pay)}`);beep(880,.08,"sine",.15)}
+    else if(!M.spill){M.spill=1;toast("Tip it at the spoil heap, not here: you'd have to dig it all up again")}}else if(M.kind==="hau")M.spill=0}
+function machDraw(ex,ey){for(const M of MACH.list){if((M.x-ex)**2+(M.y-ey)**2>600*600)continue;const P=Object.assign({},M.pose);if(M.kind==="rol"&&MACH.cur===M)P.roll=(M.roll||0)+Math.sin(performance.now()/40)*0.002;
+    GREF=0;const z=M.z??(M.z=groundAt(M.x,M.y).h||0);M.P_=P;
+    if(M.load&&M.kind==="hau"){const c=Math.cos(M.h),s_=Math.sin(M.h);dBox("spoil",M.x-c*1.6,M.y-s_*1.6,z+2.1,4.2,0.2+0.11*M.load,2.6,-M.h)}}
+  const Y=MACH.yard;if(!Y)return;if((Y.x-ex)**2+(Y.y-ey)**2>700*700)return;const z=groundAt(Y.x,Y.y).h||0;
+  dBox("yardG",Y.x,Y.y,z+0.01,Y.L,0.02,Y.D,0);dBox("pitF",Y.pit.x,Y.pit.y,z+0.02,Y.pit.r*2,0.03,Y.pit.r*2,0.4);
+  for(let k=0;k<4;k++)dBox("spoil",Y.heap.x,Y.heap.y,z,(Y.heap.r*2-k*3)*(0.6+Math.min(0.6,Y.heap.n/80)),0.6+Math.min(2.4,Y.heap.n*0.03),(Y.heap.r*1.6-k*2.4)*(0.6+Math.min(0.6,Y.heap.n/80)),k*0.6);
+  for(let k=0;k<3;k++)dBox("gravel",Y.stock.x,Y.stock.y,z,Y.stock.r*2-k*2.6,0.7,Y.stock.r*1.6-k*2,k)}
 // ======================================================================= revamp: what's under the streets (kit world)
 /* Every street outside the freeways has a water main under one side and a gas main under the other (a sewer down the middle); hydrants
    stand behind the kerb. Now and then a main breaks: water bubbles up through the asphalt and floods the lane (slippery, deep enough to
@@ -7918,7 +7973,7 @@ function rwPropsDraw0(){if(!RW.pl){RW.pl=1;let i=0;const nx=()=>{if(i<RW_PROPS.l
   for(const z of RW.zones){if((z.x-ex)**2+(z.y-ey)**2>380*380)continue;for(const q of z.props||[])if(PROPS[q.k]||/^(item|boat)_/.test(q.k))propDraw(q.k,carMatrix(q.x,q.y,q.h,gz(q.x,q.y),0,0),{head:0});
     const m=z.mb;if(m&&PROPS[m.k]){const M=carMatrix(m.x,m.y,m.h,gz(m.x,m.y),0,0);propDraw(m.k,M,{head:0});const pi=Math.floor(performance.now()/2000)%2;
       if(st.mbMsg&&st.mbMsg.length)mbLed(m,M,st.mbMsg[pi%st.mbMsg.length],night);else{const pg=m.k+"_"+(1+pi);if(PROPS[pg])propDraw(pg,M,{glow:1.6+night})}}}
-  try{boatsDraw(ex,ey)}catch(er){console.error(er)}try{ucutProps(ex,ey,gz)}catch(er){console.error(er)}try{dbModelDraw(ex,ey,night)}catch(er){console.error(er)}
+  try{boatsDraw(ex,ey)}catch(er){console.error(er)}try{if(!MACH.list.length&&MACH.yard)machSpawn();for(const M of MACH.list){if((M.x-ex)**2+(M.y-ey)**2>600*600)continue;GREF=0;const z=M.z??(M.z=groundAt(M.x,M.y).h||0);wsDraw(M.kind,carMatrix(M.x,M.y,M.h,z,0,0),M.P_||M.pose)}}catch(er){console.error(er)}try{ucutProps(ex,ey,gz)}catch(er){console.error(er)}try{dbModelDraw(ex,ey,night)}catch(er){console.error(er)}
   if(window.WS_SHOW)for(const q of WS_SHOW){const M=carMatrix(q.x,q.y,q.h,(q.z??gz(q.x,q.y)),0,0);if(WS_DEF[q.k])wsDraw(q.k,M,q.pose||wsPose(q.k,0,performance.now()/1000));else{const T=wsM(q.k);if(T)txDraw(T,M)}}   /* (tools: a line-up of worksite models) */
   try{rw2Draw(ex,ey,night)}catch(er){console.error(er)}try{rdDraw(night)}catch(er){console.error(er)}
   bbDraw(ex,ey,night);slDraw(ex,ey,night);try{chgDraw(ex,ey,night)}catch(e){}try{emoDraw()}catch(e){}}
@@ -8794,9 +8849,9 @@ function meetTick(){const M=W2C.meet;if(!M)return;const h=hourNow(),night=h>=20|
 function w2LifeTick(dt){if(!W2)return;let b=null;
   try{dbTick(dt)}catch(e){console.error(e)}try{meetTick()}catch(e){console.error(e)}if(!st.started){plBtn(null);return}
   try{busTick(dt)}catch(e){console.error(e)}try{hvTick(dt)}catch(e){console.error(e)}try{hillTick()}catch(e){console.error(e)}try{wzTick()}catch(e){console.error(e)}
-  try{b=dtTick(dt)||dealTick()||estGateTick(dt)}catch(e){console.error(e)}plBtn(b&&b[0],b&&b[1])}
+  try{b=machBtn()||dtTick(dt)||dealTick()||estGateTick(dt)}catch(e){console.error(e)}plBtn(b&&b[0],b&&b[1])}
 Object.assign(DMAT,{dbLit:[[1,0.12,0.08],[1.6,0.1,0.05]],busRL:[[1,0.12,0.08],[1.8,0.12,0.06]],busAL:[[1,0.6,0.08],[2.2,1.2,0.08]],busA:[[0.5,0.3,0.04],null,0.6,40],busR:[[0.45,0.05,0.04],null,0.6,40],busY:[[0.98,0.72,0.05],null,0.4,30],
-  boatW:[[0.93,0.93,0.9],null,0.5,40],boatB:[[0.12,0.22,0.42],null,0.4,30],vest:[[1,0.55,0.05],[0.25,0.12,0]],dbDeck:[[0.32,0.33,0.35],null,0.15,10],wireD:[[0.04,0.04,0.04],null,0.4,40],hail:[[0.92,0.95,0.98],[0.25,0.27,0.3],0.9,80],patchN:[[0.07,0.07,0.075],null,0.2,20],flood:[[0.1,0.13,0.15],null,1.6,120],spray:[[0.82,0.88,0.92],[0.15,0.18,0.2],0.8,60],haze:[[0.75,0.78,0.7],null,0.1,10],cut:[[0.04,0.04,0.04],null,0.1,10],pitW:[[0.3,0.22,0.15],null,0.05,8],pitF:[[0.22,0.16,0.11],null,0.05,8],pipe:[[0.22,0.24,0.26],null,0.6,40],clamp:[[0.75,0.76,0.78],null,1.2,90],spoil:[[0.36,0.27,0.18],null,0.05,8],spark:[[1,0.85,0.4],[6,4.5,1.6]]});
+  boatW:[[0.93,0.93,0.9],null,0.5,40],boatB:[[0.12,0.22,0.42],null,0.4,30],vest:[[1,0.55,0.05],[0.25,0.12,0]],dbDeck:[[0.32,0.33,0.35],null,0.15,10],wireD:[[0.04,0.04,0.04],null,0.4,40],yardG:[[0.45,0.42,0.37],null,0.05,8],gravel:[[0.55,0.53,0.5],null,0.1,10],hail:[[0.92,0.95,0.98],[0.25,0.27,0.3],0.9,80],patchN:[[0.07,0.07,0.075],null,0.2,20],flood:[[0.1,0.13,0.15],null,1.6,120],spray:[[0.82,0.88,0.92],[0.15,0.18,0.2],0.8,60],haze:[[0.75,0.78,0.7],null,0.1,10],cut:[[0.04,0.04,0.04],null,0.1,10],pitW:[[0.3,0.22,0.15],null,0.05,8],pitF:[[0.22,0.16,0.11],null,0.05,8],pipe:[[0.22,0.24,0.26],null,0.6,40],clamp:[[0.75,0.76,0.78],null,1.2,90],spoil:[[0.36,0.27,0.18],null,0.05,8],spark:[[1,0.85,0.4],[6,4.5,1.6]]});
 // a plain board: lines of [text, size]
 const boardPaint=(bg,fg,lines)=>(x,W,H)=>{x.fillStyle=bg;x.fillRect(0,0,W,H);x.strokeStyle=fg;x.lineWidth=H*0.035;x.strokeRect(H*0.05,H*0.05,W-H*0.1,H-H*0.1);x.fillStyle=fg;x.textAlign="center";x.textBaseline="middle";
   const tot=lines.reduce((a,l)=>a+(l[1]||1),0);let y=H*0.08;for(const [t,k] of lines){const h=(H*0.84)*(k||1)/tot;x.font=`800 ${Math.round(h*0.72)}px system-ui,sans-serif`;x.fillText(t,W/2,y+h/2,W*0.9);y+=h}};
@@ -12374,7 +12429,7 @@ function shopTick(){const R=storeNear(),b=$("shopBtn");if(!b)return;
   const t=R.type==="tire"?(st.walk?`🔧 Service desk · ${R.name}`:`🔧 ${R.name} service`):`🛒 Buy at ${R.name}`;if(b.hidden||b.textContent!==t){b.textContent=t;b.hidden=false;b.onclick=()=>shopOpen(R)}}
 function openHouseTick(){if(!st.walk)return;const W=st.walk;for(const H of OPEN_HOUSES){if(H.seen)continue;if(Math.hypot(W.x-H.door[0],W.y-H.door[1])<6){H.seen=true;toast(H.i===HOME.i?"Home: the front door is open":"For sale: walk in to look around, or claim it with the button")}}
   const h=insideHouse(W.x,W.y,W.z);if(h!==FOOT.inH){FOOT.inH=h;if(h)toast(h.store?STORE_HELLO[h.store.type](h.store):"Inside: living room at the front, kitchen and dining at the back")}}
-function walkUpdate(dt){const W=st.walk;if(UBER.ride||MPW.ride){W.v=0;return}if(W.cyBase===undefined){W.cyBase=W.h;look.yaw=0;look.pitch=0}if(W.vz===undefined)W.vz=0;
+function walkUpdate(dt){const W=st.walk;if(UBER.ride||MPW.ride){W.v=0;return}if(MACH.cur){try{machUpdate(dt,W)}catch(e){console.error(e);MACH.cur=null}return}if(W.cyBase===undefined){W.cyBase=W.h;look.yaw=0;look.pitch=0}if(W.vz===undefined)W.vz=0;
   // you can walk around while the pump runs or the car charges (the nozzle latches / the cable locks in), and get back in the car
   const [jx,jy,slow]=footInput(),cy=W.cyBase+look.yaw,fx=Math.cos(cy),fy=Math.sin(cy),rx=Math.sin(cy),ry=-Math.cos(cy);
   const mx=fx*jy+rx*jx,my=fy*jy+ry*jx,mag=Math.hypot(mx,my),spd=(slow?1.7:4.3)*Math.min(1,mag);
@@ -14209,7 +14264,7 @@ function fwAccelI(e,sg,l0,l1){const R=[];let a0=null;for(let u=l0;u<=l1+3;u+=3){
     if(on&&a0===null)a0=uu;else if(!on&&a0!==null){if(uu-a0>12)R.push([a0-2,uu+2]);a0=null}}return R}
 const HOUSE_MATS=["sofa","pillow","rug","wood","plant","pot","tv","art","white","tile","stove","steel","lamp","bin","bin2","prodR","prodB","prodY","prodG"];
 const SCN_TMP={};      // signal heads: lamp positions for drawing the lit lenses each frame
-function buildWorld(){try{gridSites()}catch(e){console.error(e)}retailSites();placeExtras();
+function buildWorld(){try{gridSites()}catch(e){console.error(e)}try{yardSite()}catch(e){console.error(e)}retailSites();placeExtras();
   const M_=()=>({P:[],N:[],I:[]}),mf=m=>meshFrom(m.P,m.N,m.I);
   const JN={p:{P:[],N:[],I:[],C:[],jk:4},k:M_(),w:M_()};   /* (the paved part carries road-kit texture coordinates: asphalt like the roads round it) */
   const road={c:M_(),h:M_(),d:M_()},wear={c:M_(),h:M_(),d:M_()},bikeL=M_(),white=M_(),yellow=M_(),kerb=M_(),walk=M_(),rumble=M_(),zebra=M_(),stopL=M_(),green=M_();
@@ -20309,7 +20364,7 @@ function slLights(){SLU.fill(0);const nt=clamp(1-(GT.D??1)*1.4,0,1);if(nt>0.02&&
   if(U.uSL)gl.uniform4fv(U.uSL,SLU)}
 // people (on foot, on bikes, in cars), deer, cones and falling rain / snow for this frame
 let dynFrame=-1;
-function dynBuild(eye,cm){if(dynFrame===GFX.frame)return;dynFrame=GFX.frame;CHARS=[];const ex=eye[0],ey=-eye[2],near=(x,y,r)=>(x-ex)*(x-ex)+(y-ey)*(y-ey)<r*r;try{gridDraw(ex,ey)}catch(e){console.error(e)}if(HAIL.on>0){const t=performance.now()/1000,ez_=eye[1];for(let i=0;i<220;i++){const a=i*2.399,r=3+((i*37)%29),x=ex+Math.cos(a)*r,y=ey+Math.sin(a)*r,h=((ez_+14)-((t*16+i*1.7)%20));if(h>-1)dBox("hail",x,y,h,0.06,0.06,0.06,0)}}   /* hailstones round the camera */try{ucutDraw(ex,ey)}catch(e){console.error(e)}if(W2)try{w2Dyn(near)}catch(e){console.error(e)}
+function dynBuild(eye,cm){if(dynFrame===GFX.frame)return;dynFrame=GFX.frame;CHARS=[];const ex=eye[0],ey=-eye[2],near=(x,y,r)=>(x-ex)*(x-ex)+(y-ey)*(y-ey)<r*r;try{gridDraw(ex,ey)}catch(e){console.error(e)}if(HAIL.on>0){const t=performance.now()/1000,ez_=eye[1];for(let i=0;i<220;i++){const a=i*2.399,r=3+((i*37)%29),x=ex+Math.cos(a)*r,y=ey+Math.sin(a)*r,h=((ez_+14)-((t*16+i*1.7)%20));if(h>-1)dBox("hail",x,y,h,0.06,0.06,0.06,0)}}   /* hailstones round the camera */try{ucutDraw(ex,ey)}catch(e){console.error(e)}try{machDraw(ex,ey)}catch(e){console.error(e)}if(W2)try{w2Dyn(near)}catch(e){console.error(e)}
   for(const H of OPEN_HOUSES){const g=H.gdoor;if(!g||!near(g.x,g.y,160))continue;dBox("gdoor",g.x,g.y,g.open*2.15,5.3,2.28,0.08,g.h);if(H.i!==HOME.i&&near(H.door0[0],H.door0[1],90)){const q=H.P(H.ox-1.6,H.D2+3.2);dBox("post",q[0],q[1],0,0.06,1.1,0.06,H.a);dBox("forsale",q[0],q[1],0.75,0.7,0.45,0.04,H.a)}}
   for(const p of peds)if(near(p.wx,p.wy,170)){p.dF=GFX.frame;if(p.mode!=="down"&&near(p.wx,p.wy,90)){if(p.mk===undefined){const r=Math.random();p.mk=pplPick();p.dog=Math.random()<0.18?(Math.random()<0.5?"Dog_Golden":"Dog_Brown"):null;p.sd=Math.random()}
     if(charQueue(p.mk,p.wx,p.wy,p.wz||0,p.wh,Math.abs(p.v??1.2),p.sd,p.waveT>st.clock&&Math.abs(p.v||0)<0.3?"wave":null)){if(p.dog){const c=Math.cos(p.wh),s_=Math.sin(p.wh);charQueue(p.dog,p.wx+c*0.9-s_*0.5,p.wy+s_*0.9+c*0.5,p.wz||0,p.wh,Math.abs(p.v??1.2),p.sd+0.3)}continue}}personInto(p.wx,p.wy,p.wz,p.wh,p.ph,p,p.mode==="down"?"down":"walk")}
@@ -20335,7 +20390,7 @@ function dynBuild(eye,cm){if(dynFrame===GFX.frame)return;dynFrame=GFX.frame;CHAR
   if(!st.walk&&st.started&&VEH.eye){const K=kitOf(TRIMS[st.trim].model),Wl=K.steer?[K.steer[0],K.steer[1]-(K.steerDrop||0)+(st.whlH||0),K.steer[2]+(K.steerBack||0)+(st.whlZ||0)]:null,E=VEH.eye,me_=st.cam===1;const hp=seatHip(VEH.seats,E);seatedInto(cm,car.psi,me_?[E[0],E[1]+(st.seatH||0),E[2]+(st.seatZ||0)]:E,Wl,{mk:PLAYER_MK,skin:1,shirt:7,pants:0,hair:1,noHead:me_,whA:car.dF*14.5,hip:[hp[0]+(st.seatH||0),hp[1]+(st.seatZ||0)]},true)}
   if(st.started&&!st.walk&&VEH.eye){const E=VEH.eye,seats=VEH.seats&&VEH.seats.length>1?VEH.seats.map(q=>[q[0],q[1]+0.6,q[2]-0.08]).filter(q=>Math.hypot(q[0]-E[0],q[2]-E[2])>0.35).sort((a,b)=>a[2]-b[2]||a[0]-b[0]):[[-E[0],E[1],E[2]],[E[0],E[1]+0.03,E[2]+0.95],[-E[0],E[1]+0.03,E[2]+0.95],[0,E[1]+0.03,E[2]+0.95]];for(let i=0;i<(st.dummies||0)&&i<4;i++)seatedInto(cm,car.psi,seats[i],null,{skin:4,shirt:30,pants:4,hair:9},false);for(let i=0;i<(MPW.riders||0)&&(st.dummies||0)+i<4;i++)seatedInto(cm,car.psi,seats[(st.dummies||0)+i],null,{skin:1,shirt:7,pants:0,hair:1},false);
     const nc=(VEH.width||1.9)>1.86?3:2,nb=Math.min(nc*2,Math.round((st.cargoKg||0)/40)),tz=(VEH.tail?VEH.tail[2]:2.3)-0.5,fy=(VEH.eye?VEH.eye[1]-0.55:0.75);for(let i=0;i<nb;i++){const col=i%nc,row=Math.floor(i/nc);dBoxM(i%2?"cargoA":"cargoB",cm,car.psi,[(col-(nc-1)/2)*0.4,fy+0.14,tz-row*0.4],0.36,0.28,0.36)}}
-  if(st.walk&&!FOOT.inH&&!UBER.ride&&!MPW.ride){const W=st.walk;if(!charQueue(PLAYER_MK,W.x,W.y,W.z,W.h,Math.abs(W.v||0),0))personInto(W.x,W.y,W.z,W.h,W.ph,{skin:1,shirt:7,pants:0,hair:1,sc:1,v:Math.abs(W.v)},"walk")}
+  if(st.walk&&!FOOT.inH&&!UBER.ride&&!MPW.ride&&!st.walk.hide){const W=st.walk;if(!charQueue(PLAYER_MK,W.x,W.y,W.z,W.h,Math.abs(W.v||0),0))personInto(W.x,W.y,W.z,W.h,W.ph,{skin:1,shirt:7,pants:0,hair:1,sc:1,v:Math.abs(W.v)},"walk")}
   // precipitation around the camera
   // puddles (rain) and ice patches (snow) on the road near you
   if(WTR.lvl>0.04||WTR.flow>0.04){if(!PUD.grid)pudBuild();const icy=WTR.ice,sc=pudScale(),cx=Math.floor(ex/25),cy=Math.floor(ey/25),tn=performance.now()/1000;
@@ -21419,6 +21474,7 @@ window.addEventListener("keydown",e=>{const ae=document.activeElement;if(ae&&ae.
 window.addEventListener("keydown",e=>{if(KBW.on){kbCapture(e);return}const k=kbCanon((e.key||"").toLowerCase());if(k===null)return;{const tg=e.target;if(tg&&(tg.tagName==="INPUT"||tg.tagName==="TEXTAREA"||tg.isContentEditable))return;const cs=$("cmS");if(cs&&!cs.hidden){if(k==="escape")carSearchClose();else{const q=$("cmQ");if(q)q.focus()}return}}inp.keys[k]=true;if(k==="shift"&&!e.repeat){inp.shT=performance.now();inp.shUsed=false}else if(inp.keys.shift)inp.shUsed=true;if(!matchMedia("(pointer:coarse)").matches)setPC(true);if(e.repeat)return;
   if(document.body.classList.contains("help")&&(k==="escape"||k==="?"||k==="/")){document.body.classList.remove("help");return}
   if(k==="?"||k==="/"||k==="f1"){document.body.classList.toggle("help");e.preventDefault();return}
+  if(MACH.cur&&/^[ijklnmuoe]$/.test(k))return;   /* revamp: operating a machine: these keys work its gear, not the usual on-foot actions */
   if(k==="escape"){if(RADIAL.open){radialToggle(false);return}closeDrawer();if(SCR.focus)SCR.focus=false;return}
   if(k==="tab"){e.preventDefault();$("drawer").hidden?openDrawer():closeDrawer();return}
   if(k==="f"&&!st.walk){const brake=inp.keys.s||inp.keys.arrowdown;ignition(brake?"start":"acc");return}

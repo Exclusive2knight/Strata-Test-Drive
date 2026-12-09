@@ -1,0 +1,8 @@
+// the construction yard: climb into the excavator, dig a bucket in the pit, dump it in the hauler; drive the hauler to the spoil heap, tip it, get paid
+(async()=>{const out=[];await new Promise(r=>setTimeout(r,500));for(const k of ["exc_body","exc_house","exc_boom","exc_stick","exc_bucket"])wsM(k);await new Promise(r=>setTimeout(r,4000));
+  if(!MACH.list.length)machSpawn();const Y=MACH.yard;out.push("yard at "+(Y.x|0)+","+(Y.y|0)+" machines "+MACH.list.map(m=>m.kind).join(","));
+  st.walk={x:Y.x-38,y:Y.y-10,z:0,h:0,v:0,ph:0,P:{}};const E=MACH.list.find(m=>m.kind==="exc"),H=MACH.list.find(m=>m.kind==="hau");machEnter(E);
+  const K=inp.keys,run=(keys,T)=>{for(const k of keys)K[k]=true;for(let t=0;t<T;t+=0.05)machUpdate(0.05,st.walk);for(const k of keys)K[k]=false};
+  run(["w"],3);run(["o"],0.6);run(["i"],1.3);run(["m"],0.8);let tip=excTip(E);out.push("tip before curl "+[tip.x-Y.pit.x,tip.y-Y.pit.y,tip.z].map(v=>v.toFixed(1)));run(["n"],1.6);out.push("bucket load "+E.load+" pose "+JSON.stringify(E.pose,(k,v)=>typeof v==="number"?+v.toFixed(2):v));
+  run(["k"],2.6);let best=1e9,bi=0;for(let i=0;i<126;i++){run(["j"],0.1);const q=excTip(E),d=Math.hypot(q.x-H.x,q.y-H.y);if(d<best){best=d;bi=i}}for(let i=0;i<126-bi-1;i++)run(["l"],0.1);tip=excTip(E);out.push("tip over hauler? "+Math.hypot(tip.x-H.x,tip.y-H.y).toFixed(1)+" m, z "+tip.z.toFixed(1));run(["m"],2.5);out.push("hauler load "+(H.load||0));
+  machExit();H.load=8;machEnter(H);const cash=ECON.cash;H.x=Y.heap.x-6;H.y=Y.heap.y;run(["k"],3);out.push("paid "+(ECON.cash-cash)+" heap "+Y.heap.n);machExit();return out.join("\n")})()
