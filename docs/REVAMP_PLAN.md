@@ -70,7 +70,12 @@ proving ground, real 3D highway interchanges. Built region by region, each playa
 - [x] Builders keep off the kit's real pavement: per-road kit widths (kw) and boxes round junctions / terminals / merges / bridges (ex);
       footprints checked all the way round, not just at the corners. World bounds follow the layout. Drives start downtown.
 - [x] Five footbridges over I-38 (walkable: stairs, deck, railings; piers kept off the lanes, `tcoll` 0).
-- [ ] Mountain, small town, second city (the kit has the pieces now: crest/sag, rural2 curves, forest roads, tunnels, viaducts, freeway river bridges).
+- [x] Strata Peak: a wooded mountain west of the country loop, Strata Peak Rd climbs it in switchbacks (kit rise and hairpin pieces), land baked to fit (`MTN`).
+- [x] Passing zones (kit RURAL2P) on two country-loop stretches; AI and FSD overtake there (test `tpass.js`).
+- [x] Strata Railroad: the train runs a 19.8 km loop between the freeway and the country loop with six level crossings (`RAILK`, test `trail.js`).
+- [x] Maple Grove suburb (3 x 3 residential grid with cul-de-sacs) off Woodward Ave north.
+- [ ] Not doable with the kit as it is: cloverleaf / stack / DDI / turbine (the `ix*` pieces are single meshes with no lane paths for the AI), a freeway river bridge (the freeway never meets the river).
+- [ ] Small town, second city (the kit has the pieces now: crest/sag, rural2 curves, forest roads, tunnels, viaducts, freeway river bridges).
 
 ### Road rules (owner's requirement, checked on every region before it lands)
 Every road is built from the road kit with a layout script in `tools/kit_map.py` (pieces snap at their connectors), never drawn freehand.
@@ -118,7 +123,9 @@ Current gig jobs (delivery, food, packages, rideshare, valet) get reworked, and 
 - [x] Drivable semi tractor (Freightliner Cascadia day cab, Work Trucks > Semi Trucks).
 - [x] Gigs (tests `tsemi.js`, `tjobs.js`): Strata Freight Lines (hook a loaded 53-ft trailer at one freight terminal, back it into a dock door at the other, +$35 for a clean dock), line crew (restore an outage), water crew (run a main-break job), earthworks (haul N buckets).
 - [x] Two freight terminals in the kit world (warehouse, 8 dock doors, staging row, paved yard).
-- [ ] Tow truck, snow plow, bus/garbage/sweeper routes, weigh stations and hours of service, job levels.
+- [x] Garbage routes (Strata Sanitation) and street cleaning (sweeper); careers: a level per service, +5% pay a level; semi loads have a delivery deadline (+$40 on time, −20% late).
+- [x] (already in) tow, repo, roadside, plow gigs; AI plows in snow; crosswind on tall vehicles.
+- [ ] City bus driving (the bus model has no usable cab view yet), weigh stations.
 
 ## Stage 6 · New UI
 - Redesigned HUD, menus, map, phone, garage and dealer; one consistent style for PC and phone.
