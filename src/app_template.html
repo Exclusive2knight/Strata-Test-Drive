@@ -3753,11 +3753,14 @@ function analyseNet(){
       else for(const o of n.legs){if(o===l)continue;const sn=Math.abs(Math.sin(o.h-l.h));if(sn<0.3)continue;if(n.ctrl==="minor"&&!o.major)continue;
         r=Math.max(r,Math.min(hw(o.e)/sn,2*hw(o.e))+(n.ctrl==="minor"?0.8:2.6))}}
     {const kd=n.kind==="x"&&typeof kitJ==="function"?kitJ(n):0;if(kd)r=Math.max(r,kd-1.2)}
-    if(n.kind==="x"){const q=kitLeg(n,l);if(q)r=q[3]}   /* v40: a planned kit junction: exactly at its stop bar */   /* a kit intersection: traffic waits at its painted stop line */
+    if(n.kind==="x"){const q=kitLeg(n,l);if(q)r=q[3]}   /* v40: a planned kit junction: exactly at its stop bar */
+    /* revamp: a junction piece of the new world: its legs reach out to where the piece ends (its crosswalks and stop bars are inside that),
+       so traffic waits just short of the piece's edge, at the painted line, not out in the crosswalk */
+    if(KITW&&n.kind==="x"&&r>0&&l.e.kit&&l.e.pts0&&n.ctrl!=="merge"){const P=l.e.pts0,c=l.end===0?P[1]:P[P.length-2];const reach=c?Math.hypot(c[0]-n.x,c[1]-n.y):0;if(reach>r+1.5&&reach<45){l.rp=r;r=reach-1.5}}   /* (l.rp: the old reach, which still sizes the junction's own clear zone) */   /* a kit intersection: traffic waits at its painted stop line */
     l.r=r;if(l.end===0)l.e.r0=r;else l.e.r1=r}
   for(const e of EDGES){e.p0=0;e.p1=0}
   for(const n of NODES){n.pr=0;
-    if(n.kind==="x"&&n.ctrl!=="minor"&&n.ctrl!=="merge"||n.kind==="corner")n.pr=Math.max(...n.legs.map(l=>l.r))+1.5;
+    if(n.kind==="x"&&n.ctrl!=="minor"&&n.ctrl!=="merge"||n.kind==="corner")n.pr=Math.max(...n.legs.map(l=>l.rp??l.r))+1.5;
     if(n.ctrl==="merge"){for(const l of n.legs)if(!l.major){if(l.end===0)l.e.p0=l.r;else l.e.p1=l.r}}
     if(n.kind==="x"&&n.ctrl==="minor"){const mj=n.legs.find(l=>l.major);for(const l of n.legs)if(!l.major){const t=n.div?mAt(mj.e,mj.end===0?0:mj.e.L)/2:0;if(l.end===0)l.e.p0=t;else l.e.p1=t}
       if(!n.div)n.pr=Math.max(...n.legs.filter(l=>!l.major).map(l=>hw(l.e)))+3}
@@ -7496,8 +7499,8 @@ function abrBuild(out,SZ,bx){ABR=[];if(!(KITW&&KITMAP))return;const pcs=(KITMAP.
     if(S.rail){for(let i=S.i0;i<=S.i1;i++){const p=RAILK.P[i%RAILK.P.length],q=RAILK.P[(i+1)%RAILK.P.length];pts.push({x:p[0],y:p[1],h:Math.atan2(q[1]-p[1],q[0]-p[0]),z:-0.05,l:2.6,r:2.6})}}
     else for(let u=S.u0;u<=S.u1;u+=3){const p=ePt(S.e,u,0),z=ez(S.e,u),h=p[2];const nx=-Math.sin(h),ny=Math.cos(h);GREF=z;let best=null,run=null;   /* the paved run across (a freeway's centre line is the median, its carriageway off to one side) */
       const rp=S.el&&S.e.type==="ramp";if(rp&&[...edgesNear(p[0],p[1],40)].some(f=>{if(f.type!=="fwyc")return false;const q=eProj(f,p[0],p[1]);return q.u>0&&q.u<f.L&&Math.abs(ez(f,q.u)-z)<1.2&&Math.abs(q.t)<f.m/2+f.n*LANE+4.5}))continue;   /* a ramp's deck stops where it runs into the freeway's (its path across to the merge) */
-      for(let t=rp?-9:-45;t<=(rp?9:45);t+=0.5){const g=groundAt(p[0]+nx*t,p[1]+ny*t),on=g.kind==="road"&&Math.abs(g.h-z)<0.6;if(on){if(!run)run=[t,t];else run[1]=t}else if(run){if(!best||run[1]-run[0]>best[1]-best[0])best=run;run=null}}
-      if(run&&(!best||run[1]-run[0]>best[1]-best[0]))best=run;GREF=0;if(!best)continue;pts.push({x:p[0],y:p[1],h,z,l:best[1]+0.6,r:-best[0]+0.6})}
+      for(let t=rp?-9:-45;t<=(rp?9:45);t+=0.5){const g=groundAt(p[0]+nx*t,p[1]+ny*t),on=g.kind==="road"&&Math.abs(g.h-z)<0.6;if(on){if(!run)run=[t,t,g.h];else{run[1]=t;run[2]=Math.min(run[2],g.h)}}else if(run){if(!best||run[1]-run[0]>best[1]-best[0])best=run;run=null}}
+      if(run&&(!best||run[1]-run[0]>best[1]-best[0]))best=run;GREF=0;if(!best)continue;pts.push({x:p[0],y:p[1],h,z:S.el?Math.min(z,best[2]):z,l:best[1]+0.6,r:-best[0]+0.6})}   /* (the cloverleaf's decks hang from the road surface as built, never above it) */
     if(pts.length<3)continue;
     if(S.el){const md=(k,f)=>{const v=[];for(let j=Math.max(0,k-5);j<=Math.min(pts.length-1,k+5);j++)v.push(pts[j][f]);v.sort((a,b)=>a-b);return v[v.length>>1]};const sm=pts.map((_,k)=>[md(k,"l"),md(k,"r")]);pts.forEach((p,k)=>{p.l=sm[k][0];p.r=sm[k][1]})}   /* the cloverleaf's decks: the edges smoothed (the scan steps where ramps join) */
     const B={rail:S.rail,pts,e:S.e};ABR.push(B);let lastP=-99,acc=0;
@@ -7696,7 +7699,9 @@ function gridBuild(M_,SZ){const out={pole:M_(),wire:M_(),xf:M_(),ins:M_(),yard:M
   for(const S of PWR.subs){const z=SZ(S.x,S.y);bx(out.yard,S.x,S.y,z-0.05,S.L,0.1,S.D);for(const [dx,dy,w,d] of [[0,S.D/2,S.L,0.06],[0,-S.D/2,S.L,0.06],[S.L/2,0,0.06,S.D],[-S.L/2,0,0.06,S.D]])bx(out.fence,S.x+dx,S.y+dy,z,w,2.4,d);
     for(const dx of [-12,0,12]){bx(out.xf,S.x+dx,S.y+4,z,4.2,3.2,3.2);bx(out.ins,S.x+dx,S.y+4,z+3.2,3.6,1.1,0.4)}bx(out.xf,S.x-16,S.y-10,z,7,3.4,5);for(const dx of [-18,-6,6,18])bx(out.pole,S.x+dx,S.y-4,z,0.35,9,0.35);bx(out.pole,S.x,S.y-4,z+8.6,38,0.4,0.4);
     collAdd({t:"b",x:S.x,y:S.y,h:0,hl:S.L/2,hw:S.D/2,z0:z-1,z1:z+3,what:"a substation fence"})}
-  const ok=(x,y,e)=>!(railD(x,y)<6||inExtra(x,y,1.2)||w2WaterD(x,y,20)<4||!ptClear(x,y,0.9)||roadDist(x,y,3)<0.6||inTC(x,y,4)||inApt(x,y,10)||inMall(x,y,10)||cityW(x,y)>0.05);
+  const ok=(x,y,e)=>!(railD(x,y)<6||inExtra(x,y,1.2)||w2WaterD(x,y,20)<4||!ptClear(x,y,0.9)||roadDist(x,y,3)<0.6||inTC(x,y,4)||inApt(x,y,10)||inMall(x,y,10)||cityW(x,y)>0.05||overhead(x,y));
+  /* never up through a bridge or a raised ramp: any road more than 2 m up within its width (+4 m) of the spot */
+  const overhead=(x,y)=>{for(const f of edgesNear(x,y,30)){if(!f.kitZ)continue;const q=eProj(f,x,y);if(q.u<0||q.u>f.L)continue;if(ez(f,q.u)>2&&Math.abs(q.t)<(f.ow?f.m/2+f.n*LANE:f.m/2+f.n*LANE)+(f.kw?0:2)+6)return true}return false};
   for(const e of EDGES){if(!e.kit||e.ow||!/^(road|col|res|st|art)$/.test(e.type)||e.L<70)continue;const m=eAt(e,e.L/2);if(cityW(m.x,m.y)>0.05)continue;
     const side=((e.i*7919)%2)?1:-1,t=side*((e.kw||hwOf(e)+(e.T.walk||0)+1)+1.4);let prev=null,n=0;
     const bad=u=>(e.kspan&&u>e.kspan[0]-10&&u<e.kspan[1]+10)||(e.gap&&u>e.gap[0]-40&&u<e.gap[1]+40)||(e.drv||[]).some(d=>u>Math.min(d[2],d[3])-5&&u<Math.max(d[2],d[3])+5&&Math.sign(d[0]||d[1])===side);
@@ -8025,12 +8030,17 @@ function surfMu(x,y,v){if(!SURF.on)return null;const k=surfIdx(x,y);if(k<0||SURF
   if(sn>0.003&&pk>0.5&&!icy)m=Math.min(m,0.8);
   return {m,aq,icy}}
 function surfPack(){const N=SURF.N,P=SURF.px;for(let k=0;k<N*N;k++){const q=4*k;if(SURF.b[k]!==SURF.b[k]){P[q]=P[q+1]=0;P[q+2]=Math.min(255,surfSnowTarget()/0.15*255);P[q+3]=0;continue}
-  P[q]=Math.min(255,SURF.w[k]/0.02*255);P[q+1]=Math.min(255,SURF.ice[k]/0.004*255);P[q+2]=Math.min(255,SURF.sn[k]/0.15*255);P[q+3]=SURF.pk[k]*255}SURF.dirty=true}
+  P[q]=Math.min(255,SURF.w[k]/0.02*255);P[q+1]=Math.min(255,SURF.ice[k]/0.004*255);P[q+2]=Math.min(255,SURF.sn[k]/0.15*255);P[q+3]=SURF.pk[k]*255}
+  /* each cell's ground height too (cm above -100 m, 16 bits), so the shader puts the water and snow only on the ground, never on a car's hood or a roof */
+  if(!SURF.hx||SURF.hx.length!==N*N*4)SURF.hx=new Uint8Array(N*N*4);const X=SURF.hx;for(let k=0;k<N*N;k++){const v=SURF.b[k]!==SURF.b[k]?0:Math.max(0,Math.min(65535,Math.round((SURF.b[k]+100)*100))),q=4*k;X[q]=v>>8;X[q+1]=v&255;X[q+2]=0;X[q+3]=SURF.b[k]!==SURF.b[k]?0:255}SURF.dirty=true}
 function surfBind(){if(!U.uSfO)return;if(!SURF.on||!SURF.px){gl.uniform4f(U.uSfO,0,0,1,0);return}gl.activeTexture(gl.TEXTURE5);if(!SURF.tex){SURF.tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,SURF.tex);
     gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,SURF.N,SURF.N,0,gl.RGBA,gl.UNSIGNED_BYTE,SURF.px);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);SURF.dirty=false}
-  else{gl.bindTexture(gl.TEXTURE_2D,SURF.tex);if(SURF.dirty){gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,SURF.N,SURF.N,gl.RGBA,gl.UNSIGNED_BYTE,SURF.px);SURF.dirty=false}}
-  gl.activeTexture(gl.TEXTURE0);gl.uniform1i(U.uSfT,5);gl.uniform4f(U.uSfO,SURF.ox,SURF.oy,SURF.N*SURF.cs,1);if(U.uSfP)gl.uniform4f(U.uSfP,performance.now()/1000%1000,WX.cur==="rain"&&ambF()>=31?WX.w:0,0,0)}
+  else{gl.bindTexture(gl.TEXTURE_2D,SURF.tex);if(SURF.dirty){gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,SURF.N,SURF.N,gl.RGBA,gl.UNSIGNED_BYTE,SURF.px)}}
+  if(U.uSfH&&SURF.hx){gl.activeTexture(gl.TEXTURE4);if(!SURF.htex){SURF.htex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,SURF.htex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,SURF.N,SURF.N,0,gl.RGBA,gl.UNSIGNED_BYTE,SURF.hx);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE)}
+    else{gl.bindTexture(gl.TEXTURE_2D,SURF.htex);if(SURF.dirty)gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,SURF.N,SURF.N,gl.RGBA,gl.UNSIGNED_BYTE,SURF.hx)}gl.uniform1i(U.uSfH,4)}
+  SURF.dirty=false;gl.activeTexture(gl.TEXTURE0);gl.uniform1i(U.uSfT,5);gl.uniform4f(U.uSfO,SURF.ox,SURF.oy,SURF.N*SURF.cs,1);if(U.uSfP)gl.uniform4f(U.uSfP,performance.now()/1000%1000,WX.cur==="rain"&&ambF()>=31?WX.w:0,0,0)}
 const wxSpeed=()=>1-WX.w*({rain:0.12,snow:0.32,fog:0.15}[WX.cur]||0);
 
 // ---- dynamic geometry rebuilt every frame (people, bikes, deer, cones, rain): one buffer per material
@@ -9496,7 +9506,7 @@ function navPlaces(){const L=[],add=(name,sub,x,y,h,ic)=>{if(x==null||!isFinite(
   try{if(TOLL.e){const q=fpt(TOLL.e,1,TOLL.s,0);add("Hwy 7 toll plaza","Cash lane and E-ZPass",q[0],q[1],0,"🛣️")}}catch(e){}
   if(STARTS.offroad)add(W2?"Kestrel Off-Road Park":"Westport Off-Road Park","Trails, rock garden, mud bog",STARTS.offroad.x,STARTS.offroad.y,STARTS.offroad.h,"⛰️");
   if(STARTS.proving)add("Proving ground","Test track, hills and skidpad",STARTS.proving.x,STARTS.proving.y,STARTS.proving.h,"🏁");
-  add("Rosedale","Neighborhood",STARTS.suburb.x,STARTS.suburb.y,STARTS.suburb.h,"🏘️");
+  if(STARTS.suburb)add("Rosedale","Neighborhood",STARTS.suburb.x,STARTS.suburb.y,STARTS.suburb.h,"🏘️");   /* (no Rosedale in the new world) */
   if(W2){for(const k of ["mountain","millbrook","fairhaven","oakridge"])if(STARTS[k])add(STARTS[k].name,STARTS[k].nav||"",STARTS[k].x,STARTS[k].y,STARTS[k].h,STARTS[k].ic||"📍")}
   if(W2)try{w2NavPlaces(add)}catch(e){}
   /* v38 places: Harbor Point, the Harbor Crest Hotel (valet and casino) and the Exchange Plaza garage */
@@ -13757,7 +13767,7 @@ precision mediump float;
 #endif
 varying vec3 vW,vN,vL,vC;varying float vDent;uniform vec2 uTy;uniform vec3 uC,uE,uSun,uSunC,uAmb,uEye,uFog,uTP;uniform vec4 uTn,uTn2;uniform vec3 uLP[3];uniform vec3 uLD[3];uniform float uLI[3];uniform vec2 uLC[3];uniform vec4 uMask[6];uniform vec4 uSL[6];uniform float uHigh;uniform float uSp,uSh,uA,uFD,uPat,uTail;uniform vec4 uLm,uLs,uLg,uLw;
 
-uniform vec2 uShC,uShF,uWX;uniform float uWetT;uniform float uNt;uniform sampler2D uSnT;uniform vec3 uSnO;uniform sampler2D uSfT;uniform vec4 uSfO,uSfP;uniform vec4 uKO[10];uniform float uKOn;uniform vec4 uMC[8],uMC2[8];uniform float uMCn;uniform float uBackOn;uniform sampler2D uTex;uniform vec3 uSO,uSU,uSV;uniform sampler2D uShT;uniform mat4 uShM;uniform vec4 uShP;uniform float uT;
+uniform vec2 uShC,uShF,uWX;uniform float uWetT;uniform float uNt;uniform sampler2D uSnT;uniform vec3 uSnO;uniform sampler2D uSfT,uSfH;uniform vec4 uSfO,uSfP;uniform vec4 uKO[10];uniform float uKOn;uniform vec4 uMC[8],uMC2[8];uniform float uMCn;uniform float uBackOn;uniform sampler2D uTex;uniform vec3 uSO,uSU,uSV;uniform sampler2D uShT;uniform mat4 uShM;uniform vec4 uShP;uniform float uT;
 vec4 pk(float d){vec4 e=fract(d*vec4(1.0,255.0,65025.0,16581375.0));e-=e.yzww*vec4(1.0/255.0,1.0/255.0,1.0/255.0,0.0);return e;}
 float upk(vec4 c){return dot(c,vec4(1.0,1.0/255.0,1.0/65025.0,1.0/16581375.0));}
 float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
@@ -13817,7 +13827,7 @@ void main(){
    else if(uTy.x<3.5){g=max(step(0.8,fract(l/0.045+0.5)),step(0.82,fract(s/0.022+abs(fract(l/0.03)-0.5)*1.4)));}
    else{float row=floor(l/0.05);g=max(step(0.7,fract(s/0.075+row*0.5)),step(0.78,fract(l/0.05)));}
    base*=mix(1.0,0.28,clamp(g,0.0,1.0));}}
- vec4 sfx=vec4(0.0);float sfe=0.0;if(uSfO.w>0.5&&N.y>0.6){vec2 sq2=(vec2(vW.x,-vW.z)-uSfO.xy)/uSfO.z;if(sq2.x>0.0&&sq2.y>0.0&&sq2.x<1.0&&sq2.y<1.0){sfx=texture2D(uSfT,sq2);sfe=smoothstep(0.0,0.06,min(min(sq2.x,sq2.y),min(1.0-sq2.x,1.0-sq2.y)));}}   /* revamp: the simulated surface round you */
+ vec4 sfx=vec4(0.0);float sfe=0.0;if(uSfO.w>0.5&&N.y>0.6){vec2 sq2=(vec2(vW.x,-vW.z)-uSfO.xy)/uSfO.z;if(sq2.x>0.0&&sq2.y>0.0&&sq2.x<1.0&&sq2.y<1.0){vec4 hz=texture2D(uSfH,sq2);float gz=(hz.r*65280.0+hz.g*255.0)/100.0-100.0;if(hz.a>0.5&&abs(vW.y-gz)<0.45){sfx=texture2D(uSfT,sq2);sfe=smoothstep(0.0,0.06,min(min(sq2.x,sq2.y),min(1.0-sq2.x,1.0-sq2.y)));}}}   /* (only at ground level: not on cars, roofs or anything up off it) */   /* revamp: the simulated surface round you */
  if(uWX.x>0.003){float up=smoothstep(0.35,0.8,N.y);float nz=n2(vL.xz*0.8)*0.6+n2(vL.xz*5.0)*0.4;float cov=clamp((uWX.x*1.8-0.12-nz*0.5)*(uPat>1.5&&uPat<2.5||uPat>9.5&&uPat<10.5?0.95:1.0),0.0,1.0)*up*(1.0-tun);vec2 sq=(vec2(vW.x,-vW.z)-uSnO.xy)/uSnO.z;if(uSnO.z>0.0&&sq.x>0.0&&sq.y>0.0&&sq.x<1.0&&sq.y<1.0){vec4 sm=texture2D(uSnT,sq);cov*=1.0-sm.r;base=mix(base,base*vec3(0.78,0.74,0.7),sm.a*up*0.6);}if(sfe>0.0)cov=mix(cov,smoothstep(0.03,0.32,sfx.b)*up*(1.0-tun),sfe);base=mix(base,vec3(0.86,0.88,0.92),cov);if(sfe>0.0)base=mix(base,base*vec3(0.8,0.78,0.75),sfx.a*sfe*cov*0.7);}   // snow cover on anything facing up (roads less: tyre tracks)
  if(uWX.y>0.01&&(uPat>1.5&&uPat<2.5||uPat>9.5&&uPat<10.5||uWetT>0.5))base*=1.0-0.32*uWX.y*(1.0-tun);   // wet asphalt is darker
  float wd=sfx.r*sfe,wi=sfx.g*sfe;if(wd>0.01)base*=1.0-0.55*smoothstep(0.0,0.2,wd)*(1.0-tun);if(wi>0.05)base=mix(base,base*0.8+vec3(0.06,0.08,0.1),smoothstep(0.05,0.4,wi));   // standing water and ice from the surface simulation
@@ -13907,7 +13917,7 @@ void main(){
 function sh(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(s));return s}
 function mkProg(lite){const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,VS));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,(lite?"#define LITE\n":"")+FS));gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw new Error("link: "+gl.getProgramInfoLog(p));return p}
 let prog;try{prog=mkProg(GFX_LITE)}catch(e){console.warn("full shader failed, using the light one",e);prog=mkProg(true)}gl.useProgram(prog);
-const U={};["uWetT","uM","uVP","uC","uE","uSun","uSunC","uAmb","uEye","uFog","uTP","uHigh","uSp","uSh","uA","uFD","uPat","uTail","uShC","uShF","uNt","uBackOn","uTex","uSO","uSU","uSV","uTy","uKOn","uMCn","uDentOn","uFl","uFlD","uLm","uLs","uLg","uLw","uWX","uGr","uSnT","uSnO","uSfT","uSfO","uSfP","uTn","uTn2","uShT","uShM","uShP","uT"].forEach(n=>U[n]=gl.getUniformLocation(prog,n));U.uDent=gl.getUniformLocation(prog,"uDent");U.uKO=gl.getUniformLocation(prog,"uKO");U.uMC=gl.getUniformLocation(prog,"uMC");U.uMC2=gl.getUniformLocation(prog,"uMC2");
+const U={};["uWetT","uM","uVP","uC","uE","uSun","uSunC","uAmb","uEye","uFog","uTP","uHigh","uSp","uSh","uA","uFD","uPat","uTail","uShC","uShF","uNt","uBackOn","uTex","uSO","uSU","uSV","uTy","uKOn","uMCn","uDentOn","uFl","uFlD","uLm","uLs","uLg","uLw","uWX","uGr","uSnT","uSnO","uSfT","uSfH","uSfO","uSfP","uTn","uTn2","uShT","uShM","uShP","uT"].forEach(n=>U[n]=gl.getUniformLocation(prog,n));U.uDent=gl.getUniformLocation(prog,"uDent");U.uKO=gl.getUniformLocation(prog,"uKO");U.uMC=gl.getUniformLocation(prog,"uMC");U.uMC2=gl.getUniformLocation(prog,"uMC2");
 ["uLP","uLD","uLI","uLC","uMask","uSL"].forEach(n=>U[n]=gl.getUniformLocation(prog,n+"[0]"));
 
 const aP=gl.getAttribLocation(prog,"aP"), aN=gl.getAttribLocation(prog,"aN"), aC=gl.getAttribLocation(prog,"aC");if(aC>=0){gl.disableVertexAttribArray(aC);gl.vertexAttrib3f(aC,1,1,1)}
@@ -15033,7 +15043,7 @@ function streetWall(e,pickK,ok){const W=hwOf(e),walk=e.T.walk||0,
     k0=near(e.a,0)+walk+0.6,k1=e.L-near(e.b,1)-walk-0.6;if(k1-k0<10)return;
   const NARROW=/lk_Town_/.test(pickK(e,k0,1))?["lk_Town_MainSt_B_TanBrick_2F","lk_Town_Shop_Barber_2F","lk_Town_Shop_IceCream_1F"]:["lk_walkup","lk_brown","lk_market"];
   for(const sd of [1,-1]){let u=k0;while(u<k1-10){let put=false;const first=pickK(e,u,sd);
-      for(const k of [first,...NARROW.filter(n=>n!==first)]){if(!W2_FP[k])continue;const f=W2_FP[k],w=f[1]-f[0];if(u+w>k1)continue;const uc=u+w/2,back=W+walk+0.3+f[3],p=ePt(e,uc,sd*back),rp=ePt(e,uc,0),a=Math.atan2(rp[1]-p[1],rp[0]-p[0]);
+      for(const k of [first,...NARROW.filter(n=>n!==first)]){if(!W2_FP[k])continue;const f=W2_FP[k],w=f[1]-f[0];if(u+w>k1)continue;const uc=u+w/2,back=Math.max(W+walk,e.kw||0)+0.3+f[3],p=ePt(e,uc,sd*back),rp=ePt(e,uc,0),a=Math.atan2(rp[1]-p[1],rp[0]-p[0]);
         const cx=p[0]+Math.cos(a)*(-(f[3]+f[2])/2)*0,cs=fpRect(k,p[0],p[1],a,0);if(!cs.every(c=>ok(c[0],c[1],e)))continue;if(!cs.every((c,i)=>{const d=cs[(i+1)%4];return ok((c[0]+d[0])/2,(c[1]+d[1])/2,e)})||!ok((cs[0][0]+cs[2][0])/2,(cs[0][1]+cs[2][1])/2,e))continue;if(garHit(cs))continue;if(!rectFree(k,p[0],p[1],a))continue;void cx;
         w2Put(k,p[0],p[1],a);u+=w+0.2;put=true;break}
       if(!put)u+=2}}}
@@ -15202,7 +15212,7 @@ function worldScenery(){CUTO.clear();W2P.length=0;LKP.length=0;LK.sky=0;LK.used=
     LK_LMK=["lk_City_GrandTheater","lk_City_ClassicalBank","lk_City_OldHotel_14F","lk_City_StoneChurch","lk_City_PoliceStation","lk_City_FireStation","lk_City_PostOffice","lk_City_ConeyDiner"],   /* one of each skyscraper and landmark, downtown Westport only */
     pick=A=>A[Math.floor(r()*A.length)];
   const lkFace=(x,y)=>{let fa=(r()*4|0)*Math.PI/2,fd=1e9;for(const e of edgesNear(x,y,70)){if(e.n<1)continue;const q=eProj(e,x,y);if(q.u<0||q.u>e.L||Math.abs(q.t)>=fd)continue;fd=Math.abs(q.t);const p=ePt(e,q.u,0),to=Math.atan2(p[1]-y,p[0]-x);fa=[p[2]+Math.PI/2,p[2]-Math.PI/2].sort((A,B)=>Math.abs(wrapPi(A-to))-Math.abs(wrapPi(B-to)))[0]}return fa};
-  const okD=(cx,cy,e)=>roadDist(cx,cy,6)>(e&&e.kit?2.5:4.7)&&!siteIn(cx,cy,5)&&!nearBr(cx,cy)&&!inExtra(cx,cy,2)&&!(cx>GAR.x0-8&&cx<GAR.x1+8&&cy>GAR.y0-8&&cy<GAR.y1+4)&&!(cx>PARKB[0]-3&&cx<PARKB[1]+3&&cy>PARKB[2]-3&&cy<PARKB[3]+3)&&cx>X0+1&&cx<X1-1&&cy>Y0+1&&cy<Y1-1&&riverD(cx,cy)>RIVER.w/2+8;
+  const okD=(cx,cy,e)=>roadDist(cx,cy,6)>(e&&e.kit?(e.kw?Math.max(1,(e.T.walk||0)+0.1):2.5):4.7)&&!(e&&e.kit&&/road|kerb|pavement/.test(groundAt(cx,cy).kind||""))&&!siteIn(cx,cy,5)&&!nearBr(cx,cy)&&!inExtra(cx,cy,2)&&!(cx>GAR.x0-8&&cx<GAR.x1+8&&cy>GAR.y0-8&&cy<GAR.y1+4)&&!(cx>PARKB[0]-3&&cx<PARKB[1]+3&&cy>PARKB[2]-3&&cy<PARKB[3]+3)&&cx>X0+1&&cx<X1-1&&cy>Y0+1&&cy<Y1-1&&riverD(cx,cy)>RIVER.w/2+8;
   const lkTry=(k,x,y)=>{if(!W2)return false;const fa=lkFace(x,y),fr=fpRect(k,x,y,fa,0);if(!rimPts(fr,2).every(([cx,cy])=>okD(cx,cy)))return false;
     {const xs=fr.map(p=>p[0]),ys=fr.map(p=>p[1]);if(Math.min(...xs)<GAR.x1+8&&Math.max(...xs)>GAR.x0-8&&Math.min(...ys)<GAR.y1+4&&Math.max(...ys)>GAR.y0-8)return false}   /* v340: a footprint bigger than the garage used to pass with all its corners outside it, and the parking garage ended up inside a 222 m tower */
 if(!rectFree(k,x,y,fa))return false;w2Put(k,x,y,fa,0);return true};
@@ -15275,10 +15285,10 @@ if(!rectFree(k,x,y,fa))return false;w2Put(k,x,y,fa,0);return true};
   // a pole must stand beside the road, not in it: where the far side of a junction is a wider road, step it outwards until it is clear of every road
   const inRoadAt=(x,y)=>gAt(GRID.e,x,y).some(f=>{if(f.n<1)return false;const q=eProj(f,x,y);return q.u>=(f.p0||0)-1&&q.u<=f.L-(f.p1||0)+1&&Math.abs(q.t)<f.m/2+f.n*LANE+f.side+auxW(f,q.u,q.t)+0.35&&Math.abs(q.t)>(f.m>0.8?f.m/2-f.shL-0.35:-1)});
   const offRoad=(p,ph)=>{const rx=Math.sin(ph),ry=-Math.cos(ph);for(let k=0;k<40;k++){const x=p[0]+rx*k*0.5,y=p[1]+ry*k*0.5;
-      const inRoad=inRoadAt(x,y);
+      const inRoad=inRoadAt(x,y)||KITW&&(()=>{const G0=GREF;GREF=sgZ;const g=groundAt(x,y);GREF=G0;return g.kind==="road"&&Math.abs(g.h-sgZ)<1.5})();   /* (the new world: the kit's paving itself, its wide corners and turn lanes too) */
       if(!inRoad){if(k){p=[x,y,p[2]]}return p}}return p};
-  sgReset();
-  for(const n of NODES){if(n.kind!=="x")continue;const rX=Math.max(...n.legs.map(l=>l.r));
+  sgReset();let sgZ=0;
+  for(const n of NODES){if(n.kind!=="x")continue;const rX=Math.max(...n.legs.map(l=>l.r));sgZ=n.z||0;
     for(const l of n.legs){if(l.e.n<1||l.e.ow&&l.end!==1)continue;const e=l.e,dir=l.end===1?1:-1,lo=loOf(e.n),hi=lo+e.n-1,sideO=lo*LANE-LANE/2-e.side;
       if(n.ctrl==="signal"){const KL=kitLeg(n,l),hb=l.h+Math.PI,sF=KL&&KL.length>4?e.L+(KL[4]-n.x)*Math.cos(hb)+(KL[5]-n.y)*Math.sin(hb):e.L+rX+1.5,p=KL&&KL.length>4?[KL[4],KL[5],fpt(e,dir,sF,0)[2]]:offRoad(fpt(e,dir,sF,sideO-1.2),fpt(e,dir,sF,sideO-1.2)[2]),ph=p[2],fx=Math.cos(ph),fy=Math.sin(ph),gz=Math.max(SZ(p[0],p[1]),n.z||0);
         // galvanised steel pole on a base plate, a tapered mast arm reaching out over the lanes
