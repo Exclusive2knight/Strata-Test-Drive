@@ -21,7 +21,7 @@ def run(a, base, L):
 
 def fill(a, b, base): return run(a, base, dist(a, b))
 
-MINR = {"city2_st96": 24, "res2_st96": 22, "rural2_st96": 45, "rural2p_st96": 45, "city4_st96": 60, "city5_st96": 70, "fwy3g_st96": 450}
+MINR = {"city4_st96": 60, "city2_st96": 24, "res2_st96": 22, "rural2_st96": 45, "rural2p_st96": 45, "city4_st96": 60, "city5_st96": 70, "fwy3g_st96": 450}
 ARCS = []
 
 def arc(cur, base, P, T, Q):
@@ -344,9 +344,43 @@ for k in sorted(left):
         town(c, home)
     else: village(c, home, 190, base="city2_st96", tee="x_city2_T")
 
+def bigcity(entry, home, nx=4, ny=3, D=150.0):
+    """Lakeport, the second city: a nx x ny grid of four-lane avenues D apart (each block filled by the builders, towers in the middle),
+    entered at the top-left corner from the country road. The outer ends pair off round the outside (crescents, and a loop at the corner
+    where two meet on one crossroads); the one left over at the top-left leads out to a residential suburb"""
+    h_in = round(hd(home[0] - entry["x"], home[1] - entry["y"]) / 90.0) * 90.0 % 360; g = D - 50.5
+    ux, uy = dirv(h_in); rx, ry = dirv(h_in + 90); tx, ty = home[0] - ux * D * (ny - 1) / 2 - rx * D * (nx - 1) / 2, home[1] - uy * D * (ny - 1) / 2 - ry * D * (nx - 1) / 2
+    X = {}; top = ny - 1
+    X[0, top] = K.start("x_city4_4way", tx, ty, (h_in + 180) % 360)        # leg_N faces the road in, leg_E runs along the top row
+    c = K.add("city2_to_city4_widen_48", entry)["out"]
+    join(c, X[0, top]["leg_N"]["x"], X[0, top]["leg_N"]["y"], (X[0, top]["leg_N"]["h"] + 180) % 360, "city4_st96")
+    for i in range(1, nx): X[i, top] = K.add("x_city4_4way", run(X[i - 1, top]["leg_E"], "city4_st96", g), via="leg_W")
+    for i in range(nx):
+        for j in range(top - 1, -1, -1): X[i, j] = K.add("x_city4_4way", run(X[i, j + 1]["leg_S"], "city4_st96", g), via="leg_N")
+    for j in range(top):
+        for i in range(nx - 1): fill(X[i, j]["leg_E"], X[i + 1, j]["leg_W"], "city4_st96")
+    # the outside, clockwise from the road in
+    ring = [((i, top), "leg_N") for i in range(1, nx)] + [((nx - 1, j), "leg_E") for j in range(top, -1, -1)] + [((i, 0), "leg_S") for i in range(nx - 1, -1, -1)] + [((0, j), "leg_W") for j in range(0, top + 1)]
+    left_over = ring.pop()
+    for n in range(0, len(ring), 2):
+        (ka, la), (kb, lb) = ring[n], ring[n + 1]; a, b = X[ka][la], X[kb][lb]
+        if ka == kb:          # one crossroads: out, round the corner, back in
+            a2 = run(a, "city4_st96", 30.0); b2 = run(b, "city4_st96", 30.0); sx, sy = dirv(a2["h"]); wx, wy = dirv(b2["h"])
+            join_to(a2, b2, "city4_st96", via=[(a2["x"] + sx * 120 + wx * 80, a2["y"] + sy * 120 + wy * 80, b2["h"]), (b2["x"] + wx * 120 + sx * 80, b2["y"] + wy * 120 + sy * 80, (a2["h"] + 180) % 360)])
+        else:
+            ox, oy = dirv(a["h"]); a2 = run(a, "city4_st96", 40.0); b2 = run(b, "city4_st96", 40.0); R = dist(a2, b2) / 2
+            join_to(a2, b2, "city4_st96", via=[((a2["x"] + b2["x"]) / 2 + ox * R, (a2["y"] + b2["y"]) / 2 + oy * R, hd(b2["x"] - a2["x"], b2["y"] - a2["y"]))])
+    k0, l0 = left_over; c = K.add("city4_to_city2_narrow_48", run(X[k0][l0], "city4_st96", 60.0))["out"]; c = run(c, "city2_st96", 120.0); suburb(c)
+    cen = {k: ((v["leg_N"]["x"] + v["leg_S"]["x"]) / 2, (v["leg_N"]["y"] + v["leg_S"]["y"]) / 2) for k, v in X.items()}
+    for i in range(nx - 1):
+        for j in range(top): K.city.append(bbox([cen[i, j], cen[i + 1, j], cen[i, j + 1], cen[i + 1, j + 1]], 6))
+    mx = sum(v[0] for v in cen.values()) / len(cen); my = sum(v[1] for v in cen.values()) / len(cen)
+    K.city2 = {"name": "Lakeport", "x": round(mx, 1), "y": round(my, 1)}
+
 # ---------------------------------------------------------------- outside: a winding country loop through a crossroads off each interchange
 order = sorted(DIAM, key=lambda k: -ang_from(C0, DIAM[k]["c"]))     # clockwise round the map
 SOUTH_K = min(DIAM, key=lambda k: DIAM[k]["c"][1])                 # the interchange furthest south
+NORTH_K = max(DIAM, key=lambda k: DIAM[k]["c"][1])                 # the interchange furthest north
 J = {}
 for k in order:
     cx, cy = DIAM[k]["c"]; h_out = ang_from(C0, (cx, cy)) + rnd.uniform(-8, 8); ux, uy = dirv(h_out); r = rnd.uniform(950, 1250)
@@ -355,6 +389,9 @@ for k in order:
     b = J[k]["leg_S"]; join_to(c, b, "rural2_st96", via=wiggle(c, b, 1, 90))
     vh_ = h_out + rnd.choice([-1, 1]) * rnd.uniform(25, 55); vx, vy = dirv(vh_); r2 = rnd.uniform(450, 950); vs = rnd.uniform(160, 320)
     if k == SOUTH_K: continue                     # the southern crossroads leads to the airport instead (below)
+    if k == NORTH_K:                              # the northern crossroads leads out to Lakeport, the second city
+        for _ in range(5): rnd.uniform(0.85, 1.15)
+        hx, hy = dirv(h_out); bigcity(J[k]["leg_N"], (J[k]["leg_N"]["x"] + hx * 620, J[k]["leg_N"]["y"] + hy * 620)); continue
     village(J[k]["leg_N"], (J[k]["leg_N"]["x"] + vx * r2, J[k]["leg_N"]["y"] + vy * r2), vs)
 def mountain(entry, D):
     """Strata Peak: a T at the foot of a mountain, then two switchback roads climb its face from the T's two legs (four legs of three
