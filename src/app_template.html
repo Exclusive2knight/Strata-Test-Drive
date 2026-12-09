@@ -7408,7 +7408,7 @@ function weatherTick(dt){
   if(wxOn()&&WX.next==="snow"&&ambF()>36)WX.next="rain";else if(wxOn()&&st.tempF!=null&&st.tempF!=="auto"&&WX.next==="rain"&&ambF()<30)WX.next="snow";   // too warm to snow: it rains; set it below freezing and rain turns to snow
   if(WX.next!==WX.cur){WX.w=Math.max(0,WX.w-dt/10);if(WX.w<=0.001)WX.cur=WX.next}
   else WX.w=WX.cur==="clear"?Math.max(0,WX.w-dt/10):Math.min(1,WX.w+dt/14);
-  try{wtrTick(dt)}catch(e){}try{surfTick(dt)}catch(e){console.error(e)}try{wxWheels()}catch(e){}try{gridTick(dt)}catch(e){console.error(e)}try{ucutTick(dt)}catch(e){console.error(e)}
+  try{wtrTick(dt)}catch(e){}try{surfTick(dt)}catch(e){console.error(e)}try{townTick()}catch(e){}try{wxWheels()}catch(e){}try{gridTick(dt)}catch(e){console.error(e)}try{ucutTick(dt)}catch(e){console.error(e)}
   try{wxRealTick(dt)}catch(e){}try{eqTick(dt);snmTick(dt);plowAiTick(dt)}catch(e){console.error(e)}
   const sl=wxOn()?snowHere(car.px,car.py):0,surf=wxOn()?(sl>0.3?"snow":WXR.wet>0.3||(WXR.snow>0.1&&snmSaltAt(car.px,car.py)>0.2)?"wet":"dry"):WX.cur==="rain"&&WX.w>0.35?"wet":WX.cur==="snow"&&WX.w>0.45?"snow":"dry";
   if(st.surface!==surf&&!(TUN.g&&tunAt(car.px,car.py)&&Math.abs(car.px-TUN.xc)<TUN.Wc&&car.py>TUN.y0+30&&car.py<TUN.y1-30))st.surface=surf;else if(TUN.g&&car.py>TUN.y0+30&&car.py<TUN.y1-30&&Math.abs(car.px-TUN.xc)<TUN.Wc)st.surface="dry";   /* dry deep inside the tunnel */
@@ -7887,6 +7887,8 @@ function wxWheels(){const rain=WTR.lvl>0.3&&!WTR.ice,snow=WTR.ice,hi=summitIce()
   car.aqua=aq;const now=performance.now();
   if(aq&&now-(PUD.seen.a||0)>8000){PUD.seen.a=now;toast("💦 Aquaplaning! Ease off, don't brake hard");try{rNoiseFx(au.ctx.currentTime,0.5,0.35)}catch(e){}}
   if(ice&&now-(PUD.seen.i||0)>12000){PUD.seen.i=now;toast("🧊 Black ice")}}
+/* revamp: Millbrook, the small town off the south-west interchange: a welcome as you drive in */
+function townTick(){const T=KITW&&KITMAP&&KITMAP.town;if(!T||st.walk)return;const d=Math.hypot(car.px-T.x,car.py-T.y),inn=d<230;if(inn&&!townTick.in&&Math.abs(car.vx)>2)toast(`🏘️ Welcome to ${T.name}`);townTick.in=inn}
 /* revamp: the road surface, simulated. A 64 x 64 m patch of ground round you (0.5 m cells) carries real water, ice and snow:
    - water: rain lands on every cell and runs downhill over the actual ground (pipe-model shallow water), gathering in dips, potholes and
      along the kerbs, soaking into grass and draining down the grates; tyres throw it aside (bow waves, spray) and deep enough water at speed
