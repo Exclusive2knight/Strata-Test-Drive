@@ -1,13 +1,9 @@
-/* v37.5 semi trucks: spawn several near the freeway and town, run 3 minutes of traffic; none should get stuck, the trailer angle stays sane,
-   and nobody drives through a trailer */
-(async()=>{const out=[];setTrim("camry25",true);resetCar({x:2600,y:-1300,h:-Math.PI/2});st.power=true;st.started=true;st.gear="P";car.vx=0;cars=[];spawnTraffic(80);
-for(const k of [...SEMI.T.slice(0,3),...SEMI.R.slice(0,3)])semiM(k);for(let i=0;i<120&&!SEMI.T.slice(0,3).concat(SEMI.R.slice(0,3)).every(k=>TXM["semi_"+k].ok);i++)await new Promise(r=>setTimeout(r,250));
-G().fullCars=12;let n=0;for(let i=0;i<40&&n<4;i++){SEMI.t=0;SEMI.next={t:SEMI.T[i%3],r:SEMI.R[i%3]};semiTick(0.1);n=cars.filter(c=>c.semi).length}
-out.push("semis "+n+": "+cars.filter(c=>c.semi).map(c=>c.e.name).join(", "));
-let maxA=0,stuck=new Set(),thru=0;
-for(let k=0;k<1800;k++){SIMSTEP(0.1);semiTick(0.1);if(k%10)continue;
-  for(const c of cars){if(!c.semi||!c.semi.g)continue;maxA=Math.max(maxA,Math.abs(wrapPi(c.wh-c.semi.th)));if(c.idle>60)stuck.add(c.semi.unit+"@"+c.e.name);
-    const g=c.semi.g,K=c.semi.K;if(!K)continue;for(const o of cars){if(o===c||o.kind!=="ai"||o.semi)continue;const dx=o.wx-K[0],dy=o.wy-K[1],a=-(dx*Math.cos(c.semi.th)+dy*Math.sin(c.semi.th)),l=Math.abs(-dx*Math.sin(c.semi.th)+dy*Math.cos(c.semi.th));if(a>1&&a<g.r1-1&&l<1.2&&Math.abs((o.wz||0)-(c.wz||0))<2)thru++}}}
-out.push(`3 min: semis now ${cars.filter(c=>c.semi).length}, max trailer angle ${(maxA*57.3).toFixed(0)} deg, stuck ${stuck.size} ${[...stuck].join(" ")}, cars inside a trailer ${thru}`);
-out.push(cars.filter(c=>c.semi).map(c=>`${c.semi.unit} ${c.e.name} v${c.v.toFixed(0)}`).join(", "));
-return out.join("\n")})()
+// the Semi gig: a load from one freight terminal to the other: hook the trailer, dock it, get paid
+(async()=>{const out=[];setTrim("semi_cascadia_m",true);await new Promise(r=>setTimeout(r,300));st.power=true;st.started=true;
+  out.push("terminals "+FRT.list.map(T=>T.name+" "+(T.x|0)+","+(T.y|0)).join(" / "));GIG.online=true;GIG.svc="semi";GIG.offer=null;gigOffer();const O=GIG.offer;out.push("offer "+(O?O.stops.map(s=>s.label).join(" → ")+" $"+O.pay:"none"));
+  const cash0=ECON.cash;gigAccept();out.push("job "+(!!GIG.job)+" parked trailer "+(!!TRL.parked));
+  const S0=GIG.job.stops[0],P=TRL.parked,cx=P.ax+Math.cos(P.h)*12.8,cy=P.ay+Math.sin(P.h)*12.8;resetCar({free:true,x:cx+Math.cos(P.h)*(B+0.05),y:cy+Math.sin(P.h)*(B+0.05),h:P.h});car.vx=0;
+  {const H=trlHitch(P.K),C=trlCoupler(P);out.push("hitch "+H.map(v=>v.toFixed(1))+" coupler "+C.map(v=>v.toFixed(1))+" B "+B+" psi "+car.psi.toFixed(2)+" P.h "+P.h.toFixed(2))}for(let k=0;k<30;k++){SIMSTEP(0.05);trlParkedTick(0.05);gigTick(0.05)}out.push("hooked "+!!(TRL.on&&TRL.on.semi)+" stop "+GIG.job.i);
+  const S1=GIG.job.stops[1],D=S1.T.doors[S1.door];TRL.ax=D.x+Math.cos(D.h)*3.4;TRL.ay=D.y+Math.sin(D.h)*3.4;TRL.h=D.h;const kx=TRL.ax+Math.cos(D.h)*12.8,ky=TRL.ay+Math.sin(D.h)*12.8;resetCar({free:true,x:kx+Math.cos(D.h)*(B+0.05),y:ky+Math.sin(D.h)*(B+0.05),h:D.h});car.vx=0;
+  TRL.ax=D.x+Math.cos(D.h)*3.4;TRL.ay=D.y+Math.sin(D.h)*3.4;TRL.h=D.h;for(let k=0;k<40&&GIG.job;k++){gigTick(0.05)}
+  out.push("done "+!GIG.job+" paid "+(ECON.cash-cash0).toFixed(2)+" trailer dropped "+!TRL.on);return out.join("\n")})()

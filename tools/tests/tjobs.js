@@ -1,9 +1,8 @@
-// the new gig jobs: repo (rollback), roadside, tow with the wrecker, plow route
-(async()=>{const o=[];const go=async(k,svc,extra)=>{await loadModel(TRIMS[k].model);setTrim(k,true);cars=[];CCN.list=null;st.power=true;st.started=true;sys.epb=false;st.gear="D";EQ.load=null;EQ.hooked=false;if(TRL.on)trlSet(null,true);
-  GIG.job=null;GIG.offer=null;GIG.svc=svc;GIG.online=true;if(extra)extra();gigOffer();if(!GIG.offer){o.push(svc+": no offer");return}const pay=GIG.offer.pay;gigAccept();const J=GIG.job;if(!J){o.push(svc+": not accepted");return}
-  const before=ECON.cash;let steps=0;
-  for(let n=0;n<40&&GIG.job;n++){const S=J.stops[J.i];resetCar({free:true,x:S.x+(S.kind==="assist"?3:0),y:S.y,h:S.h||0});car.vx=0;if(S.kind==="plowpt"){EQ.up=0;EQ.upT=0}for(let t=0;t<(S.secs||2)+4&&GIG.job&&J.stops[J.i]===S;t+=0.1){car.vx=0;gigTick(0.1)}steps++}
-  o.push(`${svc} (${k}): offer $${pay.toFixed(0)} · ${steps} stops · paid $${(ECON.cash-before).toFixed(2)} · load=${!!EQ.load} trl=${TRL.kind} · job left=${!!GIG.job}`)};
- await go("wk_rollback_m","repo");await go("wk_rollback_m","tow");await go("wk_wrecker_m","tow");await go("wk_van_m","roadside");
- await go("wk_plow_m","plow",()=>{setWeather("snow",true);WXR.snow=0.5});await go("camry25","repo");
- return o.join("\n")})()
+// the new gigs: line crew (restore an outage), water crew (run a main-break job), earthworks (haul buckets)
+(async()=>{const out=[];setTrim("wk_bucket_m",true);await new Promise(r=>setTimeout(r,300));st.power=true;st.started=true;GIG.online=true;const tp=(x,y)=>{resetCar({free:true,x,y,h:0});car.vx=0};
+  PWR.down.set(2,{until:(st.clock||0)+9999,why:"storm damage"});GIG.svc="line";GIG.offer=null;gigOffer();let O=GIG.offer;out.push("line offer: "+(O?O.stops[0].label+" $"+O.pay:"none"));let c0=ECON.cash;gigAccept();tp(O.stops[0].x,O.stops[0].y);
+  for(let k=0;k<1200&&GIG.job;k++)gigTick(0.05);out.push("line done "+!GIG.job+" power back "+!gridOut(PWR.subs[2].x,PWR.subs[2].y)+" paid "+(ECON.cash-c0).toFixed(0));
+  setTrim("wk_vacuum_m",true);st.power=true;st.started=true;GIG.svc="water";GIG.offer=null;gigOffer();O=GIG.offer;out.push("water offer: "+(O?O.stops[0].label+" $"+O.pay:"none"));c0=ECON.cash;gigAccept();tp(O.stops[0].x+8,O.stops[0].y+8);
+  for(let k=0;k<2400&&GIG.job;k++){gigTick(0.05);ucutTick(0.05)}out.push("water done "+!GIG.job+" paid "+(ECON.cash-c0).toFixed(0)+" sites left "+UCUT.list.length);
+  GIG.svc="earth";GIG.offer=null;gigOffer();O=GIG.offer;out.push("earth offer: "+(O?O.stops[0].label+" $"+O.pay:"none"));c0=ECON.cash;gigAccept();const Y=MACH.yard;tp(Y.x,Y.y-40);gigTick(0.05);Y.heap.n+=O.stops[0].n;gigTick(0.05);out.push("earth done "+!GIG.job+" paid "+(ECON.cash-c0).toFixed(0));
+  return out.join("\n")})()
