@@ -304,10 +304,45 @@ def village(entry, home, size, base="res2_st96", tee="x_res2_T"):
     join_to(start, end, base, via=via)
     return T
 
+def town(entry, home, D=120.0):
+    """Millbrook: a small town. A 3 x 3 grid of town streets D apart (corner blocks of shops), its outer ends tied together in pairs
+    by crescents and one loop so there are no dead ends; the road in arrives at the top-left corner"""
+    h_in = round(hd(home[0] - entry["x"], home[1] - entry["y"]) / 90.0) * 90.0 % 360; g = D - 47.5   # square to the map, so each block is one box
+    X = {}; ux, uy = dirv(h_in); tx, ty = home[0] - ux * D, home[1] - uy * D
+    X[0, 1] = K.start("x_city2_4way", tx - dirv(h_in + 90)[0] * D, ty - dirv(h_in + 90)[1] * D, (h_in + 180) % 360)   # leg_N faces the road in
+    join(entry, X[0, 1]["leg_N"]["x"], X[0, 1]["leg_N"]["y"], (X[0, 1]["leg_N"]["h"] + 180) % 360, "city2_st96")
+    for i in (1, 2): X[i, 1] = K.add("x_city2_4way", run(X[i - 1, 1]["leg_E"], "city2_st96", g), via="leg_W")
+    X[0, 0] = K.add("x_city2_4way", run(X[0, 1]["leg_S"], "city2_st96", g), via="leg_N")
+    X[1, 0] = K.add("x_city2_4way", run(X[1, 1]["leg_S"], "city2_st96", g), via="leg_N")
+    T = K.add("x_city2_T", run(X[2, 1]["leg_S"], "city2_st96", g), via="leg_S")      # turned round: leg_S north, leg_E west, leg_N south
+    X[2, 0] = {"leg_N": T["leg_S"], "leg_W": T["leg_E"], "leg_S": T["leg_N"]}
+    for i in range(3): X[i, -1] = K.add("x_city2_4way", run(X[i, 0]["leg_S"], "city2_st96", g), via="leg_N")
+    fill(X[0, 0]["leg_E"], X[1, 0]["leg_W"], "city2_st96"); fill(X[1, 0]["leg_E"], X[2, 0]["leg_W"], "city2_st96")
+    fill(X[0, -1]["leg_E"], X[1, -1]["leg_W"], "city2_st96"); fill(X[1, -1]["leg_E"], X[2, -1]["leg_W"], "city2_st96")
+    def cres(a, b, out=40.0):
+        """two outward ends side by side: out, a half circle round, and back in"""
+        ox, oy = dirv(a["h"]); a2 = run(a, "city2_st96", out); b2 = run(b, "city2_st96", out); R = dist(a2, b2) / 2
+        mx, my = (a2["x"] + b2["x"]) / 2 + ox * R, (a2["y"] + b2["y"]) / 2 + oy * R
+        join_to(a2, b2, "city2_st96", via=[(mx, my, hd(b2["x"] - a2["x"], b2["y"] - a2["y"]))])
+    cres(X[1, 1]["leg_N"], X[2, 1]["leg_N"]); cres(X[2, 1]["leg_E"], X[2, -1]["leg_E"]); cres(X[2, -1]["leg_S"], X[1, -1]["leg_S"]); cres(X[0, 0]["leg_W"], X[0, 1]["leg_W"])
+    # the last corner: out of the bottom-left crossroads' south leg, round, and back in from the west
+    a = run(X[0, -1]["leg_S"], "city2_st96", 30.0); b = run(X[0, -1]["leg_W"], "city2_st96", 30.0); sx, sy = dirv(a["h"]); wx, wy = dirv(b["h"])
+    join_to(a, b, "city2_st96", via=[(a["x"] + sx * 45 + wx * 30, a["y"] + sy * 45 + wy * 30, b["h"]), (b["x"] + wx * 45 + sx * 30, b["y"] + wy * 45 + sy * 30, (a["h"] + 180) % 360)])
+    # the shops: each block between the crossroads is town (the builders fill it with low brick buildings facing the streets)
+    cen = {k: ((v["leg_N"]["x"] + v["leg_S"]["x"]) / 2, (v["leg_N"]["y"] + v["leg_S"]["y"]) / 2) for k, v in X.items()}
+    for i in range(2):
+        for j in (0, -1):
+            K.city.append(bbox([cen[i, j], cen[i + 1, j], cen[i, j + 1], cen[i + 1, j + 1]], 6))
+    K.town = {"name": "Millbrook", "x": round(home[0], 1), "y": round(home[1], 1)}
+
+TOWN_K = sorted(left)[0] if left else None
 for k in sorted(left):
     a = DIAM[k]["in"]; c = K.add("city5_to_city4_48", a)["out"]; c = K.add("city4_to_city2_narrow_48", c)["out"]
     cx, cy = DIAM[k]["c"]; home = (cx + (C0[0] - cx) * 0.30, cy + (C0[1] - cy) * 0.30)
-    village(c, home, 190, base="city2_st96", tee="x_city2_T")
+    if k == TOWN_K:
+        for _ in range(5): rnd.uniform(0.85, 1.15)          # keep the random stream as the village had it, so the rest of the map stays put
+        town(c, home)
+    else: village(c, home, 190, base="city2_st96", tee="x_city2_T")
 
 # ---------------------------------------------------------------- outside: a winding country loop through a crossroads off each interchange
 order = sorted(DIAM, key=lambda k: -ang_from(C0, DIAM[k]["c"]))     # clockwise round the map
