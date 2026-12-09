@@ -7062,7 +7062,7 @@ function ctrlGap0(c,dStop,dt){const n=c.mvNode,mv=c.mv,L=c.mvLeg;if(!mv)return d
   const at=Math.max(0,dStop-0.15),stopped=(c.v<0.3||c.pers&&c.pers.reck&&c.v<2.6&&n.ctrl!=="signal")&&dStop<(c.kind==="fsd"?5:4);   /* reckless drivers roll their stop signs */   // FSD keeps a little more room to the line
   const fullStop=()=>{if(stopped){c.stopT+=dt;if(c.stopT>0.8){c.stopDone=true;c.arrT=st.clock}}};
   if(c.waitT>25&&!c.inBay&&!boxConf(n,c,true,true))return Infinity;           // nobody waits forever (revamp: but not into a car that is crossing in front) (v38: except in a turn bay, out of everyone's way: there they wait for a real gap)
-  switch(n.ctrl){
+  switch(n.ctrl==="signal"&&n.sigOv==="dark"?"allstop":n.ctrl){   /* revamp: a dark signal (power out) is an all-way stop */
     case "signal":{const S=sigState(n,L.grp,st.clock);
       if(mv.t==="L"&&n.cyc.L&&n.cyc.L[L.grp]){const SL=sigLeft(n,L.grp,st.clock);   // protected left: go on the green arrow (no need to yield), stop on red; on the flashing yellow arrow yield as usual
         if(SL==="red")return at;if(SL==="yellow"&&!c.goYellow){if(dStop>c.v*c.v/(2*3.2)+1.5)return at;c.goYellow=true}
@@ -7366,7 +7366,7 @@ function weatherTick(dt){
   if(wxOn()&&WX.next==="snow"&&ambF()>36)WX.next="rain";else if(wxOn()&&st.tempF!=null&&st.tempF!=="auto"&&WX.next==="rain"&&ambF()<30)WX.next="snow";   // too warm to snow: it rains; set it below freezing and rain turns to snow
   if(WX.next!==WX.cur){WX.w=Math.max(0,WX.w-dt/10);if(WX.w<=0.001)WX.cur=WX.next}
   else WX.w=WX.cur==="clear"?Math.max(0,WX.w-dt/10):Math.min(1,WX.w+dt/14);
-  try{wtrTick(dt)}catch(e){}try{wxWheels()}catch(e){}
+  try{wtrTick(dt)}catch(e){}try{wxWheels()}catch(e){}try{gridTick(dt)}catch(e){console.error(e)}
   try{wxRealTick(dt)}catch(e){}try{eqTick(dt);snmTick(dt);plowAiTick(dt)}catch(e){console.error(e)}
   const sl=wxOn()?snowHere(car.px,car.py):0,surf=wxOn()?(sl>0.3?"snow":WXR.wet>0.3||(WXR.snow>0.1&&snmSaltAt(car.px,car.py)>0.2)?"wet":"dry"):WX.cur==="rain"&&WX.w>0.35?"wet":WX.cur==="snow"&&WX.w>0.45?"snow":"dry";
   if(st.surface!==surf&&!(TUN.g&&tunAt(car.px,car.py)&&Math.abs(car.px-TUN.xc)<TUN.Wc&&car.py>TUN.y0+30&&car.py<TUN.y1-30))st.surface=surf;else if(TUN.g&&car.py>TUN.y0+30&&car.py<TUN.y1-30&&Math.abs(car.px-TUN.xc)<TUN.Wc)st.surface="dry";   /* dry deep inside the tunnel */
@@ -7374,6 +7374,68 @@ function weatherTick(dt){
   if(au.ctx){const c=au.ctx;if(!au.rain){const b=c.createBuffer(1,c.sampleRate*2,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
       const s=c.createBufferSource();s.buffer=b;s.loop=true;const f=c.createBiquadFilter();f.type="bandpass";f.frequency.value=2600;f.Q.value=0.4;const g=c.createGain();g.gain.value=0;s.connect(f);f.connect(g);g.connect(au.master);s.start();au.rain={g,f}}
     const v=WX.cur==="rain"&&!tunAt(car.px,car.py)?WX.w*(st.cam===1?0.09:0.05):0;au.rain.g.gain.setTargetAtTime(v,c.currentTime,0.4);au.rain.f.frequency.setTargetAtTime(st.cam===1?1500:2800,c.currentTime,0.3)}}
+// ======================================================================= revamp: the power grid (kit world)
+/* Wooden utility poles carry three phase wires and a neutral along the roads outside downtown (downtown's lines are underground). Every
+   pole, traffic light, streetlight, pump and charger is fed from the nearest substation, so the map is split into circuits round them.
+   A circuit goes dark when a car takes a pole down (the wires come down across the road, sparking, until a line crew has made it safe
+   and set a new pole) or in a storm (a tree on a line, ice, wind: the breaker recloses after a while, or a crew comes). While it is out:
+   its traffic lights go dark and every driver treats them as all-way stops, its streetlights are off at night, and its gas pumps and
+   chargers don't work. */
+const PWR={subs:[],poles:[],down:new Map(),dl:[],cell:new Map(),stormT:30,told:new Set()};
+function gridCirc(x,y){if(!PWR.subs.length)return -1;const k=Math.floor(x/200)*100003+Math.floor(y/200);let c=PWR.cell.get(k);if(c!==undefined)return c;let b=0,bd=1e18;
+  PWR.subs.forEach((S,i)=>{const d=(S.x-x)**2+(S.y-y)**2;if(d<bd){bd=d;b=i}});PWR.cell.set(k,b);return b}
+function gridOut(x,y){if(!PWR.down.size)return false;const c=gridCirc(x,y),D=PWR.down.get(c);return !!D&&(D.until>(st.clock||0))}
+/* substations: one for each part of the kit map, on open ground beside a road (registered as sites so lots and farms keep off them) */
+function gridSites(){PWR.subs=[];PWR.cell.clear();if(!(KITW&&KITMAP))return;const P=[];for(const e of EDGES){if(!e.kit||e.ow)continue;for(let u=0;u<e.L;u+=150){const p=eAt(e,u);P.push([p.x,p.y])}}
+  if(P.length<20)return;let C=[];for(let i=0;i<7;i++)C.push(P[Math.floor((i+0.5)*P.length/7)].slice());
+  for(let it=0;it<12;it++){const S=C.map(()=>[0,0,0]);for(const p of P){let b=0,bd=1e18;C.forEach((c,i)=>{const d=(c[0]-p[0])**2+(c[1]-p[1])**2;if(d<bd){bd=d;b=i}});S[b][0]+=p[0];S[b][1]+=p[1];S[b][2]++}C=C.map((c,i)=>S[i][2]?[S[i][0]/S[i][2],S[i][1]/S[i][2]]:c)}
+  const names=["Westport","Harbor","Fairhaven","Millbrook","Kestrel","Lakeshore","Ridge"];
+  C.forEach((c,i)=>{let best=null;for(let r=0;r<900&&!best;r+=30)for(let a=0;a<6.283&&!best;a+=0.35){const x=c[0]+Math.cos(a)*r,y=c[1]+Math.sin(a)*r,rd=roadDist(x,y,60);
+      if(rd<24||rd>55||cityW(x,y)>0.02||w2WaterD(x,y,80)<40||inExtra(x,y,30)||inTC(x,y,60)||inApt(x,y,80)||inMall(x,y,60))continue;
+      let ok=true;for(let dx=-30;dx<=30&&ok;dx+=10)for(let dy=-30;dy<=30;dy+=10)if(roadDist(x+dx,y+dy,10)<6||Math.abs(hillZ(x+dx,y+dy)-hillZ(x,y))>3){ok=false;break}if(ok)best=[x,y]}
+    if(!best)return;const S={kind:"sub",custom:true,x:best[0],y:best[1],L:46,D:34,U:[1,0],N:[0,1],name:names[i%names.length]+" substation"};XSITES.push(S);PWR.subs.push(S)})}
+/* the poles and wires: built with the scenery (after the trees, lots and signs, so poles stand clear of them) */
+function gridBuild(M_,SZ){const out={pole:M_(),wire:M_(),xf:M_(),ins:M_(),yard:M_(),fence:M_()};PWR.poles=[];if(!(KITW&&PWR.subs.length))return out;
+  const bx=(m,x,y,z,sx,sy,sz,a)=>boxInto(m,x,z+sy/2,-y,sx,sy,sz,a||0);
+  const ribbon=(m,a,b,sag)=>{const n=7,th=0.035;for(let i=0;i<n;i++){const f0=i/n,f1=(i+1)/n,P0=[a[0]+(b[0]-a[0])*f0,a[1]+(b[1]-a[1])*f0,a[2]+(b[2]-a[2])*f0-4*sag*f0*(1-f0)],P1=[a[0]+(b[0]-a[0])*f1,a[1]+(b[1]-a[1])*f1,a[2]+(b[2]-a[2])*f1-4*sag*f1*(1-f1)];
+      const k=m.P.length/3;m.P.push(P0[0],P0[2]-th,-P0[1],P0[0],P0[2]+th,-P0[1],P1[0],P1[2]+th,-P1[1],P1[0],P1[2]-th,-P1[1]);for(let q=0;q<4;q++)m.N.push(0,1,0);m.I.push(k,k+1,k+2,k,k+2,k+3,k,k+2,k+1,k,k+3,k+2)}};
+  /* substation yards: gravel, a fence, transformers, a control house, the bus frame */
+  for(const S of PWR.subs){const z=SZ(S.x,S.y);bx(out.yard,S.x,S.y,z-0.05,S.L,0.1,S.D);for(const [dx,dy,w,d] of [[0,S.D/2,S.L,0.06],[0,-S.D/2,S.L,0.06],[S.L/2,0,0.06,S.D],[-S.L/2,0,0.06,S.D]])bx(out.fence,S.x+dx,S.y+dy,z,w,2.4,d);
+    for(const dx of [-12,0,12]){bx(out.xf,S.x+dx,S.y+4,z,4.2,3.2,3.2);bx(out.ins,S.x+dx,S.y+4,z+3.2,3.6,1.1,0.4)}bx(out.xf,S.x-16,S.y-10,z,7,3.4,5);for(const dx of [-18,-6,6,18])bx(out.pole,S.x+dx,S.y-4,z,0.35,9,0.35);bx(out.pole,S.x,S.y-4,z+8.6,38,0.4,0.4);
+    collAdd({t:"b",x:S.x,y:S.y,h:0,hl:S.L/2,hw:S.D/2,z0:z-1,z1:z+3,what:"a substation fence"})}
+  const ok=(x,y,e)=>!(inExtra(x,y,1.2)||w2WaterD(x,y,20)<4||!ptClear(x,y,0.9)||roadDist(x,y,3)<0.6||inTC(x,y,4)||inApt(x,y,10)||inMall(x,y,10)||cityW(x,y)>0.05);
+  for(const e of EDGES){if(!e.kit||e.ow||!/^(road|col|res|st|art)$/.test(e.type)||e.L<70)continue;const m=eAt(e,e.L/2);if(cityW(m.x,m.y)>0.05)continue;
+    const side=((e.i*7919)%2)?1:-1,t=side*((e.kw||hwOf(e)+(e.T.walk||0)+1)+1.4);let prev=null,n=0;
+    const bad=u=>(e.kspan&&u>e.kspan[0]-10&&u<e.kspan[1]+10)||(e.gap&&u>e.gap[0]-40&&u<e.gap[1]+40)||(e.drv||[]).some(d=>u>Math.min(d[2],d[3])-5&&u<Math.max(d[2],d[3])+5&&Math.sign(d[0]||d[1])===side);
+    for(let u=Math.max(e.p0||0,0)+14;u<e.L-(e.p1||0)-14;u+=38){let U=u,p=null;for(const du of [0,4,-4,8,-8,12]){const q=ePt(e,u+du,t);if(!bad(u+du)&&ok(q[0],q[1],e)){U=u+du;p=q;break}}
+      if(!p){prev=null;continue}const z=SZ(p[0],p[1]),h=p[2],cx=Math.cos(h+Math.PI/2),cy=Math.sin(h+Math.PI/2),P={x:p[0],y:p[1],z,h,e,u:U,c:gridCirc(p[0],p[1])};PWR.pole_i=(PWR.pole_i||0)+1;
+      bx(out.pole,p[0],p[1],z-0.6,0.28,11.2,0.28);bx(out.pole,p[0],p[1],z+10.15,0.12,0.12,2.6,-h);for(const k of [-1.1,0,1.1])bx(out.ins,p[0]+cx*k,p[1]+cy*k,z+10.21,0.11,0.24,0.11);
+      if(n%4===2){bx(out.xf,p[0]-cx*0.42,p[1]-cy*0.42,z+7.0,0.62,1.05,0.62);}   /* a pole-top transformer every few poles */
+      collAdd({t:"c",x:p[0],y:p[1],r:0.15,upole:P,what:null});PWR.poles.push(P);n++;
+      if(prev&&Math.hypot(prev.x-p[0],prev.y-p[1])<75){const L=Math.hypot(prev.x-p[0],prev.y-p[1]),sag=0.012*L;
+        for(const k of [-1.1,0,1.1])ribbon(out.wire,[prev.x+cx*k,prev.y+cy*k,prev.z+10.45],[p[0]+cx*k,p[1]+cy*k,z+10.45],sag);ribbon(out.wire,[prev.x,prev.y,prev.z+8.6],[p[0],p[1],z+8.6],sag*1.2)}
+      prev=P}}
+  return out}
+/* a car took a pole down: its circuit goes out until a crew has replaced the pole; the wires lie across the road, sparking */
+function gridPoleDown(P){if(!P||P.dn)return;P.dn=true;const until=(st.clock||0)+420;PWR.down.set(P.c,{until,why:"a car hit a utility pole",x:P.x,y:P.y});
+  const e=P.e,cones=[];for(const dir of e.ow?[1]:[1,-1])for(let i=0;i<e.n;i++){const s_=dir>0?P.u:e.L-P.u;const c=evStatic("cone",e,dir,s_-3,laneOff(e,i));c.inv=true;cones.push(c)}
+  PWR.dl.push({P,until,cones});toast("⚡ You took down a power pole: the lines are down across the road and "+PWR.subs[P.c].name.replace(" substation","")+" is without power")}
+function gridTick(dt){if(!PWR.subs.length)return;const now=st.clock||0;
+  /* storms: now and then a line trips (wind, a branch, ice); the breaker recloses, or a crew fixes it */
+  if(wxOn()&&(WXR.storm>0.35||WXR.spd>14||(WX.cur==="snow"&&WXR.snow>0.6))){PWR.stormT-=dt;if(PWR.stormT<=0){PWR.stormT=40+Math.random()*120;const c=Math.floor(Math.random()*PWR.subs.length);
+      if(!PWR.down.has(c))PWR.down.set(c,{until:now+60+Math.random()*240,why:WX.cur==="snow"?"ice on the lines":"storm damage"})}}
+  for(const [c,D] of PWR.down)if(D.until<=now){PWR.down.delete(c);PWR.told.delete(c);if(gridCirc(car.px,car.py)===c)toast("💡 The power's back on")}
+  for(let i=PWR.dl.length-1;i>=0;i--){const L=PWR.dl[i];if(L.until<=now){const S=new Set(L.cones);cars=cars.filter(c=>!S.has(c));L.P.dn=false;for(let k=KO.list.length-1;k>=0;k--){const o=KO.list[k];if(Math.hypot(o.x-L.P.x,o.y-L.P.y)<1)KO.list.splice(k,1)}koUniforms();
+      for(const o of collNear(L.P.x,L.P.y))if(o.upole===L.P)o.gone=false;PWR.dl.splice(i,1)}}
+  /* traffic lights on a dark circuit go dark (sigState gives "dark": everyone treats the junction as an all-way stop) */
+  for(const n of NODES){if(n.ctrl!=="signal")continue;const o=gridOut(n.x,n.y);if(o&&n.sigOv!=="dark")n.sigOv="dark";else if(!o&&n.sigOv==="dark")n.sigOv=null}
+  const c=gridCirc(car.px,car.py);if(gridOut(car.px,car.py)&&!PWR.told.has(c)){PWR.told.add(c);const D=PWR.down.get(c);toast(`⚡ Power outage (${D.why}): traffic lights are dark here, treat them as all-way stops`)}
+  if(sys.fuel&&gridOut(car.px,car.py)){sys.fuel=null;toast("⚡ The power went out: the pump stopped")}
+  /* downed wires: sparks, and a jolt if you drive into them */
+  for(const L of PWR.dl){const d=Math.hypot(car.px-L.P.x,car.py-L.P.y);if(d<7&&Math.abs(car.vx)>0.5&&!L.hit){L.hit=true;crashFx(4,"downed power lines");toast("⚡ You drove into downed power lines! Stay in the car until the crew says it's safe")}}}
+function gridDraw(ex,ey){if(!PWR.dl.length)return;const t=performance.now()/1000;for(const L of PWR.dl){const P=L.P;if((P.x-ex)**2+(P.y-ey)**2>400*400)continue;const e=P.e,h=P.h,cx=Math.cos(h+Math.PI/2),cy=Math.sin(h+Math.PI/2),W=(e.kw||hwOf(e))*2+3;
+    /* the wires sag from the next pole down across the road */for(const k of [-0.6,0,0.6]){for(let i=0;i<8;i++){const f=i/8,x=P.x-cx*W*f*Math.sign(P.e.i%2?1:-1)+Math.cos(h)*k,y=P.y-cy*W*f*Math.sign(P.e.i%2?1:-1)+Math.sin(h)*k;dBox("wireD",x,y,(groundAt(x,y).h||0)+0.05,0.05,0.05,W/8+0.2,h+Math.PI/2)}}
+    if(Math.sin(t*23+P.x)>0.6){const f=(Math.sin(t*3.1)+1)/2,x=P.x-cx*W*f*0.8*Math.sign(P.e.i%2?1:-1),y=P.y-cy*W*f*0.8*Math.sign(P.e.i%2?1:-1);dBox("spark",x,y,(groundAt(x,y).h||0)+0.2,0.35,0.35,0.35,t*7)}}}
 // ---- realistic weather (Settings › World › Weather effects, each part can be turned off): wind with gusts that pushes the car,
 // thunderstorms and blizzards, snow that builds up on the ground, roofs and cars and melts afterwards, roads that stay wet after rain
 const WXR={wind:[0,0],spd:0,dir:Math.random()*6.283,base:3,gt:0,g:0,gT:0,snow:0,wet:0,storm:0,flash:0,thT:0,off:[0,0]};
@@ -7822,7 +7884,7 @@ function slDraw(ex,ey,night){if(!SL.pl){SL.pl=1;for(const k of ["sl_single","sl_
       if(!C){if(built>=1){for(const l of L){const dx=l.x-ex,dy=l.y-ey,d2=dx*dx+dy*dy;if(d2>Rk*Rk||!PROPS[l.k])continue;if(!sphVis(l.x,(l.z||0)+4.5,-l.y,6,R))continue;propDraw(l.k,carMatrix(l.x,l.y,l.h+Math.PI/2,l.z||0,0,0),{head:night*1.2})}gl.disable(gl.CULL_FACE);gl.uniform1f(U.uBackOn,0);continue}
         built++;C=slCellBuild(k,L);if(!C)continue;SLC.cells.set(k,C)}
       C.used=f;if(Math.hypot(C.x-ex,C.y-ey)-C.r>Rk||!sphVis(C.x,C.z,-C.y,C.r+8,Rk+C.r))continue;idM();
-      if(C.b){mat([1,1,1],null,0.45,40);draw(C.b)}if(C.h){const k_=night*1.2*3;mat([1,1,1],k_>0?[0.94*k_,0.95*k_,0.84*k_]:null,0.3,20);draw(C.h)}}
+      if(C.b){mat([1,1,1],null,0.45,40);draw(C.b)}if(C.h){const k_=gridOut(C.x,C.y)?0:night*1.2*3;mat([1,1,1],k_>0?[0.94*k_,0.95*k_,0.84*k_]:null,0.3,20);draw(C.h)}}
     if(aC>=0&&VAO_CUR)vaoOff();if(aC>=0){gl.disableVertexAttribArray(aC);gl.vertexAttrib3f(aC,1,1,1);bind.col=false}
     if(cf_)gl.enable(gl.CULL_FACE);
     if(f%120===0)for(const [k,C] of SLC.cells)if(f-C.used>600){slFree(C.b);slFree(C.h);SLC.cells.delete(k)}
@@ -8666,7 +8728,7 @@ function w2LifeTick(dt){if(!W2)return;let b=null;
   try{busTick(dt)}catch(e){console.error(e)}try{hvTick(dt)}catch(e){console.error(e)}try{hillTick()}catch(e){console.error(e)}try{wzTick()}catch(e){console.error(e)}
   try{b=dtTick(dt)||dealTick()||estGateTick(dt)}catch(e){console.error(e)}plBtn(b&&b[0],b&&b[1])}
 Object.assign(DMAT,{dbLit:[[1,0.12,0.08],[1.6,0.1,0.05]],busRL:[[1,0.12,0.08],[1.8,0.12,0.06]],busAL:[[1,0.6,0.08],[2.2,1.2,0.08]],busA:[[0.5,0.3,0.04],null,0.6,40],busR:[[0.45,0.05,0.04],null,0.6,40],busY:[[0.98,0.72,0.05],null,0.4,30],
-  boatW:[[0.93,0.93,0.9],null,0.5,40],boatB:[[0.12,0.22,0.42],null,0.4,30],vest:[[1,0.55,0.05],[0.25,0.12,0]],dbDeck:[[0.32,0.33,0.35],null,0.15,10]});
+  boatW:[[0.93,0.93,0.9],null,0.5,40],boatB:[[0.12,0.22,0.42],null,0.4,30],vest:[[1,0.55,0.05],[0.25,0.12,0]],dbDeck:[[0.32,0.33,0.35],null,0.15,10],wireD:[[0.04,0.04,0.04],null,0.4,40],spark:[[1,0.85,0.4],[6,4.5,1.6]]});
 // a plain board: lines of [text, size]
 const boardPaint=(bg,fg,lines)=>(x,W,H)=>{x.fillStyle=bg;x.fillRect(0,0,W,H);x.strokeStyle=fg;x.lineWidth=H*0.035;x.strokeRect(H*0.05,H*0.05,W-H*0.1,H-H*0.1);x.fillStyle=fg;x.textAlign="center";x.textBaseline="middle";
   const tot=lines.reduce((a,l)=>a+(l[1]||1),0);let y=H*0.08;for(const [t,k] of lines){const h=(H*0.84)*(k||1)/tot;x.font=`800 ${Math.round(h*0.72)}px system-ui,sans-serif`;x.fillText(t,W/2,y+h/2,W*0.9);y+=h}};
@@ -8984,6 +9046,7 @@ function walkAction(){if(MPW.ride){mpRideOut();return}if(TOWH.ride){toast("Stay 
   if(c.a==="valetTake"){valetTake(c.rec);return}
   if(c.a==="hvGet"){hvAsk();return}
   if(c.a==="casino"){casOpen(true);return}
+  if((c.a==="pump"||c.a==="plug")&&gridOut(car.px,car.py)){toast("⚡ The power's out here: the pumps and chargers won't work until it's back");return}
   if(c.a==="pump"){if(H.fuel>=H.tank-0.2){toast("The tank is already full");return}gradePick(()=>{sys.fuel="pump";hoseStart("pump");if(!sys.hose){sys.fuel=null;return}beep(660,.08,"sine",.2);toast(`Pumping ${PUMP.grade||"fuel"}…`)})}
   else if(c.a==="plug"){if(T.plug?(H.pb||0)>=0.99:H.soc>=0.895){toast(T.plug?"The battery is already full":"Already charged to 90 %");return}sys.fuel="plug";hoseStart("plug");if(!sys.hose){sys.fuel=null;return}beep(880,.08,"sine",.2);setTimeout(()=>beep(1320,.1,"sine",.2),120);toast(`Plugged in · ${T.phev?"Level 2, 7 kW (sped up)":"DC fast charging (sped up)"}`)}
   else if(c.a==="stopP"||c.a==="stopC"){sys.fuel=null;sys.hose=null;tick(1);toast(c.a==="stopP"?`Done: ${Math.round(H.fuel/H.tank*100)}% fuel`:`Unplugged at ${Math.round(socShow(H)*100)}%`)}
@@ -14078,7 +14141,7 @@ function fwAccelI(e,sg,l0,l1){const R=[];let a0=null;for(let u=l0;u<=l1+3;u+=3){
     if(on&&a0===null)a0=uu;else if(!on&&a0!==null){if(uu-a0>12)R.push([a0-2,uu+2]);a0=null}}return R}
 const HOUSE_MATS=["sofa","pillow","rug","wood","plant","pot","tv","art","white","tile","stove","steel","lamp","bin","bin2","prodR","prodB","prodY","prodG"];
 const SCN_TMP={};      // signal heads: lamp positions for drawing the lit lenses each frame
-function buildWorld(){retailSites();placeExtras();
+function buildWorld(){try{gridSites()}catch(e){console.error(e)}retailSites();placeExtras();
   const M_=()=>({P:[],N:[],I:[]}),mf=m=>meshFrom(m.P,m.N,m.I);
   const JN={p:{P:[],N:[],I:[],C:[],jk:4},k:M_(),w:M_()};   /* (the paved part carries road-kit texture coordinates: asphalt like the roads round it) */
   const road={c:M_(),h:M_(),d:M_()},wear={c:M_(),h:M_(),d:M_()},bikeL=M_(),white=M_(),yellow=M_(),kerb=M_(),walk=M_(),rumble=M_(),zebra=M_(),stopL=M_(),green=M_();
@@ -15193,6 +15256,7 @@ if(!rectFree(k,x,y,fa))return false;w2Put(k,x,y,fa,0);return true};
        for(let a=-S.L/2+2.75;a<S.L/2-1.4;a+=2.7)S.stalls.push({p:xLocal(S,a,-S.D/2+8),h:Math.atan2(S.N[1],S.N[0])},{p:xLocal(S,a,S.D/2-2.9),h:Math.atan2(-S.N[1],-S.N[0])})}}}
   const SM={};for(const k of Object.keys(SM_MAT))SM[k]=M_();retailInto(SM,lamp,treeAt);
   const mf=m=>meshFrom(m.P,m.N,m.I);SCN.sm=Object.fromEntries(Object.entries(SM).map(([k,m])=>[k,mf(m)]));
+  try{const G_=gridBuild(M_,SZ);SCN.grid=Object.fromEntries(Object.entries(G_).filter(([k,m])=>m.I.length).map(([k,m])=>[k,mf(m)]))}catch(e){console.error(e);SCN.grid=null}
   try{rkBuild(drive,lot,pad)}catch(e){console.error(e);SCN.rk=null}
   try{tunBuild()}catch(e){console.error(e);SCN.tun=null}
   Object.assign(SCN,{xm:SCN_TMP.xm?Object.fromEntries(Object.entries(SCN_TMP.xm).map(([k,m])=>[k,mf(m)])):null,hm:Object.fromEntries(Object.entries(HM).map(([k,m])=>[k,mf(m)])),crowns:mf(tree),trunks:mf(trunk),bld:bld.map(mf),roofs:mf(roofs),house:mf(house),post:mf(post),head:mf(head),xroad:mf(M_()),xlines:mf(xl),pole:mf(pole),
@@ -20177,7 +20241,7 @@ function slLights(){SLU.fill(0);const nt=clamp(1-(GT.D??1)*1.4,0,1);if(nt>0.02&&
   if(U.uSL)gl.uniform4fv(U.uSL,SLU)}
 // people (on foot, on bikes, in cars), deer, cones and falling rain / snow for this frame
 let dynFrame=-1;
-function dynBuild(eye,cm){if(dynFrame===GFX.frame)return;dynFrame=GFX.frame;CHARS=[];const ex=eye[0],ey=-eye[2],near=(x,y,r)=>(x-ex)*(x-ex)+(y-ey)*(y-ey)<r*r;if(W2)try{w2Dyn(near)}catch(e){console.error(e)}
+function dynBuild(eye,cm){if(dynFrame===GFX.frame)return;dynFrame=GFX.frame;CHARS=[];const ex=eye[0],ey=-eye[2],near=(x,y,r)=>(x-ex)*(x-ex)+(y-ey)*(y-ey)<r*r;try{gridDraw(ex,ey)}catch(e){console.error(e)}if(W2)try{w2Dyn(near)}catch(e){console.error(e)}
   for(const H of OPEN_HOUSES){const g=H.gdoor;if(!g||!near(g.x,g.y,160))continue;dBox("gdoor",g.x,g.y,g.open*2.15,5.3,2.28,0.08,g.h);if(H.i!==HOME.i&&near(H.door0[0],H.door0[1],90)){const q=H.P(H.ox-1.6,H.D2+3.2);dBox("post",q[0],q[1],0,0.06,1.1,0.06,H.a);dBox("forsale",q[0],q[1],0.75,0.7,0.45,0.04,H.a)}}
   for(const p of peds)if(near(p.wx,p.wy,170)){p.dF=GFX.frame;if(p.mode!=="down"&&near(p.wx,p.wy,90)){if(p.mk===undefined){const r=Math.random();p.mk=pplPick();p.dog=Math.random()<0.18?(Math.random()<0.5?"Dog_Golden":"Dog_Brown"):null;p.sd=Math.random()}
     if(charQueue(p.mk,p.wx,p.wy,p.wz||0,p.wh,Math.abs(p.v??1.2),p.sd,p.waveT>st.clock&&Math.abs(p.v||0)<0.3?"wave":null)){if(p.dog){const c=Math.cos(p.wh),s_=Math.sin(p.wh);charQueue(p.dog,p.wx+c*0.9-s_*0.5,p.wy+s_*0.9+c*0.5,p.wz||0,p.wh,Math.abs(p.v??1.2),p.sd+0.3)}continue}}personInto(p.wx,p.wy,p.wz,p.wh,p.ph,p,p.mode==="down"?"down":"walk")}
@@ -20378,6 +20442,7 @@ function render(dt){
   gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(1,1);if(U.uT)gl.uniform1f(U.uT,(performance.now()/1000)%3600);mat(st.surface==="snow"?[0.55,0.6,0.65]:[0.05,0.11,0.13],null,1.4,90,1,st.surface==="snow"?0:11);draw(SCN.water);if(SCN.fordW&&FLOOD.h>0.02){gl.uniformMatrix4fv(U.uM,false,M4.T(0,FLOOD.h,0));draw(SCN.fordW);gl.uniformMatrix4fv(U.uM,false,M4.id())}gl.disable(gl.POLYGON_OFFSET_FILL);mat([0.62,0.64,0.66],null,0.9,60);draw(SCN.rail);
   mat([0.9,0.9,0.88],night?[0.05,0.05,0.05]:null,0.3,30);draw(SCN.signW);mat([0.03,0.03,0.03],null,0.2,20);draw(SCN.signK);
   mat([0.02,0.24,0.12],null,0.3,30);draw(SCN.signG);mat([0.92,0.94,0.92],night?[0.25,0.25,0.25]:null,0.3,30);draw(SCN.signGW);
+  if(SCN.grid){const G_=SCN.grid;if(G_.pole){mat([0.29,0.22,0.15],null,0.1,10);draw(G_.pole)}if(G_.wire){mat([0.05,0.05,0.05],null,0.4,40);draw(G_.wire)}if(G_.xf){mat([0.46,0.48,0.47],null,0.4,40);draw(G_.xf)}if(G_.ins){mat([0.42,0.45,0.5],null,0.7,90);draw(G_.ins)}if(G_.yard){mat([0.42,0.41,0.39],null,0.1,10);draw(G_.yard)}if(G_.fence){mat([0.55,0.57,0.58],null,0.5,40);draw(G_.fence)}}   /* revamp: the power grid */
   mat([0.2,0.2,0.21],null,0.3,30);draw(SCN.post);if(SCN.furn){mat([0.12,0.22,0.16],null,0.4,30);draw(SCN.furn)}mat([0.08,0.08,0.085],null,0.3,30);draw(SCN.pole);mat([0.05,0.05,0.048],null,0.35,30);draw(SCN.sigH);gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(-1,-4);mat([0.03,0.03,0.032],null,0.9,80);draw(SCN.lens);gl.polygonOffset(0,0);gl.disable(gl.POLYGON_OFFSET_FILL);if(SCN.sigPole){mat([0.5,0.51,0.5],null,0.5,40);draw(SCN.sigPole);mat([0.035,0.035,0.035],null,0.15,20);draw(SCN.sigBP);mat([0.95,0.78,0.06],[0.12,0.09,0],0.4,30);draw(SCN.sigY)}
   mat([0.6,0.04,0.03],null,0.3,30);draw(SCN.stopR);
   if(SCN.sg){const G_=SCN.sg;if(G_.face){gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,sgAtlas());const nb=night&&!st.headless;mat([1,1,1],nb?[0.55,0,0]:[0.04,0,0],0.25,24,1,6);draw(G_.face)}
@@ -20397,7 +20462,7 @@ function render(dt){
       if(H.t==="arrowb"){flatInto(BK[5],H.x+Math.cos(H.h)*0.04,H.y+Math.sin(H.h)*0.04,H.z,H.h,[rectP(-1.2,-0.6,1.2,0.6)]);if((T%1.2)<0.7)flatInto(BK[1],H.x,H.y,H.z,H.h,SIG_ARROW.map(P=>P.map(([a_,b_])=>[a_*9,b_*6])));continue}
       if(H.t==="wzsig"){const s=wzGoLamp(H.Z,H.dir),z=s==="red"?H.z+0.35:s==="yellow"?H.z:H.z-0.35;octInto(BK[s==="red"?0:s==="yellow"?1:2],H.x,H.y,z,H.h,0.152,0.008,16,0);continue}
       if(H.t==="sch"){if(schoolOn()&&((T%1)<0.5)===(H.ph>0))octInto(BK[1],H.x,H.y,H.z,H.h,0.1,0.008,12,0);continue}
-      const ls=sigState(H.n,H.g,T);
+      if(H.n&&H.n.sigOv==="dark")continue;const ls=sigState(H.n,H.g,T);
       if(H.t==="fya4"){const lt=sigLeft(H.n,H.g,T),z=H.z+(lt==="red"?0.5325:lt==="yellow"?0.1775:lt==="fya"?-0.1775:-0.5325);if(lt==="fya"&&!blink)continue;flatInto(BK[lt==="red"?0:lt==="green"?2:1],H.x,H.y,z,H.h,SIG_ARROW);continue}   // red arrow, steady yellow arrow, flashing yellow arrow, green arrow
       if(H.t==="dog"){const lt=sigLeft(H.n,H.g,T),rx=Math.sin(H.h),ry=-Math.cos(H.h),at=(dx_,dz_,B_,arrow)=>{const X=H.x+rx*dx_,Y=H.y+ry*dx_;if(arrow)flatInto(B_,X,Y,H.z+dz_,H.h,SIG_ARROW);else octInto(B_,X,Y,H.z+dz_,H.h,0.152,0.008,16,0)};
         if(ls==="red")at(0,0.355,BK[0]);else if(ls==="yellow")at(0.177,0,BK[1]);else at(0.177,-0.355,BK[2]);   // the balls follow the through phase
@@ -22685,7 +22750,7 @@ function gateTick(dt){let prompt=null;
   const b=$("gateBtn");if(!b)return;if(prompt!==MP.gp){MP.gp=prompt;b.hidden=!prompt;if(prompt)b.innerHTML=prompt.startsWith("entry")?"🎫 Take ticket":`💳 Pay · ${gateFee().txt}`}}
 
 // ---- things you can knock down: signs, poles and (hit hard enough) trees. The standing one is hidden in the world mesh and a falling copy takes its place
-function knockDown(o,kind,dir){if(KO.list.filter(k=>k.kind!=="sign").length>=10&&kind!=="sign")return false;const tp=kind==="tree"?TREEP.get(Math.round(o.x*2)+","+Math.round(o.y*2)):null;
+function knockDown(o,kind,dir){if(o.upole&&kind==="pole")try{gridPoleDown(o.upole)}catch(e){console.error(e)}if(KO.list.filter(k=>k.kind!=="sign").length>=10&&kind!=="sign")return false;const tp=kind==="tree"?TREEP.get(Math.round(o.x*2)+","+Math.round(o.y*2)):null;
   const gz=tp?tp.g:(car.zb||0);o.gone=true;
   KO.list.push({x:o.x,y:o.y,g:gz,kind,dir,ang:0,w:0,h:tp?tp.h:kind==="pole"?9:2.4,r:tp?tp.r:0,hide:kind==="tree"?(tp?tp.r+0.4:3):kind==="pole"?3.3:0.9});if(KO.list.length>40)KO.list.shift();koUniforms();return true}
 function koUniforms(){KO.u.fill(0);let i=0;for(const k of KO.list){if(i>=10)break;KO.u.set([k.x,-k.y,k.hide,k.g],i*4);i++}}
