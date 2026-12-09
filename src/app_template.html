@@ -7422,15 +7422,31 @@ function weatherTick(dt){
 var FRT={list:[]};
 function frtSites(){FRT.list=[];if(!(KITW&&KITMAP))return;const names=["Westport Freight Terminal","Harbor Logistics Center"];let n=0;
   for(const c of [[2600,-1200],[-1200,-2900],[1800,600],[-2800,-1400],[0,-4300],[-3000,200],[3200,600],[1200,-3600],[-1800,2800]]){if(n>=2)break;let done=false;for(let r=0;r<800&&!done;r+=30)for(let a=0;a<6.283&&!done;a+=0.4){const x=c[0]+Math.cos(a)*r,y=c[1]+Math.sin(a)*r,rd=roadDist(x,y,90);
-      if(rd<52||rd>100||fwyDist(x,y,160)<130||cityW(x,y)>0.01||w2WaterD(x,y,120)<80||inExtra(x,y,80)||inTC(x,y,100)||inApt(x,y,120)||inMall(x,y,100))continue;let ok=true;const z0=hillZ(x,y);
+      if(rd<52||rd>100||fwyDist(x,y,160)<130||streetDist(x,y,240)>=240||cityW(x,y)>0.01||w2WaterD(x,y,120)<80||inExtra(x,y,80)||inTC(x,y,100)||inApt(x,y,120)||inMall(x,y,100))continue;let ok=true;const z0=hillZ(x,y);
       for(let dx=-80;dx<=80&&ok;dx+=16)for(let dy=-50;dy<=50;dy+=16)if(roadDist(x+dx,y+dy,10)<8||Math.abs(hillZ(x+dx,y+dy)-z0)>2.5){ok=false;break}if(!ok)continue;
       const T={kind:"terminal",custom:true,x,y,L:160,D:100,U:[1,0],N:[0,1],name:names[n],doors:[],slots:[]};const yf=y+28;
       for(let i=0;i<8;i++)T.doors.push({x:x-42+i*12,y:yf-0.4,h:-Math.PI/2});for(let i=0;i<5;i++){const ax=x-50+i*11,ay=y-8;T.slots.push({x:ax,y:ay-12.8-6,h:-Math.PI/2,ax,ay})}
-      XSITES.push(T);FRT.list.push(T);n++;done=true}}}
+      XSITES.push(T);FRT.list.push(T);n++;done=true}}
+  /* revamp: a state weigh station between the two terminals. Loaded semis on a Strata Freight run cross the scale before they deliver */
+  FRT.ws=null;if(FRT.list.length<2)return;const A=FRT.list[0],B=FRT.list[1];
+  for(const f of [0.45,0.3,0.6,0.2,0.75])for(let r=0;r<1400&&!FRT.ws;r+=40)for(let a=0;a<6.283&&!FRT.ws;a+=0.5){const x=A.x+(B.x-A.x)*f+Math.cos(a)*r,y=A.y+(B.y-A.y)*f+Math.sin(a)*r,rd=roadDist(x,y,80);
+    if(rd<34||rd>70||fwyDist(x,y,120)<90||cityW(x,y)>0.01||w2WaterD(x,y,80)<50||inExtra(x,y,50)||inTC(x,y,80)||inApt(x,y,90)||inMall(x,y,80)||railD(x,y)<60||XSITES.some(S=>Math.hypot(S.x-x,S.y-y)<120))continue;
+    let ok=true;const z0=hillZ(x,y);for(let dx=-48;dx<=48&&ok;dx+=12)for(let dy=-20;dy<=20;dy+=10)if(roadDist(x+dx,y+dy,8)<6||Math.abs(hillZ(x+dx,y+dy)-z0)>1.5){ok=false;break}if(!ok)continue;
+    const W={kind:"weigh",custom:true,x,y,L:96,D:40,U:[1,0],N:[0,1],name:"Strata County Weigh Station",scale:{x:x-4,y:y-6}};XSITES.push(W);FRT.ws=W}}
+/* revamp: access roads. The freight terminals, the earthworks yard and the weigh station each get a paved drive from the nearest street
+   (not a freeway or ramp) to the edge of their yard: 12 m wide for the terminals, 10 m for the others */
+function siteDrives(){FRT.drv=[];const S_=[...FRT.list,FRT.ws,MACH.yard].filter(Boolean);
+  for(const S of S_){let best=null;for(const R_ of [420,900]){if(best)break;for(const e of edgesNear(S.x,S.y,R_)){if(!/^(road|col|art|res|st|blvd)$/.test(e.type)||e.kspan)continue;const p=eProj(e,S.x,S.y);if(p.u<10||p.u>e.L-10)continue;const d=Math.abs(p.t);if(best&&d>=best.d)continue;
+      const q=ePt(e,p.u,0),hw=e.kw||hwOf(e);let ok=true;for(let t=hw+2;t<d-10&&ok;t+=4){const x=q[0]+(S.x-q[0])*t/d,y=q[1]+(S.y-q[1])*t/d;if(fwyDist(x,y,30)<6||roadDist(x,y,6)<2||w2WaterD(x,y,20)<4||railD(x,y)<3)ok=false}if(ok)best={e,p,d}}}
+    if(!best)continue;const q=ePt(best.e,best.p.u,0),hw=best.e.kw||hwOf(best.e),dx=S.x-q[0],dy=S.y-q[1],L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L;
+    const x0=q[0]+ux*(hw-0.6),y0=q[1]+uy*(hw-0.6),tx=Math.abs(ux)>1e-6?(S.L/2)/Math.abs(ux):1e9,ty=Math.abs(uy)>1e-6?(S.D/2)/Math.abs(uy):1e9,tin=Math.min(tx,ty),x1=S.x-ux*(tin-1),y1=S.y-uy*(tin-1);
+    if((x1-x0)*ux+(y1-y0)*uy<1)continue;FRT.drv.push({x0,y0,x1,y1,ux,uy,w:S.kind==="terminal"?12:10,site:S})}}
+function siteDrvAt(x,y){for(const D of FRT.drv||[]){const L=(D.x1-D.x0)*D.ux+(D.y1-D.y0)*D.uy,t=(x-D.x0)*D.ux+(y-D.y0)*D.uy;if(t<0||t>L)continue;if(Math.abs(-(x-D.x0)*D.uy+(y-D.y0)*D.ux)<D.w/2)return D}return null}
+function streetDist(x,y,m){let d=m;for(const e of edgesNear(x,y,m)){if(!/^(road|col|art|res|st|blvd)$/.test(e.type))continue;const p=eProj(e,x,y);if(p.u<10||p.u>e.L-10)continue;d=Math.min(d,Math.abs(p.t))}return d}
 /* distance to the nearest freeway or ramp (sites need a real street to drive in from, not a freeway shoulder) */
 function fwyDist(x,y,m){let d=m;for(const e of edgesNear(x,y,m)){if(!/^(xway|fwyc|ramp)$/.test(e.type))continue;const p=eProj(e,x,y);if(p.u<-5||p.u>e.L+5)continue;d=Math.min(d,Math.abs(p.t)-(e.kw||hwOf(e)))}return d}
 /* paved yards (terminals and the earthworks yard): solid footing and tarmac grip */
-function padAt(x,y){for(const S of FRT.list)if(Math.abs(x-S.x)<S.L/2&&Math.abs(y-S.y)<S.D/2)return S;const Y=MACH.yard;if(Y&&Math.abs(x-Y.x)<Y.L/2&&Math.abs(y-Y.y)<Y.D/2)return Y;return null}
+function padAt(x,y){if(FRT.drv&&FRT.drv.length&&siteDrvAt(x,y))return true;for(const S of FRT.list)if(Math.abs(x-S.x)<S.L/2&&Math.abs(y-S.y)<S.D/2)return S;const W_=FRT.ws;if(W_&&Math.abs(x-W_.x)<W_.L/2&&Math.abs(y-W_.y)<W_.D/2)return W_;const Y=MACH.yard;if(Y&&Math.abs(x-Y.x)<Y.L/2&&Math.abs(y-Y.y)<Y.D/2)return Y;return null}
 /* revamp: footbridges. A few pedestrian bridges carry the sidewalk over the freeway: a concrete deck 5.8 m over the lanes, green steel
    railings, piers outside the shoulders (and in a wide median), and a flight of stairs down each side running alongside the freeway */
 var FB=[];
@@ -7470,6 +7486,12 @@ function fbGround(x,y){for(const b of FB){if(Math.abs(x-b.x)>110||Math.abs(y-b.y
 function frtBuild(out,SZ,bx){for(const T of FRT.list){for(let i=-T.L/2;i<T.L/2;i+=10)for(let j=-T.D/2;j<T.D/2;j+=10){const x=T.x+i+5,y=T.y+j+5;bx(out.lot,x,y,SZ(x,y)-0.04,10.05,0.08,10.05)}
     const z=SZ(T.x,T.y+40);bx(out.whs,T.x,T.y+40,z-0.5,110,10.5,22);bx(out.whsR,T.x,T.y+40,z+10,111,0.4,23);for(const D of T.doors){bx(out.dock,D.x,D.y+0.3,z+0.9,3.0,3.1,0.3);bx(out.bump,D.x-1.3,D.y-0.1,z+0.9,0.35,0.4,0.3);bx(out.bump,D.x+1.3,D.y-0.1,z+0.9,0.35,0.4,0.3)}
     collAdd({t:"b",x:T.x,y:T.y+40,h:0,hl:55,hw:11,z0:z-1,z1:z+11,what:"the warehouse"})}
+  for(const D of FRT.drv||[]){const L=(D.x1-D.x0)*D.ux+(D.y1-D.y0)*D.uy,h=Math.atan2(D.uy,D.ux);for(let t=0;t<L;t+=8){const s_=Math.min(8,L-t),x=D.x0+D.ux*(t+s_/2),y=D.y0+D.uy*(t+s_/2);bx(out.lot,x,y,SZ(x,y)-0.03,s_+0.1,0.08,D.w,-h)}}
+  {const W=FRT.ws;if(W){for(let i=-W.L/2;i<W.L/2;i+=8)for(let j=-W.D/2;j<W.D/2;j+=8){const x=W.x+i+4,y=W.y+j+4;bx(out.lot,x,y,SZ(x,y)-0.04,8.05,0.08,8.05)}
+    const z=SZ(W.x,W.y),sc=W.scale;bx(out.bump,sc.x,sc.y,z+0.01,24,0.07,3.8);for(let k=-2;k<=2;k++)bx(out.dock,sc.x+k*5.2,sc.y,z+0.06,0.12,0.03,3.6);   /* the scale deck in five plates */
+    bx(out.whs,sc.x,sc.y+6.5,z-0.3,6,3.6,3.4);bx(out.whsR,sc.x,sc.y+6.5,z+3.3,7,0.3,4.2);bx(out.dock,sc.x-1.5,sc.y+4.75,z+1.1,3.2,1.1,0.08);   /* scale house with a window onto the deck */
+    for(const dx of [-14,14])bx(out.dock,sc.x+dx,sc.y-2.6,z,0.25,3.2,0.25);bx(out.whsR,sc.x+14,sc.y-2.6,z+2.6,0.6,0.9,0.3);   /* light posts and the red / green signal */
+    collAdd({t:"b",x:sc.x,y:sc.y+6.5,h:0,hl:3.2,hw:1.8,z0:z-1,z1:z+4,what:"the scale house"})}}
   const Y=MACH.yard;if(Y)for(let i=-Y.L/2;i<Y.L/2;i+=10)for(let j=-Y.D/2;j<Y.D/2;j+=10){const x=Y.x+i+5,y=Y.y+j+5;bx(out.gravel,x,y,SZ(x,y)-0.04,10.05,0.08,10.05)}}
 function frtDraw(ex,ey){const R=semiM("dryvan_wabash");if(!R)return;const busy=TRL.parked||TRL.on;for(const T of FRT.list){if((T.x-ex)**2+(T.y-ey)**2>500*500)continue;
     for(const S of T.slots){if(TRL.parked&&Math.hypot(TRL.parked.ax-S.ax,TRL.parked.ay-S.ay)<2)continue;const kx=S.ax+Math.cos(S.h)*12.8,ky=S.ay+Math.sin(S.h)*12.8;GREF=0;txDraw(R,carMatrix(kx,ky,S.h,groundAt(kx,ky).h||0,0,0))}
@@ -14374,7 +14396,7 @@ function fwAccelI(e,sg,l0,l1){const R=[];let a0=null;for(let u=l0;u<=l1+3;u+=3){
     if(on&&a0===null)a0=uu;else if(!on&&a0!==null){if(uu-a0>12)R.push([a0-2,uu+2]);a0=null}}return R}
 const HOUSE_MATS=["sofa","pillow","rug","wood","plant","pot","tv","art","white","tile","stove","steel","lamp","bin","bin2","prodR","prodB","prodY","prodG"];
 const SCN_TMP={};      // signal heads: lamp positions for drawing the lit lenses each frame
-function buildWorld(){try{mtnBuild()}catch(e){console.error(e)}try{gridSites()}catch(e){console.error(e)}try{yardSite()}catch(e){console.error(e)}try{frtSites()}catch(e){console.error(e)}retailSites();placeExtras();
+function buildWorld(){try{mtnBuild()}catch(e){console.error(e)}try{gridSites()}catch(e){console.error(e)}try{yardSite()}catch(e){console.error(e)}try{frtSites()}catch(e){console.error(e)}try{siteDrives()}catch(e){console.error(e)}retailSites();placeExtras();
   const M_=()=>({P:[],N:[],I:[]}),mf=m=>meshFrom(m.P,m.N,m.I);
   const JN={p:{P:[],N:[],I:[],C:[],jk:4},k:M_(),w:M_()};   /* (the paved part carries road-kit texture coordinates: asphalt like the roads round it) */
   const road={c:M_(),h:M_(),d:M_()},wear={c:M_(),h:M_(),d:M_()},bikeL=M_(),white=M_(),yellow=M_(),kerb=M_(),walk=M_(),rumble=M_(),zebra=M_(),stopL=M_(),green=M_();
@@ -19086,7 +19108,7 @@ function gigOffer(){const S=GIG.svc,px=st.walk?st.walk.x:car.px,py=st.walk?st.wa
   else if(S==="plow"){if(WXR.snow<0.08){GIG.nextT=25;if(!GIG.noSnowT||performance.now()-GIG.noSnowT>60000){GIG.noSnowT=performance.now();toast("❄️ No snow on the roads right now. Plow routes come in when it snows (or set the weather to Snow)")}return}
     const n=3+Math.floor(Math.random()*3);let x=px,y=py;for(let i=0;i<n;i++){const q=gigSpot(x,y,250,900,`Street ${i+1}/${n}`);stops.push({...q,kind:"plowpt",label:`Plow street ${i+1} of ${n} with the blade down`});mi+=Math.hypot(q.x-x,q.y-y)*1.35/1609;x=q.x;y=q.y}pay=n*30}
   else if(S==="semi"){const T=FRT.list;if(T.length<2){GIG.nextT=30;return}const a=T[Math.floor(Math.random()*T.length)],b=T.find(t=>t!==a),slot=a.slots[Math.floor(Math.random()*a.slots.length)],door=Math.floor(Math.random()*b.doors.length);
-    mi=Math.hypot(b.x-a.x,b.y-a.y)*1.35/1609;stops=[{x:slot.x,y:slot.y,h:slot.h,name:a.name,kind:"hitch",T:a,slot,label:`Back under the loaded trailer at ${a.name} and hook it`},{x:b.doors[door].x,y:b.doors[door].y,h:b.doors[door].h,name:b.name+" · door "+(door+1),kind:"dock",T:b,door,label:`Back it into door ${door+1} at ${b.name}`}];pay=85+mi*3.1}
+    mi=Math.hypot(b.x-a.x,b.y-a.y)*1.35/1609;stops=[{x:slot.x,y:slot.y,h:slot.h,name:a.name,kind:"hitch",T:a,slot,label:`Back under the loaded trailer at ${a.name} and hook it`},...(FRT.ws?[{x:FRT.ws.scale.x,y:FRT.ws.scale.y,h:0,name:FRT.ws.name,kind:"scale",label:`Cross the scale at the ${FRT.ws.name}: stop on the deck`}]:[]),{x:b.doors[door].x,y:b.doors[door].y,h:b.doors[door].h,name:b.name+" · door "+(door+1),kind:"dock",T:b,door,label:`Back it into door ${door+1} at ${b.name}`}];pay=85+mi*3.1}
   else if(S==="line"){const D=[...PWR.down.entries()].find(([c,d])=>d.until>(st.clock||0));if(!D){GIG.nextT=20;if(!GIG.noLineT||performance.now()-GIG.noLineT>60000){GIG.noLineT=performance.now();toast("⚡ No outages right now: calls come in when a storm or a crash takes the power out")}return}
     const [c,d]=D,P=d.x!=null?{x:d.x,y:d.y}:PWR.poles.filter(p=>p.c===c)[Math.floor(Math.random()*PWR.poles.filter(p=>p.c===c).length)]||PWR.subs[c];const q=gigSpot(P.x,P.y,0,120,"Fault");mi=Math.hypot(q.x-px,q.y-py)*1.35/1609;
     stops=[{...q,kind:"line",circ:c,secs:45,label:`Find the fault (${d.why}), park by it and restore the circuit`}];pay=80+mi*2}
@@ -19141,7 +19163,7 @@ function gigTick(dt){if(!st.started)return;const now=performance.now();
   if(J.svc==="taxi"&&J.i>0){J.dist=(J.dist||0)+Math.abs(car.vx)*dt;if(Math.abs(car.vx)<0.5)J.waitT=(J.waitT||0)+dt}
   if(!st.walk){if((sys.lastHitT||0)>(J.lastHit||J.start)){J.lastHit=sys.lastHitT;J.hits++}if(car.ax!==undefined&&car.ax<-4.2){J.hardT=(J.hardT||0)+dt;if(J.hardT>0.25){J.hard++;J.hardT=-1}}else if((J.hardT||0)>0)J.hardT=0}
   if(S.kind==="assist"){const nearC=Math.hypot(S.x-px,S.y-py)<16&&Math.abs(car.vx)<0.3;if(nearC){if(!J.work)toast({jump:"🔋 Hooking up the jump pack… stay stopped",lock:"🔓 Working the lock… stay stopped",tire:"🛞 Jacking it up and swapping the tire… stay stopped",gas:"⛽ Filling the tank… stay stopped"}[S.task]);J.work=(J.work||0)+dt;if(J.work>=S.secs){beep(1320,.1,"sine",.1);toast({jump:"Engine's running again. The driver thanks you",lock:"Door's open. Keys are back with the driver",tire:"Spare's on. Driver is good to go",gas:"Tank has gas. Driver's back on the road"}[S.task]);gigDone()}}else if(J.work&&J.work<S.secs&&Math.hypot(S.x-px,S.y-py)>16){J.work=0;toast("You moved off before finishing: start again")}return}
-  if(S.kind==="hitch"){if(TRL.on&&TRL.on.semi){beep(1320,.1,"sine",.1);J.i++;gigNav();toast(`🚛 Hooked: ${TRL_KINDS.semi.name} with 38,000 lb of freight. Drive to ${J.stops[1].T.name}, door ${J.stops[1].door+1}`);st.semiLoadKg=17200;}return}
+  if(S.kind==="hitch"){if(TRL.on&&TRL.on.semi){beep(1320,.1,"sine",.1);J.i++;gigNav();toast(`🚛 Hooked: ${TRL_KINDS.semi.name} with 38,000 lb of freight. ${J.stops[1].kind==="scale"?"Cross the scale at the "+J.stops[1].name+", then deliver to "+J.stops[2].T.name:"Drive to "+J.stops[1].T.name+", door "+(J.stops[1].door+1)}`);st.semiLoadKg=17200;}return}
   if(S.kind==="dock"){const T=S.T,D=T.doors[S.door];if(TRL.on&&TRL.on.semi){const rx=TRL.ax-Math.cos(TRL.h)*3.4,ry=TRL.ay-Math.sin(TRL.h)*3.4,d=Math.hypot(rx-D.x,ry-D.y),al=Math.abs(wrapPi(TRL.h-D.h));
       if(d<14&&!J.dockSaid){J.dockSaid=1;toast(`Back it in: the trailer's rear doors to door ${S.door+1}, straight in`)}
       if(d<1.6&&al<0.2&&Math.abs(car.vx)<0.2){const clean=al<0.08&&!J.hits;void 0;if(clean)J.pay+=35;trlDrop();TRL.parked=null;st.semiLoadKg=0;toast(clean?"🚪 Docked straight and clean: +$35":"🚪 Docked");gigDone()}}return}
@@ -19151,6 +19173,7 @@ function gigTick(dt){if(!st.started)return;const now=performance.now();
   if(S.kind==="yard"){const Y=MACH.yard;if(J.heap0==null&&Math.hypot(Y.x-px,Y.y-py)<90){J.heap0=Y.heap.n;toast(`👷 Haul ${S.n} buckets to the spoil heap. The machines are by the pit`)}if(J.heap0!=null&&Y.heap.n-J.heap0>=S.n){gigDone()}return}
   if(S.kind==="busstop"){const d=Math.hypot(S.x-px,S.y-py);if(d<12&&Math.abs(car.vx)<0.3){if(!J.work){const on=1+Math.floor(Math.random()*7),off=J.i?Math.floor(Math.random()*5):0;J.riders=Math.max(0,(J.riders||0)+on-off);toast(`🚌 Doors open: ${off?off+" off, ":""}${on} on (${J.riders} aboard)… stay stopped`);beep(660,.1,"sine",.1)}J.work=(J.work||0)+dt;
       if(J.work>=S.secs){J.work=0;beep(990,.1,"sine",.1);J.i++;if(J.i>=J.stops.length){toast("🚌 End of the line: everyone off");gigDone()}else{gigNav();toast(`Doors closed. Next: ${J.stops[J.i].name}`)}}}else if(J.work&&d>12)J.work=0;return}
+  if(S.kind==="scale"){const d=Math.hypot(S.x-px,S.y-py);if(d<9&&Math.abs(car.vx)<0.3){J.work=(J.work||0)+dt;if(J.work>=3){J.work=0;const lb=Math.round((62000+Math.random()*16500)/100)*100;beep(1320,.1,"sine",.1);toast(`⚖️ ${lb.toLocaleString()} lb, under the 80,000 lb limit. Green light: pull ahead`);J.lb=lb;J.i++;gigNav()}}else J.work=0;return}
   if(S.kind==="bins"){const d=Math.hypot(S.x-px,S.y-py);if(d<9&&Math.abs(car.vx)<0.3){if(!J.work)toast("🗑️ The crew is tipping the carts… stay stopped");J.work=(J.work||0)+dt;if(J.work>=S.secs){J.work=0;beep(1320,.1,"sine",.1);J.i++;gigNav();toast(J.i<J.stops.length-1?`Carts emptied. ${J.stops.length-1-J.i} houses to go`:"Route done: take the load to the transfer station")}}else if(J.work&&d>9)J.work=0;return}
   if(S.kind==="sweeppt"){const d=Math.hypot(S.x-px,S.y-py);if(d<14){if(Math.abs(car.vx)<5.4){beep(1320,.08,"sine",.08);J.i++;if(J.i>=J.stops.length){toast("🧹 Street swept clean");gigDone()}else gigNav()}else if(!J.fastT||performance.now()-J.fastT>4000){J.fastT=performance.now();J.pay=Math.max(0,J.pay-3);toast("Too fast: the brooms missed some (−$3). Under 12 mph")}}return}
   if(S.kind==="plowpt"){if(Math.hypot(S.x-px,S.y-py)<26){if(EQ.up<0.15){beep(1320,.1,"sine",.1);if(EQ.salt&&eqKind().salt)J.pay+=8;J.i++;if(J.i>=J.stops.length)gigDone();else{gigNav();toast(`Street cleared${EQ.salt&&eqKind().salt?" and salted (+$8)":""}. ${J.stops.length-J.i} to go`)}}else if(!J.upT||performance.now()-J.upT>5000){J.upT=performance.now();toast("⬇ Lower the plow to clear this street")}}return}
