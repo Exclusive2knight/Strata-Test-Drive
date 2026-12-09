@@ -3643,12 +3643,43 @@ function w2Climb(x0,y0,o){const [cx,cy]=W2C.MT,thc=Math.atan2(y0-cy,x0-cx),pts=[
     th=Math.abs(wrapPi(Math.atan2(c[1]-b[1],c[0]-b[0])-Math.atan2(b[1]-a[1],b[0]-a[0])));b[2]=th<0.003?0.001:Math.min(3000,0.45*Math.min(l1,l2)/Math.tan(th/2))}
   return pts}
 
+/* revamp: street names for the kit world. Edges that carry straight on through a junction (within about 30 degrees, freeway with freeway) are chained
+   into one street, and each street is named: the freeway is I-38, downtown keeps the old Westport street names (Woodward Ave up the middle, Main St
+   across it, Fort St above the garage), arterials, county roads and village streets get names from lists, nearest downtown first */
+function kitNames(K){const KE=EDGES.filter(e=>e.kit),par=new Map(KE.map(e=>[e,e])),fd=e=>{while(par.get(e)!==e)e=par.get(e);return e};
+  const grp=t=>t==="xway"||t==="fwyc"?"f":t==="ramp"?"r":"s";
+  const dirOut=(e,n)=>{const P=e.pts0,k=n===e.a?0:P.length-1,j=n===e.a?1:P.length-2;let q=P[j];for(let i=j;i>0&&i<P.length-1&&Math.hypot(P[i][0]-P[k][0],P[i][1]-P[k][1])<12;i+=n===e.a?1:-1)q=P[i+(n===e.a?1:-1)]||q;return Math.atan2(q[1]-P[k][1],q[0]-P[k][0])};
+  const byN=new Map();for(const e of KE)for(const n of [e.a,e.b]){if(!byN.has(n))byN.set(n,[]);byN.get(n).push(e)}
+  for(const [n,L] of byN){const pr=[];for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++){const a=L[i],b=L[j];if(a===b||grp(a.type)!==grp(b.type)||grp(a.type)==="r")continue;
+      const dev=Math.abs(wrapPi(dirOut(a,n)-dirOut(b,n)-Math.PI));if(dev<0.55)pr.push([dev,a,b])}
+    pr.sort((x,y)=>x[0]-y[0]);const used=new Set();for(const [,a,b] of pr){if(used.has(a)||used.has(b))continue;used.add(a);used.add(b);par.set(fd(a),fd(b))}}
+  const CH=new Map();for(const e of KE){const r=fd(e);if(!CH.has(r))CH.set(r,[]);CH.get(r).push(e)}
+  const city=(x,y)=>(K.city||[]).some(B=>x>B[0]&&x<B[1]&&y>B[2]&&y<B[3]);
+  const XS=[-720,-540,-360,-206.4,0,180,360,540,720],DXN=["1st St","2nd St","3rd St","Griswold St","Woodward Ave","Cass Ave","Park Ave","Brush St","River St"],
+    YS=[540,360,180,0,-180,-800,-980,-1160,-1340],DYN=["Grand Ave","Jefferson Ave","Fort St","Main St","Congress St","Lafayette Ave","Michigan Ave","Howard St","Bagley St"],
+    ART=["Maple Rd","Kestrel Rd","Harbor Rd","Lakeshore Dr","Commerce Pkwy","Fairhaven Rd","Telegraph Rd","Ridge Rd","Old Mill Rd","Pine Rd","Cedar Rd","Orchard Rd","Mill St","Station Rd"],
+    VIL=["Elm St","Oak St","Birch Ln","Willow Way","Cherry St","Aspen Ct","Hickory Ln","Spruce St","Chestnut St","Linden Ave","Poplar St","Walnut St","Sycamore Ln","Laurel Dr","Magnolia Ct","Juniper Way","Hazel St","Alder Ln","Holly Dr","Beech St"];
+  const ch=[...CH.values()].map(L=>{let sx=0,sy=0,sl=0,dx=0,dy=0,cn=0;for(const e of L){const P=e.pts0;for(let i=1;i<P.length;i++){const l=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);sx+=(P[i][0]+P[i-1][0])/2*l;sy+=(P[i][1]+P[i-1][1])/2*l;sl+=l;
+      const ax=Math.abs(P[i][0]-P[i-1][0]),ay=Math.abs(P[i][1]-P[i-1][1]);dx+=ax;dy+=ay;if(city((P[i][0]+P[i-1][0])/2,(P[i][1]+P[i-1][1])/2))cn+=l}}
+    return {L,x:sx/sl,y:sy/sl,len:sl,ns:dy>dx,dt:cn/sl,cn,t:L[0].type}}).sort((a,b)=>Math.hypot(a.x,a.y)-Math.hypot(b.x,b.y));
+  const taken=new Set();let ai=0,vi=0,cr=1;const pick=(c,nm)=>{for(const e of c.L)e.name=nm;taken.add(nm)};
+  const near=(v,A)=>{let k=0;for(let i=1;i<A.length;i++)if(Math.abs(A[i]-v)<Math.abs(A[k]-v))k=i;return Math.abs(A[k]-v)<40?k:-1};
+  for(const c of ch){const g=grp(c.t);if(g==="f"){pick(c,"I-38");continue}if(g==="r"){pick(c,"I-38 ramp");continue}
+    if(c.cn>100){/* downtown (names repeat across the river and round the corners): which grid line does it run along (its points sit on one x or one y) */const L=c.L,P=L.flatMap(e=>e.pts0).filter(p=>city(p[0],p[1]));
+      if(P.length){const mx=P.reduce((a,p)=>a+p[0],0)/P.length,my=P.reduce((a,p)=>a+p[1],0)/P.length,k=c.ns?near(mx,XS):near(my,YS),nm=k<0?null:c.ns?DXN[k]:DYN[k];if(nm){pick(c,nm);continue}}}
+    if(K.airport&&Math.abs(c.y-(K.airport.cy+1960))<150&&Math.abs(c.x-K.airport.cx)<3200){pick(c,"County Rd 40");continue}   /* the road along the airport's north fence */
+    if(c.t==="st"){pick(c,"Park Ln");continue}
+    if(c.t==="res"&&K.park&&Math.hypot(c.x-K.park.x,c.y-K.park.y)<300){pick(c,"Parkside Dr");continue}
+    if(c.t==="res"||c.len<900&&c.t==="col"&&Math.hypot(c.x,c.y)>2600){pick(c,VIL[vi++%VIL.length]);continue}
+    if(c.t==="road"){pick(c,"County Rd "+(cr++));continue}
+    pick(c,ai<ART.length?ART[ai++]:"County Rd "+(cr++))}}
 // ---- the map
 function buildNetKit(){const K=KITMAP;for(const [x,y,ctrl,z] of K.nodes){const o={};if(ctrl)o.ctrl=ctrl;if(z)o.zs=z;N(x,y,o)}
   for(const [type,name,pts,o] of K.edges){if(!RT[type])continue;const P=pts.map(p=>p.slice()),kz=o&&o.kz,oo=Object.assign({kit:1},o||{});delete oo.kz;const e=E(type,name||RT[type].label,P,oo);
     /* bridges and ramps: the kit's heights at each point, resampled every 4 m along the edge (e.zp, read by ez) */
     if(kz){const D=[0];for(let i=1;i<P.length;i++)D.push(D[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]));const k=e.L/(D[D.length-1]||1),zp=[];
       for(let u=0;u<=e.L+4;u+=4){const d=Math.min(u/k,D[D.length-1]);let i=0;while(i<D.length-2&&D[i+1]<d)i++;const f=D[i+1]>D[i]?(d-D[i])/(D[i+1]-D[i]):0;zp.push(kz[i]+(kz[i+1]-kz[i])*clamp(f,0,1))}e.zp=zp;e.kitZ=1}}
+  kitNames(K);
   /* revamp: the airport's own roads, built round where the layout put it; County Rd 40 (kit) arrives where Dingell and Rogell start */
   if(K.airport)aptNet((t,nm,pts,o)=>mkRoad(t,nm,fitR0(pts),o),[APT.cx-1000,APT.cy+5000]);
   /* the mall's six-lane Grand River Ave through its middle (the model was made round it), the same three stretches as the old map, moved with the mall */
@@ -3999,8 +4030,13 @@ function inCity(x,y){for(const B of FLAT){if(B[4]!=="city")continue;const [x0,x1
 function cityW(x,y){let w=0;for(const [x0,x1,y0,y1] of FLAT)w=Math.max(w,1-smooth01(0,150,Math.hypot(Math.max(x0-x,0,x-x1),Math.max(y0-y,0,y-y1))));return w}
 function zoneName(x,y){for(const [x0,x1,y0,y1,n] of FLAT)if(x>x0&&x<x1&&y>y0&&y<y1)return n;return "rural"}
 // the service plaza (fuel + fast chargers) sits beside Hwy 7 on the north side; the parallel-parking block is on Main St
-const PAD=W2?{e:ePick(1420,-1500,2180,-1500),dir:1,s0:380,s1:462,o0:-74,o1:-7}:{e:ePick(-60,1100,-1700,420),dir:1,s0:380,s1:462,o0:-42,o1:-7};
-const PARK={e:ePick(-1000,-300,-850,-300)||ePick(-1000,0,-850,0),   /* v38.1: Main St is a boulevard now (no parking): the street parking with chargers moved a block over, to Jefferson Ave */
+/* revamp: a spot of length len beside the kit road nearest (x, y), on whichever side has depth metres of open land (negative offsets = that side) */
+function kitSpot(x,y,len,depth,types){let be=null,bd=1e9,bu=0;for(const e of EDGES){if(!e.kit||e.ow||types&&!types.includes(e.type))continue;const p=eProj(e,x,y),q=eAt(e,clamp(p.u,0,e.L)),d=Math.hypot(q.x-x,q.y-y);if(d<bd){bd=d;be=e;bu=clamp(p.u,0,e.L)}}if(!be)return null;
+  let best=null;for(const dir of [1,-1]){const s0=(dir>0?bu:be.L-bu)-len/2;let sc=0;for(let k=0;k<=8;k++)for(const o of [-depth*0.35,-depth*0.7,-depth-8]){const q=fpt(be,dir,s0+len*k/8,o-(be.kw||8));sc+=Math.min(roadDist(q[0],q[1],20),20)}
+    if(!best||sc>best.sc)best={e:be,dir,s0,sc}}return best}
+const PAD_K=KITW&&KITMAP&&KITMAP.pad?kitSpot(KITMAP.pad.x,KITMAP.pad.y,82,74,["art","col","road"]):null,PARK_K=KITW&&KITMAP&&KITMAP.park?kitSpot(KITMAP.park.x,KITMAP.park.y,102,0,["st"]):null;
+const PAD=PAD_K?{e:PAD_K.e,dir:PAD_K.dir,s0:PAD_K.s0,s1:PAD_K.s0+82,o0:-(PAD_K.e.kw||9)-shiftOf(PAD_K.e)-67,o1:-(PAD_K.e.kw||9)-shiftOf(PAD_K.e)}:W2?{e:ePick(1420,-1500,2180,-1500),dir:1,s0:380,s1:462,o0:-74,o1:-7}:{e:ePick(-60,1100,-1700,420),dir:1,s0:380,s1:462,o0:-42,o1:-7};
+const PARK=PARK_K?{e:PARK_K.e,dir:PARK_K.dir,s0:PARK_K.s0,s1:PARK_K.s0+102,oP:-1.8-1.225,oA:-0.1,o0:-4.25,pw:2.45}:{e:ePick(-1000,-300,-850,-300)||ePick(-1000,0,-850,0),   /* v38.1: Main St is a boulevard now (no parking): the street parking with chargers moved a block over, to Jefferson Ave */
   dir:1,s0:24,s1:126,oP:-3.1,oA:-0.1,o0:-4.4};
 const padPt=(u,o)=>fpt(PAD.e,PAD.dir,PAD.s0+u,o);
 // signs for traffic sign recognition: a limit sign after every junction where the limit applies (both directions)
@@ -4207,6 +4243,9 @@ const TC_SKID={x:-1880,y:-1000,R:40};const TC_SIGNS=[];
 // v40: it's back, on flat farmland east of County Rd 9 (north-east of Rosedale), with a driveway in from the county road
 if(W2){const dx=6350,dy=2555;Object.assign(TC,{x0:TC.x0+dx,x1:TC.x1+dx,y0:TC.y0+dy,y1:TC.y1+dy,dw:[3984,TC.x0+dx,1434,1450]});for(let i=0;i<TCL.length;i++)TCL[i]+=dx;
   for(const S of TCS){S[1]+=dy;S[2]+=dy}TC_SKID.x+=dx;TC_SKID.y+=dy}
+/* revamp: the kit world puts it where the layout says (KITMAP.tc: its south-west corner), the driveway running west along the same line to the county road */
+if(KITW&&KITMAP&&KITMAP.tc){const dx=KITMAP.tc.x0-TC.x0,dy=KITMAP.tc.y0-TC.y0;Object.assign(TC,{x0:TC.x0+dx,x1:TC.x1+dx,y0:TC.y0+dy,y1:TC.y1+dy});for(let i=0;i<TCL.length;i++)TCL[i]+=dx;
+  for(const S of TCS){S[1]+=dy;S[2]+=dy}TC_SKID.x+=dx;TC_SKID.y+=dy;const yc=TC.y0+237;let x=TC.x0;while(x>TC.x0-900&&roadDist(x,yc,1)>0.5)x-=0.5;TC.dw=[x-1,TC.x0,yc-8,yc+8]}
 // the proving ground is closed for now (the owner has new plans for it): the whole course is moved far outside the world, so the hills there are plain ground again
 const TC_OFF=false,SL_FW=true;let RAIL_M=0;if(TC_OFF){const k=2e5;TC.x0+=k;TC.x1+=k;TC.dw=[TC.dw[0]+k,TC.dw[1]+k,TC.dw[2],TC.dw[3]];for(let i=0;i<TCL.length;i++)TCL[i]+=k;TC_SKID.x+=k}
 const inTC=(x,y,m=0)=>x>TC.x0-m&&x<TC.x1+m&&y>TC.y0-m&&y<TC.y1+m||x>TC.dw[0]-m&&x<TC.dw[1]+m&&y>TC.dw[2]-m&&y<TC.dw[3]+m;
@@ -4452,7 +4491,7 @@ if(W2){const sOn=(ax,ay,bx,by,u,dir=1)=>{if(KITW&&KITMAP&&KITMAP.start)return {.
   if(W2C.orp)st_("offroad","Kestrel Off-Road Park","On Mount Kestrel's lower slopes: a trail loop with a rock garden, ledges, a mud bog, logs, an off-camber section and a steep climb. Bring a 4x4",{x:-2182+W2C.orp[0],y:-921+W2C.orp[1],h:Math.PI,free:true});
   st_("proving","Proving ground","Suspension test course off County Rd 9: whoops, cobbles, potholes, single-wheel bumps, articulation, twist ditches, side slope, hill grades from 5% to 60%, skidpad, off-road course",{x:TCL[0],y:TC.y0+30,h:Math.PI/2,free:true});
   if(TC_OFF)delete STARTS.proving;
-  {const p=PAD.e?fpt(PAD.e,PAD.dir,PAD.s0-90,0):[0,0,0];st_("station","Service plaza","Gas pumps and fast chargers beside I-38 between Maple Rd and Fairhaven",{x:p[0],y:p[1],h:p[2]})}
+  {const p=PAD.e?fpt(PAD.e,PAD.dir,PAD.s0-90,0):[0,0,0];st_("station","Service plaza",KITW&&PAD.e?"Gas pumps and fast chargers on "+PAD.e.name+", south of downtown":"Gas pumps and fast chargers beside I-38 between Maple Rd and Fairhaven",{x:p[0],y:p[1],h:p[2]})}
   /* v332: more places to start from, so you don't have to drive across the map first */
   const onR=(nm,f,type)=>{const e=EDGES.filter(e=>e.name===nm&&(!type||e.type===type)).sort((a,b)=>b.L-a.L)[0];if(!e)return null;const q=fpt(e,1,e.L*(f??0.5),laneOff(e,0));return {x:q[0],y:q[1],h:q[2]}};
   const more=[
@@ -4473,6 +4512,24 @@ if(W2){const sOn=(ax,ay,bx,by,u,dir=1)=>{if(KITW&&KITMAP&&KITMAP.start)return {.
   for(const [k,nm,desc,road,f,type] of more){const p=onR(road,f,type);if(p&&!STARTS[k])st_(k,nm,desc,p)}
   try{for(const [k,nm,desc,road] of [["luxrow","Commerce Pkwy luxury row","BMW, Mercedes-Benz, Audi, Porsche, Volvo, Land Rover and Lucid","Commerce Pkwy"],["imports","Grand River imports","BYD and Suzuki dealerships out on Grand River Ave","Grand River Ave"]]){const D=(W2C.dealers||[]).find(q=>q.road===road);if(!D||STARTS[k])continue;const S_=nearestRoadSpot(D.x,D.y,D.a+Math.PI/2,0);if(S_)st_(k,nm,desc,S_)}}catch(e){}}
 
+/* revamp: the kit world's start points, on its own roads (the airport's terminals keep the ones made above) */
+if(KITW&&KITMAP){const keep={};for(const k of ["mcnamara","evans","dingell"])if(STARTS[k])keep[k]=STARTS[k];const PR=STARTS.proving;for(const k in STARTS)delete STARTS[k];
+  const st_=(k,name,desc,p,o)=>{if(p)STARTS[k]=Object.assign({name,desc},p,o||{})};
+  const kAt=(x,y,hdg,back=0)=>{let be=null,bd=1e9,bp=null;for(const e of EDGES){if(!e.kit||e.type==="ramp")continue;const p=eProj(e,x,y),q=eAt(e,clamp(p.u,0,e.L)),d=Math.hypot(q.x-x,q.y-y);if(d<bd){bd=d;be=e;bp=Object.assign({},p,{u:clamp(p.u,0,e.L),h:q.h})}}if(!be)return null;
+    const dir=be.ow||Math.cos(bp.h-hdg)>=0?1:-1,s_=clamp((dir>0?bp.u:be.L-bp.u)-back,5,be.L-5),q=fpt(be,dir,s_,laneOff(be,0));return {x:q[0],y:q[1],h:q[2]}};
+  const byName=(nm,f,type)=>{const e=EDGES.filter(e=>e.name===nm&&(!type||e.type===type)).sort((a,b)=>b.L-a.L)[0];if(!e)return null;const q=fpt(e,1,e.L*f,laneOff(e,0));return {x:q[0],y:q[1],h:q[2]}};
+  st_("city","Downtown Westport","Main St: a signal every block, Woodward Ave up the middle, the Harbor River through the south side",{...KITMAP.start});
+  st_("garage","Parking garage","3rd St · the two-bay dual helix garage: every floor is a ramp. The entrance is on your right; take a ticket at the gate",kAt(GAR.wEdge-10,GAR.cy+12,Math.PI/2,45));
+  st_("bridge","Harbor River","Woodward Ave south over the river bridge",kAt(0,-380,-Math.PI/2));
+  st_("hwy","I-38","Interstate loop round the city, 65 mph, 3 lanes each way, a diamond interchange on every side",byName("I-38",0.4,"fwyc"));
+  if(PAD.e){const p=fpt(PAD.e,PAD.dir,PAD.s0-90,0);st_("station","Service plaza","Gas pumps and fast chargers on "+PAD.e.name+", south of downtown",{x:p[0],y:p[1],h:p[2]})}
+  if(PARK.e){const p=fpt(PARK.e,PARK.dir,Math.max(5,PARK.s0-45),0);st_("parkside","Parkside","Park Ln: parallel parking along both kerbs, two spaces with chargers. Off Woodward Ave north of downtown",{x:p[0],y:p[1],h:p[2]},{nav:"Parkside",ic:"🏡"})}
+  st_("woodward","Woodward Ave","North out of downtown to I-38, past the Parkside entrance",kAt(70,1250,Math.PI/2));
+  st_("mall","Somerset Collection","The mall on Grand River Ave west of downtown",byName("Grand River Ave",0.5));
+  st_("county","County Rd 1","55 mph round the country loop, villages off it",byName("County Rd 1",0.3));
+  st_("automile","Auto mile","Every dealership side by side on the country road east of the freeway",kAt(3300,1000,Math.PI/2));
+  if(PR){const e=[...edgesNear(TC.dw[0],(TC.dw[2]+TC.dw[3])/2,40)].find(e=>e.kit);st_("proving","Proving ground","Suspension test course"+(e?" off "+e.name:"")+": whoops, cobbles, potholes, single-wheel bumps, articulation, twist ditches, side slope, hill grades from 5% to 60%, skidpad, off-road course",{x:TCL[0],y:TC.y0+30,h:Math.PI/2,free:true})}
+  Object.assign(STARTS,keep)}
 const COLL={g:new Map(),gN:new Map(),C:25}, BLD_LIST=[];   // gN: the same grid without trees (used when trees are turned off)
 const COLL_KEEP=[];function collReset(){COLL.g=new Map();COLL.gN=new Map();BLD_LIST.length=0;for(const o of COLL_KEEP)collAdd(o)}
 /* v38.1: no tree stands in a road (a few were planted down the middle of roads with no median, or in roundabout rings). Checked where the
@@ -8958,7 +9015,7 @@ function navPlaces(){const L=[],add=(name,sub,x,y,h,ic)=>{if(x==null||!isFinite(
    for(const [nm,sub,X,Z,road] of [["McNamara Terminal · Departures","Strata Metro Airport · drop-off at check-in, upper level",0,150,"Departures (upper level)"],["McNamara Terminal · Arrivals","Strata Metro Airport · pick-up at baggage claim",0,150,"Arrivals (lower level)"],
      ["Evans Terminal · Departures","Strata Metro Airport · north terminal, upper level",750,-1110,"Departures (upper level)"],["Evans Terminal · Arrivals","Strata Metro Airport · north terminal, baggage claim",750,-1110,"Arrivals (lower level)"],["Strata Metro Air Cargo","Freight buildings and truck court",1200,425,"Air Cargo Rd"],["Strata Rent-A-Car","Rental counter · McNamara arrivals",-60,150,"Arrivals (lower level)"]]){
      const p=aptXY(X,Z);add(nm,sub,p[0],p[1],0,"✈️");const f=at(road,X,Z);if(f)L[L.length-1].fr=f}}
-  add("Service plaza","Gas and fast chargers on Hwy 7",PAD.cx,PAD.cy,0,"⚡");if(L.length&&L[L.length-1].name==="Service plaza")L[L.length-1].fr={e:PAD.e,dir:PAD.dir,s:Math.max(5,PAD.s0-25),side:"right"};   // route to the plaza turn-off itself, not the nearest street
+  add("Service plaza",KITW&&PAD.e?"Gas and fast chargers on "+PAD.e.name:"Gas and fast chargers on Hwy 7",PAD.cx,PAD.cy,0,"⚡");if(L.length&&L[L.length-1].name==="Service plaza")L[L.length-1].fr={e:PAD.e,dir:PAD.dir,s:Math.max(5,PAD.s0-25),side:"right"};   // route to the plaza turn-off itself, not the nearest street
   {const seen=new Set();for(const c of CHGS){if(c.kind!=="sc"&&c.kind!=="ea")continue;const k=c.kind+(c.name||"")+Math.round(c.x/60)+","+Math.round(c.y/60);if(seen.has(k))continue;seen.add(k);const nb=L.filter(q=>q.ic!=="⚡"&&Math.hypot(q.x-c.x,q.y-c.y)<90).sort((q,r)=>Math.hypot(q.x-c.x,q.y-c.y)-Math.hypot(r.x-c.x,r.y-c.y))[0];add(c.kind==="sc"?"Tesla Supercharger":"Electrify America",(nb?"At "+nb.name:"Fast charger")+(c.kind==="sc"?" · V3, Tesla vehicles":" · 350 kW, all EVs"),c.x,c.y,c.face||0,"⚡")}
    for(const c of CHGS){if(c.kind!=="l2")continue;const f=navSnap({x:c.x,y:c.y}),nm=f?f.e.name:"street",k="l2"+nm+Math.round(c.x/150)+","+Math.round(c.y/150);if(seen.has(k))continue;seen.add(k);add("Level 2 charging",`${c.name||nm} · EV-only spaces, all EVs`,c.x,c.y,c.face||0,"🔌")}}
   try{const P=fpt(PARK.e,PARK.dir,(PARK.s0+PARK.s1)/2,PARK.oP);add("Park & charge lot","Parking with chargers",P[0],P[1],0,"🅿️")}catch(e){}
@@ -14352,7 +14409,7 @@ function w2Fill(r){const P=[],Nn=[],I=[],C=[];const gz=(x,y)=>groundAt(x,y).h;
     const at=(a,b)=>[F.x+U[0]*a+N[0]*b,F.y+U[1]*a+N[1]*b];
     const test=[];for(let a=-L/2;a<=L/2+0.1;a+=L/4)for(let b=-D/2;b<=D/2+0.1;b+=D/4)test.push(at(a,b));
     if(FARMZ.some(G=>Math.hypot(G.x-F.x,G.y-F.y)<(G.L+G.D)/2+(L+D)/2-20))continue;
-    if(!test.every(([x,y])=>cityW(x,y)<0.02&&!inMall(x,y,30)&&riverD(x,y)>RIVER.w/2+14&&!inTC(x,y,30)&&!inOR(x,y,30)&&!inExtra(x,y,20)&&roadDist(x,y,14)>12&&Math.hypot(x-W2C.MT[0],y-W2C.MT[1])>1250&&!(y>-1330&&y<-970&&x>-1450&&x<3350)&&!W2C.ICX.some(q=>Math.hypot(x-q[0],y-q[1])<q[2])))continue;
+    if(!test.every(([x,y])=>cityW(x,y)<0.02&&Math.hypot(x-PAD.cx,y-PAD.cy)>PAD.rad+70&&!inMall(x,y,30)&&riverD(x,y)>RIVER.w/2+14&&!inTC(x,y,30)&&!inOR(x,y,30)&&!inExtra(x,y,20)&&roadDist(x,y,14)>12&&Math.hypot(x-W2C.MT[0],y-W2C.MT[1])>1250&&!(y>-1330&&y<-970&&x>-1450&&x<3350)&&!W2C.ICX.some(q=>Math.hypot(x-q[0],y-q[1])<q[2])))continue;
     if(!w2Free(F.x,F.y,Math.hypot(L,D)/2)||BLD_LIST.some(b=>Math.hypot(b[0]-F.x,b[1]-F.y)<Math.hypot(L,D)/2+10))continue;
     const hs=test.map(([x,y])=>gz(x,y));if(Math.max(...hs)-Math.min(...hs)>14)continue;
     FARMZ.push(F);made++;
@@ -14657,7 +14714,7 @@ function worldScenery(){CUTO.clear();W2P.length=0;LKP.length=0;LK.sky=0;LK.used=
   for(const CB of FLAT){if(CB[4]!=="city")continue;const [X0,X1,Y0,Y1]=CB,main=CB===CITY_BOX,hp=CB[5]==="hp";{let R=[[X0,X1,Y0,Y1]];for(const S of SITES)for(const Hr of S.ground?[[S.x0,S.x1,S.z0,S.z1]]:S.holes){const a=S.cx+Hr[0],b=S.cx+Hr[1],c=S.cy-Hr[3],d=S.cy-Hr[2],R2=[];for(const [x0,x1,y0,y1] of R){if(b<=x0||a>=x1||d<=y0||c>=y1){R2.push([x0,x1,y0,y1]);continue}   /* v37.5: the slab stops round the hotel (it has its own ground) and over the garage's ramp openings */
       if(a>x0)R2.push([x0,a,y0,y1]);if(b<x1)R2.push([b,x1,y0,y1]);const ma=Math.max(a,x0),mb=Math.min(b,x1);if(c>y0)R2.push([ma,mb,y0,c]);if(d<y1)R2.push([ma,mb,d,y1])}R=R2}
     for(const [x0,x1,y0,y1] of R)B(plate,(x0+x1)/2,(y0+y1)/2,-0.05,0.04,x1-x0,y1-y0)}
-  const PARKB=[-1140,-1010,160,290];  {const g=M_();B(g,(PARKB[0]+PARKB[1])/2,(PARKB[2]+PARKB[3])/2,-0.03,0.03,PARKB[1]-PARKB[0],PARKB[3]-PARKB[2]);green.P.push(...g.P);const k0=green.P.length/3-g.P.length/3;green.N.push(...g.N);green.I.push(...g.I.map(i=>i+k0))}
+  const PARKB=KITW&&KITMAP&&KITMAP.citypark?KITMAP.citypark:[-1140,-1010,160,290];  {const g=M_();B(g,(PARKB[0]+PARKB[1])/2,(PARKB[2]+PARKB[3])/2,-0.03,0.03,PARKB[1]-PARKB[0],PARKB[3]-PARKB[2]);green.P.push(...g.P);const k0=green.P.length/3-g.P.length/3;green.N.push(...g.N);green.I.push(...g.I.map(i=>i+k0))}
   if(main)for(let n=0;n<30;n++){const x=PARKB[0]+6+r()*(PARKB[1]-PARKB[0]-12),y=PARKB[2]+6+r()*(PARKB[3]-PARKB[2]-12);treeAt(x,y,0,true);collAdd({tree:1,t:"c",x,y,r:0.35})}
   const core=main?[-925,0]:[(X0+X1)/2,(Y0+Y1)/2],big=main?1:0.25,coreR=main?330:220;
   /* the Lite Kit: skyscrapers in the core first, then offices and apartment blocks round them; the grid below fills in brick walk-ups, brownstones, corner markets and shop rows. Each faces its nearest street */
@@ -14797,6 +14854,7 @@ if(!rectFree(k,x,y,fa))return false;w2Put(k,x,y,fa,0);return true};
       sgPut({x:q[0],y:q[1],z:W2?SZ(q[0],q[1]):0,f:q[2]+Math.PI,plates:[{shape:"rect",w:0.76,h:0.9,cy:2.1+0.45,face:sgFace("uturn",0.76,0.9,SG_PAINT.uturn)}]})}}
   if(KITW)for(const [x,y] of [[GAR.wEdge,GAR.cy+12],[GAR.eEdge,GAR.cy-12]]){let best=null;for(const e of edgesNear(x,y,40)){if(e.kwalk==null)continue;const p=eProj(e,x,y);if(p.u<5||p.u>e.L-5)continue;const t=Math.abs(p.t);if(t<e.W+e.kwalk+20&&(!best||t<best.t))best={e,p,t}}
     if(best)kitDrv(best.e,Math.sign(best.p.t),best.p.u-4.2,best.p.u+4.2,best.t)}   /* revamp: the garage's way in and way out, off the kit street */
+  if(KITW&&PAD_K){const e=PAD.e,D=PAD.dir;for(const [a0,a1] of [[PAD.s0+3,PAD.s0+16],[PAD.s1-16,PAD.s1-3]]){const u0=D>0?a0:e.L-a1,u1=D>0?a1:e.L-a0;kitDrv(e,-D,u0,u1,e.kw+0.3)}}   /* the service plaza's way in and way out, over the kerb and the sidewalk */
   // ---- where a parking lot's driveway meets the street: a white stop bar across the exit lane and a STOP sign on the right as you leave
   for(const S of XSITES){if(!S.ex||!S.N||!S.U)continue;   /* the fast-food driveways (the shopping strips paint their own) */
     const N=S.N,dx=-N[0],dy=-N[1],rx=dy,ry=-dx,half=S.L/2,c=[S.x-N[0]*(S.D/2-1.1),S.y-N[1]*(S.D/2-1.1)],lw=Math.min(half-0.3,4.2);if(lw<1.5)continue;
@@ -17921,12 +17979,12 @@ const CW={o:null,tried:false,run:null,paid:false,paidT:0,gate:[0,0,0],gOpen:[0,0
 const CW_LANE=[-4.4,0,4.4],CW_GX=-44.6,CW_GZ=[-6.4,-2.0,2.4],CW_BELT=[-25.6,23.0];
 const cwMember=()=>OWN.cwm&&OWN.cwm>=(GT.day||1);
 function cwSite(){if(CW.o||CW.tried)return CW.o;if(!EDGES.length||!SCN.sm)return null;CW.tried=true;let best=null;
-  const C0=W2?W2C.FH:[-500,300],EL=EDGES.slice().sort((a,b)=>Math.hypot((a.a.x+a.b.x)/2-C0[0],(a.a.y+a.b.y)/2-C0[1])-Math.hypot((b.a.x+b.b.x)/2-C0[0],(b.a.y+b.b.y)/2-C0[1]));
+  const C0=KITW?[470,-225]:W2?W2C.FH:[-500,300],EL=EDGES.slice().sort((a,b)=>Math.hypot((a.a.x+a.b.x)/2-C0[0],(a.a.y+a.b.y)/2-C0[1])-Math.hypot((b.a.x+b.b.x)/2-C0[0],(b.a.y+b.b.y)/2-C0[1]));
   for(const e of EL.slice(0,400)){if(/xway|ramp|dirt|lane|aw|curb/.test(e.type||"")||e.ov||e.br||e.hz||e.fly||e.L<120)continue;const hw=hwOf(e);
     for(let u=45;u<e.L-45;u+=15){const p=eAt(e,u),q0=eAt(e,u-25),q1=eAt(e,u+30);if(Math.abs(wrapPi(q1.h-q0.h))>0.06)continue;const tx=Math.cos(p.h),ty=Math.sin(p.h);
       for(const sd of [1,-1]){const N=[-ty*sd,tx*sd],R=[N[1],-N[0]],O=[p.x+N[0]*(hw+1.2+64),p.y+N[1]*(hw+1.2+64)];let ok=true;
         /* the street side runs along local Z: the lot must line up with the road for its whole width */
-        for(let x=-62;x<=44&&ok;x+=5.5)for(let z=-11;z<=26;z+=4.5){const wx=O[0]+N[0]*x+R[0]*z,wy=O[1]+N[1]*x+R[1]*z;if(!ptClear(wx,wy,1.5)){ok=false;break}GREF=0;const G=groundAt(wx,wy);if(G.kind!=="grass"||Math.abs(G.h||0)>0.4){ok=false;break}}
+        for(let x=-62;x<=44&&ok;x+=5.5)for(let z=-11;z<=26;z+=4.5){const wx=O[0]+N[0]*x+R[0]*z,wy=O[1]+N[1]*x+R[1]*z;if(!ptClear(wx,wy,1.5)||inTC(wx,wy,130)){ok=false;break}GREF=0;const G=groundAt(wx,wy);if(G.kind!=="grass"||Math.abs(G.h||0)>0.4){ok=false;break}}
         if(!ok)continue;const d=Math.hypot(p.x-C0[0],p.y-C0[1]);if(!best||d<best.d)best={d,O,N,R,e,u,lim:e.lim||35}}}
     if(best&&best.d<600)break}
   if(!best)return null;const o=CW.o=best;GREF=0;o.g=groundAt(o.O[0],o.O[1]).h||0;o.W=(x,z)=>[o.O[0]+o.N[0]*x+o.R[0]*z,o.O[1]+o.N[1]*x+o.R[1]*z];o.hX=Math.atan2(o.N[1],o.N[0]);

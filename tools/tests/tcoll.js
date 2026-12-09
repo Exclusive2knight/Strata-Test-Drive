@@ -1,0 +1,5 @@
+// obstacles (posts, poles, walls, buildings) standing on a road's driving surface: should be 0
+(()=>{const seen=new Set(),bad=[];for(const L of COLL.g.values())for(const o of L){if(seen.has(o))continue;seen.add(o);
+  const x=o.x,y=o.y;if(!(roadDist(x,y,1)<=0.0))continue;GREF=0;const g=groundAt(x,y);if(!g||g.kind!=="road")continue;if(o.t==="b"&&o.hw<0.3&&o.hl>1.5)continue;if(o.t==="c"&&o.r<0.02)continue;if(o.what==="a bridge pier"&&inApt(x,y,0))continue;if(Object.values(RW_MASS).some(m=>m[3]===o.what))continue;   /* the airport deck's columns stand between its lower lanes; road-work machines stand in closed lanes */bad.push([o.t,o.tree?"tree":(o.what||o.k||""),Math.round(x),Math.round(y),o.r||[o.hl,o.hw]])}
+const by={};for(const b of bad){const k=Math.round(b[2]/250)*250+","+Math.round(b[3]/250)*250;by[k]=(by[k]||0)+1}
+return "obstacles on road: "+bad.length+" of "+seen.size+"\n"+JSON.stringify(Object.entries(by).sort((a,b)=>b[1]-a[1]).slice(0,25))+"\n"+JSON.stringify(bad.slice(0,25))})()

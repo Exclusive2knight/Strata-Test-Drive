@@ -37,8 +37,15 @@ proving ground, real 3D highway interchanges. Built region by region, each playa
       two neighbourhoods inside the loop, a winding country loop with villages outside. `join()` links any two road ends with two
       circular arcs of bent kit straights. 1520 pieces, 0 bad joints, 0 open ends; tgr 0, tovl 0, twater 0, tkit 0.15 m, tai 0 stuck.
 - [x] Animated water (wave trains, swell, ripples, Fresnel sky reflection, sun glints, rain).
-- [ ] Bring every existing place across: stores and dealers, gas stations, the mall, the airport, the Fort St garage, the car wash,
-      Tread Center, the proving ground, service plaza, parallel-parking block, start points.
+- [x] Places brought across: the airport (County Rd 40 to Dingell and Rogell), the mall (Grand River Ave through it), the Fort St
+      garage (its own block, kit driveways in and out), the car wash (downtown by the river), the service plaza (Woodward Ave south,
+      kit aprons over the kerb), the city park (the block under Jefferson Ave), the proving ground (farmland east of County Rd 5,
+      driveway in from it), dealers and gas stations (the lot builders). The parallel-parking street with chargers is now Park Ln in
+      Parkside, a subdivision off Woodward Ave north (island-divided entrance, res2p ring with parking both sides, cul-de-sac).
+- [x] Street names for kit roads (`kitNames`): straight-through edges chained into streets; I-38, downtown keeps the Westport names,
+      arterials, County Rds, village streets, County Rd 40 by the airport, Park Ln / Parkside Dr.
+- [ ] Start points (Spawn menu) other than downtown; the Jefferson Ave drawbridge (no lifting bridge in the kit world yet).
+- [x] New test `tcoll.js`: obstacles standing on a road's driving surface (0 outside work zones and the airport deck's columns).
 - [x] Full road kit received (473 pieces). The 47 pieces in use are byte-identical to it (the fixed versions). River crossings now use
       `bridge_river_city4_144` / `city2_144` (street-level steel girder bridges) instead of overpass decks with 7 m ramps.
 - [x] Freeway merges: ramp paths traced from the kit pieces' pavement (they cut across the gore before).

@@ -237,6 +237,21 @@ for k, nm in link.items():
         end = join(DIAM[k]["in"], MW[0], MW[1], 90.0, "city5_st96"); K.stubs.append(end)
         continue
     t = K.add("city4_to_city5_turnlane_48", DT_OUT[nm]); a = DIAM[k]["in"]; b = t["out"]
+    if nm == "N":
+        # Woodward Ave north: 250 m out of downtown, the island-divided entrance to Parkside, a little subdivision east of it
+        c = run(b, "city5_st96", 250.0); S = K.add("x_city5_subdivision_entry_T", c, via="leg_S"); b = S["leg_N"]
+        e = K.add("res2_subdivision_entry_36", S["leg_E"], via="out")["in"]
+        c = run(e, "res2_st96", 60.0); X1 = K.add("x_res2p_res2_4way", c, via="leg_W")
+        c = run(X1["leg_E"], "res2_st96", 260.0 - 49.2); X2 = K.add("x_res2p_res2_4way", c, via="leg_W")
+        c = run(X2["leg_E"], "res2_st96", 40.0); K.add("res2_culdesac", c)
+        # Park Ln: a parking street (cars parked along both kerbs, two of the spaces with chargers) that rings the middle street:
+        # out of each crossroads north and south, a 24 m corner, 212 m straight along, a corner back and into the other crossroads
+        R = 24.0
+        for lg, sg in (("leg_N", 1), ("leg_S", -1)):
+            c = run(X1[lg], "res2p_st96", 30.0); c = join(c, c["x"] + R, c["y"] + sg * R, 90.0, "res2p_st96")
+            c = run(c, "res2p_st96", X2[lg]["x"] - R - c["x"]); c = join(c, c["x"] + R, c["y"] - sg * R, 180.0 if sg > 0 else 0.0, "res2p_st96")
+            fill(c, X2[lg], "res2p_st96")
+            if sg > 0: K.park = {"x": (X1[lg]["x"] + X2[lg]["x"]) / 2, "y": c["y"] + 0.0}
     mx, my = (a["x"] + b["x"]) / 2, (a["y"] + b["y"]) / 2
     join_to(a, b, "city5_st96", via=[(mx, my, hd(b["x"] - a["x"], b["y"] - a["y"]))])
 
@@ -308,3 +323,11 @@ w = M["leg_N"]                                        # heading west: the four-l
 c = join(w, SD[0] + 360, w["y"], 270.0, "city4_st96"); end = join(c, SD[0], SD[1], 180.0, "city4_st96"); K.stubs.append(end)   # straight along, then one curve south
 e_ = M["leg_S"]                                       # heading east to Rogell Dr: narrowing to two lanes before it
 c = join(e_, SR[0] - 360, e_["y"], 90.0, "city4_st96"); end = join(c, SR[0], SR[1] + 48, 180.0, "city4_st96"); end = K.add("city4_to_city2_narrow_48", end)["out"]; K.stubs.append(end)
+
+# ---------------------------------------------------------------- places from the old map, given spots on this one
+# the service plaza (fuel and fast chargers): beside Woodward Ave south of downtown, on the side with room; the game picks the side
+K.pad = {"x": 0.0, "y": -2050.0}
+# the city park: one downtown block (north of Main St, between Cass Ave and Park Ave, under Jefferson Ave), its lawn inside the sidewalks
+K.citypark = [XS(1) + 12.0, XS(2) - 12.0, NORTH[2] + 12.0, NORTH[1] - 12.0]
+# the proving ground: on open farmland east of County Rd (the country loop's east side), its driveway in from that road
+K.tc = {"x0": 3700.0, "y0": -1500.0}
