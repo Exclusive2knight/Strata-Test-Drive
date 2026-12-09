@@ -21,7 +21,7 @@ def run(a, base, L):
 
 def fill(a, b, base): return run(a, base, dist(a, b))
 
-MINR = {"city2_st96": 24, "res2_st96": 22, "rural2_st96": 45, "city4_st96": 60, "city5_st96": 70, "fwy3g_st96": 450}
+MINR = {"city2_st96": 24, "res2_st96": 22, "rural2_st96": 45, "rural2p_st96": 45, "city4_st96": 60, "city5_st96": 70, "fwy3g_st96": 450}
 ARCS = []
 
 def arc(cur, base, P, T, Q):
@@ -338,8 +338,9 @@ for n, k in enumerate(order):
         p_in, p_out = (Tq["leg_N"], Tq["leg_S"]) if dist(a, Tq["leg_N"]) < dist(a, Tq["leg_S"]) else (Tq["leg_S"], Tq["leg_N"])
         join_to(a, p_in, "rural2_st96", via=wiggle(a, p_in, 1, 100)); join_to(p_out, b, "rural2_st96", via=wiggle(p_out, b, 1, 100))
         c = run(Tq["leg_E"], "rural2_st96", 160.0); mountain(c, h_out)
-    else:
-        join_to(a, b, "rural2_st96", via=wiggle(a, b, 2, 160))
+    else:              # a passing zone the whole way between the crossroads (dashed centre line: overtake when the other lane is clear)
+        p0 = K.add("rural2_to_passing_12", a)["out"]; p1 = K.add("rural2_passing_end_12", b, via="out")["in"]
+        join_to(p0, p1, "rural2p_st96", via=wiggle(a, b, 2, 160))
 print("tightest arcs:", sorted(ARCS, key=lambda q: q[1] / MINR.get(q[0], 20))[:3])
 
 # ---------------------------------------------------------------- Strata Metro Airport, south of the country loop
