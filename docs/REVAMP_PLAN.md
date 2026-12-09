@@ -26,6 +26,9 @@ Owner's rules that still apply:
 - Colour grading per weather/time of day, better anti-aliasing (TAA on Ultra), screen-space reflections on wet roads (Ultra).
 - Volumetric-looking fog banks, rain streaks on the windshield from inside the car, snow buildup.
 - Performance budget check on Low/Medium after every change (`tools/tests/tcpu.js`, draw-call count).
+- [x] Colour grading by time of day and weather (High/Ultra; Settings > Graphics > Colour grading).
+- [x] Wet kit roads: darker, mirror the sky, long warm streaks from the streetlights at night.
+- [x] Steep banks show earth and bare rock.
 
 ## Stage 3 · New world (see `NEW_WORLD_PLAN.md`)
 Big city with river and bridges, second city, East Coast-style small town, farmland, the mountain,
@@ -66,6 +69,7 @@ proving ground, real 3D highway interchanges. Built region by region, each playa
 - [x] Bent kit straights are sliced before bending (they drew as straight chords: up to 14 m off on tight bends, kinks on the freeway).
 - [x] Builders keep off the kit's real pavement: per-road kit widths (kw) and boxes round junctions / terminals / merges / bridges (ex);
       footprints checked all the way round, not just at the corners. World bounds follow the layout. Drives start downtown.
+- [x] Five footbridges over I-38 (walkable: stairs, deck, railings; piers kept off the lanes, `tcoll` 0).
 - [ ] Mountain, small town, second city (the kit has the pieces now: crest/sag, rural2 curves, forest roads, tunnels, viaducts, freeway river bridges).
 
 ### Road rules (owner's requirement, checked on every region before it lands)
