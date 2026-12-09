@@ -6581,7 +6581,7 @@ function dmgInto(cm){const D=car.dmg;if(!D||st.walk)return;if(!DMAT.myPaint)DMAT
   if(D.f>0.75&&st.power!==false){const t=performance.now()/1000;if(!DMAT.smokeD)DMAT.smokeD=[[0.08,0.08,0.09],null,0,1,0.45];for(let k=0;k<6;k++){const ph=(t*0.7+k/6)%1,p=M4.p(cm,[Math.sin(k*2.1)*0.3,0.9+ph*2.2,-hl+0.7]),sz=0.25+ph*0.9;oBox("smokeD",p[0]+ph*0.6,-p[2],p[1],sz,sz,sz,k,0)}}
   // the crack overlay in the cockpit view
   let cr=$("crackFx");const on=D.f>0.45&&st.cam===1&&!st.walk;if(on&&!cr){cr=document.createElement("div");cr.id="crackFx";cr.innerHTML=`<svg viewBox="0 0 100 60" preserveAspectRatio="none"><g stroke="rgba(235,245,250,.55)" stroke-width=".18" fill="none"><path d="M62 18 L70 6 M62 18 L78 14 L92 9 M62 18 L74 24 L88 30 M62 18 L60 4 M62 18 L52 10 L44 4 M62 18 L55 26 L48 36 M62 18 L66 30 L70 42 M70 6 L74 1 M78 14 L83 20 M74 24 L79 19 M55 26 L50 22 M66 30 L61 33"/><circle cx="62" cy="18" r="1.6"/><circle cx="62" cy="18" r="3.4" stroke-dasharray=".6 .9"/></g></svg>`;document.body.appendChild(cr)}if(cr)cr.hidden=!on}
-function dmgReset(){DENTS.list=[];dentsSync();car.dmg={f:0,r:0,l:0,rt:0,wheel:[0,0,0,0],lamp:[1,1,1,1],rad:0}}
+function dmgReset(){DENTS.list=[];dentsSync();car.hail=0;car.dmg={f:0,r:0,l:0,rt:0,wheel:[0,0,0,0],lamp:[1,1,1,1],rad:0}}
 function dmgHit(v,what){if(!car.dmg||!car.dmg.wheel)dmgReset();const D=car.dmg;dmgClean(D);if(!isFinite(v))return;const amt=clamp((v-1.6)/12,0,1);if(amt<=0)return;
   let z,lx=car.vx>=0?BODY_HL:-BODY_HL,ly=0;const cp=sys.hitCp&&performance.now()-sys.hitCpT<80?sys.hitCp:null;
   if(cp){const c=Math.cos(car.psi),s_=Math.sin(car.psi),dx=cp[0]-car.px,dy=cp[1]-car.py;lx=dx*c+dy*s_;ly=-dx*s_+dy*c}
@@ -7499,7 +7499,17 @@ const WXR={wind:[0,0],spd:0,dir:Math.random()*6.283,base:3,gt:0,g:0,gT:0,snow:0,
 function wxOn(){return st.wxReal!==false}
 function windOn(){return wxOn()&&st.wind!==false}
 function snowAccOn(){return wxOn()&&st.snowAcc!==false}
-function wxRealTick(dt){const R=WXR,w=WX.w,cur=WX.cur,wet=cur==="rain"||cur==="snow";
+/* revamp: hail. A strong warm-weather thunderstorm now and then drops hail for half a minute or so: it drums on the roof and leaves the
+   car's body panels dimpled (out in the open; under a bridge, in a tunnel or a garage you're safe). The dimples cost money at the body shop */
+const HAIL={on:0,t:90,hits:0};
+function hailTick(dt){const R=WXR;if(!wxOn()){HAIL.on=0;return}
+  if(HAIL.on>0){HAIL.on-=dt;const cover=tunAt(car.px,car.py)||(typeof inGarage==="function"&&inGarage(car.px,car.py))||onDeckBelow();
+    if(!cover&&!st.walk){HAIL.hits+=dt*(0.6+Math.abs(car.vx)*0.04);if(HAIL.hits>3){HAIL.hits=0;car.hail=Math.min(1,(car.hail||0)+0.03)}}
+    if(au.ctx&&Math.random()<dt*22&&!cover)try{beep(1800+Math.random()*1600,.012,"square",(st.cam===1?0.05:0.02)*Math.random())}catch(e){}
+    if(HAIL.on<=0)toast("🌩️ The hail has passed"+(car.hail>0.05?` · your car has hail damage (${Math.round(car.hail*100)}%)`:""));return}
+  if(R.storm>0.55&&WX.cur==="rain"&&ambF()>48){HAIL.t-=dt;if(HAIL.t<=0){HAIL.t=240+Math.random()*400;HAIL.on=25+Math.random()*35;toast("🌩️ Hail! Get under cover if you can: a bridge, a gas station canopy, a garage")}}}
+function onDeckBelow(){for(const e of gAt(GRID.e,car.px,car.py)){if(!(e.ov||e.kitZ))continue;const p=eProj(e,car.px,car.py);if(Math.abs(p.t)<(e.kw||e.W||8)&&ez(e,p.u)>(car.zb||0)+3)return true}return false}
+function wxRealTick(dt){try{hailTick(dt)}catch(e){console.error(e)}const R=WXR,w=WX.w,cur=WX.cur,wet=cur==="rain"||cur==="snow";
   const want=!wxOn()?0:st.weather==="storm"||st.weather==="blizzard"?1:st.weather==="auto"?(WX.stormy||0):0;
   R.storm+=(want*(wet?w:0)-R.storm)*Math.min(1,dt/10);
   const mean=({clear:3.2,fog:1.2,rain:6,snow:4.5})[cur]||3;
@@ -7682,7 +7692,8 @@ function pudBuild(){const G_=new Map(),GR=new Map();let n=0;const put=(M,q)=>{co
   for(const H of BUMPS.holes){const p=ePt(H.e,H.u,H.t);put(G_,{x:p[0],y:p[1],z:(H.e.hz?ez(H.e,H.u):0)-H.dp*0.6,r:H.r*1.05,h:p[2],k:"hole"});n++}
   PUD.grid=G_;PUD.gr=GR;PUD.n=n}
 function pudAt(x,y){if(!PUD.grid)return null;const sc=pudScale();if(sc<0.05)return null;const cx=Math.floor(x/25),cy=Math.floor(y/25);for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){const L=PUD.grid.get((cx+i)+","+(cy+j));if(!L)continue;for(const q of L){const rq=q.r*sc;if((q.x-x)**2+(q.y-y)**2<rq*rq)return q}}return null}
-function onDeckAt(x,y){for(const e of gAt(GRID.e,x,y)){if(!e.br&&!e.ov)continue;const p=eProj(e,x,y);if(Math.abs(p.t)<e.W+1&&(e.br?Math.abs(p.u-e.br.uc)<e.br.half+20:overDeck(e,p.u)))return true}return false}
+function onDeckAt(x,y){for(const e of gAt(GRID.e,x,y)){if(e.kit&&(e.kspan||e.kitZ)){const p=eProj(e,x,y);if(Math.abs(p.t)<(e.kw||e.W||8)+1&&(e.kspan&&p.u>e.kspan[0]&&p.u<e.kspan[1]||e.kitZ&&ez(e,p.u)>2.5))return true;continue}   /* revamp: the kit's bridges and overpass decks freeze first too */
+  if(!e.br&&!e.ov)continue;const p=eProj(e,x,y);if(Math.abs(p.t)<e.W+1&&(e.br?Math.abs(p.u-e.br.uc)<e.br.half+20:overDeck(e,p.u)))return true}return false}
 function wxWheels(){const rain=WTR.lvl>0.3&&!WTR.ice,snow=WTR.ice,hi=summitIce();car.wxMu=car.wxMu||[1,1,1,1];if(TUN.g&&!st.walk&&Math.abs(car.px-TUN.xc)<TUN.Wc&&car.py>TUN.y0+20&&car.py<TUN.y1-20){car.wxMu.fill(1);car.aqua=0;return}if(hi&&!st.walk){car.wxMu.fill(hi);car.aqua=0;const now=performance.now();if(now-(PUD.seen.s||0)>20000){PUD.seen.s=now;toast(hi<0.4?"🧊 Ice on the summit road: chains or winter tyres, and go gently":"❄️ Frost on the mountain this early: careful on the bends")}return}if(!rain&&!snow||st.walk){car.wxMu.fill(1);car.aqua=0;return}if(!PUD.grid)pudBuild();
   const c=Math.cos(car.psi),s_=Math.sin(car.psi),v=Math.abs(car.vx);let aq=0,ice=0;
   for(let i=0;i<4;i++){const [x,y]=WPOS[i],wx=car.px+c*x-s_*y,wy=car.py+s_*x+c*y,q=pudAt(wx,wy);let m=1;
@@ -8785,7 +8796,7 @@ function w2LifeTick(dt){if(!W2)return;let b=null;
   try{busTick(dt)}catch(e){console.error(e)}try{hvTick(dt)}catch(e){console.error(e)}try{hillTick()}catch(e){console.error(e)}try{wzTick()}catch(e){console.error(e)}
   try{b=dtTick(dt)||dealTick()||estGateTick(dt)}catch(e){console.error(e)}plBtn(b&&b[0],b&&b[1])}
 Object.assign(DMAT,{dbLit:[[1,0.12,0.08],[1.6,0.1,0.05]],busRL:[[1,0.12,0.08],[1.8,0.12,0.06]],busAL:[[1,0.6,0.08],[2.2,1.2,0.08]],busA:[[0.5,0.3,0.04],null,0.6,40],busR:[[0.45,0.05,0.04],null,0.6,40],busY:[[0.98,0.72,0.05],null,0.4,30],
-  boatW:[[0.93,0.93,0.9],null,0.5,40],boatB:[[0.12,0.22,0.42],null,0.4,30],vest:[[1,0.55,0.05],[0.25,0.12,0]],dbDeck:[[0.32,0.33,0.35],null,0.15,10],wireD:[[0.04,0.04,0.04],null,0.4,40],patchN:[[0.07,0.07,0.075],null,0.2,20],flood:[[0.1,0.13,0.15],null,1.6,120],spray:[[0.82,0.88,0.92],[0.15,0.18,0.2],0.8,60],haze:[[0.75,0.78,0.7],null,0.1,10],cut:[[0.04,0.04,0.04],null,0.1,10],pitW:[[0.3,0.22,0.15],null,0.05,8],pitF:[[0.22,0.16,0.11],null,0.05,8],pipe:[[0.22,0.24,0.26],null,0.6,40],clamp:[[0.75,0.76,0.78],null,1.2,90],spoil:[[0.36,0.27,0.18],null,0.05,8],spark:[[1,0.85,0.4],[6,4.5,1.6]]});
+  boatW:[[0.93,0.93,0.9],null,0.5,40],boatB:[[0.12,0.22,0.42],null,0.4,30],vest:[[1,0.55,0.05],[0.25,0.12,0]],dbDeck:[[0.32,0.33,0.35],null,0.15,10],wireD:[[0.04,0.04,0.04],null,0.4,40],hail:[[0.92,0.95,0.98],[0.25,0.27,0.3],0.9,80],patchN:[[0.07,0.07,0.075],null,0.2,20],flood:[[0.1,0.13,0.15],null,1.6,120],spray:[[0.82,0.88,0.92],[0.15,0.18,0.2],0.8,60],haze:[[0.75,0.78,0.7],null,0.1,10],cut:[[0.04,0.04,0.04],null,0.1,10],pitW:[[0.3,0.22,0.15],null,0.05,8],pitF:[[0.22,0.16,0.11],null,0.05,8],pipe:[[0.22,0.24,0.26],null,0.6,40],clamp:[[0.75,0.76,0.78],null,1.2,90],spoil:[[0.36,0.27,0.18],null,0.05,8],spark:[[1,0.85,0.4],[6,4.5,1.6]]});
 // a plain board: lines of [text, size]
 const boardPaint=(bg,fg,lines)=>(x,W,H)=>{x.fillStyle=bg;x.fillRect(0,0,W,H);x.strokeStyle=fg;x.lineWidth=H*0.035;x.strokeRect(H*0.05,H*0.05,W-H*0.1,H-H*0.1);x.fillStyle=fg;x.textAlign="center";x.textBaseline="middle";
   const tot=lines.reduce((a,l)=>a+(l[1]||1),0);let y=H*0.08;for(const [t,k] of lines){const h=(H*0.84)*(k||1)/tot;x.font=`800 ${Math.round(h*0.72)}px system-ui,sans-serif`;x.fillText(t,W/2,y+h/2,W*0.9);y+=h}};
@@ -12302,7 +12313,7 @@ const SHOP_ITEMS={grocery:[["Groceries for the week","Fills the trunk",86.4,"car
   cafe:[["Iced coffee","Medium, cream and sugar",3.79],["Hot coffee","Medium, original blend",2.89],["Donuts","Half dozen",8.99],["Sausage, egg & cheese","On an English muffin",5.29]],
   diner:[["Footlong sub","Turkey, cheddar, veggies",11.49],["6-inch sub","Italian B.M.T.",7.29],["Cookies","Three, chocolate chip",2.99],["Fountain drink","30 oz",2.49]]};
 const SHOP={store:null,open:false};
-function dmgCost(){const d=car.dmg||{};return Math.round((((d.f||0)+(d.r||0)+(d.l||0)+(d.rt||0))*1800+(d.rad?650:0)+(DENTS&&DENTS.list?DENTS.list.length*90:0)))}
+function dmgCost(){const d=car.dmg||{};return Math.round((car.hail||0)*3200+(((d.f||0)+(d.r||0)+(d.l||0)+(d.rt||0))*1800+(d.rad?650:0)+(DENTS&&DENTS.list?DENTS.list.length*90:0)))}
 function shopItems(R){if(R.type!=="tire")return SHOP_ITEMS[R.type].map(([n,d,p,k])=>({n,d,p,fn:()=>{if(k==="cargo")st.cargoKg=Math.min(400,(st.cargoKg||0)+25)}}));
   const T=TRIMS[st.trim],big=T.mass>2300,mult=big?1.45:T.real&&/Lexus|Lincoln|Cadillac|Audi|Volvo/.test(T.group||"")?1.25:1,carNear=Math.hypot(car.px-R.ac,car.py-R.S.y)<90;
   const GW=garageCur(),WW=wearOf(GW),SV=f=>{f();garageSave();wearRefresh()};
@@ -20298,7 +20309,7 @@ function slLights(){SLU.fill(0);const nt=clamp(1-(GT.D??1)*1.4,0,1);if(nt>0.02&&
   if(U.uSL)gl.uniform4fv(U.uSL,SLU)}
 // people (on foot, on bikes, in cars), deer, cones and falling rain / snow for this frame
 let dynFrame=-1;
-function dynBuild(eye,cm){if(dynFrame===GFX.frame)return;dynFrame=GFX.frame;CHARS=[];const ex=eye[0],ey=-eye[2],near=(x,y,r)=>(x-ex)*(x-ex)+(y-ey)*(y-ey)<r*r;try{gridDraw(ex,ey)}catch(e){console.error(e)}try{ucutDraw(ex,ey)}catch(e){console.error(e)}if(W2)try{w2Dyn(near)}catch(e){console.error(e)}
+function dynBuild(eye,cm){if(dynFrame===GFX.frame)return;dynFrame=GFX.frame;CHARS=[];const ex=eye[0],ey=-eye[2],near=(x,y,r)=>(x-ex)*(x-ex)+(y-ey)*(y-ey)<r*r;try{gridDraw(ex,ey)}catch(e){console.error(e)}if(HAIL.on>0){const t=performance.now()/1000,ez_=eye[1];for(let i=0;i<220;i++){const a=i*2.399,r=3+((i*37)%29),x=ex+Math.cos(a)*r,y=ey+Math.sin(a)*r,h=((ez_+14)-((t*16+i*1.7)%20));if(h>-1)dBox("hail",x,y,h,0.06,0.06,0.06,0)}}   /* hailstones round the camera */try{ucutDraw(ex,ey)}catch(e){console.error(e)}if(W2)try{w2Dyn(near)}catch(e){console.error(e)}
   for(const H of OPEN_HOUSES){const g=H.gdoor;if(!g||!near(g.x,g.y,160))continue;dBox("gdoor",g.x,g.y,g.open*2.15,5.3,2.28,0.08,g.h);if(H.i!==HOME.i&&near(H.door0[0],H.door0[1],90)){const q=H.P(H.ox-1.6,H.D2+3.2);dBox("post",q[0],q[1],0,0.06,1.1,0.06,H.a);dBox("forsale",q[0],q[1],0.75,0.7,0.45,0.04,H.a)}}
   for(const p of peds)if(near(p.wx,p.wy,170)){p.dF=GFX.frame;if(p.mode!=="down"&&near(p.wx,p.wy,90)){if(p.mk===undefined){const r=Math.random();p.mk=pplPick();p.dog=Math.random()<0.18?(Math.random()<0.5?"Dog_Golden":"Dog_Brown"):null;p.sd=Math.random()}
     if(charQueue(p.mk,p.wx,p.wy,p.wz||0,p.wh,Math.abs(p.v??1.2),p.sd,p.waveT>st.clock&&Math.abs(p.v||0)<0.3?"wave":null)){if(p.dog){const c=Math.cos(p.wh),s_=Math.sin(p.wh);charQueue(p.dog,p.wx+c*0.9-s_*0.5,p.wy+s_*0.9+c*0.5,p.wz||0,p.wh,Math.abs(p.v??1.2),p.sd+0.3)}continue}}personInto(p.wx,p.wy,p.wz,p.wh,p.ph,p,p.mode==="down"?"down":"walk")}
