@@ -232,6 +232,22 @@ def ang_from(p, q): return hd(q[0] - p[0], q[1] - p[1])
 left = set(DIAM); link = {}
 for nm, hdg in (("N", TH), ("E", TH + 90), ("S", TH + 180), ("W", TH + 270)):
     k = min(left, key=lambda k: abs(((ang_from(C0, DIAM[k]["c"]) - hdg + 180) % 360) - 180)); left.discard(k); link[k] = nm
+def suburb(entry, D=160.0):
+    """a grid of x_res2_4way crossroads D apart, entered from `entry` (a RES2 end heading in); cul-de-sacs off the outside"""
+    hw = 22.75; gap = D - 2 * hw; X = {}
+    X[0, 0] = K.add("x_res2_4way", run(entry, "res2_st96", 60.0), via="leg_E")
+    for i in (1, 2): X[i, 0] = K.add("x_res2_4way", run(X[i - 1, 0]["leg_W"], "res2_st96", gap), via="leg_E")
+    for i in range(3):
+        X[i, 1] = K.add("x_res2_4way", run(X[i, 0]["leg_N"], "res2_st96", gap), via="leg_S")
+        X[i, -1] = K.add("x_res2_4way", run(X[i, 0]["leg_S"], "res2_st96", gap), via="leg_N")
+    for j in (1, -1):
+        for i in (0, 1): fill(X[i, j]["leg_W"], X[i + 1, j]["leg_E"], "res2_st96")
+    def cds(leg, L): K.add("res2_culdesac", run(leg, "res2_st96", L))
+    for j in (-1, 0, 1): cds(X[2, j]["leg_W"], 70.0)
+    for i in range(3): cds(X[i, 1]["leg_N"], 60.0); cds(X[i, -1]["leg_S"], 60.0)
+    for j in (1, -1): cds(X[0, j]["leg_E"], 30.0)
+    return X
+
 # the Somerset Collection mall, on the road from downtown to the west interchange. Its six-lane Grand River Ave runs due east-west through the
 # middle of it (the mall model can't turn) and is the game's own road (the model was made round it): the kit brings a road to each end.
 # Old map: mall centre (-3100, 0), the boulevard from x = -2710 (east end) to -3600 (west end). Here the centre is MC.
@@ -259,6 +275,10 @@ for k, nm in link.items():
             c = run(c, "res2p_st96", X2[lg]["x"] - R - c["x"]); c = join(c, c["x"] + R, c["y"] - sg * R, 180.0 if sg > 0 else 0.0, "res2p_st96")
             fill(c, X2[lg], "res2p_st96")
             if sg > 0: K.park = {"x": (X1[lg]["x"] + X2[lg]["x"]) / 2, "y": c["y"] + 0.0}
+        # Maple Grove, a suburb west of Woodward Ave further north: an island-divided entrance, then a 3 x 3 grid of residential
+        # streets (blocks 160 m apart) with cul-de-sacs off every outer side
+        c = run(b, "city5_st96", 300.0); S2 = K.add("x_city5_subdivision_entry_T", c, via="leg_N"); b = S2["leg_S"]
+        suburb(K.add("res2_subdivision_entry_36", S2["leg_E"], via="out")["in"])
     mx, my = (a["x"] + b["x"]) / 2, (a["y"] + b["y"]) / 2
     join_to(a, b, "city5_st96", via=[(mx, my, hd(b["x"] - a["x"], b["y"] - a["y"]))])
 
