@@ -212,11 +212,13 @@ def graph(K, names=None):
         if key(s) in jin: pts += jin[key(s)][:-1]
         pts.append((s["x"], s["y"], s["z"])); done.add(key(s))
         cur = mate.get(key(s)) if s["pi"] not in linear else s
-        prof = s["prof"]; end = None; profs_seen = {prof}
+        prof = s["prof"]; end = None; profs_seen = {prof}; plen = {}
         while cur is not None and cur["pi"] in linear:
             done.add(key(cur))
             profs_seen |= {c["prof"] for c in byp[cur["pi"]]}
             cl, n0, n1 = centreline(K, cur["pi"])
+            Lc = sum(math.hypot(cl[i + 1][0] - cl[i][0], cl[i + 1][1] - cl[i][1]) for i in range(len(cl) - 1))
+            for c in byp[cur["pi"]]: plen[c["prof"]] = plen.get(c["prof"], 0) + Lc / len(byp[cur["pi"]])   # (a transition piece counts half to each)
             if cur["name"] != n0: cl = cl[::-1]
             pts += [p for p in cl[1:]]
             other = next(c for c in byp[cur["pi"]] if c is not cur); done.add(key(other))
@@ -237,7 +239,7 @@ def graph(K, names=None):
         if len(P) < 2: continue
         # the lane layout of the narrowest profile the road runs through (a four-lane street that narrows to two is modelled as two)
         if profs_seen:
-            prof = min(profs_seen, key=lambda q: (LANES.get(q, 9), 0 if q == "CITY4" else 1))
+            prof = min(profs_seen, key=lambda q: (LANES.get(q, 9), -plen.get(q, 0) if q in ("CITY4", "CITY5") else 0, 0 if q == "CITY4" else 1))   # revamp: of profiles with as many lanes, the one most of it is (a five-lane street with a short four-lane end is a five-lane street: its lanes sit 1.8 m further out)
         typ, o = PROF.get(prof, ("road", {}))
         # one-way roads run the way the traffic flows: a junction's "in" connector takes traffic into the junction, an open end's "out" lets it leave
         if prof in ONEWAY and ((s["pi"] not in linear and s.get("flow") == "in") or (s["pi"] in linear and s.get("flow") == "out")): P = P[::-1]

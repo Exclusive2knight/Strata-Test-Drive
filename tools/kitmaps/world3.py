@@ -523,4 +523,4 @@ K.pad = {"x": 0.0, "y": -2050.0}
 # the city park: one downtown block (north of Main St, between Cass Ave and Park Ave, under Jefferson Ave), its lawn inside the sidewalks
 K.citypark = [XS(1) + 12.0, XS(2) - 12.0, NORTH[2] + 12.0, NORTH[1] - 12.0]
 # the proving ground: on open farmland east of County Rd (the country loop's east side), its driveway in from that road
-K.tc = {"x0": 3700.0, "y0": -1500.0}
+K.tc = {"x0": 3990.0, "y0": -1500.0}           # (east of County Rd 4, which the cloverleaf pushed out)
