@@ -9,4 +9,6 @@
   for(let k=0;k<4000&&GIG.job;k++){const S=GIG.job.stops[GIG.job.i];if(!S)break;if(Math.hypot(car.px-S.x,car.py-S.y)>3)tp(S.x,S.y);gigTick(0.05)}out.push("trash done "+!GIG.job+" paid "+(ECON.cash-c0).toFixed(0));
   setTrim("wk_sweeper_m",true);await new Promise(r=>setTimeout(r,300));st.power=true;st.started=true;GIG.svc="sweep";GIG.offer=null;gigOffer();O=GIG.offer;out.push("sweep offer: "+(O?O.stops.length+" points $"+O.pay:"none"));c0=ECON.cash;gigAccept();
   for(let k=0;k<400&&GIG.job;k++){const S=GIG.job.stops[GIG.job.i];if(!S)break;tp(S.x,S.y);car.vx=3;gigTick(0.05)}out.push("sweep done "+!GIG.job+" paid "+(ECON.cash-c0).toFixed(0));
+  setTrim("city_bus_m",true);await loadModel("city_bus");await new Promise(r=>setTimeout(r,500));st.power=true;st.started=true;GIG.svc="bus";GIG.offer=null;tp(0,0);gigOffer();O=GIG.offer;out.push("bus offer: "+(O?O.stops.length+" stops, "+O.stops[0].label+" $"+O.pay:"none"));c0=ECON.cash;gigAccept();
+  for(let k=0;k<4000&&GIG.job;k++){const S=GIG.job.stops[GIG.job.i];if(!S)break;if(Math.hypot(car.px-S.x,car.py-S.y)>3)tp(S.x,S.y);gigTick(0.05)}out.push("bus done "+!GIG.job+" paid "+(ECON.cash-c0).toFixed(0));
   return out.join("\n")})()
