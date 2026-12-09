@@ -16,7 +16,7 @@ import os as _os
 if _os.path.exists("props/kitmap.json"):
     import json as _json
     _k = _json.load(open("props/kitmap.json"))
-    html = html.replace("/*KIT_MAP*/null", _json.dumps({"nodes": _k["nodes"], "edges": _k["edges"], "place": _k["place"], "water": _k.get("water") or [], "city": _k.get("city"), "ex": _k.get("ex") or [], "start": _k.get("start"), "airport": _k.get("airport"), "mall": _k.get("mall"), "garage": _k.get("garage"), "park": _k.get("park"), "pad": _k.get("pad"), "citypark": _k.get("citypark"), "tc": _k.get("tc"), "drawbridge": _k.get("drawbridge")}, separators=(",", ":")))
+    html = html.replace("/*KIT_MAP*/null", _json.dumps({"nodes": _k["nodes"], "edges": _k["edges"], "place": _k["place"], "water": _k.get("water") or [], "city": _k.get("city"), "ex": _k.get("ex") or [], "start": _k.get("start"), "airport": _k.get("airport"), "mall": _k.get("mall"), "garage": _k.get("garage"), "park": _k.get("park"), "pad": _k.get("pad"), "citypark": _k.get("citypark"), "tc": _k.get("tc"), "drawbridge": _k.get("drawbridge"), "mtn": _k.get("mtn")}, separators=(",", ":")))
 if _os.path.exists("props/kitold.json"):
     _kj = json.load(open("props/kitold.json")).get("kj", [])
     _j = [round(v, 2) for q in _kj for v in q]

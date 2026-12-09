@@ -301,6 +301,26 @@ for k in order:
     vh_ = h_out + rnd.choice([-1, 1]) * rnd.uniform(25, 55); vx, vy = dirv(vh_); r2 = rnd.uniform(450, 950); vs = rnd.uniform(160, 320)
     if k == SOUTH_K: continue                     # the southern crossroads leads to the airport instead (below)
     village(J[k]["leg_N"], (J[k]["leg_N"]["x"] + vx * r2, J[k]["leg_N"]["y"] + vy * r2), vs)
+def mountain(entry, D):
+    """Strata Peak: a T at the foot of a mountain, then two switchback roads climb its face from the T's two legs (four legs of three
+    4 m rises each, 180-degree hairpins of two 90-degree r18 turns with 48 m between them), meeting across the top 48 m up. D: uphill"""
+    ux, uy = dirv(D); fx, fy = entry["x"] + ux * 180, entry["y"] + uy * 180
+    T = K.start("x_rural2_T", fx, fy, (D + 90) % 360)                     # leg_E (the stem) faces back down to the entry road
+    join(entry, T["leg_E"]["x"], T["leg_E"]["y"], (T["leg_E"]["h"] + 180) % 360, "rural2_st96")
+    def climb(c, first_left):
+        c = run(c, "rural2_st96", 50.0); left = first_left
+        for leg in range(4):
+            for _ in range(3): c = K.add("rural2_rise4_96", c)["out"]
+            if leg == 3: break
+            turn = (lambda q: K.add("rural2_c90r18", q, via="out")["in"]) if left else (lambda q: K.add("rural2_c90r18", q)["out"])
+            c = turn(c); c = run(c, "rural2_st96", 48.0); c = turn(c); left = not left
+        return c
+    a = climb(T["leg_N"], True); b = climb(T["leg_S"], False)        # leg_N heads right of D (uphill on its left), leg_S left of D
+    fill(a, b, "rural2_st96")
+    K.mtn = {"x": fx, "y": fy, "h": D}
+    return T
+
+MT_N = min((n for n in range(len(order)) if n % 2 == 1), key=lambda n: abs(((ang_from(C0, ((J[order[n]]["leg_S"]["x"] + J[order[(n + 1) % len(order)]]["leg_S"]["x"]) / 2, (J[order[n]]["leg_S"]["y"] + J[order[(n + 1) % len(order)]]["leg_S"]["y"]) / 2)) - 315 + 180) % 360) - 180))
 for n, k in enumerate(order):
     k2 = order[(n + 1) % len(order)]
     a = facing(J[k], ang_from((J[k]["leg_S"]["x"], J[k]["leg_S"]["y"]), (J[k2]["leg_S"]["x"], J[k2]["leg_S"]["y"])))
@@ -312,6 +332,12 @@ for n, k in enumerate(order):
         join_to(a, p_in, "rural2_st96", via=wiggle(a, p_in, 1, 120)); join_to(p_out, b, "rural2_st96", via=wiggle(p_out, b, 1, 120))
         va = h_out + rnd.uniform(-40, 40); qx, qy = dirv(va); rr = rnd.uniform(400, 800)
         village(Tq["leg_E"], (mx + qx * rr, my + qy * rr), rnd.uniform(180, 300))
+    elif n == MT_N:    # Strata Peak, out past this stretch: a T on the country road and a road out to the mountain's foot
+        mx, my = (a["x"] + b["x"]) / 2, (a["y"] + b["y"]) / 2; h_out = ang_from(C0, (mx, my)); ox, oy = dirv(h_out); mx += ox * 200; my += oy * 200
+        Tq = K.start("x_rural2_T", mx, my, (h_out - 90) % 360)
+        p_in, p_out = (Tq["leg_N"], Tq["leg_S"]) if dist(a, Tq["leg_N"]) < dist(a, Tq["leg_S"]) else (Tq["leg_S"], Tq["leg_N"])
+        join_to(a, p_in, "rural2_st96", via=wiggle(a, p_in, 1, 100)); join_to(p_out, b, "rural2_st96", via=wiggle(p_out, b, 1, 100))
+        c = run(Tq["leg_E"], "rural2_st96", 160.0); mountain(c, h_out)
     else:
         join_to(a, b, "rural2_st96", via=wiggle(a, b, 2, 160))
 print("tightest arcs:", sorted(ARCS, key=lambda q: q[1] / MINR.get(q[0], 20))[:3])
