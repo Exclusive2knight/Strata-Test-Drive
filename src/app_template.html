@@ -3152,12 +3152,12 @@ function eAt(e,u){if(u<0){const p=eAt(e,0);return {x:p.x+Math.cos(p.h)*u,y:p.y+M
 function ePt(e,u,t){const p=eAt(e,u);return [p.x-Math.sin(p.h)*t,p.y+Math.cos(p.h)*t,p.h]}
 // nearest point on an edge's centre line (straight lines run on past both ends): u along, t sideways (+ = left of the edge direction)
 function eProj(e,px,py){let best=null,bd=Infinity;const S=e.S,n=S.length;
-  for(let i=0;i<n;i++){const g=S[i];let u,t,h,k=0,qx,qy;
-    if(g.t===0){const c=Math.cos(g.h),s=Math.sin(g.h);let a=(px-g.x)*c+(py-g.y)*s;if(i>0)a=Math.max(a,0);if(i<n-1)a=Math.min(a,g.len);
+  for(let i=0;i<n;i++){const g=S[i];let u,t,h,k=0,qx,qy,ov=0;
+    if(g.t===0){const c=Math.cos(g.h),s=Math.sin(g.h);let a=(px-g.x)*c+(py-g.y)*s;if(i>0)a=Math.max(a,0);if(i<n-1)a=Math.min(a,g.len);ov=a<0?-a:a>g.len?a-g.len:0;   /* (past an end: still reported along the line, but it only wins if nothing on the road itself is nearer) */
       qx=g.x+c*a;qy=g.y+s*a;u=g.s0+a;h=g.h;t=-(px-qx)*s+(py-qy)*c}
     else{const ph=Math.atan2(py-g.cy,px-g.cx);let a=wrapPi(ph+g.sg*Math.PI/2-g.h0)*g.sg;if(a<-0.5)a+=2*Math.PI;const v=clamp(a*g.R,0,g.len);
       h=g.h0+g.sg*v/g.R;qx=g.cx+Math.sin(h)*g.R*g.sg;qy=g.cy-Math.cos(h)*g.R*g.sg;u=g.s0+v;k=g.sg/g.R;t=-(px-qx)*Math.sin(h)+(py-qy)*Math.cos(h)}
-    const d=Math.hypot(px-qx,py-qy);if(d<bd){bd=d;best={u,t,h,k,d}}}
+    const d=Math.hypot(px-qx,py-qy),dc=ov?Math.hypot(d,ov):d;if(dc<bd){bd=dc;best={u,t,h,k,d}}}
   return best||{u:0,t:0,h:S[0]?S[0].h||0:0,k:0,d:1e9}}   // a broken (NaN) position never makes callers crash on a null
 // lanes: compatible "off" numbering per carriageway, lane k centred at k*LANE, k = lo..hi (3 lanes: -1 0 1, 2 lanes: 0 1, 1 lane: 0)
 const loOf=n=>-Math.floor((n-1)/2);
@@ -3241,7 +3241,7 @@ function aptNet(rd,O){const S=p=>{const q=[p[0]+O[0],p[1]+O[1]];if(p.length>2)q.
    rd("aw","McNamara Terminal",[A(-640,470),A(60,470)],{lim:35});   /* the curbs split here, clear of the sidewalk island between them */
    rd("curb","Arrivals (lower level)",[A(60,470),A(110,462,0),A(262,462,30),A(262,150,30),A(-262,150,30),A(-262,250,26),A(-420,250)],{lim:15});   /* tight corners round the garage (an automatic curve was 140 m wide and cut through its corner) */
    rd("curb","Departures (upper level)",[A(60,470),A(110,484,0),A(285,484,32),A(285,150,32),A(-285,150,32),A(-285,225,26),A(-470,232,0),A(-530,240,0),A(-560,250)],
-     {lim:15,fly:1,stack:1,zo:function(u){const up=(a,b)=>0.5*smooth01(a,b,u)+0.5*clamp((u-a)/(b-a),0,1);return 7.2*up(240,410)*(1-up(this.L-300,this.L-12))}});
+     {lim:15,fly:1,stack:1,zo:function(u){const up=(a,b)=>0.5*smooth01(a,b,u)+0.5*clamp((u-a)/(b-a),0,1);return 7.2*up(240,410)*(1-up(this.L-310,this.L-105))}});   /* revamp: down on the ground before it runs alongside the roadway it joins (it was still 0.5-0.9 m up beside it: a ledge) */
    N(...A(-560,250),{ctrl:"merge",minT:"curb"});
    rd("aw","McNamara Terminal",[A(-420,250),A(-560,250)],{lim:35});rd("aw","McNamara Terminal",[A(-560,250),A(-640,250)],{lim:35});
    E("aw","McNamara Terminal",[A(-640,250),A(-1040,250)],{lim:40,zo:tun(-640),tun:1});
@@ -4487,13 +4487,14 @@ function groundAt0(x,y){
   let kerb=false,walk=false,dmin=60,kz=0,hits=null,kl=0;
   // where roads cross on a bridge there are two surfaces here: take the one you are on (the highest one not above you)
   const pick=g=>{if(!hits)hits=[];hits.push(g)};
-  for(const e of gAt(GRID.e,x,y)){const p=eProj(e,x,y);if(p.u<e.p0-0.5||p.u>e.L-e.p1+0.5)continue;
+  for(const e of gAt(GRID.e,x,y)){const p=eProj(e,x,y);let pz=false;if(p.u<e.p0-0.5||p.u>e.L-e.p1+0.5){if(!KITW||p.u<-0.5||p.u>e.L+0.5)continue;pz=true}   /* revamp: in a merge's pull-back the joining road's own lanes still count (only its kerb and walk stop), so a car coming down a ramp into the merge never finds grass under it */
     if(e.gap&&p.u>e.gap[0]&&p.u<e.gap[1]){if(Math.abs(p.t)>hwOf(e)+(e.T.walk||0)+0.5)continue;const hh=dbLeafH(e,p.u);if(hh!==null)pick({h:hh,mu:0.95,kind:"road"});continue}
     const mm=mAt(e,p.u),a=Math.abs(p.t),m2=mm/2,outer=m2+e.n*LANE+e.side+auxW(e,p.u,p.t),inner=mm>0.8&&!(e.kit&&e.type==="art")?m2-e.shL-(e.bay?bayW(e,p.u,p.t<0?1:-1):0):-1;   /* revamp: a kit five-lane street's middle is a painted turn lane, paved (it was a hole down the middle on the overpasses) */
     const dv=e.drv&&KITW?drvAt(e,p.u,p.t):null;   /* revamp: a house driveway crosses the kerb here (dropped kerb ramp, paved over the lawn and walk) */
     if(a<=outer&&a>=inner){const rum=(e.T.rumble||e.type==="road"&&!e.T.kerb)&&(Math.abs(a-(m2+e.n*LANE+0.5))<0.2||Math.abs(a-(m2-0.6))<0.2)&&(p.u%0.6)<0.3;
       {const hb=roadBumps(e,p.u,p.t)+(e.br&&e.br.style?brJank(e,p.u,p.t):0);if(e.T.dirt){const fd=e.ford&&Math.abs(p.u-e.ford.uc)<e.ford.half;pick({h:(e.hz||e.ford?ez(e,p.u):0)+hb+dirtH(e,p.u,p.t),mu:fd?0.5:0.74,kind:fd?"ford":"dirt",hole:RB_HOLE});continue}
         pick({h:(e.hz?ez(e,p.u):0)+hb+(rum?0.006:0)+(dv?0.155*clamp((a-(outer-0.6))/0.6,0,1):0),mu:1.15,kind:"road",rum,hole:RB_HOLE,deck:overDeck(e,p.u)});continue}}
+    if(pz)continue;
     if(dv&&a>outer&&a<outer+0.45+(e.kwalk??e.T.walk??0)){pick({h:(e.hz?ez(e,p.u):0)+0.155,mu:1.05,kind:"drive"});continue}
     if(dv&&a>=outer+0.45+(e.kwalk??e.T.walk??0)&&a<Math.abs(dv[1])){const we=outer+0.45+(e.kwalk??e.T.walk??0);pick({h:(e.hz?ez(e,p.u):0)+0.155-0.152*clamp((a-we)/3,0,1),mu:1.05,kind:"drive"});continue}   /* sloping down off the walk to the drive */
     if(inner>0&&a<inner&&(e.br&&onBridge(e,p.u)||e.ov&&onOver(e,p.u))){pick({h:ez(e,p.u),mu:1.0,kind:"pavement",deck:overDeck(e,p.u)});continue}     // bridge deck between the carriageways
@@ -7117,7 +7118,7 @@ function mergeClear(c,n,mv){const mo=0;
   // the freeway coming up to the merge, back through short pieces between closely spaced ramps (up to 160 m): edge -> distance from its end to the merge
   const up=new Map();if(inc){let L=inc,acc=0;for(let k=0;k<4&&L;k++){const ld=L.end===1?1:-1;up.set(L.e,{acc,dir:ld});acc+=L.e.L;if(acc>160)break;const n0=startNode(L.e,ld);L=n0.legs.find(l=>l.major&&l.e!==L.e&&l.e.type===e.type&&(l.end===1?1:-1)===ld)||null}}
   for(const o of cars){if(o===c||o.jn&&o.jn.n!==n)continue;let d=null;
-    if(o.jn&&o.jn.n===n&&o.jn.mv.e===e&&o.jn.mv.dir===dir)d=0;
+    if(o.jn&&o.jn.n===n&&o.jn.mv.e===e&&o.jn.mv.dir===dir){if(c.mvLeg&&o.jn.inLeg===c.mvLeg)continue;d=0}   /* revamp: the car ahead of us off the same ramp is one to follow, not traffic to wait for (on a long merge taper everyone queued behind whoever was on it: one car every 17 s) */
     else if(!o.jn&&o.e===e&&o.dir===dir&&(laneIdx(o)===0||e.type==="sd"))d=-o.s;            // already past the merge point: d < 0
     else if(!o.jn&&up.has(o.e)&&o.dir===up.get(o.e).dir&&(laneIdx(o)===0||e.type==="sd"))d=up.get(o.e).acc+o.e.L-o.s;   /* a ramp onto a service drive joins across both its lanes */   // still coming: d > 0
     else if(o.jn&&o.jn.n!==n)continue
@@ -7134,15 +7135,16 @@ function jnConflict(c,Pc){const n=c.jn?c.jn.n:c.mvNode;if(!n)return null;const P
   return best}
 // distance to the merge point along the freeway lane: positive before it, negative after it
 /* v38: every merge (an exit ramp onto a service drive too, not just freeway merges): the car on the through road keeps its place against the merging car */
+function mergeReach(n){if(n.mReach===undefined){let r=0;for(const l of n.legs)if(!l.major)r=Math.max(r,l.r||0);n.mReach=r+25}return n.mReach}   /* revamp: a long merge taper (the cloverleaf's are 150 m) joins the lane well before its node: the cars on the freeway have to see the ones on it that far back */
 function mergeLead(c){let n=null,me=null,lane0=false;
   if(c.jn&&c.jn.n.ctrl==="merge"&&!c.jn.inLeg.major){n=c.jn.n;me=(c.jn.P?c.jn.P.L:0)-c.jn.d;lane0=true}
   else if(!c.jn&&c.mv&&c.mvNode.ctrl==="merge"&&c.mvLeg.major&&(laneIdx(c)===0||c.e.type==="sd")&&c.e.type===c.mv.e.type){n=c.mvNode;me=c.e.L-c.s;lane0=true}
-  if(!n||me>90)return null;let best=null;
+  if(!n||me>Math.max(90,mergeReach(n)))return null;let best=null;
   for(const o of cars){if(o===c||o.kind!=="ai"&&o.kind!=="fsd")continue;let d=null;
     if(o.jn&&o.jn.n===n&&o.jn.mv.e===(c.jn?c.jn.mv.e:c.mv.e)&&o.jn.mv.dir===(c.jn?c.jn.mv.dir:c.mv.dir)){d=(o.jn.P?o.jn.P.L:0)-o.jn.d;if((!o.jn.inLeg.major)===!!(c.jn&&!c.jn.inLeg.major))continue}
     else if(c.jn&&!o.jn&&o.mv&&o.mvNode===n&&o.mvLeg.major&&o.mv.e===c.jn.mv.e&&(laneIdx(o)===0||o.e.type==="sd"))d=o.e.L-o.s;
     else if(!o.jn&&(laneIdx(o)===0||o.e.type==="sd")&&startNode(o.e,o.dir)===n&&o.e===(c.jn?c.jn.mv.e:c.mv.e))d=-o.s;
-    if(d===null)continue;const sep=me-d;if(sep>-1&&sep<60){const g=sep-CARLEN-1.5;if(!best||g<best.gap)best={gap:Math.max(0.3,g),v:o.v,who:o}}}
+    if(d===null)continue;const sep=me-d,cMin=!!(c.jn&&!c.jn.inLeg.major),oMin=!!(o.jn&&!o.jn.inLeg.major);if(sep>(!cMin&&oMin?1.5:-1)&&sep<60){   /* revamp: dead level, the car joining gives way (each saw the other as the one ahead and both stopped for good) */const g=sep-CARLEN-1.5;if(!best||g<best.gap)best={gap:Math.max(0.3,g),v:o.v,who:o}}}
 
   return best}
 function ctrlGap(c,dStop,dt){const dg=c.e?dbGateDs(c.e,c.dir,c.s,c.v):Infinity;const r=ctrlGap0(c,dStop,dt);return Math.min(r,dg)}
@@ -14501,7 +14503,7 @@ function bumpMesh(){const B={P:[],N:[],I:[]},H={P:[],N:[],I:[]},BY={P:[],N:[],I:
   for(const b of BUMPS.heave){if(b.len>2)continue;const c=ePt(b.e,b.u,0);boxInto(Hv,c[0],(b.e.hz?ez(b.e,b.u):0)+0.0035,-c[1],b.len,0.003,2*b.w-0.4,c[2])}   // patched trenches show as darker asphalt
   return {speedY:meshFrom(BY.P,BY.N,BY.I),wall:meshFrom(W_.P,W_.N,W_.I),floor:meshFrom(F_.P,F_.N,F_.I),crack:meshFrom(Ck.P,Ck.N,Ck.I),grate:meshFrom(Gb.P,Gb.N,Gb.I),grateB:meshFrom(Gr.P,Gr.N,Gr.I),rumble:meshFrom(Ru.P,Ru.N,Ru.I),speed:meshFrom(B.P,B.N,B.I),holes:meshFrom(H.P,H.N,H.I),rim:meshFrom(Rm.P,Rm.N,Rm.I),man:meshFrom(Mh.P,Mh.N,Mh.I),cut:meshFrom(Hv.P,Hv.N,Hv.I)}}
 // ends of an edge: where its lane lines stop (junction box), and where kerbs / sidewalks stop (side streets cut through them)
-function kerbTrim(e,end){const n=end===0?e.a:e.b,r=end===0?e.r0:e.r1;if(r>0)return r;if(n.kind==="x"&&n.ctrl==="minor"){let t=0;for(const l of n.legs)if(!l.major)t=Math.max(t,hwOf(l.e)+3);return t}
+function kerbTrim(e,end){const n=end===0?e.a:e.b,r=end===0?e.r0:e.r1;if(r>0)return KITW&&n.ctrl==="merge"&&e.T.walk&&n.legs.some(l=>l.e===e&&!l.major)?r+45:r;   /* revamp: a kerbed road joining another (the airport's Departures coming down beside its roadway) loses its kerb and walk a little sooner, so the walk never runs over the other road's lane */if(n.kind==="x"&&n.ctrl==="minor"){let t=0;for(const l of n.legs)if(!l.major)t=Math.max(t,hwOf(l.e)+3);return t}
   if(n.ctrl==="merge"&&(e.T.walk||e.T.kerb)){const k=end?"_kt1":"_kt0";if(e[k]===undefined)e[k]=splitTrim(e,end,n);return e[k]}return 0}
 /* where one road splits into two (or two join) at a single point off the freeway (the airport roads), the roads overlap for a while:
    the lane lines start where they've come apart, over plain pavement before that, instead of crossing each other in an X */
