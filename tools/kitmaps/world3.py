@@ -245,7 +245,7 @@ def cloverleaf(k):
     eb = fwy(-XE, 1); wb = fwy(XE, -1)
     # the north-east quadrant in local terms (x, y, direction): the loop from I-38 A to M-59 westbound, the outer ramp from M-59
     # westbound to I-38 A; the other three are this turned round and mirrored
-    LOOP = [(96.35, 288, 1, 0), (228, 288, 1, 0), (288, 228, 0, -1), (288, 86.75, 0, -1)]
+    LOOP = [(81.35, 273, 1, 0), (228, 273, 1, 0), (288, 213, 0, -1), (288, 86.75, 0, -1)]   # (a tighter first corner: off the freeway's falling embankment sooner)
     OUTR = [(318, 86.75, 0, 1), (318, 318, 0, 1), (258, 378, -1, 0), (126.35, 378, -1, 0)]
     def tf(P, sx, sy, rev):
         Q = [(x * sx, y * sy, vx * sx, vy * sy) for (x, y, vx, vy) in P]
