@@ -2,8 +2,8 @@
    (a lip or a drop between pieces). 2) a car dropped on every ramp, bridge and raised road every 25 m, 1.5 s of physics: it must stay on it */
 (async()=>{const out=[];const st1=new Map();let n=0;
 for(const e of EDGES){if(e.type==="rail"||e.type==="path")continue;const nl=e.ow?e.n:e.n*2;
-  for(let l=0;l<nl;l++){const off=e.ow?(e.m/2+(l+0.5)*LANE):(l<e.n?1:-1)*(e.m/2+((l%e.n)+0.5)*LANE);let prev=null;
-    for(let u=2;u<e.L-2;u+=1){const z=ez(e,u),p=ePt(e,u,off);GREF=z;const g=groundAt(p[0],p[1]);n++;if(!g||Math.abs(g.h-z)>0.6){prev=null;continue}
+  for(let l=0;l<nl;l++){let prev=null;
+    for(let u=2;u<e.L-2;u+=1){const mm=mAt(e,u),off=e.ow?(mm/2+(l+0.5)*LANE):(l<e.n?1:-1)*(mm/2+((l%e.n)+0.5)*LANE),z=ez(e,u),p=ePt(e,u,off);GREF=z;const g=groundAt(p[0],p[1]);n++;if(!g||Math.abs(g.h-z)>0.6){prev=null;continue}
       if(prev!==null&&Math.abs(g.h-prev)>0.2){const k=e.name+" "+e.type+" @"+Math.round(p[0]/10)*10+","+Math.round(p[1]/10)*10;const o=st1.get(k)||{c:0,d:0};o.c++;o.d=Math.max(o.d,Math.abs(g.h-prev));st1.set(k,o)}prev=g.h}}}
 GREF=0;out.push(`lane samples ${n}, steps over 0.2 m in ${st1.size} spots`);[...st1.entries()].sort((a,b)=>b[1].d-a[1].d).slice(0,25).forEach(([k,o])=>out.push(`  ${k}: ${o.c} steps, worst ${o.d.toFixed(2)} m`));
 /* the drop test */
