@@ -3710,7 +3710,7 @@ function buildNetKit(){const K=KITMAP;for(const [x,y,ctrl,z] of K.nodes){const o
   if(K.airport)aptNet((t,nm,pts,o)=>mkRoad(t,nm,fitR0(pts),o),[APT.cx-1000,APT.cy+5000]);
   /* the mall's six-lane Grand River Ave through its middle (the model was made round it), the same three stretches as the old map, moved with the mall */
   /* revamp: M-59's ends at the cloverleaf: 60 m of the game's own four-lane road from where its two carriageways meet to the five-lane street */
-  if(K.clover)for(const [px,py,qx,qy] of K.clover.links){mkRoad("art","M-59",[[px,py],[qx,qy]],{m:3.6,lim:45});N(px,py).noU=1}   /* (no turning back from one carriageway into the other there) */
+  if(K.clover)for(const [px,py,qx,qy] of K.clover.links){mkRoad("art","M-59",[[px,py],[qx,qy]],{m:3.6,lim:45});const nP=N(px,py);nP.noU=1;nP.ctrl="free"}   /* (no turning back from one carriageway into the other there) */
   if(K.mall){const S=(x,y)=>[x+MALL.cx+3100,y+MALL.cy];mkRoad("blvd","Grand River Ave",[S(-2710,0),S(-2950,0)],{lim:45,tp:[5,150]});mkRoad("blvd","Grand River Ave",[S(-2950,0),S(-3360,0)],{lim:45});mkRoad("blvd","Grand River Ave",[S(-3600,0),S(-3360,0)],{lim:45,tp:[5,150]})}}
 /* v40: the regions planned from the road kit (tools/kitmaps/knet.py): the old roads they replace come out (matched by their end points) and the
    planned ones go in, with their kit lane widths, medians and crossovers. Edges and nodes are renumbered after */
@@ -3839,7 +3839,12 @@ function mvPath(n,inE,inDir,mv,i,j){const key=inE.i+":"+inDir+">"+mv.e.i+":"+mv.
   let A=A0,B=B0;{const kerb=e=>hwOf(e)-(e.T.park||0),kd=n.kind==="x"&&typeof kitJ==="function"&&kitJ(n)&&(mv.t==="R"||mv.t==="L");
     if(kd){const Rk=Math.max(inE.n,mv.e.n)>=2?8.2:5.9,T0=mv.t==="R"?kerb(mv.e)+Rk:kerb(mv.e)+7,T1=mv.t==="R"?kerb(inE)+Rk:kerb(inE)+7;
       if(T0<inE.L-s0-1){A=fpt(inE,inDir,inE.L-T0,laneOff(inE,i));pts.push([A0[0],A0[1]])}
-      if(T1<s1-1)B=fpt(mv.e,mv.dir,T1,laneOff(mv.e,j))}}
+      if(T1<s1-1)B=fpt(mv.e,mv.dir,T1,laneOff(mv.e,j))}
+    /* revamp: the new world's junctions wait at the painted line, well back from the corner: from there the car drives straight on to
+       where the turn used to start (l.rp) and only curves from there, so a long arc from the line doesn't sweep over the corner's kerb */
+    if(!kd&&KITW&&n.kind==="x"&&(mv.t==="R"||mv.t==="L")){const li=legOf(n,inE,inDir>0?1:0),lo=legOf(n,mv.e,mv.dir>0?0:1);
+      if(li&&li.rp!=null&&li.rp<inE.L-s0-1){A=fpt(inE,inDir,inE.L-li.rp,laneOff(inE,i));pts.push([A0[0],A0[1]])}
+      if(lo&&lo.rp!=null&&lo.rp<s1-1)B=fpt(mv.e,mv.dir,lo.rp,laneOff(mv.e,j))}}
   const ch=Math.hypot(B[0]-A[0],B[1]-A[1]),th=Math.abs(wrapPi(B[2]-A[2]));
   const k=ch*(th<0.05?1/3:(2/3)*Math.tan(th/4)/Math.sin(th/2));
   const c1=[A[0]+Math.cos(A[2])*k,A[1]+Math.sin(A[2])*k],c2=[B[0]-Math.cos(B[2])*k,B[1]-Math.sin(B[2])*k];
