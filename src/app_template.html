@@ -7167,9 +7167,11 @@ function ctrlGap0(c,dStop,dt){const n=c.mvNode,mv=c.mv,L=c.mvLeg;if(!mv)return d
       if(S==="red"&&c.pers&&c.pers.reck&&c.v>7&&dStop<c.v*1.3&&sigState(n,L.grp,st.clock-2.2)!=="red"&&!c.noRun){if(c.runRed===undefined)c.runRed=rnd()<0.55;if(c.runRed)return Infinity}
       if(c.sneakN===n)return Infinity;   /* revamp: a left turn that set off on the change finishes */
       if(mv.t==="L"&&c.waitT>4&&dStop<6&&(S==="yellow"||S==="red"&&sigState(n,L.grp,st.clock-2.5)!=="red")&&sneakClear(c,n,L)&&!boxConf(n,c)&&exitClear(c)){c.sneakN=n;return Infinity}   /* on the change: the left turner who has waited goes as the light changes, once oncoming traffic has stopped */
+      if(KITW&&S==="red"&&c.goYellow&&dStop<3&&!boxConf(n,c))return Infinity;   /* revamp: and one that went on the yellow and is at the line when it turns red carries on through rather than stopping across the crosswalk */
       if(S==="red"){if(mv.t==="R"){fullStop();if(c.stopDone){c.waitT+=dt;if(gapClear(c,n,L,mv)&&!boxBusy(n,c)&&exitClear(c))return Infinity}}return at}
-      if(S==="yellow"&&!c.goYellow){if(!(c.pers&&c.pers.reck&&dStop<c.v*3.2)&&dStop>c.v*c.v/(2*3.2)+1.5)return at;c.goYellow=true}
-      if(mv.t==="L"&&!oppClear(c,n,L)){if(stopped)c.waitT+=dt;return at}
+      if(S==="yellow"&&!c.goYellow){if(!(c.pers&&c.pers.reck&&dStop<c.v*3.2)&&(dStop>c.v*c.v/(2*3.2)+1.5||KITW&&c.v<4))return at;c.goYellow=true}   /* revamp: a car already crawling up to the line (it had been slowing for the queue) just stops; it used to set off on the yellow, get caught by the red a metre on and stop in the crosswalk */
+      if(mv.t==="L"&&!oppClear(c,n,L)){if(KITW&&dStop<2.5&&!boxConf(n,c,true)&&exitClear(c))return Infinity;if(stopped)c.waitT+=dt;return at}   /* revamp: a left turner that has already reached the line pulls on into the junction and waits for its gap there, as people do, rather than sitting across the crosswalk */
+      if(KITW&&mv.t==="L"&&dStop>10)return Math.max(at,dStop*0.75);   /* revamp: a left turn on a plain green comes up to the line ready to stop, so a car appearing the other way at the last moment doesn't leave it braking hard into the crosswalk */
       if(!c.jn&&boxConf(n,c,true))return at;   /* revamp: on green, wait for anyone still in the junction across our path: moving (a left turn finishing on the change) or held there a moment (waiting for room on its way out, which used to let the next car drive straight into it); one that has sat there over 8 s is let be, so nothing can lock up */
       if(!exitClear(c))return at;return Infinity}
     case "allstop":{if(!c.stopDone){fullStop();return at}if(c.goC>0){c.goC-=dt;return Infinity}c.waitT+=dt;
@@ -16014,6 +16016,14 @@ function setScreenFrame(){const s=VEH.screen;let q=VEH.scr;if(isVolvo()&&q&&!q.v
 const DASH_BTNS=[["lights",-0.15],["hazard",-0.09],["mode",-0.03],["crab",0.03],["avas",0.09],["horn",0.15]];
 SCN.scrQuad=meshFrom([...SCR_BL,...SCR_BR,SCR_BR[0],SCR_TL[1],SCR_TL[2],...SCR_TL],[0,0.24,0.97,0,0.24,0.97,0,0.24,0.97,0,0.24,0.97],[0,1,2,0,2,3]);
 const ROADS2D=EDGES.map(e=>{const pts=[],tr=KITW&&e.type==="ramp",u0=tr?Math.min(e.p0||0,e.L/3):0,u1=tr?Math.max(e.L-(e.p1||0),e.L*2/3):e.L;for(const u of uSamples(e,u0,u1,8)){   /* revamp: a ramp is drawn up to where it joins (its last stretch to the merge point, across the freeway's lanes, isn't a road you see) */const p=eAt(e,u);pts.push([p.x,p.y])}return {e,pts,w:2*hwOf(e)}});
+if(KITW){   /* revamp: where a freeway hands over to an ordinary road through a short link (M-59 at both ends), the map line narrows along the link instead of in two sudden steps */
+  const at=(n,ex)=>ROADS2D.filter(r=>r.e!==ex&&(r.e.a===n||r.e.b===n)),hd=(e,n)=>{const p=eAt(e,e.a===n?0:e.L);return e.a===n?p.h:p.h+Math.PI},add=[];
+  for(const r of ROADS2D){const e=r.e;if(e.L>200||/ramp|fwyc|xway/.test(e.type))continue;const wEnd=n=>{const o=at(n,e);if(!o.some(q=>/fwyc|xway/.test(q.e.type))&&o.length!==1)return null;let best=null,bd=9;for(const q of o){const d=Math.abs(wrapPi(hd(q.e,n)-hd(e,n)-Math.PI));if(d<bd){bd=d;best=q}}return best&&bd<0.6?best.w:null};
+    const wa=wEnd(e.a),wb=wEnd(e.b);if(wa===null||wb===null||Math.abs(wa-wb)<4||!at(e.a,e).concat(at(e.b,e)).some(q=>/fwyc|xway/.test(q.e.type)))continue;
+    const P=r.pts,N=Math.max(4,Math.min(24,Math.round(e.L/2.5)));const cum=[0];for(let i=1;i<P.length;i++)cum.push(cum[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]));const T=cum[cum.length-1]||1;
+    const pt=t=>{for(let i=1;i<P.length;i++)if(cum[i]>=t){const f=(t-cum[i-1])/Math.max(1e-6,cum[i]-cum[i-1]);return [P[i-1][0]+(P[i][0]-P[i-1][0])*f,P[i-1][1]+(P[i][1]-P[i-1][1])*f]}return P[P.length-1]};
+    r.skip=true;for(let k=0;k<N;k++){const t0=T*k/N,t1=T*(k+1)/N,q=[pt(t0)];for(let i=0;i<P.length;i++)if(cum[i]>t0&&cum[i]<t1)q.push(P[i]);q.push(pt(t1));add.push({e,pts:q,w:wa+(wb-wa)*(k+0.5)/N})}}
+  for(let i=ROADS2D.length-1;i>=0;i--)if(ROADS2D[i].skip)ROADS2D.splice(i,1);ROADS2D.push(...add)}
 const PAGES=[["map","Map"],["camera","Camera"],["energy","Energy"],["media","Media"],["controls","Controls"]];
 
 function scrTap(x,y){SCR.lastTapX=x;for(const h of SCR.hits)if(x>=h.x&&x<=h.x+h.w&&y>=h.y&&y<=h.y+h.h){tick(1);h.fn();return true}return false}
