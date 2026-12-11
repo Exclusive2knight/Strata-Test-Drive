@@ -202,6 +202,11 @@ def graph(K, names=None):
                 if c["prof"].startswith("RAMP"): jin[(i, c["name"])] = [K.tw(vx, vz, px, py, ph) + (pz,) for vx, vz in (via[c["name"]] if isinstance(via, dict) else via)] + [(c["x"], c["y"], c["z"])]
             jpos[i] = (jx, jy, jz); nodes.append([round(jx, 3), round(jy, 3), "merge", round(jz, 3)]); continue
         jx = sum(c["x"] for c in cs) / len(cs); jy = sum(c["y"] for c in cs) / len(cs); jz = sum(c["z"] for c in cs) / len(cs)
+        if len(cs) == 3:   # revamp: a T: the junction is on the through road between its two ends (the average of all three ends sat a third of the way up the stem, and the through road kinked into it)
+            for a_ in range(3):
+                for b_ in range(a_ + 1, 3):
+                    A, B = cs[a_], cs[b_]
+                    if abs(((A["h"] - B["h"]) % 360) - 180) < 3: jx, jy = (A["x"] + B["x"]) / 2, (A["y"] + B["y"]) / 2
         ctrl = "signal" if nm.startswith("x_city") or nm.startswith("x_blvd") or nm.startswith("x_oneway") or nm.startswith("x_svc") else None
         jpos[i] = (jx, jy, jz); nodes.append([round(jx, 3), round(jy, 3), ctrl, round(jz, 3)])
     starts = [c for c in C if c["pi"] not in linear] + [c for c in C if c["pi"] in linear and key(c) not in mate]
