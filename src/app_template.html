@@ -4236,7 +4236,11 @@ const inTunBox=(x,y,m=12)=>TUN.on&&TUN.y0!==undefined&&Math.abs(x-TUN.xc)<TUN.Wc
 function sgFree(p){if(inTunBox(p.x,p.y))return false;if(p.over||!sgOnRoad(p.x,p.y,p.z))return true;const cx=Math.cos(p.f+Math.PI/2),cy=Math.sin(p.f+Math.PI/2);
   for(let d=0.6;d<=9;d+=0.6)for(const sd of [1,-1]){const x=p.x+cx*d*sd,y=p.y+cy*d*sd;if(!sgOnRoad(x,y,p.z)&&!sgOnRoad(x+cx*0.5*sd,y+cy*0.5*sd,p.z)){p.x=x+cx*0.4*sd;p.y=y+cy*0.4*sd;return true}}
   return false}
-function sgPut(p){if(!sgFree(p))return;SGN.list.push({k:p.plates[0].face&&p.plates[0].face.key,x:p.x,y:p.y,z:p.z,f:p.f});const X=sgXf(p.x,p.y,p.z,p.f),N=sgNx(p.f);let top=0;for(const q of p.plates){sgPlate(X,N,q.cx||0,q.cy,0,q.shape,q.w,q.h,q.face);top=Math.max(top,q.cy+q.h/2)}
+/* revamp: a sign stands on something at its own height: next to a bridge or an overpass it was put at the deck's height out over the grass (or at
+   the ground's under the deck). Nearby (6 m) a spot at its height off the lanes is used instead, or else the sign is left out */
+function sgGround(p){const ok=(x,y)=>{GREF=p.z;const g=groundAt(x,y);GREF=0;return Math.abs(g.h-p.z)<=0.6};
+  if(ok(p.x,p.y))return true;for(let r=0.5;r<=6;r+=0.5)for(let k=0;k<12;k++){const a=k/12*Math.PI*2,x=p.x+Math.cos(a)*r,y=p.y+Math.sin(a)*r;if(ok(x,y)){p.x=x;p.y=y;return true}}return false}
+function sgPut(p){if(KITW&&!p.gantry&&!sgGround(p)){SGN.drop=(SGN.drop||0)+1;return}if(!sgFree(p))return;SGN.list.push({k:p.plates[0].face&&p.plates[0].face.key,x:p.x,y:p.y,z:p.z,f:p.f});const X=sgXf(p.x,p.y,p.z,p.f),N=sgNx(p.f);let top=0;for(const q of p.plates){sgPlate(X,N,q.cx||0,q.cy,0,q.shape,q.w,q.h,q.face);top=Math.max(top,q.cy+q.h/2)}
   const pw=p.pw||0.065;for(const px of p.posts||[0]){sgBoxL(SGM.post,X,N,px,(top-0.08)/2-0.4,-0.05,pw,top-0.08+0.8,pw);const w_=sgXf(p.x,p.y,p.z,p.f)(px,0,-0.05);collAdd({t:"c",x:w_[0],y:-w_[2],r:Math.max(0.06,pw),z0:p.z-0.3,z1:p.z+top})}}
 // the pack's structures, stretched to the road: class 0/2 vertices move with the left/right column, class 1 stretch
 const SGK={};function sgKit(k){if(SGK[k])return SGK[k];const K=SIGN_KIT[k],d=b=>Uint8Array.from(atob(b),c=>c.charCodeAt(0));const out={};
@@ -7514,13 +7518,16 @@ function abrBuild(out,SZ,bx){ABR=[];if(!(KITW&&KITMAP))return;const pcs=(KITMAP.
   const segs=[];for(const e of EDGES){if(!e.kit||!e.kspan)continue;const um=(e.kspan[0]+e.kspan[1])/2,c=eAt(e,clamp(um,0,e.L));if(pcs.some(q=>Math.hypot(q[1]-c.x,q[2]-c.y)<120))continue;segs.push({e,u0:Math.max(0,e.kspan[0]+6),u1:Math.min(e.L,e.kspan[1]-6),rail:false})}
   /* the cloverleaf: I-38's weaving section over M-59 and the loop ramps up to it stand on a deck with girders, parapets and piers */
   if(KITMAP.clover){const C=KITMAP.clover;for(const e of EDGES){if(!e.kit||!e.kitZ)continue;const m=eAt(e,e.L/2);if(Math.hypot(m.x-C.c[0],m.y-C.c[1])>C.r+300)continue;
-    let a=-1;for(let u=0;u<=e.L+2.99;u+=3){const v=Math.min(u,e.L),hi=u<=e.L&&ez(e,v)>1.0;if(hi&&a<0)a=v;if(!hi&&a>=0){segs.push({e,u0:a,u1:v,rail:false,el:1});a=-1}}if(a>=0)segs.push({e,u0:a,u1:e.L,rail:false,el:1})}}
+    const under=v=>{const p=ePt(e,v,0),z=ez(e,v);for(const f of edgesNear(p[0],p[1],40)){if(f===e)continue;for(const t of [-12,-6,0,6,12]){const nx=-Math.sin(p[2]),ny=Math.cos(p[2]),q=eProj(f,p[0]+nx*t,p[1]+ny*t);if(q.u<0||q.u>f.L||Math.abs(q.t)>hwOf(f)+1)continue;if((f.hz||f.kitZ?ez(f,q.u):0)<z-4)return true}}return false};
+    const ov=[];for(let u=0;u<=e.L;u+=3)ov.push(under(Math.min(u,e.L)));const near=k=>{for(let j=Math.max(0,k-6);j<=Math.min(ov.length-1,k+6);j++)if(ov[j])return true;return false};   /* revamp: a deck only where the road actually spans another one (the M-59 crossing); elsewhere the kit's embankments carry it, and the scanned decks there stair-stepped across the median with parapet pieces in the lanes */
+    let a=-1;for(let u=0;u<=e.L+2.99;u+=3){const v=Math.min(u,e.L),hi=u<=e.L&&ez(e,v)>1.0&&near(Math.round(v/3));if(hi&&a<0)a=v;if(!hi&&a>=0){segs.push({e,u0:a,u1:v,rail:false,el:1});a=-1}}if(a>=0)segs.push({e,u0:a,u1:e.L,rail:false,el:1})}}
   if(typeof RAILK!=="undefined"&&RAILK){const P=RAILK.P;let a=-1;for(let i=0;i<=P.length;i++){const p=P[i%P.length],wet=w2WaterD(p[0],p[1],40)<8;if(wet&&a<0)a=i;if(!wet&&a>=0){segs.push({rail:true,i0:Math.max(0,a-3),i1:i+3});a=-1}}}
   for(const S of segs){const pts=[];
     if(S.rail){for(let i=S.i0;i<=S.i1;i++){const p=RAILK.P[i%RAILK.P.length],q=RAILK.P[(i+1)%RAILK.P.length];pts.push({x:p[0],y:p[1],h:Math.atan2(q[1]-p[1],q[0]-p[0]),z:-0.05,l:2.6,r:2.6})}}
     else for(let u=S.u0;u<=S.u1;u+=3){const p=ePt(S.e,u,0),z=ez(S.e,u),h=p[2];const nx=-Math.sin(h),ny=Math.cos(h);GREF=z;let best=null,run=null;   /* the paved run across (a freeway's centre line is the median, its carriageway off to one side) */
       const rp=S.el&&S.e.type==="ramp";if(rp&&[...edgesNear(p[0],p[1],40)].some(f=>{if(f.type!=="fwyc")return false;const q=eProj(f,p[0],p[1]);return q.u>0&&q.u<f.L&&Math.abs(ez(f,q.u)-z)<1.2&&Math.abs(q.t)<f.m/2+f.n*LANE+4.5}))continue;   /* a ramp's deck stops where it runs into the freeway's (its path across to the merge) */
-      for(let t=rp?-9:-45;t<=(rp?9:45);t+=0.5){const g=groundAt(p[0]+nx*t,p[1]+ny*t),on=g.kind==="road"&&Math.abs(g.h-z)<0.6;if(on){if(!run)run=[t,t,g.h];else{run[1]=t;run[2]=Math.min(run[2],g.h)}}else if(run){if(!best||run[1]-run[0]>best[1]-best[0])best=run;run=null}}
+      const own=t=>{if(!S.el)return true;if(S.e.ow&&mAt(S.e,u)>0.8&&Math.sign(t)!==Math.sign(laneOff(S.e,0)||-1))return false;const a_=Math.abs(t),m2=mAt(S.e,u)/2,out_=m2+S.e.n*LANE+(S.e.side||0)+auxW(S.e,u,t)+0.3,in_=m2>0.4?m2-(S.e.shL||0)-0.3:-1;return a_<=out_&&a_>=in_};   /* revamp: a cloverleaf deck is its own road's width (the scan ran on across the median and the other carriageway: stair-stepped slabs, parapets in the lanes) */
+      for(let t=rp?-9:-45;t<=(rp?9:45);t+=0.5){const g=groundAt(p[0]+nx*t,p[1]+ny*t),on=g.kind==="road"&&Math.abs(g.h-z)<0.6&&own(t);if(on){if(!run)run=[t,t,g.h];else{run[1]=t;run[2]=Math.min(run[2],g.h)}}else if(run){if(!best||run[1]-run[0]>best[1]-best[0])best=run;run=null}}
       if(run&&(!best||run[1]-run[0]>best[1]-best[0]))best=run;GREF=0;if(!best)continue;pts.push({x:p[0],y:p[1],h,z:S.el?Math.min(z,best[2]):z,l:best[1]+0.6,r:-best[0]+0.6})}   /* (the cloverleaf's decks hang from the road surface as built, never above it) */
     if(pts.length<3)continue;
     if(S.el){const md=(k,f)=>{const v=[];for(let j=Math.max(0,k-5);j<=Math.min(pts.length-1,k+5);j++)v.push(pts[j][f]);v.sort((a,b)=>a-b);return v[v.length>>1]};const sm=pts.map((_,k)=>[md(k,"l"),md(k,"r")]);pts.forEach((p,k)=>{p.l=sm[k][0];p.r=sm[k][1]})}   /* the cloverleaf's decks: the edges smoothed (the scan steps where ramps join) */
@@ -7528,7 +7535,7 @@ function abrBuild(out,SZ,bx){ABR=[];if(!(KITW&&KITMAP))return;const pcs=(KITMAP.
     for(let k=0;k<pts.length-1;k++){const a=pts[k],b=pts[k+1],L=Math.hypot(b.x-a.x,b.y-a.y),h=Math.atan2(b.y-a.y,b.x-a.x),mx=(a.x+b.x)/2,my=(a.y+b.y)/2,z=(a.z+b.z)/2,nx=-Math.sin(h),ny=Math.cos(h),cl=(a.l+b.l)/2,cr=(a.r+b.r)/2,cw=cl+cr,co=(cl-cr)/2,cx=mx+nx*co,cy=my+ny*co;
       bx(out.fb,cx,cy,z-1.4,L+0.15,1.0,cw,h);                                    /* the deck under the road */
       for(const o of [-cw/2+1.5,0,cw/2-1.5])bx(out.fb,cx+nx*o,cy+ny*o,z-2.1,L+0.15,0.95,0.7,h);   /* girders */
-      if(!S.rail)for(const [o,sd] of [[cl,1],[-cr,-1]]){const px=mx+nx*o,py=my+ny*o;bx(out.fb,px,py,z-0.15,L+0.15,1.05,0.4,h);   /* parapet */
+      if(!S.rail)for(const [o,sd] of [[cl,1],[-cr,-1]]){const px=mx+nx*o,py=my+ny*o;if(S.el){GREF=z;const g_=groundAt(px+nx*sd*1.0,py+ny*sd*1.0);GREF=0;if(g_.kind==="road"&&Math.abs(g_.h-z)<0.6)continue}   /* no parapet where another lane carries on at deck level (a ramp joining) */bx(out.fb,px,py,z-0.15,L+0.15,1.05,0.4,h);   /* parapet */
         collAdd({t:"b",x:px,y:py,h,hl:L/2+0.1,hw:0.2,z0:z-1,z1:z+0.9,what:"the bridge parapet"})}
       else for(const o of [cl,-cr])bx(out.fbR,mx+nx*o,my+ny*o,z+0.6,L+0.15,0.06,0.06,h);
       acc+=L;if(acc-lastP>=24){lastP=acc;const bed=SZ(cx,cy);if(z-2.1-bed>1.2)for(const o of S.rail?[0]:[-cw/2+3,cw/2-3]){const ox=cx+nx*o,oy=cy+ny*o;if(S.el){const g=groundAt(ox,oy);if(g.kind==="road"&&g.h<1.5||g.h>z-3)continue}bx(out.fb,ox,oy,bed-1,1.6,z-2.1-bed+1,1.6,h)}   /* (never on the road under it) */
@@ -15075,7 +15082,7 @@ function streetWall(e,pickK,ok){const W=hwOf(e),walk=e.T.walk||0,
         w2Put(k,p[0],p[1],a);u+=w+0.2;put=true;break}
       if(!put)u+=2}}}
 
-function lkPut(k,x,y,a,z){const o={k,x,y,a,z:z??hillZ(x,y)};if(W2&&inMall(x,y,15))return o;LKP.push(o);LK.used[k]=1;if(k.startsWith("lk_sky"))LK.sky=(LK.sky||0)+1;const w=LK_WALL[k];
+function lkPut(k,x,y,a,z){const o={k,x,y,a,z:z??hillZ(x,y)};if(KITW&&!/^lk_sky|Bridge/i.test(k)){GREF=o.z;const g=groundAt(x,y);GREF=0;if(g&&g.kind!=="water"&&g.kind!=="road"&&Math.abs(g.h-o.z)>0.4&&Math.abs(g.h-o.z)<8)o.z=g.h}   /* revamp: stand on the ground there (mailboxes by the hill roads were set at the road's height and floated or sank; a gas station sat 3 m into a rise) */if(W2&&inMall(x,y,15))return o;LKP.push(o);LK.used[k]=1;if(k.startsWith("lk_sky"))LK.sky=(LK.sky||0)+1;const w=LK_WALL[k];
   if(w){const c=w2Xf(o,(w[0]+w[1])/2,0,(w[2]+w[3])/2);collAdd({t:"b",x:c[0],y:c[1],h:a+Math.PI/2,hl:(w[1]-w[0])/2,hw:(w[3]-w[2])/2,z0:o.z-0.5,z1:o.z+(LK_H[k]||40),what:/barn/i.test(k)?"a barn":/house|farmhouse|cottage|bungalow|colonial|foursquare|twoflat|capecod|splitlevel|suburban|victorian|tudor|townhomes|ranch|mobilehome/i.test(k)?"a house":/Garage_2Car/.test(k)?"a garage":"a building"})}
   else if(k==="lk_silo")collAdd({t:"c",x:o.x,y:o.y,r:3,what:"a silo"});return o}
 /* a fence from A to B: segments of the kit's length, a post at each end (the segment's local +x runs along the fence) */
@@ -15390,8 +15397,8 @@ if(!rectFree(k,x,y,fa))return false;w2Put(k,x,y,fa,0);return true};
       const p=fpt(e,S.dir,S.s,o);slSign(p[0],p[1],sgZ(e,S.dir,S.s,p),p[2]+Math.PI,S.mph,e.type==="xway")}
     // one-way streets: ONE WAY on both corners facing the cross street; DO NOT ENTER at the mouth you can't drive into, and WRONG WAY a little further in
     for(const n of NODES){if(n.kind!=="x"&&n.kind!=="merge"&&n.ctrl!=="merge")continue;
-      if(n.legs.every(l=>/^(ramp|sd|xway)$/.test(l.e.type)))continue;   /* v333: not at the merges and splits of ramps and service drives, where nobody can turn in the wrong way */
-      for(const l of n.legs){const e=l.e;if(!e.ow||e.n<1||e.type==="xway")continue;const dir=l.end===1?1:-1,inb=l.end===1,d0=(l.r||8)+2.5;if(e.L<d0+12)continue;
+      if(n.legs.every(l=>/^(ramp|sd|xway|fwyc)$/.test(l.e.type)))continue;   /* (revamp: the kit's freeway carriageways too: the cloverleaf's weaves were full of ONE WAY, DO NOT ENTER and WRONG WAY signs) */   /* v333: not at the merges and splits of ramps and service drives, where nobody can turn in the wrong way */
+      for(const l of n.legs){const e=l.e;if(!e.ow||e.n<1||e.type==="xway"||e.type==="fwyc")continue;const dir=l.end===1?1:-1,inb=l.end===1,d0=(l.r||8)+2.5;if(e.L<d0+12)continue;
         const at=(d,side)=>{const s=e.L-d,q=fpt(e,dir,s,0),h=q[2];const p=offRoad(q,side>0?h:h+Math.PI);return [p[0],p[1],sgZ(e,dir,s,p),h]};
         if(n.kind==="x"&&!n.rbt){for(const side of [1,-1]){const p=at(d0+1,side),fc=p[3]-side*Math.PI/2;   // on the corner, along the one-way street, facing the cross street
             const tx=Math.cos(p[3]+(inb?0:Math.PI)),ty=Math.sin(p[3]+(inb?0:Math.PI)),rx=-Math.sin(fc),ry=Math.cos(fc),left=rx*tx+ry*ty<0;
@@ -16004,7 +16011,7 @@ function setScreenFrame(){const s=VEH.screen;let q=VEH.scr;if(isVolvo()&&q&&!q.v
   SCN.scrQuad=quadMesh(SCR_BL,SCR_BR,SCR_TL,q&&q.arc,[0,0.24,0.97])}
 const DASH_BTNS=[["lights",-0.15],["hazard",-0.09],["mode",-0.03],["crab",0.03],["avas",0.09],["horn",0.15]];
 SCN.scrQuad=meshFrom([...SCR_BL,...SCR_BR,SCR_BR[0],SCR_TL[1],SCR_TL[2],...SCR_TL],[0,0.24,0.97,0,0.24,0.97,0,0.24,0.97,0,0.24,0.97],[0,1,2,0,2,3]);
-const ROADS2D=EDGES.map(e=>{const pts=[];for(const u of uSamples(e,0,e.L,8)){const p=eAt(e,u);pts.push([p.x,p.y])}return {e,pts,w:2*hwOf(e)}});
+const ROADS2D=EDGES.map(e=>{const pts=[],tr=KITW&&e.type==="ramp",u0=tr?Math.min(e.p0||0,e.L/3):0,u1=tr?Math.max(e.L-(e.p1||0),e.L*2/3):e.L;for(const u of uSamples(e,u0,u1,8)){   /* revamp: a ramp is drawn up to where it joins (its last stretch to the merge point, across the freeway's lanes, isn't a road you see) */const p=eAt(e,u);pts.push([p.x,p.y])}return {e,pts,w:2*hwOf(e)}});
 const PAGES=[["map","Map"],["camera","Camera"],["energy","Energy"],["media","Media"],["controls","Controls"]];
 
 function scrTap(x,y){SCR.lastTapX=x;for(const h of SCR.hits)if(x>=h.x&&x<=h.x+h.w&&y>=h.y&&y<=h.y+h.h){tick(1);h.fn();return true}return false}
