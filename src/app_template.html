@@ -4238,9 +4238,9 @@ function sgFree(p){if(inTunBox(p.x,p.y))return false;if(p.over||!sgOnRoad(p.x,p.
   return false}
 /* revamp: a sign stands on something at its own height: next to a bridge or an overpass it was put at the deck's height out over the grass (or at
    the ground's under the deck). Nearby (6 m) a spot at its height off the lanes is used instead, or else the sign is left out */
-function sgGround(p){const ok=(x,y)=>{GREF=p.z;const g=groundAt(x,y);GREF=0;return Math.abs(g.h-p.z)<=0.6};
+function sgGround(p){const ok=(x,y)=>{GREF=p.z;const g=groundAt(x,y);GREF=0;return Math.abs(g.h-p.z)<=0.6&&(p.over||!sgOnRoad(x,y,p.z))};
   if(ok(p.x,p.y))return true;for(let r=0.5;r<=6;r+=0.5)for(let k=0;k<12;k++){const a=k/12*Math.PI*2,x=p.x+Math.cos(a)*r,y=p.y+Math.sin(a)*r;if(ok(x,y)){p.x=x;p.y=y;return true}}return false}
-function sgPut(p){if(KITW&&!p.gantry&&!sgGround(p)){SGN.drop=(SGN.drop||0)+1;return}if(!sgFree(p))return;SGN.list.push({k:p.plates[0].face&&p.plates[0].face.key,x:p.x,y:p.y,z:p.z,f:p.f});const X=sgXf(p.x,p.y,p.z,p.f),N=sgNx(p.f);let top=0;for(const q of p.plates){sgPlate(X,N,q.cx||0,q.cy,0,q.shape,q.w,q.h,q.face);top=Math.max(top,q.cy+q.h/2)}
+function sgPut(p){if(!sgFree(p))return;if(KITW&&!p.gantry&&!sgGround(p)){SGN.drop=(SGN.drop||0)+1;return}   /* (after it has been moved off the road: that could take it off the edge of a deck) */SGN.list.push({k:p.plates[0].face&&p.plates[0].face.key,x:p.x,y:p.y,z:p.z,f:p.f});const X=sgXf(p.x,p.y,p.z,p.f),N=sgNx(p.f);let top=0;for(const q of p.plates){sgPlate(X,N,q.cx||0,q.cy,0,q.shape,q.w,q.h,q.face);top=Math.max(top,q.cy+q.h/2)}
   const pw=p.pw||0.065;for(const px of p.posts||[0]){sgBoxL(SGM.post,X,N,px,(top-0.08)/2-0.4,-0.05,pw,top-0.08+0.8,pw);const w_=sgXf(p.x,p.y,p.z,p.f)(px,0,-0.05);collAdd({t:"c",x:w_[0],y:-w_[2],r:Math.max(0.06,pw),z0:p.z-0.3,z1:p.z+top})}}
 // the pack's structures, stretched to the road: class 0/2 vertices move with the left/right column, class 1 stretch
 const SGK={};function sgKit(k){if(SGK[k])return SGK[k];const K=SIGN_KIT[k],d=b=>Uint8Array.from(atob(b),c=>c.charCodeAt(0));const out={};
@@ -7149,7 +7149,7 @@ function mergeLead(c){let n=null,me=null,lane0=false;
   if(!n||me>Math.max(90,mergeReach(n)))return null;let best=null;
   for(const o of cars){if(o===c||o.kind!=="ai"&&o.kind!=="fsd")continue;let d=null;
     if(o.jn&&o.jn.n===n&&o.jn.mv.e===(c.jn?c.jn.mv.e:c.mv.e)&&o.jn.mv.dir===(c.jn?c.jn.mv.dir:c.mv.dir)){d=(o.jn.P?o.jn.P.L:0)-o.jn.d;if((!o.jn.inLeg.major)===!!(c.jn&&!c.jn.inLeg.major))continue}
-    else if(c.jn&&!o.jn&&o.mv&&o.mvNode===n&&o.mvLeg.major&&o.mv.e===c.jn.mv.e&&(laneIdx(o)===0||o.e.type==="sd"))d=o.e.L-o.s;
+    else if(c.jn&&!o.jn&&o.mv&&o.mvNode===n&&o.mvLeg.major&&(o.mv.e===c.jn.mv.e||o.mv.e.type==="ramp"&&o.mv.e!==c.jn.mv.e)&&(laneIdx(o)===0||o.e.type==="sd"))d=o.e.L-o.s;   /* revamp: at a weave the car leaving for the exit ramp is in the lane we join too */
     else if(!o.jn&&(laneIdx(o)===0||o.e.type==="sd")&&startNode(o.e,o.dir)===n&&o.e===(c.jn?c.jn.mv.e:c.mv.e))d=-o.s;
     if(d===null)continue;const sep=me-d,cMin=!!(c.jn&&!c.jn.inLeg.major),oMin=!!(o.jn&&!o.jn.inLeg.major);if(sep>(!cMin&&oMin?1.5:-1)&&sep<60){   /* revamp: dead level, the car joining gives way (each saw the other as the one ahead and both stopped for good) */const g=sep-CARLEN-1.5;if(!best||g<best.gap)best={gap:Math.max(0.3,g),v:o.v,who:o}}}
 
@@ -8718,10 +8718,10 @@ function trafTOD(dt){try{jamTick(TOD.t>0?0:2.5)}catch(e){}TOD.t-=dt;if(TOD.t>0||
 // a crash between two traffic cars: they stop where they hit, hazards on; an ambulance and a tow truck turn up, then the tow clears it
 function evCrashTick(v,dt){v.pt+=dt;const [L_,F]=v.pair;
   if(v.phase===0){if(!cars.includes(L_)||!cars.includes(F)){v.t=0;return}const hit=v.real||Math.hypot(L_.wx-F.wx,L_.wy-F.wy)<4.5||(F.e===L_.e&&F.s>L_.s-4.6);
-    if(hit){for(const [c,h] of [[L_,0.35],[F,-0.45]]){c.kind="wreck";c.haz=true;c.v=0;c.v0=0;c.head=h;c.distractT=0;c.hardT=0;carPose(c)}v.items.push(L_,F);v.phase=1;v.pt=0;v.x=L_.wx;v.y=L_.wy;v.label="Crash";v.quiet=false;
+    if(hit){for(const [c,h] of [[L_,0.35],[F,-0.45]]){c.kind="wreck";c.haz=true;c.v=0;c.v0=0;c.head=h;c.distractT=0;c.hardT=0;if(c.jn){const m=c.jn.mv;c.e=m.e;c.dir=m.dir;c.s=c.jn.P.s1;c.jn=null}if(c.e&&c.e.n<2){c.off=c.offT=loOf(c.e.n)*LANE-LANE/2-Math.max(0.9,(c.e.side||0)*0.7);c.head=h*0.3}carPose(c)}   /* revamp: on a one-lane road (a ramp) the two cars pull onto the shoulder: in the only lane they shut it for the whole time the tow took (everyone behind them stuck for minutes) */v.items.push(L_,F);v.phase=1;v.pt=0;v.x=L_.wx;v.y=L_.wy;v.label="Crash";v.quiet=false;
       brainLearn("crash",0,L_.wx,L_.wy);for(const o of cars)if(o.kind==="ai"&&o!==L_&&o!==F&&Math.hypot(o.wx-L_.wx,o.wy-L_.wy)<50){o.fear=(o.fear||0)+0.7;emoB(o,"shock",2.5);if(rnd()<0.4)aiHonk(o,0.5)}
       const d=Math.hypot(L_.wx-car.px,L_.wy-car.py);if(d<260&&au.ctx){try{rNoiseFx(au.ctx.currentTime,0.6,clamp(1-d/260,0.1,1)*0.6)}catch(e){}}logResult(`Crash between two cars ${distTxt(d)} away`);
-      const lo=F.off;for(const k of [12,18,24])v.items.push(evStatic("cone",F.e,F.dir,Math.max(2,F.s-k),lo+(24-k)*0.05))}
+      const lo=F.off;for(const k of [12,18,24])v.items.push(evStatic("cone",F.e,F.dir,Math.max(2,F.s-k),F.e.n<2?lo-0.3:lo+(24-k)*0.05))}
     else if(v.pt>9){F.distractT=0;v.t=0}return}
   if(v.phase===1&&v.pt>6){v.phase=2;const F2=v.pair[1];
     const sent=emvSend(0,0,[["city_police",-24,"cop"],[towMdl(false),16,"tow"],[towMdl(true),30,"tow"]],{e:F2.e,dir:F2.dir,s:F2.s,L:F2.e.L});for(const c of sent){if(c.mdl==="city_police")c.paint=Math.random()<0.5?"white":"black";v.items.push(c)}v.beacons=true;
@@ -14968,7 +14968,7 @@ const W2_FP={sig_cam:[-0.1,0.1,-0.1,0.1],sig_dog:[-0.2,0.2,-0.2,0.2],sig_v:[-0.2
   t_ornamental_tree:[-1.5,1.8,-1.8,1.7],f_mcdonalds:[-22.5,22.5,-22.5,24.5],f_burger_king:[-23.5,23.5,-22.5,24.5],f_wendys:[-22,22,-22,24],f_taco_bell:[-21.5,21.5,-22,24],f_chick_fil_a:[-23.5,23.5,-23.5,25.5],f_kfc:[-22,22,-22.5,24.5],t_palm:[-4.6,4.6,-4.6,4.6],t_pine_small:[-1.8,1.8,-1.7,1.7],t_pine_tall:[-3.8,3.8,-3.7,3.7]};
 const W2P=[];       // placed copies: {k, x, y, a (the way the front faces), z}
 // put a model down facing heading a; it also blocks that ground for anything placed later
-function w2Put(k,x,y,a,z){const f=W2_FP[k];if(!f)return null;if(W2&&inMall(x,y,15))return {k,x,y,a,z:0,off:1};const o={k,x,y,a,z:z??hillZ(x,y)};W2P.push(o);if(k.startsWith("lk_"))lkPut(k,x,y,a,o.z);if(k[0]==="b"||k[0]==="f"||k[0]==="l")BLD_LIST.push([x,y,Math.max(-f[0],f[1],-f[2],f[3]),Math.max(-f[0],f[1],-f[2],f[3])]);return o}
+function w2Put(k,x,y,a,z){const f=W2_FP[k];if(!f)return null;if(W2&&inMall(x,y,15))return {k,x,y,a,z:0,off:1};const o={k,x,y,a,z:z??hillZ(x,y)};W2P.push(o);if(k.startsWith("lk_")){const q=lkPut(k,x,y,a,o.z);if(q)o.z=q.z}if(k[0]==="b"||k[0]==="f"||k[0]==="l")BLD_LIST.push([x,y,Math.max(-f[0],f[1],-f[2],f[3]),Math.max(-f[0],f[1],-f[2],f[3])]);return o}
 // is this circle clear of every model already placed?
 function w2Free(x,y,r){if(RAILK&&railD(x,y)<r+7)return false;for(const o of W2P){const f=W2_FP[o.k],R=Math.max(-f[0],f[1],-f[2],f[3]);if(Math.hypot(o.x-x,o.y-y)<R+r)return false}return true}
 // local model point -> world: front (+z) along heading a, +x to its left, +y up
