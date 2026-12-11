@@ -4010,6 +4010,8 @@ for(const e of EDGES){let mx=0;for(let u=0;u<=e.L;u+=10)mx=Math.max(mx,Math.abs(
 const GAR={cx:-773.2,cy:-195,H:3.6,T:6};   // local X = metres east of cx, local Z = metres north of cy
 if(KITW&&KITMAP&&KITMAP.garage){GAR.cx=KITMAP.garage.cx;GAR.cy=KITMAP.garage.cy}   /* revamp: the new world puts the garage where its layout says */
 GAR.x0=GAR.cx-51;GAR.x1=GAR.cx+51;GAR.y0=GAR.cy-20.6;GAR.y1=GAR.cy+20.6;GAR.top=GAR.T*GAR.H;GAR.wEdge=GAR.cx-67;GAR.eEdge=GAR.cx+67;
+if(KITW){const walkAt=(x,y)=>EDGES.some(e=>{if(e.kwalk==null)return false;const p=eProj(e,x,y);return p.u>2&&p.u<e.L-2&&Math.abs(p.t)<e.W+e.kwalk+0.3});   /* revamp: the kit block is wider than the old one: the driveways run all the way out to the sidewalk (they stopped 15-20 m short, on the grass) */
+  for(const [k,x0,dx,y] of [["wEdge",GAR.x0,-1,GAR.cy+12],["eEdge",GAR.x1,1,GAR.cy-12]])for(let d=2;d<60;d+=0.5){if(walkAt(x0+dx*d,y)){GAR[k]=x0+dx*(d+0.3);break}}}
 const garF=X=>{const u=clamp((X+24)/48,0,1),e=0.1;return u<e?u*u/(2*e*(1-e)):u>1-e?1-(1-u)*(1-u)/(2*e*(1-e)):(u-e/2)/(1-e)};
 const garZ=(side,n,X)=>GAR.H*(n+(side>0?garF(X):1-garF(X)));   // deck height: side +1 = bay A (north), -1 = bay B (south), tier n = 0..5
 const garSl=(side,X)=>(garZ(side,0,X+0.05)-garZ(side,0,X-0.05))/0.1;
@@ -4433,7 +4435,7 @@ function embZ(x,y){let z=-1e9;
 function padHit(x,y){const p=eProj(PAD.e,x,y),s=PAD.dir>0?p.u:PAD.e.L-p.u,o=PAD.dir*p.t-shiftOf(PAD.e,p.u);return s>PAD.s0&&s<PAD.s1&&o>PAD.o0&&o<PAD.o1}
 function xoHit(n,x,y){const dx=x-n.x,dy=y-n.y,c=Math.cos(n.xo.h),s=Math.sin(n.xo.h);return Math.abs(dx*c+dy*s)<n.xo.len/2&&Math.abs(-dx*s+dy*c)<n.xo.w/2}
 const LOTS=[[-60,100],[230,470],[530,770],[830,1070],[1130,1370]],G_LOT={h:0,mu:1.1,kind:"lot"};
-const G_ROAD={h:0,mu:1.15,kind:"road"},G_PAD={h:0,mu:1.05,kind:"pad"},G_KERB={h:0.04,mu:1.0,kind:"kerb"},G_WALK={h:0,mu:0.95,kind:"pavement"};
+const G_ROAD={h:0,mu:1.15,kind:"road"},G_PAD={h:0,mu:1.05,kind:"pad"},G_KERB={h:0.04,mu:1.0,kind:"kerb"},G_WALK={h:0,mu:0.95,kind:"pavement"},G_LAWN={h:0,mu:0.62,kind:"grass"};
 // more gas stations and parking lots, placed on open ground beside the town roads
 var SHELL={on:true,mesh:null,busy:false,sites:[]};   /* v337 Shell stations, see shellSite */
 var TRF_GLT=0;
@@ -4466,7 +4468,10 @@ if(KITW&&KITMAP){RETAIL.length=0;RETAIL_STN.length=0}   /* the old Grand River r
 if(W2){const sh=x=>x+(x<0?3155:-160);for(const R of RETAIL){const a=R.a0;R.a0=sh(R.a0);R.a1=R.a1+(R.a0-a);R.ent=R.ent.map(v=>v+(R.a0-a))}for(const T of RETAIL_STN)T.x=sh(T.x)}
 const STORES=[];
 let RB0=13.2,RBR=8.2;   // lot front edge and the road's kerb, measured from the road centre line (road 8.4 + walk 1.8 + a planted strip). v40: set from the real road (retailSites): in the new world the stores face Commerce Pkwy, a boulevard twice as wide, and their lots sat on its lanes
-function retailSites(){if(XSITES.some(S=>S.custom))return;
+function retailSites(){if(!XSITES.some(S=>S.garDrv)){   /* the garage driveways go in whatever else is already there (in the kit world the shops' lots come first, and the early return below left the garage opening onto grass) */
+    XSITES.push({kind:"lot",custom:true,drive:true,garDrv:1,x:(GAR.wEdge+GAR.x0+0.6)/2,y:GAR.cy+12,L:GAR.x0+0.6-GAR.wEdge,D:8,U:[1,0],N:[0,1],stalls:[]});
+    XSITES.push({kind:"lot",custom:true,drive:true,garDrv:1,x:(GAR.x1-0.6+GAR.eEdge)/2,y:GAR.cy-12,L:GAR.eEdge-GAR.x1+0.6,D:8,U:[1,0],N:[0,1],stalls:[]})}
+  if(XSITES.some(S=>S.custom&&!S.garDrv))return;
   if(RETAIL.length){let w=8.2;for(const R of RETAIL){const x=(R.a0+R.a1)/2;for(const e of edgesNear(x,0,40)){const p=eProj(e,x,0);if(p.u<0||p.u>e.L||Math.abs(p.t)>4)continue;w=Math.max(w,hwOf(e))}}RBR=w;RB0=w+5.0}
   for(const R of RETAIL){const s=R.s,bf=RB0+R.lotD+4,bb=bf+R.bd,D=bb+3-RB0,ac=(R.a0+R.a1)/2;R.bf=bf;R.bb=bb;R.ac=R.type==="tire"?R.a0+R.bw/2+4:ac;
     const S={kind:"lot",custom:true,R,x:ac,y:s*(RB0+D/2),L:R.a1-R.a0,D,U:[1,0],N:[0,s],stalls:[],chargers:[]};XSITES.push(S);R.S=S;
@@ -4474,8 +4479,6 @@ function retailSites(){if(XSITES.some(S=>S.custom))return;
     if(!R.mdl)STORES.push({x:R.ac,y:s*(bf+R.bd/2),U:[1,0],N:[0,s],w:R.bw-0.4,d:R.bd-0.4,hh:R.h,store:R,door:[R.ac+(R.mdl?s:1)*(R.dx||0),s*(bf-1.5)]})}
   // the Fort St garage: a proper concrete driveway from the street, through the kerb, up to the ticket gates
   // the garage driveways: in from Cass Ave (west), out onto Park Ave (east)
-  XSITES.push({kind:"lot",custom:true,drive:true,x:(GAR.wEdge+GAR.x0+0.6)/2,y:GAR.cy+12,L:GAR.x0+0.6-GAR.wEdge,D:8,U:[1,0],N:[0,1],stalls:[]});
-  XSITES.push({kind:"lot",custom:true,drive:true,x:(GAR.x1-0.6+GAR.eEdge)/2,y:GAR.cy-12,L:GAR.eEdge-GAR.x1+0.6,D:8,U:[1,0],N:[0,1],stalls:[]});
   for(const T of RETAIL_STN)XSITES.push({kind:"stn",custom:true,x:T.x,y:T.s*(RB0+15.5),L:40,D:30,U:[1,0],N:[0,T.s],name:T.name})}
 function fluidBaseGroundAt(x,y){if(UCUT&&UCUT.list.length){const g=ucutGround(x,y);if(g)return g}if(SITE_ON){const g=siteGround(x,y);if(g)return g}if(typeof RWX_ON!=="undefined"&&RWX_ON.z){const g=rwXGround(x,y);if(g)return g}if(TUN.on&&TUN.g&&Math.abs(x-TUN.xc)<TUN.Wc+40&&y>=TUN.yc0&&y<=TUN.yc1&&!tunIn(x,y,0.3))return {h:hillZ(x,y),mu:MAP.offMu,kind:"grass"};   /* on the ridge or above the cut walls */
   if(TUN.on&&tunIn(x,y,0.3)){const g=groundAt0(x,y);if(g.kind==="road")return g;const zr=tunZr(y);return {h:zr,mu:Math.abs(x-TUN.xc)<TUN.tI?0.7:1.0,kind:Math.abs(x-TUN.xc)<TUN.tI?"grass":"pavement"}}if(inTC(x,y))return tcH(x,y);if(ORP.ready&&inOR(x,y))return orH(x,y,groundAt0(x,y));return groundAt0(x,y)}
@@ -4507,7 +4510,7 @@ function groundAt0(x,y){
     if(best)return best;if(!low.deck)return low}
   if(kerb)return kz||kl>0.04?{h:kz+Math.max(0.04,kl),mu:1.0,kind:"kerb"}:G_KERB;
   if(walk)return kz||kl?{h:kz+kl,mu:0.95,kind:"pavement"}:G_WALK;
-  if(inCity(x,y))return G_WALK;
+  if(inCity(x,y))return KITW?G_LAWN:G_WALK;
   if(W2&&inMall(x,y))return mallGround(x,y);
   if(W2&&inApt(x,y))return aptGround(x,y);
   if(!W2&&Math.abs(y)>24&&Math.abs(y)<64&&x>-45&&x<1355){const ax=Math.abs(y);for(const [xa,xb] of LOTS)if(x>xa+15&&x<xb-15)return G_LOT}
@@ -15066,7 +15069,7 @@ function streetWall(e,pickK,ok){const W=hwOf(e),walk=e.T.walk||0,
     k0=near(e.a,0)+walk+0.6,k1=e.L-near(e.b,1)-walk-0.6;if(k1-k0<10)return;
   const NARROW=/lk_Town_/.test(pickK(e,k0,1))?["lk_Town_MainSt_B_TanBrick_2F","lk_Town_Shop_Barber_2F","lk_Town_Shop_IceCream_1F"]:["lk_walkup","lk_brown","lk_market"];
   for(const sd of [1,-1]){let u=k0;while(u<k1-10){let put=false;const first=pickK(e,u,sd);
-      for(const k of [first,...NARROW.filter(n=>n!==first)]){if(!W2_FP[k])continue;const f=W2_FP[k],w=f[1]-f[0];if(u+w>k1)continue;const uc=u+w/2,back=Math.max(W+walk,e.kw||0)+0.3+f[3],p=ePt(e,uc,sd*back),rp=ePt(e,uc,0),a=Math.atan2(rp[1]-p[1],rp[0]-p[0]);
+      for(const k of [first,...NARROW.filter(n=>n!==first)]){if(!W2_FP[k])continue;const f=W2_FP[k],w=f[1]-f[0];if(u+w>k1)continue;const uc=u+w/2,back=Math.max(W+walk,e.kw||0)+(e.kit&&e.kw?0.3:0.3)+f[3],p=ePt(e,uc,sd*back),rp=ePt(e,uc,0),a=Math.atan2(rp[1]-p[1],rp[0]-p[0]);
         const cx=p[0]+Math.cos(a)*(-(f[3]+f[2])/2)*0,cs=fpRect(k,p[0],p[1],a,0);if(!cs.every(c=>ok(c[0],c[1],e)))continue;if(!cs.every((c,i)=>{const d=cs[(i+1)%4];return ok((c[0]+d[0])/2,(c[1]+d[1])/2,e)})||!ok((cs[0][0]+cs[2][0])/2,(cs[0][1]+cs[2][1])/2,e))continue;if(garHit(cs))continue;if(!rectFree(k,p[0],p[1],a))continue;void cx;
         w2Put(k,p[0],p[1],a);u+=w+0.2;put=true;break}
       if(!put)u+=2}}}
@@ -15223,7 +15226,7 @@ function worldScenery(){CUTO.clear();W2P.length=0;LKP.length=0;LK.sky=0;LK.used=
         const fx=Math.cos(p[2]),fy=Math.sin(p[2]),rx=Math.sin(p[2]),ry=-Math.cos(p[2]);for(const sd of [-1,1]){B(post,p[0]+rx*sd*0.24+fx*0.03,p[1]+ry*sd*0.24+fy*0.03,z+2.72,0.2,0.2,0.08,p[2]);SIGH.push({t:"sch",x:p[0]+rx*sd*0.24-fx*0.06,y:p[1]+ry*sd*0.24-fy*0.06,h:p[2],z:z+2.82,ph:sd})}}}}
   for(const CB of FLAT){if(CB[4]!=="city")continue;const [X0,X1,Y0,Y1]=CB,main=CB===CITY_BOX,hp=CB[5]==="hp";{let R=[[X0,X1,Y0,Y1]];for(const S of SITES)for(const Hr of S.ground?[[S.x0,S.x1,S.z0,S.z1]]:S.holes){const a=S.cx+Hr[0],b=S.cx+Hr[1],c=S.cy-Hr[3],d=S.cy-Hr[2],R2=[];for(const [x0,x1,y0,y1] of R){if(b<=x0||a>=x1||d<=y0||c>=y1){R2.push([x0,x1,y0,y1]);continue}   /* v37.5: the slab stops round the hotel (it has its own ground) and over the garage's ramp openings */
       if(a>x0)R2.push([x0,a,y0,y1]);if(b<x1)R2.push([b,x1,y0,y1]);const ma=Math.max(a,x0),mb=Math.min(b,x1);if(c>y0)R2.push([ma,mb,y0,c]);if(d<y1)R2.push([ma,mb,d,y1])}R=R2}
-    for(const [x0,x1,y0,y1] of R)B(plate,(x0+x1)/2,(y0+y1)/2,-0.05,0.04,x1-x0,y1-y0)}
+    for(const [x0,x1,y0,y1] of R){if(KITW){const g=M_();B(g,(x0+x1)/2,(y0+y1)/2,-0.05,0.04,x1-x0,y1-y0);const k0=green.P.length/3;green.P.push(...g.P);green.N.push(...g.N);green.I.push(...g.I.map(i=>i+k0))}else B(plate,(x0+x1)/2,(y0+y1)/2,-0.05,0.04,x1-x0,y1-y0)}}   /* revamp: the kit streets bring their own sidewalks, so what's left of each city block (corners, between and behind the buildings) is lawn, not a slab of concrete */
   const PARKB=KITW&&KITMAP&&KITMAP.citypark?KITMAP.citypark:[-1140,-1010,160,290];  {const g=M_();B(g,(PARKB[0]+PARKB[1])/2,(PARKB[2]+PARKB[3])/2,-0.03,0.03,PARKB[1]-PARKB[0],PARKB[3]-PARKB[2]);green.P.push(...g.P);const k0=green.P.length/3-g.P.length/3;green.N.push(...g.N);green.I.push(...g.I.map(i=>i+k0))}
   if(main)for(let n=0;n<30;n++){const x=PARKB[0]+6+r()*(PARKB[1]-PARKB[0]-12),y=PARKB[2]+6+r()*(PARKB[3]-PARKB[2]-12);treeAt(x,y,0,true);collAdd({tree:1,t:"c",x,y,r:0.35})}
   const LP=!main&&KITW&&KITMAP&&KITMAP.city2&&Math.hypot((X0+X1)/2-KITMAP.city2.x,(Y0+Y1)/2-KITMAP.city2.y)<420?KITMAP.city2:null;   /* revamp: Lakeport, the second city, has its own centre: a few towers, offices round them */
@@ -15235,7 +15238,9 @@ function worldScenery(){CUTO.clear();W2P.length=0;LKP.length=0;LK.sky=0;LK.used=
     LK_LMK=["lk_City_GrandTheater","lk_City_ClassicalBank","lk_City_OldHotel_14F","lk_City_StoneChurch","lk_City_PoliceStation","lk_City_FireStation","lk_City_PostOffice","lk_City_ConeyDiner"],   /* one of each skyscraper and landmark, downtown Westport only */
     pick=A=>A[Math.floor(r()*A.length)];
   const lkFace=(x,y)=>{let fa=(r()*4|0)*Math.PI/2,fd=1e9;for(const e of edgesNear(x,y,70)){if(e.n<1)continue;const q=eProj(e,x,y);if(q.u<0||q.u>e.L||Math.abs(q.t)>=fd)continue;fd=Math.abs(q.t);const p=ePt(e,q.u,0),to=Math.atan2(p[1]-y,p[0]-x);fa=[p[2]+Math.PI/2,p[2]-Math.PI/2].sort((A,B)=>Math.abs(wrapPi(A-to))-Math.abs(wrapPi(B-to)))[0]}return fa};
-  const okD=(cx,cy,e)=>roadDist(cx,cy,6)>(e&&e.kit?(e.kw?Math.max(1,(e.T.walk||0)+0.1):2.5):4.7)&&!(e&&e.kit&&/road|kerb|pavement/.test(groundAt(cx,cy).kind||""))&&!siteIn(cx,cy,5)&&!nearBr(cx,cy)&&!inExtra(cx,cy,2)&&!(cx>GAR.x0-8&&cx<GAR.x1+8&&cy>GAR.y0-8&&cy<GAR.y1+4)&&!(cx>PARKB[0]-3&&cx<PARKB[1]+3&&cy>PARKB[2]-3&&cy<PARKB[3]+3)&&cx>X0+1&&cx<X1-1&&cy>Y0+1&&cy<Y1-1&&riverD(cx,cy)>RIVER.w/2+8;
+  const TN=KITW?NODES.filter(n=>n.legs&&n.legs.length===3&&n.x>X0-20&&n.x<X1+20&&n.y>Y0-20&&n.y<Y1+20&&n.legs.every(l=>l.e.kit)).map(n=>[n.x,n.y,Math.max(...n.legs.map(l=>l.e.kw||hwOf(l.e)+(l.e.T.walk||0)))+12]):[],
+    onT=(x,y)=>TN.some(q=>(x-q[0])**2+(y-q[1])**2<q[2]*q[2]);   /* revamp: a kit T junction's piece paves its flat side wider than the street's own sidewalk */
+  const okD=(cx,cy,e)=>!(KITW&&onT(cx,cy))&&!(KITW&&!e&&/road|kerb|pavement/.test(groundAt(cx,cy).kind||""))&&roadDist(cx,cy,6)>(e&&e.kit?(e.kw?Math.max(1,(e.T.walk||0)+0.1):2.5):4.7)&&!(e&&e.kit&&/road|kerb|pavement/.test(groundAt(cx,cy).kind||""))&&!siteIn(cx,cy,5)&&!nearBr(cx,cy)&&!inExtra(cx,cy,2)&&!(cx>GAR.x0-8&&cx<GAR.x1+8&&cy>GAR.y0-8&&cy<GAR.y1+4)&&!(cx>PARKB[0]-3&&cx<PARKB[1]+3&&cy>PARKB[2]-3&&cy<PARKB[3]+3)&&cx>X0+1&&cx<X1-1&&cy>Y0+1&&cy<Y1-1&&riverD(cx,cy)>RIVER.w/2+8;
   const lkTry=(k,x,y)=>{if(!W2)return false;const fa=lkFace(x,y),fr=fpRect(k,x,y,fa,0);if(!rimPts(fr,2).every(([cx,cy])=>okD(cx,cy)))return false;
     {const xs=fr.map(p=>p[0]),ys=fr.map(p=>p[1]);if(Math.min(...xs)<GAR.x1+8&&Math.max(...xs)>GAR.x0-8&&Math.min(...ys)<GAR.y1+4&&Math.max(...ys)>GAR.y0-8)return false}   /* v340: a footprint bigger than the garage used to pass with all its corners outside it, and the parking garage ended up inside a 222 m tower */
 if(!rectFree(k,x,y,fa))return false;w2Put(k,x,y,fa,0);return true};
@@ -15457,7 +15462,7 @@ if(!rectFree(k,x,y,fa))return false;w2Put(k,x,y,fa,0);return true};
       boxInto(crack,p[0],0.0025+zz,-p[1],Math.abs(Math.cos(ang))*L_+0.05,0.002,Math.abs(Math.sin(ang))*L_+0.05,p[2]);uu+=Math.cos(ang)*L_;tt+=Math.sin(ang)*L_;ang+=(r()-0.5)*1.1}}}}
   if(W2)try{w2Fill(r)}catch(e){console.error(e)}
   // ---- countryside: trees on the hills, farmhouses
-  let nt=0;const NT=W2?5600:1300;for(let n=0;n<(W2?43000:9000)&&nt<NT;n++){const x=WORLD.x0+r()*(WORLD.x1-WORLD.x0),y=WORLD.y0+r()*(WORLD.y1-WORLD.y0);if(cityW(x,y)>0.05||W2&&inApt(x,y,40)||W2&&inMall(x,y,30)||riverD(x,y)<RIVER.w/2+10||inTC(x,y,25)||orNoTree(x,y)||W2&&inFarm(x,y,12))continue;const d=dfAt(x,y);if(d<16)continue;
+  let nt=0;const NT=W2?5600:1300;for(let n=0;n<(W2?43000:9000)&&nt<NT;n++){const x=WORLD.x0+r()*(WORLD.x1-WORLD.x0),y=WORLD.y0+r()*(WORLD.y1-WORLD.y0);if(cityW(x,y)>0.05||KITW&&inCity(x,y)||W2&&inApt(x,y,40)||W2&&inMall(x,y,30)||riverD(x,y)<RIVER.w/2+10||inTC(x,y,25)||orNoTree(x,y)||W2&&inFarm(x,y,12))continue;const d=dfAt(x,y);if(d<16)continue;
     if(d<40&&!clear(x,y,12))continue;if(Math.hypot(x-PAD.cx,y-PAD.cy)<90)continue;if(tree.P.length/3>200000)break;
     if(W2&&Math.hypot(x-W2C.MT[0],y-W2C.MT[1])<1150){if(W2P.length<4000&&r()<0.55&&w2Free(x,y,4)){w2Put(r()<0.6?"t_pine_tall":"t_pine_small",x,y,r()*6.28,terrainH(x,y,d)-0.25);nt++}continue}
     if(r()<0.55&&d>30){const cx=x,cy=y;for(let k=0;k<4;k++){const tx=cx+(r()-0.5)*30,ty=cy+(r()-0.5)*30;if(dfAt(tx,ty)<14||riverD(tx,ty)<RIVER.w/2+8||orNoTree(tx,ty)||W2&&inFarm(tx,ty,6))continue;treeAt(tx,ty,terrainH(tx,ty,dfAt(tx,ty))-0.3,true);nt++;if(dfAt(tx,ty)<40||inOR(tx,ty))collAdd({tree:1,t:"c",x:tx,y:ty,r:0.35})}}
@@ -15675,7 +15680,7 @@ if(!rectFree(k,x,y,fa))return false;w2Put(k,x,y,fa,0);return true};
         if(yes&&run===null)run=x;if(!yes&&run!==null){B(lawn,(run+x)/2,y+C/2,-0.03,0.035,x-run,C);run=null}}}
     {const k0=green.P.length/3;green.P.push(...lawn.P);green.N.push(...lawn.N);green.I.push(...lawn.I.map(i=>i+k0))}
     // trees: kept well back from the decks so no crown pokes through a floor; a ring of shrubs along the base
-    const T=[];for(let n=0;n<900&&T.length<70;n++){const x=xa+r()*(xb-xa),y=ya+r()*(yb-ya);if(!ok(x,y,7,3)||T.some(t=>Math.hypot(t[0]-x,t[1]-y)<7))continue;T.push([x,y]);treeAt(x,y,0,r()<0.45);collAdd({tree:1,t:"c",x,y,r:0.35,what:"a tree"})}
+    const T=[];for(let n=0;n<900&&T.length<70;n++){const x=xa+r()*(xb-xa),y=ya+r()*(yb-ya);if(!ok(x,y,7,3)||T.some(t=>Math.hypot(t[0]-x,t[1]-y)<7))continue;T.push([x,y]);if(KITW&&W2_FP.t_maple_street){if(T.length>40)continue;w2Put(["t_maple_street","t_ornamental_tree","t_maple_street"][T.length%3],x,y,r()*6.28,0)}else treeAt(x,y,0,r()<0.45);collAdd({tree:1,t:"c",x,y,r:0.35,what:"a tree"})}   /* revamp: the kit world's own street trees round the garage (the old low-poly cones looked like grey spikes) */
     for(let a=0;a<Math.PI*2;a+=0.02){for(const [X,Z] of [[24+21.6*Math.cos(a),21.6*Math.sin(a)],[-24-21.6*Math.cos(a),21.6*Math.sin(a)]]){if(Math.abs(X)<24)continue;const x=G.cx+X,y=G.cy+Z;if(ok(x,y,1.0,1)&&r()<0.8)B(hedge,x,y,0,0.7+r()*0.5,1.1+r()*0.5,1.1+r()*0.5,r()*3)}}
     for(let X=-24;X<=24;X+=1.4)for(const Z of [21.6,-21.6]){const x=G.cx+X,y=G.cy+Z;if(ok(x,y,1.0,1)&&r()<0.85)B(hedge,x,y,0,0.7+r()*0.5,1.2,1.1,0)}
     SCN_TMP.hedge=hedge}
@@ -15688,7 +15693,7 @@ if(!rectFree(k,x,y,fa))return false;w2Put(k,x,y,fa,0);return true};
      let paved=true;for(let t=re+0.4;t<near;t+=0.8){const g=groundAt(...ePt(en.e,p.u,sg*t).slice(0,2)).kind;if(g!=="road"&&g!=="lot"&&g!=="pad"){paved=false;break}}if(paved)continue;
      const A={kind:"lot",custom:true,drive:true,apron:true,x:mx,y:my,L:8,D:near+0.6-re,U:tg,N:nn,stalls:[]};XSITES.push(A);S._dw=undefined}
    SHELL.sites=[];SHELL.mesh=null;SHELL.busy=false;
-   for(const S of XSITES){if(S.apron){Bx(lot,S,0,0,0.004,0.02,S.L,S.D);continue}if(S.custom&&S.kind!=="stn")continue;if(S.kind==="stn"&&SHELL.on){Bx(pad,S,0,0,0.002,0.02,S.L,S.D);shellSite(S,Bx,stall)}
+   for(const S of XSITES){if(S.apron||S.garDrv&&KITW){Bx(lot,S,0,0,0.004,0.02,S.L,S.D);continue}if(S.custom&&S.kind!=="stn")continue;if(S.kind==="stn"&&SHELL.on){Bx(pad,S,0,0,0.002,0.02,S.L,S.D);shellSite(S,Bx,stall)}
      else if(S.kind==="stn"){Bx(pad,S,0,0,0.002,0.02,S.L,S.D);
        Bx(XM.canopy,S,0,-4,5.1,0.6,24,12);Bx(XM.glow,S,0,-4,5.08,0.03,22,10);for(const a of [-9,9])for(const b of [-7,-1])Bx(XM.pillar,S,a,b,0,5.1,0.45,0.45,"a canopy pillar");
        for(const a of [-6,6])for(const b of [-7,-1]){Bx(XM.pump,S,a,b,0,1.9,0.85,0.7,"a fuel pump");Bx(XM.glow,S,a,b,1.92,0.1,0.9,0.75)}
