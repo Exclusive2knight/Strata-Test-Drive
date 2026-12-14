@@ -13774,7 +13774,7 @@ function audioSwitch(){const c=au.ctx;if(!c)return;const t=c.currentTime;
 
 // ======================================================================= WebGL
 const cv=document.getElementById("gl");
-const gl=cv.getContext("webgl",{antialias:true,alpha:false})||cv.getContext("experimental-webgl");
+const gl=cv.getContext("webgl",{antialias:true,alpha:false,powerPreference:"high-performance"})||cv.getContext("experimental-webgl");   /* revamp: ask for the fast graphics card: on PCs with graphics built into the CPU as well (most Ryzens, Intel laptops) the browser otherwise often draws the game on the weak one */
 if(!gl&&/Nintendo/i.test(navigator.userAgent)){bootFail("WebGL is not available","The Nintendo Switch's built-in browser can't draw 3D graphics (it has no WebGL), so the game can't run on it. Play on a phone, tablet or computer instead.");throw new Error("WebGL unavailable")}
 if(!gl){bootFail("WebGL is not available","Your browser has 3D graphics turned off. In Chrome or Edge: Settings → System → turn on \"Use graphics acceleration when available\", then restart the browser. Also make sure your graphics driver is up to date.");throw new Error("WebGL unavailable")}
 /* v337: no right-click menu, no view-source / dev-tools shortcuts (a deterrent: a determined person can still get round it) */
@@ -21802,7 +21802,7 @@ const GOPT=[
   ["mb","Motion blur","The world blurs with speed and when the camera turns",[["0","Off"],["1","Low"],["2","High"]],v=>({mb:+v}),g=>String(g.mb|0)],
   ["mbMe","Blur your own car","Motion blur on the car you drive too",[["0","Off"],["1","On"]],v=>({mbMe:+v}),g=>String(g.mbMe|0)],
   ["dynRes","Dynamic resolution","Lowers the render resolution a little when the frame rate drops, so every effect stays on and it stays smooth",[["0","Off"],["1","On"]],v=>({dynRes:+v}),g=>String(g.dynRes|0)],
-  ["fpsT","Target frame rate","What dynamic resolution aims for",[["30","30"],["45","45"],["60","60"]],v=>({fpsT:+v}),g=>String(g.fpsT||60)],
+  ["fpsT","Target frame rate","What dynamic resolution aims for",[["30","30"],["45","45"],["60","60"],["90","90"],["120","120"],["144","144"]],v=>({fpsT:+v}),g=>String(g.fpsT||60)],
   ["fpsShow","Show FPS","A small frame-rate counter in the corner",[["0","Off"],["1","On"]],v=>({fpsShow:+v}),g=>String(g.fpsShow|0)]];
 const GFX={q:"auto",eff:"medium",dyn:1,fps:60,t:0,slow:0,frame:0,ov:{},ovV:0};try{const o=JSON.parse(localStorage.getItem("strata.gfxov")||"{}");if(o&&typeof o==="object")GFX.ov=o}catch(e){}
 function gpuName(){try{const c=document.createElement("canvas").getContext("webgl"),e=c&&c.getExtension("WEBGL_debug_renderer_info");return e?String(c.getParameter(e.UNMASKED_RENDERER_WEBGL)):""}catch(_){return ""}}
@@ -21838,7 +21838,7 @@ function gfxWeak(){if(gfxWeak.v!==undefined)return gfxWeak.v;let v=false;try{con
 function gfxOpt(k,v){const o=GOPT.find(x=>x[0]===k);if(!o)return;const base={...GQ[GFX.q==="auto"?GFX.eff:GFX.q]};if(o[5](base)===v)delete GFX.ov[k];else GFX.ov[k]=v;GFX.ovV++;GFX.dyn=1;try{localStorage.setItem("strata.gfxov",JSON.stringify(GFX.ov))}catch(e){}}
 function setGfx(q){GFX.q=q;GFX.dyn=1;GFX.ov={};GFX.ovV++;try{localStorage.setItem("strata.gfx",q);localStorage.removeItem("strata.gfxov")}catch(e){}}
 function gfxTick(dt){GFX.fps=lerp(GFX.fps,1/Math.max(dt,1e-3),0.05);GFX.t+=dt;GFX.frame++;
-  {const g_=G();GFX.ft=(GFX.ft||0)+dt;if(GFX.ft>0.5){GFX.ft=0;let el=$("fpsHud");if(g_.fpsShow){if(!el){el=document.createElement("div");el.id="fpsHud";document.body.appendChild(el)}el.hidden=false;const cv_=$("gl");el.textContent=`${Math.round(GFX.fps)} fps · ${cv_?cv_.width+"×"+cv_.height:""}${GFX.dyn<0.99?` · ${Math.round(GFX.dyn*100)}%`:""}`;el.className=GFX.fps<(g_.fpsT||60)*0.75?"bad":GFX.fps<(g_.fpsT||60)*0.92?"mid":""}else if(el)el.hidden=true}}
+  {const g_=G();GFX.ft=(GFX.ft||0)+dt;if(GFX.ft>0.5){GFX.ft=0;let el=$("fpsHud");if(g_.fpsShow){if(!el){el=document.createElement("div");el.id="fpsHud";document.body.appendChild(el)}el.hidden=false;const cv_=$("gl");if(GFX.gpu===undefined){try{const x=gl.getExtension("WEBGL_debug_renderer_info");GFX.gpu=x?String(gl.getParameter(x.UNMASKED_RENDERER_WEBGL)).replace(/^ANGLE \((.*)\)$/,"$1").replace(/\s*\(0x[0-9a-f]+\)/ig,"").replace(/,? ?(Direct3D|D3D\d|OpenGL|Vulkan|Metal|vs_\d).*$/i,"").replace(/^(NVIDIA|AMD|Intel|Google|Apple|Mesa)(, ?)/i,"").replace(/\s*\(LLVM[^)]*\)/,"").slice(0,44):""}catch(_){GFX.gpu=""}}el.textContent=`${Math.round(GFX.fps)} fps · ${cv_?cv_.width+"×"+cv_.height:""}${GFX.dyn<0.99?` · ${Math.round(GFX.dyn*100)}%`:""}${GFX.gpu?" · "+GFX.gpu:""}`;   /* revamp: and which graphics card is drawing it */el.className=GFX.fps<(g_.fpsT||60)*0.75?"bad":GFX.fps<(g_.fpsT||60)*0.92?"mid":""}else if(el)el.hidden=true}}
   if(GFX.q!=="auto"){if(!st.started||GFX.t<1)return;GFX.t=0;const g_=G(),tgt=Math.min(g_.fpsT||60,fpsCap()||999);if(!g_.dynRes){GFX.dyn=1;return}
     // dynamic resolution on a fixed preset: drop the render scale (not the effects) to hold the target, then creep back up
     if(GFX.fps<tgt*0.88)GFX.dyn=Math.max(0.55,GFX.dyn-(GFX.fps<tgt*0.65?0.12:0.06));else if(GFX.fps>tgt*0.97)GFX.dyn=Math.min(1,GFX.dyn+0.03);return}
