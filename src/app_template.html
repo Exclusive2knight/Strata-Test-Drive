@@ -1301,6 +1301,138 @@ html body.dkHide #ui2 .u2left .dk,html body.dkHide #ui2 #u2mm{transform:translat
 html body.chatOn #ui2 .u2left .dk,html body.chatOn #ui2 #u2mm{transform:translateX(calc(-100% - 40px))!important;opacity:0;pointer-events:none}   /* the chat sits where the left column was */
 @media (max-height:500px){#chatP{top:calc(env(safe-area-inset-top,0px) + 96px)}#chatLog{max-height:22vh}}
 #scaleTk{position:fixed;left:50%;top:12%;transform:translateX(-50%);z-index:60;cursor:pointer}#scaleTk .stk{background:#fbfaf3;color:#222;font:13px/1.45 ui-monospace,Menlo,monospace;padding:14px 18px;width:min(320px,86vw);box-shadow:0 6px 24px #0008;border-radius:3px}#scaleTk hr{border:0;border-top:1px dashed #999;margin:6px 0}#scaleTk .r{display:grid;grid-template-columns:1fr auto;gap:0 8px}#scaleTk .r small{grid-column:1/3;color:#777}#scaleTk .o{color:#b00}#scaleTk .ok{color:#070}#scaleTk small{display:block;color:#666}
+/* ===================== revamp: Bold game UI (Settings › Car › Interface) =====================
+   angled panels, heavy italic numbers, hot pink with electric yellow; settings as a full-screen game menu.
+   body.uibold: the look · body.bxanim: transitions · body.bxreact: the live HUD · body.bxcalm: controls faded while driving */
+html body.ui2.uibold{--card:linear-gradient(160deg,rgba(18,14,30,.93),rgba(10,9,18,.95));--cardS:#1a1528;--brd:rgba(255,61,127,.32);--tx:#fff;--sub:#bdb5d6;--acc:#ff3d7f;--accTx:#fff;
+  --chip:rgba(255,255,255,.07);--track:rgba(255,255,255,.14);--good:#3dffb0;--bad:#ff4d5e;--pow:#ffd23f;--reg:#3dffb0;--ev:#59d0ff;--sel:#ff3d7f;--selTx:#fff;--sh:0 10px 26px rgba(0,0,0,.45);
+  --g-bg:rgba(14,11,24,.92);--g-bg2:rgba(40,22,54,.95);--g-brd:rgba(255,61,127,.32);--dim:#bdb5d6;--bx1:#ff3d7f;--bx2:#ffd23f;--bxcut:10px}
+html body.ui2.uibold #ui2 .u2tl,html body.ui2.uibold #ui2 .u2wal,html body.ui2.uibold #ui2 .u2bar,html body.ui2.uibold #ui2 .u2left .dk,html body.ui2.uibold #ui2 .u2right,
+html body.ui2.uibold #ui2 .u2cells,html body.ui2.uibold #ui2 #u2prs,html body.ui2.uibold #ui2 #u2modes .mg,html body.ui2.uibold #ui2 #u2nav,html body.ui2.uibold #ui2 #u2mode,html body.ui2.uibold #ui2 #u2start,html body.ui2.uibold #ui2 #u2ccb{
+  border-radius:3px!important;clip-path:polygon(var(--bxcut) 0,100% 0,100% calc(100% - var(--bxcut)),calc(100% - var(--bxcut)) 100%,0 100%,0 var(--bxcut));
+  box-shadow:inset 0 3px 0 -1px var(--bx1),var(--sh)!important}
+html body.ui2.uibold #ui2 .u2wal{border-radius:3px!important}
+html body.ui2.uibold #ui2 .u2wal b,html body.ui2.uibold #ui2 #u2cash{font-style:italic;font-weight:900!important;letter-spacing:-.01em}
+html body.ui2.uibold #ui2 .u2wal small{text-transform:uppercase;letter-spacing:.12em;font-weight:700}
+html body.ui2.uibold #ui2 .u2bar button,html body.ui2.uibold #ui2 .u2left .dk button{border-radius:3px!important}
+html body.ui2.uibold #ui2 .u2bar button span,html body.ui2.uibold #ui2 .u2left .dk small,html body.ui2.uibold #ui2 #u2mode{font-style:italic;font-weight:800!important;text-transform:uppercase;letter-spacing:.08em}
+html body.ui2.uibold #ui2 .u2bar button:hover,html body.ui2.uibold #ui2 .u2left .dk button:hover{background:linear-gradient(90deg,rgba(255,61,127,.28),rgba(255,61,127,0))!important}
+html body.ui2.uibold #ui2 .u2cells b,html body.ui2.uibold #ui2 #u2spd{font-style:italic;font-weight:900!important;letter-spacing:-.02em}
+html body.ui2.uibold #ui2 #u2spd{font-size:46px!important;text-shadow:0 0 18px rgba(255,61,127,.45);display:inline-block;transition:transform .12s}
+html body.ui2.uibold #ui2 .u2cells small,html body.ui2.uibold #ui2 #u2unit{font-style:italic;font-weight:800!important;color:var(--bx2)!important}
+html body.ui2.uibold #ui2 #u2prs button.on,html body.ui2.uibold #ui2 #u2prs button[aria-pressed=true]{background:var(--bx1)!important;color:#fff!important}
+html body.ui2.uibold #ui2 .u2c{border-radius:3px!important}
+html body.ui2.uibold #testChip,html body.ui2.uibold #toast{border-radius:3px!important;font-style:italic;font-weight:800;text-transform:uppercase;letter-spacing:.06em;
+  clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%);box-shadow:inset 0 -3px 0 var(--bx1)!important;padding-left:24px!important;padding-right:24px!important}
+html body.ui2.uibold #brake,html body.ui2.uibold #accel{border-radius:4px!important;clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px)}
+html body.ui2.uibold #accel{box-shadow:inset 0 -4px 0 var(--bx2)!important}html body.ui2.uibold #brake{box-shadow:inset 0 -4px 0 var(--bx1)!important}
+html body.ui2.uibold #brake *,html body.ui2.uibold #accel *{font-style:italic;font-weight:900!important;letter-spacing:.12em}
+/* toasts: angled banners */
+body.uibold #nstack .nr{border-radius:2px!important;clip-path:polygon(0 0,100% 0,calc(100% - 14px) 100%,0 100%);background:linear-gradient(90deg,rgba(14,11,24,.96),rgba(30,16,40,.94))!important;
+  box-shadow:inset 4px 0 0 var(--bx1,#ff3d7f)!important;padding-right:30px!important}
+body.uibold #nstack .nr span{font-weight:700}
+body.uibold #nstack .nr.w{box-shadow:inset 4px 0 0 var(--bx2,#ffd23f)!important}
+
+/* ---- live HUD: rev bar, g-force dot, boost pulse, hit shake, edge flash */
+#bxRev{display:none}
+body.bxreact #bxRev{display:block;position:absolute;left:6px;right:6px;top:2px;height:5px;background:rgba(255,255,255,.1);transform:skewX(-20deg);overflow:hidden;pointer-events:none}
+#bxRev i{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,#3dffb0,var(--bx2,#ffd23f) 70%,var(--bx1,#ff3d7f));transition:width .05s linear}
+#bxRev.hot i{animation:bxRed .16s steps(2) infinite}
+@keyframes bxRed{50%{filter:brightness(1.8) saturate(1.5)}}
+#bxG{display:none}
+body.bxreact #bxG{display:block;position:absolute;right:6px;bottom:6px;width:26px;height:26px;border-radius:50%;border:1px solid rgba(255,255,255,.22);pointer-events:none;
+  background:radial-gradient(circle,rgba(255,255,255,.18) 1px,transparent 2px)}
+#bxG i{position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:var(--bx2,#ffd23f);box-shadow:0 0 8px var(--bx2,#ffd23f)}
+body.bxreact #ui2 #u2spdc.bxBoost #u2spd{transform:scale(1.12) skewX(-6deg);color:var(--bx2,#ffd23f)}
+#bxVig{position:fixed;inset:0;pointer-events:none;z-index:6;opacity:0;transition:opacity .35s;box-shadow:inset 0 0 120px 30px rgba(255,40,70,.75)}
+#bxVig.on{opacity:1;transition:opacity .05s}
+#bxVig.amb{box-shadow:inset 0 0 110px 26px rgba(255,190,40,.55)}
+
+/* ---- auto-hide: side controls fade while you drive, back on touch, mouse or when you slow down */
+body.bxcalm #ui2 .u2tl,body.bxcalm #ui2 .u2tr .u2bar,body.bxcalm #ui2 .u2left{opacity:0!important;transform:translateY(-6px);pointer-events:none}
+@media (pointer:fine){body.bxcalm #ui2 .u2right{opacity:0!important;pointer-events:none}}
+body.bxanim #ui2 .u2tl,body.bxanim #ui2 .u2tr .u2bar,body.bxanim #ui2 .u2left,body.bxanim #ui2 .u2right{transition:opacity .45s ease,transform .45s ease}
+
+/* ---- pop-ups */
+#bxPop{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + max(70px,21vh));transform:translateX(-50%);z-index:45;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none}
+.bxp{display:flex;flex-direction:column;align-items:center;padding:8px 30px 7px;background:linear-gradient(90deg,var(--bx1,#ff3d7f),#c21e8a);color:#fff;
+  clip-path:polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%);box-shadow:0 10px 30px rgba(0,0,0,.4);font-family:var(--f-hud,system-ui);animation:bxPopIn .38s cubic-bezier(.2,1.6,.4,1) both}
+.bxp b{font:italic 900 30px/1 var(--f-hud,system-ui);letter-spacing:.01em;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+.bxp small{font:italic 800 11px/1.3 var(--f-hud,system-ui);letter-spacing:.24em;text-transform:uppercase;opacity:.92}
+.bxp.k-money{background:linear-gradient(90deg,#16b36e,#0b7f63)}.bxp.k-level{background:linear-gradient(90deg,var(--bx2,#ffd23f),#ff9d00);color:#1a1200}
+.bxp.k-speed{background:linear-gradient(90deg,#3d7bff,#7a3dff)}
+.bxp.out{animation:bxPopOut .3s ease-in both}
+@keyframes bxPopIn{0%{opacity:0;transform:translateY(-14px) scale(.6) skewX(-14deg)}100%{opacity:1;transform:none}}
+@keyframes bxPopOut{to{opacity:0;transform:translateY(-10px) scale(.92)}}
+@media (max-height:500px){#bxPop{top:calc(env(safe-area-inset-top,0px) + 56px)}.bxp{padding:5px 22px 5px}.bxp b{font-size:22px}.bxp small{font-size:9px}}
+
+/* ---- transitions */
+body.bxanim #nstack .nr{animation:bxSlide .34s cubic-bezier(.2,1.3,.4,1) both}
+@keyframes bxSlide{from{opacity:0;transform:translateX(-40px) skewX(-10deg)}to{opacity:1;transform:none}}
+body.bxanim #drawer:not([hidden]) #panel{animation:bxIn .32s cubic-bezier(.2,1.1,.3,1) both}
+@keyframes bxIn{from{opacity:0;transform:scale(1.04) translateY(14px)}to{opacity:1;transform:none}}
+body.bxanim #tabBody.bxAn>*{animation:bxCard .36s cubic-bezier(.2,1,.3,1) both}
+body.bxanim #tabBody.bxAn .grid2>*{animation:bxCard .36s cubic-bezier(.2,1,.3,1) both}
+body.bxanim #tabBody.bxAn .grid2>*:nth-child(2){animation-delay:.03s}body.bxanim #tabBody.bxAn .grid2>*:nth-child(3){animation-delay:.06s}
+body.bxanim #tabBody.bxAn .grid2>*:nth-child(4){animation-delay:.09s}body.bxanim #tabBody.bxAn .grid2>*:nth-child(5){animation-delay:.12s}
+body.bxanim #tabBody.bxAn .grid2>*:nth-child(6){animation-delay:.15s}body.bxanim #tabBody.bxAn .grid2>*:nth-child(n+7){animation-delay:.18s}
+@keyframes bxCard{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+body.bxanim.uibold #tabs .tab{transition:background .2s,color .2s,transform .15s}
+@media (prefers-reduced-motion:reduce){body.bxanim *{animation-duration:.01s!important;transition-duration:.01s!important}}
+
+/* ---- settings: a full-screen game menu */
+html body.uibold #drawer{background:rgba(4,3,10,.55)!important;justify-content:stretch!important;align-items:stretch!important}
+html body.uibold #drawer #panel{width:100vw!important;height:100vh!important;height:100dvh!important;max-width:none!important;border-radius:0!important;border:0!important;
+  grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto minmax(0,1fr)!important;
+  background:radial-gradient(1200px 500px at 100% 0%,rgba(255,61,127,.22),transparent 60%),radial-gradient(900px 500px at 0% 100%,rgba(255,210,63,.10),transparent 60%),
+    repeating-linear-gradient(-55deg,rgba(255,255,255,.018) 0 2px,transparent 2px 22px),linear-gradient(180deg,#0e0b18,#07060d)!important;box-shadow:none!important;color:#fff}
+html body.uibold #drawer #panel header{grid-column:1!important;padding:calc(env(safe-area-inset-top,0px) + 14px) max(22px,env(safe-area-inset-right,0px)) 10px max(22px,env(safe-area-inset-left,0px))!important;border:0!important;gap:14px!important}
+html body.uibold #drawer #panel header strong{font:italic 900 30px/1 var(--f-hud,system-ui)!important;text-transform:uppercase;letter-spacing:.01em!important;position:relative;padding:6px 26px 6px 16px;
+  background:linear-gradient(90deg,#ff3d7f,#c21e8a);clip-path:polygon(0 0,100% 0,calc(100% - 16px) 100%,0 100%);color:#fff}
+html body.uibold #drawer #panel header strong::after{content:"SETTINGS";position:absolute;left:calc(100% + 12px);top:50%;transform:translateY(-50%);font:italic 800 13px/1 var(--f-hud,system-ui);letter-spacing:.3em;color:var(--bx2,#ffd23f)}
+html body.uibold #drawer #panel header strong{margin-right:110px!important}
+html body.uibold #drawer #setSearch{border-radius:2px!important;border:0!important;border-bottom:2px solid rgba(255,255,255,.25)!important;background:rgba(255,255,255,.06)!important;font-style:italic;font-weight:700!important;max-width:420px}
+html body.uibold #drawer #setSearch:focus{border-bottom-color:var(--bx1,#ff3d7f)!important}
+html body.uibold #drawer #close,html body.uibold #drawer #redo{border-radius:2px!important;font:italic 900 15px/1 var(--f-hud,system-ui)!important;text-transform:uppercase;letter-spacing:.08em;padding:12px 26px!important;
+  clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);border:0!important}
+html body.uibold #drawer #close{background:var(--bx2,#ffd23f)!important;color:#1a1200!important;margin-left:auto}
+html body.uibold #drawer #redo{background:rgba(255,255,255,.08)!important;color:#fff!important}
+html body.uibold #drawer #tabs{grid-column:1!important;grid-row:2!important;flex-direction:row!important;flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden!important;gap:4px!important;
+  padding:4px max(22px,env(safe-area-inset-left,0px)) 12px!important;border:0!important;border-bottom:2px solid rgba(255,255,255,.08)!important;scrollbar-width:none;background:none!important}
+html body.uibold #drawer #tabs::-webkit-scrollbar{display:none}
+html body.uibold #drawer #tabs .tab{flex:none!important;padding:10px 18px!important;border-radius:0!important;background:rgba(255,255,255,.05)!important;color:#c9c2dd!important;
+  font:italic 900 14px/1 var(--f-hud,system-ui)!important;letter-spacing:.1em!important;text-transform:uppercase!important;transform:skewX(-14deg)}
+html body.uibold #drawer #tabs .tab:hover{background:rgba(255,61,127,.2)!important;color:#fff!important}
+html body.uibold #drawer #tabs .tab.on{background:linear-gradient(90deg,#ff3d7f,#c21e8a)!important;color:#fff!important;box-shadow:0 6px 18px rgba(255,61,127,.35)}
+html body.uibold #drawer #tabBody{grid-column:1!important;grid-row:3!important;padding:18px max(22px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 30px) max(22px,env(safe-area-inset-left,0px))!important}
+html body.uibold #drawer #tabBody>*{max-width:1200px;margin-left:auto;margin-right:auto}
+html body.uibold #drawer #tabBody h3{font:italic 900 16px/1 var(--f-hud,system-ui)!important;letter-spacing:.14em!important;text-transform:uppercase;color:#fff!important;
+  display:flex;align-items:center;gap:12px;margin:26px auto 12px!important}
+html body.uibold #drawer #tabBody h3::before{content:"";width:6px;height:18px;background:var(--bx1,#ff3d7f);transform:skewX(-18deg);flex:none}
+html body.uibold #drawer #tabBody h3::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(255,255,255,.2),transparent)}
+html body.uibold #drawer #tabBody .grid2{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))!important;gap:10px!important}
+html body.uibold #drawer #tabBody .opt{border-radius:2px!important;border:0!important;background:linear-gradient(135deg,rgba(255,255,255,.075),rgba(255,255,255,.03))!important;
+  clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,0 100%);box-shadow:inset 3px 0 0 rgba(255,255,255,.12)!important;min-height:62px!important;transition:transform .14s,background .14s,box-shadow .14s!important}
+html body.uibold #drawer #tabBody .opt:hover{transform:translateY(-2px);background:linear-gradient(135deg,rgba(255,61,127,.22),rgba(255,61,127,.06))!important;box-shadow:inset 3px 0 0 var(--bx1,#ff3d7f)!important}
+html body.uibold #drawer #tabBody .opt:active{transform:scale(.98)}
+html body.uibold #drawer #tabBody .opt.on{background:linear-gradient(135deg,rgba(255,61,127,.38),rgba(194,30,138,.2))!important;box-shadow:inset 4px 0 0 var(--bx2,#ffd23f),0 8px 22px rgba(255,61,127,.18)!important}
+html body.uibold #drawer #tabBody .opt b{font:italic 900 15px/1.15 var(--f-hud,system-ui)!important;letter-spacing:.03em;text-transform:uppercase}
+html body.uibold #drawer #tabBody .opt small{color:#c9c2dd!important}
+html body.uibold #drawer #tabBody .opt.on small{color:#fff!important}
+html body.uibold #drawer #tabBody .opt[data-tog]::after{border-radius:2px!important;transform:skewX(-14deg)}
+html body.uibold #drawer #tabBody .opt[data-tog]::before{border-radius:1px!important}
+html body.uibold #drawer #tabBody .opt.on[data-tog]::after{background:var(--bx2,#ffd23f)!important}
+@media (max-width:700px),(max-height:500px){html body.uibold #drawer #panel header strong{font-size:20px!important;padding:5px 20px 5px 12px}html body.uibold #drawer #panel header strong::after{display:none}
+  html body.uibold #drawer #panel header strong{margin-right:6px!important}html body.uibold #drawer #close,html body.uibold #drawer #redo{padding:10px 16px!important;font-size:13px!important}
+  html body.uibold #drawer #tabs .tab{padding:8px 13px!important;font-size:12px!important}html body.uibold #drawer #tabBody .grid2{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))!important}}
+/* the interface on/off switches */
+html body #drawer #tabBody .opt.bxsw{position:relative;padding-right:66px!important}
+html body #drawer #tabBody .opt.bxsw::after{content:""!important;position:absolute!important;right:16px!important;left:auto!important;top:50%!important;bottom:auto!important;margin-top:-11px!important;width:40px!important;height:22px!important;border-radius:2px!important;background:#2b2638!important;transform:skewX(-14deg)!important;box-shadow:none!important;transition:background .2s}
+html body #drawer #tabBody .opt.bxsw::before{content:""!important;position:absolute!important;right:36px!important;left:auto!important;top:50%!important;margin-top:-8px!important;width:16px!important;height:16px!important;border-radius:1px!important;background:#a69fbc!important;z-index:1;transform:skewX(-14deg)!important;transition:right .2s,background .2s}
+html body #drawer #tabBody .opt.bxsw.on::after{background:var(--bx2,#ffd23f)!important}html body #drawer #tabBody .opt.bxsw.on::before{right:19px!important;background:#1a1200!important}
+/* the timer and messages stay out of the way of the full-screen settings; pop-ups sit above the message stack */
+body.uibold:has(#drawer:not([hidden])) #testChip,body.uibold:has(#drawer:not([hidden])) #nstack,body.uibold:has(#drawer:not([hidden])) #bxPop{visibility:hidden}
+#bxPop{z-index:70}
 </style>
 
 <canvas id="gl"></canvas>
@@ -21443,7 +21575,8 @@ function act(a){ if(typeof a==="string"&&a.startsWith("kb:")){const id=a.slice(3
     case "tutorial":tutStart(true);closeDrawer();break;
     case "manual":st.manual=!st.manual;try{localStorage.setItem("mstrata.manual",st.manual?"1":"")}catch(e){}if(st.manual&&st.gear==="D")car.hyb.gear=Math.max(1,car.hyb.gear||1);toast(st.manual?"Manual gearbox: Shift clutch, Q up, E down":"Automatic gearbox");break;
     case "hudTheme:dark":case "hudTheme:ivory":hudTheme(a.slice(9));toast(a.endsWith("ivory")?"Ivory HUD":"Graphite HUD");break;
-    case "uilook:glass":case "uilook:solid":uiLook(a.slice(7));toast(a.endsWith("solid")?"Solid HUD":"Glass HUD");break;
+    case "bx:bold":case "bx:anim":case "bx:react":case "bx:auto":case "bx:pop":bxSet(a.slice(3));break;
+     case "uilook:glass":case "uilook:solid":uiLook(a.slice(7));toast(a.endsWith("solid")?"Solid HUD":"Glass HUD");break;
     case "uiz:0.7":case "uiz:0.82":case "uiz:0.92":case "uiz:1":uiScale(+a.slice(4));toast("HUD size set");break;
     case "whlSetup":whlOpen();break;
     case "susSetup":susOpen();break;
@@ -21593,6 +21726,7 @@ const TABS={
     <h3>Go to</h3><div class="grid2">${Object.entries(STARTS).map(([k,m])=>opt(`data-map="${k}"`,k===st.map,m.name,m.desc)).join("")}</div>
     <h3>Drive mode</h3><div class="grid2">${Array.from({length:dmList()?T.modes:MODES.length},(_,i)=>opt(`data-mode="${i}"`,i===st.mode,modeName(i),dmList()?MD(i).d:["Soft throttle, normal height","Direct throttle"+(T.height?", −0.8 in":""),"Loosest TCS/ESC"+(T.height?", −1.2 in":"")][i],i>=T.modes)).join("")}</div>${(()=>{const S=mmSpec();if(!S)return "";const o=mmGet(),on=MD().type==="custom";const fm=mmFamily(),tt=fm==="rad"?"RAD Tuner":fm==="gen"?"Custom drive mode":"My Mode settings",nm=fm==="rad"?"RAD Tuner":fm==="gen"?"Custom":"My Mode";return `<h3>${tt}${on?" · active now":""}</h3><div class="std">Set each one like the car's ${fm==="rad"?"RAD Tuner screen":"Drive Mode app (pencil icon)"}. Pick <b>${nm}</b> above to drive with them.</div>`+S.map(([id,n,opts])=>`<div class="rcRow"><span>${n}</span><div class="seg5">${opts.map((x,i)=>`<button class="${o[id]===x?"on":""}" data-mym="${id}:${i}">${x}</button>`).join("")}</div></div>`).join("")})()}
     <h3>HUD size</h3><div class="grid2">${[[0.7,"Small"],[0.82,"Medium"],[0.92,"Large"],[1,"Extra large"]].map(([v,n])=>opt(`data-a="uiz:${v}"`,Math.abs((st.uiz||(PC.on?0.82:0.85))-v)<0.04,n,v===0.82?"Default":"")).join("")}${opt(`data-a="uihide"`,document.body.classList.contains("uihide"),"Hide the HUD","Eye button top left, or F2")}</div>
+    ${bxHtml()}
     <h3>HUD colors</h3><div class="grid2">${opt(`data-a="hudTheme:dark"`,st.hudTheme!=="ivory","Graphite","Dark warm panels with champagne gold")}${opt(`data-a="hudTheme:ivory"`,st.hudTheme==="ivory","Ivory","Light cream panels with champagne gold")}</div>
     <h3>Your character</h3><div class="grid2">${[["Person_A","Person A","On foot and at the wheel"],["Person_B","Person B","On foot and at the wheel"]].map(([k,n,d])=>opt(`data-a="char:${k}"`,PLAYER_MK===k,n,d)).join("")}</div>
     <h3>Controls</h3><div class="grid2">${opt(`data-a="tutorial"`,false,"Show the tutorial","The short first-drive guide")}${manOK()?opt(`data-a="manual"`,!!st.manual,"Manual gearbox with clutch","Shift = clutch, Q = up a gear, E = down. On phones: the buttons on the right. Let the clutch out at too few revs and it stalls"):""}${opt(`data-a="whlSetup"`,!!(WHL.cfg&&WHL.cfg.gas!=null),"Steering wheel","Set up a USB wheel and pedals, paddles and force feedback")}${opt(`data-a="susSetup"`,!!tuneCur().co,"Suspension setup","Coilovers: ride height, springs, dampers, anti-roll bars and camber, on a live diagram")}${opt(`data-a="mouseSteer"`,!!st.mouseSteer,"Mouse steering","Move the mouse left / right to steer · left button gas · right button brake")}${opt(`data-a="roa"`,st.roa!==false,"Rear Seat Reminder","Chimes and a cluster warning when you switch off")}${opt(`data-a="police"`,st.police!==false,"Police","Speeding past a cruiser gets you pulled over; run and you get wanted stars")}${XR.ok?opt(`data-a="vr"`,XR.on,XR.on?"Exit VR":"Enter VR (Quest)","Right trigger gas, left trigger brake, left stick steers. A Drive/Reverse, B Park, right stick signals/high beams/wipers, right grip view, X horn, Y lights, left grip parking brake or clutch, left stick click engine"):""}</div>
@@ -21770,6 +21904,52 @@ function setSearchApply(){const q=($("setSearch")&&$("setSearch").value||"").tri
 function renderTab(){if(typeof TABS[st.tab]!=="function")st.tab="cars";$("tabBody").innerHTML=impText(TABS[st.tab]());setSearchApply();document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on",t.dataset.tab===st.tab))}
 function openDrawer(){renderTab();$("drawer").hidden=false}
 function closeDrawer(){$("drawer").hidden=true}
+/* ===================== revamp: Bold game UI, live HUD, auto-hiding controls and pop-ups (Settings › Car › Interface) ===================== */
+const BXU={o:{bold:1,anim:1,react:1,auto:1,pop:1},cash:null,lvl:null,top:0,peak:0,nm:new Map(),chain:0,chainT:0,last:performance.now(),idle:0,rpmMax:{},shake:0,rev:0,gx:0,gy:0,pend:0,pendT:0,nmT:0,pops:[],vig:0};
+try{const s=localStorage.getItem("mstrata.bx");if(s)Object.assign(BXU.o,JSON.parse(s));else if(matchMedia("(prefers-reduced-motion: reduce)").matches)BXU.o.anim=0}catch(e){}
+function bxSave(){try{localStorage.setItem("mstrata.bx",JSON.stringify(BXU.o))}catch(e){}}
+function bxApply(){const b=document.body.classList,o=BXU.o;b.toggle("uibold",!!o.bold);b.toggle("bxanim",!!o.anim);b.toggle("bxreact",!!o.react);if(!o.auto)b.remove("bxcalm")}
+function bxSet(k){BXU.o[k]=BXU.o[k]?0:1;bxSave();bxApply();renderTab()}
+function bxHtml(){const s=(k,t,d)=>`<button class="opt bxsw ${BXU.o[k]?"on":""}" data-a="bx:${k}"><b>${t}</b><small>${d}</small></button>`;
+  return `<h3>Interface</h3><div class="grid2">${s("bold","Bold game style","Angled panels, big italic numbers and a full-screen settings menu. Off: the classic look")}${s("anim","Animations","Menus, settings and messages slide and fade in")}${s("react","Live HUD","Rev bar, g-force dot, the speed jumps when you floor it, a shake and red flash when you hit something")}${s("auto","Auto-hide controls","The side buttons fade while you're driving; touch the screen, move the mouse or slow down to bring them back")}${s("pop","Pop-ups","Near misses, top speed, level ups and money earned")}</div>`}
+function bxPop(big,small,kind){if(!BXU.o.pop)return;let el=$("bxPop");if(!el){el=document.createElement("div");el.id="bxPop";document.body.appendChild(el)}
+  const p=document.createElement("div");p.className="bxp k-"+(kind||"x");p.innerHTML="<b></b><small></small>";p.firstChild.textContent=big;p.lastChild.textContent=small||"";el.appendChild(p);
+  while(el.children.length>3)el.firstChild.remove();setTimeout(()=>{p.classList.add("out");setTimeout(()=>p.remove(),320)},2300)}
+function bxFlash(amb){const v=$("bxVig");if(!v||!BXU.o.react)return;v.classList.toggle("amb",!!amb);v.classList.add("on");clearTimeout(bxFlash.t);bxFlash.t=setTimeout(()=>v.classList.remove("on"),amb?260:180)}
+(function bxInit(){bxApply();
+  const sc=$("u2spdc");if(sc&&!$("bxRev")){const r=document.createElement("div");r.id="bxRev";r.innerHTML="<i></i>";sc.appendChild(r);const g=document.createElement("div");g.id="bxG";g.innerHTML="<i></i>";const cells=sc.parentNode;if(cells)cells.style.position=cells.style.position||"relative";sc.appendChild(g)}
+  if(!$("bxVig")){const v=document.createElement("div");v.id="bxVig";document.body.appendChild(v)}
+  const wake=()=>{BXU.idle=0;if(document.body.classList.contains("bxcalm"))document.body.classList.remove("bxcalm")};
+  addEventListener("pointerdown",wake,{passive:true,capture:true});addEventListener("pointermove",e=>{if(e.pointerType==="mouse"&&(Math.abs(e.movementX)+Math.abs(e.movementY))>3)wake()},{passive:true});
+  /* a hit: shake the HUD and flash the screen edges red */
+  try{const _cf=crashFx;crashFx=function(v,what){const r=_cf.apply(this,arguments);try{if(v>=1.5&&BXU.o.react){BXU.shake=Math.min(0.55,0.12+v/24);bxFlash(false)}if(v>=1.2)BXU.hitT=performance.now()}catch(e){}return r}}catch(e){}
+  /* each new tab slides its cards in */
+  try{const _rt=renderTab;renderTab=function(){const r=_rt.apply(this,arguments);const tb=$("tabBody");if(tb){tb.classList.remove("bxAn");void tb.offsetWidth;tb.classList.add("bxAn")}return r}}catch(e){}
+  requestAnimationFrame(bxTick)})();
+function bxTick(){requestAnimationFrame(bxTick);const now=performance.now(),dt=Math.min(0.1,(now-BXU.last)/1000);BXU.last=now;
+  try{const body=document.body,o=BXU.o;if(!body.classList.contains("ui2"))return;
+    const driving=!!(st.started&&!st.walk&&$("drawer").hidden&&st.power!==false),v=Math.abs(car.vx||0);
+    /* live HUD */
+    if(o.react){const H=car.hyb||{};let f;if(H.eng&&H.rpm>300){const k=st.trim;BXU.rpmMax[k]=Math.max(BXU.rpmMax[k]||5600,H.rpm*1.02);f=clamp((H.rpm-700)/(BXU.rpmMax[k]-700),0,1)}else f=clamp(Math.max(0,car.ax||0)/4.5,0,1);
+      BXU.rev+=(f-BXU.rev)*Math.min(1,dt*14);const rv=$("bxRev");if(rv){rv.firstChild.style.width=(BXU.rev*100).toFixed(1)+"%";rv.classList.toggle("hot",!!(H.eng&&f>0.92))}
+      const ax=clamp(car.ax||0,-12,12),ay=clamp(car.ay||0,-12,12);BXU.gx+=(ay-BXU.gx)*Math.min(1,dt*8);BXU.gy+=(ax-BXU.gy)*Math.min(1,dt*8);const gd=$("bxG");if(gd)gd.firstChild.style.transform=`translate(${clamp(BXU.gx*1.1,-10,10).toFixed(1)}px,${clamp(-BXU.gy*1.1,-10,10).toFixed(1)}px)`;
+      const sc=$("u2spdc");if(sc)sc.classList.toggle("bxBoost",driving&&(car.ax||0)>3.2);
+      if(driving&&(car.ax||0)<-8.5&&v>8&&now-(BXU.brT||0)>1500){BXU.brT=now;bxFlash(true)}}
+    const u=$("ui2");if(u){if(BXU.shake>0&&o.react){BXU.shake-=dt;const a=BXU.shake*14;u.style.transform=`translate(${((Math.random()-0.5)*a).toFixed(1)}px,${((Math.random()-0.5)*a).toFixed(1)}px)`}else if(u.style.transform){u.style.transform="";BXU.shake=0}}
+    /* auto-hide the side controls while driving */
+    if(o.auto&&driving&&v>8){BXU.idle+=dt;if(BXU.idle>2.5&&!body.classList.contains("bxcalm"))body.classList.add("bxcalm")}else{BXU.idle=0;if(body.classList.contains("bxcalm"))body.classList.remove("bxcalm")}
+    /* pop-ups */
+    const cash=ECON.cash,lvl=ECON.lvl;
+    if(o.pop&&BXU.cash!==null){if(cash-BXU.cash>=5){BXU.pend+=cash-BXU.cash;BXU.pendT=now}
+      if(BXU.pend&&now-BXU.pendT>700){bxPop("+$"+Math.round(BXU.pend).toLocaleString(),"Money earned","money");BXU.pend=0}
+      if(lvl>BXU.lvl)bxPop("Level "+lvl,"Level up!","level");
+      if(driving){const mph=v*2.237;if(mph>BXU.peak)BXU.peak=mph;if(BXU.peak>=50&&BXU.peak>BXU.top+1&&mph<BXU.peak-3){BXU.top=BXU.peak;bxPop(Math.round(spdUnit(BXU.peak/2.237))+" "+(($("u2unit")||{}).textContent||"mph"),"New top speed","speed")}if(mph<5)BXU.peak=0}
+      /* near miss: an AI car slides past within about a metre and a half while you're both moving, and nothing hit */
+      if(driving&&v>11&&now-BXU.nmT>100){BXU.nmT=now;for(const c of cars){if(c.kind!=="ai"||c.wx==null)continue;const d=Math.hypot(c.wx-car.px,c.wy-car.py);if(d>3.3||d<1.2)continue;
+          const cv=c.v||0,rel=Math.hypot(Math.cos(car.psi)*car.vx-Math.cos(c.wh||0)*cv,Math.sin(car.psi)*car.vx-Math.sin(c.wh||0)*cv);if(rel<5)continue;const t0=BXU.nm.get(c)||0;if(now-t0<6000)continue;BXU.nm.set(c,now);
+          const mark=now;setTimeout(()=>{if((BXU.hitT||0)>=mark-200)return;BXU.chain=now-BXU.chainT<6000?BXU.chain+1:1;BXU.chainT=now;bxPop(BXU.chain>1?`Near miss ×${BXU.chain}`:"Near miss","Close call","miss")},700)}}}
+    BXU.cash=cash;BXU.lvl=lvl}catch(e){}}
+
 $("tabs").addEventListener("click",e=>{const t=e.target.closest(".tab");if(t){st.tab=t.dataset.tab;renderTab()}});
 $("tabBody").addEventListener("keydown",e=>{const t=e.target;if(t&&t.tagName==="INPUT"){e.stopPropagation();if(e.key==="Enter"){if(t.id==="mpCode")netAct("code");else if(t.id==="mpName")netAct("name");else if(t.id==="mpSrv")netAct("create","pub")}}});
 $("tabBody").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
