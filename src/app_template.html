@@ -1368,7 +1368,14 @@ html body.ui2.bxTesla #ui2 .u2cells>#bxTsl{display:grid!important;grid-template-
 #ui2 #bxTsl .bat>i{display:block;width:26px;height:11px;border:1.5px solid currentColor;border-radius:3px;padding:1px;position:relative}
 #ui2 #bxTsl .bat>i>i{display:block;height:100%;background:currentColor;border-radius:1px}
 #ui2 #bxTsl .vz{width:100%!important;height:100%!important;min-height:0;min-width:0;border-radius:12px;display:block}#ui2 #bxTsl .tl{min-height:0;overflow:hidden}
-@media (max-height:500px){html body.ui2.bxTesla #ui2 .u2cells{padding-top:4px!important}html body.ui2.bxTesla #ui2 .u2cells>#bxTsl{grid-template-columns:62px minmax(0,1fr);height:44px;gap:6px}#ui2 #bxTsl .tsp b{font-size:30px}#ui2 #bxTsl .ap{width:18px;height:18px}#ui2 #bxTsl .pr{font-size:10px;gap:6px}#ui2 #bxTsl .top,#ui2 #bxTsl .fsd,#ui2 #bxTsl .row,#ui2 #bxTsl .un{display:none!important}#ui2 #bxTsl .vz{border-radius:8px}#ui2 #bxTsl .lim{width:19px;height:24px}#ui2 #bxTsl .lim b{font-size:9px}#ui2 #bxTsl .lim small{font-size:3px}}
+/* revamp: Tesla screen on phones: as wide as the dial cluster, one grid column (the dial layout's three columns squeezed it into the first
+   96 px: the "cut off in the middle" look), gear + speed + limit on the left, the road visualization filling the rest */
+@media (max-height:500px){html body.ui2.bxTesla #ui2 .u2cells,html body.ui2.bxTesla.bxdial #ui2 .u2cells{grid-template-columns:minmax(0,1fr)!important;padding:12px 6px 5px!important}
+  html body.ui2.bxTesla #ui2 .u2mid{width:var(--midw,min(430px,49vw))!important;zoom:1!important}
+  html body.ui2.bxTesla #ui2 .u2cells>#bxTsl{grid-template-columns:104px minmax(0,1fr);height:82px;gap:8px}
+  #ui2 #bxTsl .tsp b{font-size:32px}#ui2 #bxTsl .ap{width:18px;height:18px}#ui2 #bxTsl .pr{font-size:10px;gap:6px}#ui2 #bxTsl .tl{gap:3px;padding-left:4px}
+  #ui2 #bxTsl .fsd,#ui2 #bxTsl .bat span{display:none!important}#ui2 #bxTsl .bat>i{width:20px;height:9px}#ui2 #bxTsl .un{font-size:9px}
+  #ui2 #bxTsl .vz{border-radius:9px}#ui2 #bxTsl .lim{width:20px;height:25px}#ui2 #bxTsl .lim b{font-size:10px!important}#ui2 #bxTsl .lim small{font-size:3.5px!important}}
 /* ---- warning lights: a row of slots across the top of the cluster; only lit ones show */
 #bxTT{display:none}
 html body.ui2 #ui2 .u2cells{position:relative}
@@ -3977,8 +3984,17 @@ const FAC_DEF={rest:{k:"fac_rest",name:"I-38 Rest Area",x0:-84.5,x1:84.7,z0:-146
     routes:[[[0,145],[0,122]],"fork",[[0,122],[-2.47,115.81],[-4.71,109.26],[-8.3,103.32],[-12.25,98.62],[-16.85,94.22],[-21.94,90.04],[-27.35,86.01],[-32.91,82.06],[-38.48,78.12],[-43.89,74.1],[-48.98,69.95],[-53.58,65.59],[-57.53,60.94],[-61.12,55.07],[-63.36,48.6],[-64.0,42.5],[-62.95,36.28],[-59.92,30.74],[-55.24,26.5],[-49.44,24.02],[-3,23.5],[3.1,22.6],[8.67,19.96],[13.23,15.82],[16.4,10.54],[17.9,4.56],[18,-145]]]},
   weigh:{k:"fac_weigh",name:"I-38 Weigh Station",opp:1,x0:-33.5,x1:97.5,z0:-166,z1:151,entry:[0,150],exit:[-11,-165],road:"I-38",n:3,gap:80,
     routes:[[[0,150],[0.0,80.0],[-0.11,73.67],[-0.51,67.05],[-1.25,60.32],[-2.24,54.3],[-3.56,48.12],[-5.01,42.29],[-6.65,35.88],[-8.05,29.87],[-9.28,23.33],[-10.15,16.84],[-10.69,10.47],[-10.95,4.41],[-11,-165]]]},
-  toll:{k:"fac_toll",name:"M-59 Toll Plaza",x0:-18.5,x1:18.6,z0:-146,z1:146,entry:[0,145],exit:[0,-145],road:"M-59",n:2,gap:5,toll:true,
-    routes:"toll"}};
+  toll:{k:"fac_tollb",name:"I-38 Toll Plaza",x0:-7.6,x1:10.5,z0:-13,z1:13,road:"I-38",n:3,toll:true}};   /* revamp: just the booths, standing across the freeway's own lanes (tools/toll_booth.py) */
+/* the toll booths: a straight 3-lane stretch with nothing else near (no ramps, no junction), booths across both carriageways */
+function facToll(D,avoid){const C=EDGES.filter(e=>e.kit&&e.type==="fwyc"&&e.ow&&e.n===3&&!e.zp&&!e.kspan&&!e.hz&&!e.br&&!e.ov&&e.L>400).sort((a,b)=>b.L-a.L);
+  const near=(x,y,R,skip)=>EDGES.some(f=>!skip.includes(f)&&f.pts0&&f.pts0.some((p,i)=>i>0&&(()=>{const q=f.pts0[i-1],bx=p[0]-q[0],by=p[1]-q[1],L2=bx*bx+by*by||1,t=clamp(((x-q[0])*bx+(y-q[1])*by)/L2,0,1);return Math.hypot(x-q[0]-bx*t,y-q[1]-by*t)<R})()));
+  for(const e of C)for(let sc=e.L/2,k=0;k<40;k++,sc=e.L/2+(k%2?1:-1)*Math.ceil(k/2)*25){if(sc<180||sc>e.L-180)continue;const h0=eAt(e,sc).h;let ok=true;for(let d=-120;d<=120&&ok;d+=20)if(Math.abs(wrapPi(eAt(e,sc+d).h-h0))>0.012)ok=false;if(!ok)continue;
+    const p=fpt(e,1,sc,0);if(avoid.some(q=>Math.hypot(q[0]-p[0],q[1]-p[1])<1500))continue;
+    /* the other carriageway: the same road the other way, close by */
+    let o=null,ou=0;for(const f of EDGES){if(f===e||!f.ow||f.name!==e.name||f.n!==3||f.hz||f.br||f.ov)continue;const q=eProj(f,p[0],p[1]);if(q.u<150||q.u>f.L-150||Math.abs(q.t)>60)continue;if(Math.abs(wrapPi(q.h-h0-Math.PI))>0.03)continue;o=f;ou=q.u}
+    if(!o)continue;const p2=fpt(o,1,ou,0);if(near(p[0],p[1],45,[e,o])||near(p2[0],p2[1],45,[e,o]))continue;
+    return [{e,s:sc,x:p[0],y:p[1],a:h0-Math.PI/2},{e:o,s:ou,x:p2[0],y:p2[1],a:eAt(o,ou).h-Math.PI/2}]}
+  return null}
 function facNet(){if(!KITW||!KITMAP)return;const used=[];const cityB=(KITMAP.city||[]).concat(KITMAP.city2?[[KITMAP.city2.x-500,KITMAP.city2.x+500,KITMAP.city2.y-500,KITMAP.city2.y+500]]:[]);
   let bb=null;const mkBB=()=>bb=EDGES.map(e=>{let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const p of e.pts0){x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);y0=Math.min(y0,p[1]);y1=Math.max(y1,p[1])}return [x0,x1,y0,y1]});
   const segD=(x,y,e)=>{let d=1e9;const P=e.pts0;for(let i=1;i<P.length;i++){const ax=P[i-1][0],ay=P[i-1][1],bx=P[i][0]-ax,by=P[i][1]-ay,L2=bx*bx+by*by||1,t=clamp(((x-ax)*bx+(y-ay)*by)/L2,0,1);d=Math.min(d,Math.hypot(x-ax-bx*t,y-ay-by*t))}return d};
@@ -4001,7 +4017,10 @@ function facNet(){if(!KITW||!KITMAP)return;const used=[];const cityB=(KITMAP.cit
   /* take an edge out without renumbering the kit's edges (the kit's own tables are keyed by edge number): the newest edge (always one of ours) moves into its slot */
   const dropE=e=>{const ix=EDGES.indexOf(e);for(const n of NODES)n.E=n.E.filter(r=>r.e!==e);const last=EDGES.pop();if(last!==e){EDGES[ix]=last;last.i=ix}};
   const avoid=[];
-  for(const key of ["rest","weigh","toll"]){let D=FAC_DEF[key];let S=null;for(const alt of D.toll?[{road:"M-59",n:2},{road:"I-38",n:3}]:[{}]){for(const g of D.toll?[5,8,12]:[80,60,45,32]){S=pick({...D,...alt,gap:g},avoid);if(S)break}if(S)break}if(!S){console.warn("no spot for",key);continue}avoid.push([S.cx,S.cy,S.h0]);if(D.toll)D={...D,name:S.e.name+" Toll Plaza"};
+  for(const key of ["rest","weigh","toll"]){let D=FAC_DEF[key];let S=null;
+    if(D.toll){const T=facToll(D,avoid);if(!T){console.warn("no spot for the toll booths");continue}avoid.push([T[0].x,T[0].y,0]);
+      T.forEach(b=>b.e.tollS=b.s);T.forEach((b,i)=>SITES.push({k:D.k,cx:b.x,cy:b.y,a:b.a,z:null,name:D.name,x0:D.x0,x1:D.x1,z0:D.z0,z1:D.z1,holes:[],fac:i?"toll2":"toll",booth:1}));
+      FAC.list.push({key:"toll",name:D.name,x:T[0].x,y:T[0].y,a:T[0].a,toll:true},{key:"toll2",name:D.name,x:T[1].x,y:T[1].y,a:T[1].a,toll:true});continue}for(const alt of D.toll?[{road:"M-59",n:2},{road:"I-38",n:3}]:[{}]){for(const g of D.toll?[5,8,12]:[80,60,45,32]){S=pick({...D,...alt,gap:g},avoid);if(S)break}if(S)break}if(!S){console.warn("no spot for",key);continue}avoid.push([S.cx,S.cy,S.h0]);if(D.toll)D={...D,name:S.e.name+" Toll Plaza"};
     const {e,sc,dir,rt,cx,cy,a,tR,Lr}=S,W=(X,Z)=>[cx+X*Math.cos(a)+Z*Math.sin(a),cy+X*Math.sin(a)-Z*Math.cos(a)];
     const sEnt=sc-D.entry[1],sExit=sc-D.exit[1],sA=sEnt-Lr,sM=sExit+Lr;   /* along the carriageway: diverge, entry, exit, merge */
     const [eA,eRest]=split(e,sA),[eMid,eB]=split(eRest,sM-sA);
@@ -7511,7 +7530,7 @@ function laneGaps(c,i){const off=laneOff(c.e,i);let lg=Infinity,fg=Infinity,fv=0
   for(const o of cars){if(o===c||o.jn||o.e!==c.e||o.dir!==c.dir)continue;if(Math.abs(o.off-off)>2.2&&Math.abs(o.offT-off)>0.5)continue;const d=o.s-c.s;if(d>0){const g=d-rb(o)-rf(c);if(g<lg)lg=g}else{const g=-d-rb(c)-rf(o);if(g<fg){fg=g;fv=o.v}}}
   const M=me();if(c.kind!=="fsd"&&M.e===c.e&&M.dir===c.dir&&Math.abs(M.off-off)<2.2){const d=M.s-c.s;if(d>0){const g=d-CARLEN/2-rf(c);if(g<lg)lg=g}else{const g=-d-rb(c)-CARLEN/2;if(g<fg){fg=g;fv=car.vx}}}
   return {lg,fg,fv}}
-function laneSafe(c,i){if(i<0||i>=c.e.n)return false;const g=laneGaps(c,i),k=c.pers&&c.pers.gap||1;return g.lg>Math.max(14,c.v*0.9)*k&&g.fg>Math.max(10,(g.fv-c.v)*3+8)*k}
+function laneSafe(c,i){if(i<0||i>=c.e.n)return false;if(c.e.tollS!==undefined&&Math.abs((c.dir>0?c.s:c.e.L-c.s)-c.e.tollS)<80)return false;   /* no lane changes through the toll booths */const g=laneGaps(c,i),k=c.pers&&c.pers.gap||1;return g.lg>Math.max(14,c.v*0.9)*k&&g.fg>Math.max(10,(g.fv-c.v)*3+8)*k}
 // ---- how AI drivers react to you: the horn hurries them up, a slow driver ahead gets high beams and is passed
 // (aggressive drivers go round you quickly), and a tailgater can get brake-checked
 function aiVsPlayer(c,L,dt){if(st.walk||!st.started)return null;const dx=c.wx-car.px,dy=c.wy-car.py;if(Math.abs(dx)>70||Math.abs(dy)>70){c.tgT=0;c.slowT=0;return null}
@@ -8341,7 +8360,7 @@ function surfRecentre(force){const N=SURF.N,cs=SURF.cs,half=N*cs/2,nx=Math.round
 function surfSortPend(){const N=SURF.N,c=N/2;SURF.pend.sort((a,b)=>Math.hypot(b%N-c,((b/N)|0)-c)-Math.hypot(a%N-c,((a/N)|0)-c))}   /* nearest last: pop() takes them first */
 function surfActive(){return !TUN.g&&G().label!=="Lowest"&&(WX.cur==="rain"&&WX.w>0.05||WTR.lvl>0.02||WTR.flow>0.03||(WXR.snow||0)>0.01||WTR.ice)}
 function surfTick(dt){const was=SURF.on;SURF.on=surfActive();if(!SURF.on){SURF.sp.length=0;return}if(!SURF.init)surfAlloc();if(!was||!SURF.b)surfRecentre(true);
-  if(!PUD.grid)pudBuild();const N=SURF.N,cs=SURF.cs;if(Math.hypot(car.px-(SURF.ox+N*cs/2),car.py-(SURF.oy+N*cs/2))>6)surfRecentre(false);
+  if(!PUD.grid)pudBuild();const N=SURF.N,cs=SURF.cs;if(Math.hypot(car.px-(SURF.ox+N*cs/2),car.py-(SURF.oy+N*cs/2))>6){surfRecentre(false);SURF.moved=true}
   for(let n=0;n<700&&SURF.pend.length;n++){const k=SURF.pend.pop();if(Number.isNaN(SURF.b[k]))surfSample(k)}
   const b=SURF.b,w=SURF.w,f=SURF.f,ice=SURF.ice,sn=SURF.sn,pk=SURF.pk,rd=SURF.rd,A=cs*cs,tF=ambF(),cold=tF<31,warm=tF>33,rain=WX.cur==="rain"&&!cold?WX.w*(1+(WXR.storm||0)):0;
   /* the water: pipe-model shallow flow. Each cell keeps an outflow to each neighbour that speeds up with the difference in water level */
@@ -8368,7 +8387,7 @@ function surfTick(dt){const was=SURF.on;SURF.on=surfActive();if(!SURF.on){SURF.s
   surfTyres(dt);
   /* spray */
   for(const p of SURF.sp){p.t+=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.z+=p.vz*dt;p.vz-=9.81*dt}SURF.sp=SURF.sp.filter(p=>p.t<0.9&&p.z>-0.2);
-  SURF.stats={tot:tot*A,pend:SURF.pend.length};SURF.acc+=dt;if(SURF.acc>0.1){SURF.acc=0;surfPack()}}
+  SURF.stats={tot:tot*A,pend:SURF.pend.length};SURF.acc+=dt;if(SURF.acc>0.1||SURF.moved||!was){SURF.acc=0;SURF.moved=false;surfPack()}}   /* revamp: repack the moment the patch moves: the water picture stayed on the old origin for up to 0.1 s while the shader used the new one, so all the wet ground jumped 6 m and back (the rain "flicker") */
 function surfIdx(x,y){const i=Math.floor((x-SURF.ox)/SURF.cs),j=Math.floor((y-SURF.oy)/SURF.cs);return i<0||j<0||i>=SURF.N||j>=SURF.N?-1:j*SURF.N+i}
 /* one tyre on the surface: water is shoved aside (and sprayed up at speed), snow is packed into a rut */
 function surfTyre(x,y,hx,hy,v,wid,dt,me){const N=SURF.N,cs=SURF.cs,nx=-hy,ny=hx,n=Math.max(1,Math.round(wid/cs));
@@ -9872,7 +9891,7 @@ function navPlaces(){const L=[],add=(name,sub,x,y,h,ic)=>{if(x==null||!isFinite(
   if(W2)try{if(STARTS.harbor)add("Harbor Point","City · the new downtown of towers",STARTS.harbor.x,STARTS.harbor.y,STARTS.harbor.h,"🏙️");
     if(STARTS.city)add("Downtown Westport","City · Main St",STARTS.city.x,STARTS.city.y,STARTS.city.h,"🏙️");
     {const [x,y]=hvW(HV.stand[0],HV.stand[1]);add("Harbor Crest Hotel & Casino","Hotel · valet, casino with slots, blackjack and roulette · Capitol Ave",x,y,0,"🏨");L[L.length-1].kw="casino valet hotel"}
-    {const S=SITES.find(q=>q.k==="ugarage");if(S)add("Exchange Plaza Garage","Underground parking · entrance on Exchange St",S.cx+38.5,S.cy-75,0,"🅿️")}}catch(e){}try{for(const F of FAC.list)add(F.name,F.toll?"Toll plaza · cash or E-ZPass":F.key==="rest"?"Rest area · restrooms, vending, picnic area":"Weigh station · trucks",F.x,F.y,0,F.toll?"🛣️":F.key==="rest"?"🛋️":"⚖️")}catch(e){}
+    {const S=SITES.find(q=>q.k==="ugarage");if(S)add("Exchange Plaza Garage","Underground parking · entrance on Exchange St",S.cx+38.5,S.cy-75,0,"🅿️")}}catch(e){}try{for(const F of FAC.list)if(F.key!=="toll2")add(F.name,F.toll?"Toll plaza · cash or E-ZPass":F.key==="rest"?"Rest area · restrooms, vending, picnic area":"Weigh station · trucks",F.x,F.y,0,F.toll?"🛣️":F.key==="rest"?"🛋️":"⚖️")}catch(e){}
   if(W2)try{const NM={b_corner_cafe:["Corner Café","Café","☕"],b_clothing_boutique:["Boutique","Clothing","👗"],b_electronics_store:["Electronics store","Electronics","📱"],b_neighborhood_market:["Corner market","Groceries","🛒"],b_pharmacy:["Pharmacy","Pharmacy","💊"],b_bakery:["Bakery","Bakery","🥐"],b_restaurant:["Restaurant","Restaurant","🍽️"],b_auto_parts_shop:["Auto parts","Auto parts","🔩"],lk_market:["Corner market","Groceries","🛒"],lk_strip:["Shops","Shopping","🛍️"]};
     const seen=new Set();for(const o of W2P){const n=NM[o.k];if(!n||!inCity(o.x,o.y))continue;const f=navSnap({x:o.x,y:o.y,h:0}),nm=`${n[0]} · ${f?f.e.name:"downtown"}`;if(seen.has(nm))continue;seen.add(nm);add(nm,`${o.x>1000?"Fairhaven":"Westport"} downtown · street parking`,o.x,o.y,0,n[2])}}catch(e){}
   return L.sort((a,b)=>a.d-b.d)}
@@ -14265,7 +14284,7 @@ void main(){
    col=mix(col+env*fr*k,env*base*1.15+vec3(sp),met*0.85);
    if(alpha<0.99)alpha=clamp(alpha+fr*0.55,0.0,1.0);}   /* glass gets more opaque (more reflective) at glancing angles */
  }
- if((uWX.y>0.01&&(uPat>1.5&&uPat<2.5||uPat>9.5&&uPat<10.5||uWetT>0.5)||wd>0.04||wi>0.08)&&N.y>0.7){vec3 Nw=N;if(wd>0.05&&uSfP.y>0.0){vec2 cc=floor(vW.xz*1.6),fp=fract(vW.xz*1.6)-0.5-vec2(n2(cc*0.71)-0.5,n2(cc*1.37+3.1)-0.5)*0.6;float ph=fract(uSfP.x*0.9+n2(cc*0.53+7.0)),dd=length(fp),rg=sin((dd-ph*0.5)*55.0)*(1.0-ph)*smoothstep(0.5,0.0,dd)*step(dd,ph*0.5+0.04);Nw=normalize(N+vec3(fp.x,0.0,fp.y)/max(dd,0.01)*rg*0.12*uSfP.y);}   /* raindrop rings on standing water */
+ if((uWX.y>0.01&&(uPat>1.5&&uPat<2.5||uPat>9.5&&uPat<10.5||uWetT>0.5)||wd>0.04||wi>0.08)&&N.y>0.7){vec3 Nw=N;if(wd>0.05&&uSfP.y>0.0){vec2 cc=floor(vW.xz*1.6),fp=fract(vW.xz*1.6)-0.5-vec2(n2(cc*0.71)-0.5,n2(cc*1.37+3.1)-0.5)*0.6;float ph=fract(uSfP.x*0.9+n2(cc*0.53+7.0)),dd=length(fp),rg=sin((dd-ph*0.5)*55.0)*(1.0-ph)*smoothstep(0.5,0.0,dd)*step(dd,ph*0.5+0.04);Nw=normalize(N+vec3(fp.x,0.0,fp.y)/max(dd,0.01)*rg*0.12*uSfP.y*smoothstep(26.0,8.0,length(uEye-vW)));}   /* raindrop rings on standing water */
    vec3 R=reflect(-V,Nw);float fr=0.02+0.98*pow(1.0-max(dot(N,V),0.0),5.0);   /* revamp: wet asphalt mirrors the sky, more in the puddles */
    float pud=max(smoothstep(0.45,0.7,n2(vW.xz*0.35)+0.25*uWX.y)*step(0.01,uWX.y),max(smoothstep(0.03,0.22,wd)*1.6,smoothstep(0.08,0.6,wi)*0.9));vec3 env=mix(uFog*1.05,uFog*vec3(0.6,0.72,0.95),clamp(R.y*1.6,0.0,1.0))+sunC*pow(max(dot(R,uSun),0.0),600.0)*4.0;
    col=mix(col,env,clamp(fr*(0.5+0.5*min(pud,1.0))+pud*0.35,0.0,0.9)*max(uWX.y,max(smoothstep(0.03,0.3,wd),smoothstep(0.08,0.5,wi)*0.8))*(1.0-tun)*(uWetT>0.5&&wd<0.05?0.7:1.0));}
@@ -24163,7 +24182,7 @@ function siteWallsClip(g,walls){const lay=(i,j)=>{const r=[];if(i<0||j<0||i>=g.w
     for(let i=i0;i<=i1;i++)for(let j=j0;j<=j1;j++)for(const h of lay(i,j)){if(!(h>Y0+1.1&&h<Y1-0.2))continue;if((near(i0-1,j,h)&&near(i1+1,j,h))||(near(i,j0-1,h)&&near(i,j1+1,h)))cut=cut===null?h:Math.min(cut,h)}
     if(cut===null){out.push(w);continue}if(cut-0.1-Y0>=0.3)out.push([X0,X1,Z0,Z1,Y0,cut-0.1])}
   return out}
-function siteLoad(S){if(S.busy||S.m)return;S.busy=true;
+function siteLoad(S){if(S.busy||S.m)return;S.busy=true;if(S.z===null){const G0=GREF;GREF=0;const g=groundAt(S.cx,S.cy);GREF=G0;S.z=g&&isFinite(g.h)?g.h:0}
   txFetch("props/site/"+S.k+".json").then(d=>{const L=[],ox=S.cx,oz=-S.cy;S.tex=d.tex.map(t=>txTex(t.u,t.clamp));
     for(const [mi,chs] of Object.entries(d.m)){const M=d.mats[+mi],G_={m:M,chunks:[],dd:/floor|asphalt|concrete|paint|stripe|line|marking|carpet/i.test(M.n)?700:2400};
       for(const ch of chs){const p=b64(ch.p,Int16Array),n=b64(ch.n,Int8Array),idx=b64(ch.i,Uint16Array),uv=ch.t?b64(ch.t,Int16Array):null,k=ch.k,o=ch.o,nv=p.length/3,P=new Float32Array(nv*3),N=new Float32Array(nv*3),C=new Float32Array(nv*3);const mn=[1e9,1e9,1e9],mx=[-1e9,-1e9,-1e9];
@@ -25443,11 +25462,11 @@ function tollInto(){const e=TOLL.e;if(!e)return;const c0=fpt(e,1,TOLL.s,0);if((c
 /* revamp: the toll plaza on I-38 (the owner's model): stop at a booth and pay cash, or roll through with E-ZPass; without a tag a toll-by-plate bill
    comes in the mail. Also a word as you pull into the rest area or the weigh station */
 function facTick(dt){if(st.walk||!FAC.list.length)return;for(const F of FAC.list){const S=SITES.find(q=>q.fac===F.key);if(!S||Math.abs(car.px-S.cx)>400||Math.abs(car.py-S.cy)>400){F.prevZ=undefined;continue}
-  const [X,Z]=siteXZ(S,car.px,car.py),inside=X>S.x0&&X<S.x1&&Z>S.z0&&Z<S.z1,sp=Math.abs(car.vx);
+  const [X,Z]=siteXZ(S,car.px,car.py),inside=X>S.x0&&X<S.x1&&Z>S.z0&&Z<(F.toll?450:S.z1),sp=Math.abs(car.vx);
   if(inside&&!F.said){F.said=1;toast(F.toll?`🛣️ ${F.name} · $${TOLL.fee.toFixed(2)} · stop at a booth to pay cash, or keep rolling with E-ZPass${OWN.tag?" (you have a tag)":""}`:F.key==="rest"?`🛋️ ${F.name}: restrooms, vending, picnic shelter and parking for cars and trucks`:`⚖️ ${F.name}: trucks must enter; cars use the bypass lane`)}
-  if(!inside&&Z>S.z1+40)F.said=0;
-  if(!F.toll)continue;if(Math.abs(X)<14&&Z>0&&Z<14&&sp<0.5)F.stopT=(F.stopT||0)+dt;
-  const pz=F.prevZ;F.prevZ=Z;if(pz===undefined||!(pz>0&&Z<=0&&Math.abs(X)<16))continue;const fee=TOLL.fee*(TRL&&TRL.on?2:1);
+  if(!inside&&Z>(F.toll?500:S.z1+40))F.said=0;
+  if(!F.toll)continue;if(X>S.x0&&X<S.x1&&Z>0&&Z<14&&sp<0.5)F.stopT=(F.stopT||0)+dt;
+  const pz=F.prevZ;F.prevZ=Z;if(pz===undefined||!(pz>0&&Z<=0&&X>S.x0&&X<S.x1))continue;const fee=TOLL.fee*(TRL&&TRL.on?2:1);
   if((F.stopT||0)>0.8){ECON.cash-=fee;bankTx(`Toll · ${F.name} (cash)`,-fee);bankSave();beep(880,.08,"sine",.15);toast(`🧾 Paid $${fee.toFixed(2)} cash. "Drive safe!"`)}
   else if(OWN.tag){ECON.cash-=fee;bankTx(`E-ZPass toll · ${F.name}`,-fee);bankSave();beep(1320,.06,"sine",.12);toast(`E-ZPass: $${fee.toFixed(2)}`)}
   else{const f=fee+5;toast(`📷 No E-ZPass and no stop at the booth: a toll-by-plate bill ($${f.toFixed(2)}) will be mailed to you`);setTimeout(()=>{ECON.cash-=f;bankTx(`Toll-by-plate invoice · ${F.name}`,-f);bankSave()},20000)}
