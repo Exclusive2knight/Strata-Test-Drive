@@ -1319,6 +1319,23 @@ html body.ui2.bxdial #ui2 #u2stR{position:absolute;left:0;right:0;bottom:4px;mar
 @media (max-height:500px){html body.ui2.bxdial #ui2 .u2cells{grid-template-columns:88px minmax(0,1fr) 88px!important;padding-bottom:6px!important}html body.ui2.bxdial #ui2 #u2stR{display:none!important}
   html body.ui2.bxdial #ui2 #u2spdc,html body.ui2.bxdial #ui2 #u2gearc{height:84px}html body.ui2.bxdial #ui2 #u2stR{font-size:8px!important;bottom:3px}
   html body.ui2.bxdial #ui2 #u2lim:not([hidden]){width:19px!important;height:24px!important;left:-4px}html body.ui2.bxdial #ui2 #u2lim b{font-size:9px!important}html body.ui2.bxdial #ui2 #u2lim small{font-size:3px!important}}
+/* ---- warning lights: a row of slots across the top of the cluster; only lit ones show */
+#bxTT{display:none}
+html body.ui2 #ui2 .u2cells{position:relative}
+html body.ui2.bxdial #ui2 .u2cells{padding-top:24px!important}
+html body.ui2 #ui2 .u2cells>#bxTT{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;position:absolute!important;left:50%!important;top:5px!important;transform:translateX(-50%)!important;gap:4px!important;pointer-events:none;z-index:2;width:auto!important;height:auto!important;padding:0!important;background:none!important}
+#bxTT i{width:16px;height:16px;flex:none;display:block;opacity:0;transition:opacity .08s}
+#bxTT i.on{opacity:1}
+#bxTT svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#bxTT .t-g{color:#3fd46a;filter:drop-shadow(0 0 3px rgba(63,212,106,.7))}#bxTT .t-b{color:#4a8dff;filter:drop-shadow(0 0 3px rgba(74,141,255,.7))}
+#bxTT .t-a{color:#ffb020;filter:drop-shadow(0 0 3px rgba(255,176,32,.6))}#bxTT .t-r{color:#ff4136;filter:drop-shadow(0 0 3px rgba(255,65,54,.6))}
+@media (max-height:500px){html body.ui2.bxdial #ui2 .u2cells{padding-top:16px!important}#bxTT i{width:11px;height:11px}html body.ui2 #ui2 .u2cells>#bxTT{top:2px!important;gap:2px!important}}
+/* ---- cabin vibration */
+body.bxvib #ui2 .u2mid,body.bxvib #ui2 .u2tl,body.bxvib #ui2 .u2tr,body.bxvib #ui2 .u2left,body.bxvib #ui2 .u2right,body.bxvib #ui2 #u2mm,body.bxvib #ui2 #u2ccb,body.bxvib #ui2 #u2mode,body.bxvib #ui2 #u2start,body.bxvib #ui2 #u2ev,body.bxvib #ui2 #u2terr{translate:var(--bxsx,0) var(--bxsy,0)}
+/* ---- in the driver's seat the car's own dashboard takes over: the cluster fades out, the gear buttons stay */
+body.bxincab #ui2 .u2cells,body.bxincab #ui2 .u2line,body.bxincab #ui2 .u2bars,body.bxincab #ui2 .u2odo{transition:opacity .35s ease}
+body.bxincab.incab #ui2 .u2cells,body.bxincab.incab #ui2 .u2line,body.bxincab.incab #ui2 .u2bars,body.bxincab.incab #ui2 .u2odo{opacity:0;pointer-events:none}
+body.bxincab.incab #ui2 .u2mid{background:none!important;box-shadow:none!important;border-color:transparent!important}
 /* ---- auto-hide */
 body.bxcalm #ui2 .u2tl,body.bxcalm #ui2 .u2tr .u2bar,body.bxcalm #ui2 .u2left{opacity:0!important;pointer-events:none}
 @media (pointer:fine){body.bxcalm #ui2 .u2right{opacity:0!important;pointer-events:none}}
@@ -21525,7 +21542,7 @@ function act(a){ if(typeof a==="string"&&a.startsWith("kb:")){const id=a.slice(3
     case "manual":st.manual=!st.manual;try{localStorage.setItem("mstrata.manual",st.manual?"1":"")}catch(e){}if(st.manual&&st.gear==="D")car.hyb.gear=Math.max(1,car.hyb.gear||1);toast(st.manual?"Manual gearbox: Shift clutch, Q up, E down":"Automatic gearbox");break;
     case "hudTheme:dark":case "hudTheme:ivory":hudTheme(a.slice(9));toast(a.endsWith("ivory")?"Ivory HUD":"Graphite HUD");break;
     case "bxc:gold":case "bxc:ice":case "bxc:red":case "bxc:white":case "bxc:green":BXU.o.dcol=a.slice(4);bxSave();renderTab();break;
-     case "bx:sheet":case "bx:anim":case "bx:dials":case "bx:auto":bxSet(a.slice(3));break;
+     case "bx:sheet":case "bx:anim":case "bx:dials":case "bx:auto":case "bx:vib":case "bx:incab":bxSet(a.slice(3));break;
      case "uilook:glass":case "uilook:solid":uiLook(a.slice(7));toast(a.endsWith("solid")?"Solid HUD":"Glass HUD");break;
     case "uiz:0.7":case "uiz:0.82":case "uiz:0.92":case "uiz:1":uiScale(+a.slice(4));toast("HUD size set");break;
     case "whlSetup":whlOpen();break;
@@ -21855,13 +21872,13 @@ function renderTab(){if(typeof TABS[st.tab]!=="function")st.tab="cars";$("tabBod
 function openDrawer(){renderTab();$("drawer").hidden=false}
 function closeDrawer(){$("drawer").hidden=true}
 /* ===================== revamp: settings layout, instrument dials and auto-hiding controls (Settings › Car › Interface) ===================== */
-const BXU={o:{sheet:1,anim:1,dials:1,auto:1,dcol:"gold"},last:performance.now(),idle:0,sv:0,rv:0,light:0,font:null};
+const BXU={o:{sheet:1,anim:1,dials:1,auto:1,dcol:"gold",vib:1,incab:1},last:performance.now(),idle:0,sv:0,rv:0,light:0,font:null};
 try{const s=JSON.parse(localStorage.getItem("mstrata.bx")||"null");if(s)for(const k in BXU.o)if(k in s)BXU.o[k]=s[k];if(!s&&matchMedia("(prefers-reduced-motion: reduce)").matches)BXU.o.anim=0}catch(e){}
 function bxSave(){try{localStorage.setItem("mstrata.bx",JSON.stringify(BXU.o))}catch(e){}}
-function bxApply(){const b=document.body.classList,o=BXU.o;b.remove("uibold","bxreact");b.toggle("uinew",!!o.sheet);b.toggle("bxanim",!!o.anim);b.toggle("bxdial",!!o.dials);if(!o.auto)b.remove("bxcalm")}
+function bxApply(){const b=document.body.classList,o=BXU.o;b.remove("uibold","bxreact");b.toggle("uinew",!!o.sheet);b.toggle("bxanim",!!o.anim);b.toggle("bxdial",!!o.dials);b.toggle("bxincab",!!o.incab);b.toggle("bxvib",!!o.vib);if(!o.auto)b.remove("bxcalm")}
 function bxSet(k){BXU.o[k]=BXU.o[k]?0:1;bxSave();bxApply();renderTab()}
 function bxHtml(){const s=(k,t,d)=>`<button class="opt bxsw ${BXU.o[k]?"on":""}" data-a="bx:${k}"><b>${t}</b><small>${d}</small></button>`;
-  return `<h3>Interface</h3><div class="grid2">${s("dials","Instrument dials","A speedometer and a rev counter (a power meter in an electric car) with real needles. Off: big digital numbers")}${s("sheet","New settings layout","Settings slide in from the side with the road still in view, options in tidy rows. Off: the classic centred window")}${s("anim","Animations","Settings and messages slide and fade in; the dials sweep and light up when you start the car")}${s("auto","Auto-hide controls","The side buttons fade while you're driving; touch the screen, move the mouse or slow down to bring them back")}</div><h3>Cluster colour</h3><div class="grid2">${Object.entries(BXCOL).map(([k,c])=>`<button class="opt ${(BXU.o.dcol||"gold")===k?"on":""}" data-a="bxc:${k}"><b><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${c.arc};margin-right:8px;box-shadow:0 0 6px ${c.arc}"></i>${c.n}</b><small>Lit arcs in ${c.n.toLowerCase()}, ${c.ndl==="#ffffff"?"white":"red-orange"} needles</small></button>`).join("")}</div>`}
+  return `<h3>Interface</h3><div class="grid2">${s("dials","Instrument dials","A speedometer and a rev counter (a power meter in an electric car) with real needles. Off: big digital numbers")}${s("vib","Cabin vibration","The HUD shakes with the car: engine at idle, bumps, rough roads and hits")}${s("incab","Hide the cluster inside","In the driver's seat the car's own dashboard shows the speed, so the HUD cluster fades away")}${s("sheet","New settings layout","Settings slide in from the side with the road still in view, options in tidy rows. Off: the classic centred window")}${s("anim","Animations","Settings and messages slide and fade in; the dials sweep and light up when you start the car")}${s("auto","Auto-hide controls","The side buttons fade while you're driving; touch the screen, move the mouse or slow down to bring them back")}</div><h3>Cluster colour</h3><div class="grid2">${Object.entries(BXCOL).map(([k,c])=>`<button class="opt ${(BXU.o.dcol||"gold")===k?"on":""}" data-a="bxc:${k}"><b><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${c.arc};margin-right:8px;box-shadow:0 0 6px ${c.arc}"></i>${c.n}</b><small>Lit arcs in ${c.n.toLowerCase()}, ${c.ndl==="#ffffff"?"white":"red-orange"} needles</small></button>`).join("")}</div>`}
 /* cluster colours: the lit arc behind each needle, the needle and its glow */
 const BXCOL={gold:{n:"Gold",arc:"#d9c49a",ndl:"#ff6a3d"},ice:{n:"Ice blue",arc:"#5cc8ff",ndl:"#ffffff"},red:{n:"Red",arc:"#ff4d4d",ndl:"#ffffff"},white:{n:"White",arc:"#e9e9e9",ndl:"#ff3b30"},green:{n:"Green",arc:"#4fe08c",ndl:"#ffffff"}};
 /* a round gauge: lit arc up to the needle, ticks, numbers, a red zone, a sprung needle, and a digital readout in the gap at the bottom */
@@ -21882,32 +21899,64 @@ function bxDial(cv,o){const r=cv.getBoundingClientRect();if(r.width<20||r.height
   const c=Math.cos(va),s=Math.sin(va);g.save();g.beginPath();g.moveTo(cx-c*R*0.14,cy-s*R*0.14);g.lineTo(cx+c*(R-3),cy+s*(R-3));g.strokeStyle=C.ndl;g.lineWidth=Math.max(1.6,R*0.035);g.lineCap="round";
   g.shadowColor=C.ndl;g.shadowBlur=5*L;g.stroke();g.restore();
   g.beginPath();g.arc(cx,cy,R*0.085,0,7);g.fillStyle="#16181d";g.fill();g.strokeStyle="rgba(255,255,255,.3)";g.lineWidth=1;g.stroke();
-  const ca=o.cAlpha??1;g.save();g.globalAlpha=(0.35+0.65*L)*ca;g.fillStyle=o.cCol||"#fff";g.font=`600 ${(R*0.36).toFixed(1)}px ${F}`;g.fillText(o.center,cx,cy+R*0.52+(1-ca)*R*0.12);g.restore();
-  if(o.sub){g.fillStyle="rgba(255,255,255,.5)";g.font=`500 ${Math.max(7,R*0.13).toFixed(1)}px ${F}`;g.fillText(o.sub,cx,cy+R*0.82)}g.globalAlpha=1}
+  const ca=o.cAlpha??1;g.save();g.globalAlpha=(0.35+0.65*L)*ca;g.fillStyle=o.cCol||"#fff";g.font=`600 ${(R*0.36).toFixed(1)}px ${F}`;g.fillText(o.center,cx,cy+R*0.6+(1-ca)*R*0.12);g.restore();
+  if(o.sub){g.fillStyle="rgba(255,255,255,.5)";g.font=`600 ${Math.max(6.5,R*0.12).toFixed(1)}px ${F}`;g.fillText(o.sub,cx,cy-R*0.36)}   /* the unit printed on the face above the hub, as on a real dial */g.globalAlpha=1}
+/* warning lights, as on a real cluster: unlit ones are invisible, all of them come on for the bulb check when you switch on */
+const BXTT=[
+ ["tl","g",'<path d="M10 5 3 12l7 7v-4h9V9h-9z" fill="currentColor" stroke="none"/>',()=>(st.signal===-1||st.hazard)&&st.blink],
+ ["belt","r",'<circle cx="12" cy="4.5" r="2"/><path d="M8 21v-6l-1-5.5c0-1.4 2-2.5 5-2.5s5 1.1 5 2.5L16 15v6M9 9l7 8"/>',()=>st.power&&!st.belt&&!st.walk?(Math.abs(car.vx)>4?st.blink:true):false],
+ ["epb","r",'<circle cx="12" cy="12" r="6.5"/><path d="M4.5 6.5a10 10 0 0 0 0 11M19.5 6.5a10 10 0 0 1 0 11M10.3 15.5v-7h2.4a2 2 0 0 1 0 4h-2.4"/>',()=>!!sys.epb],
+ ["abs","a",'<circle cx="12" cy="12" r="6.5"/><path d="M4.5 6.5a10 10 0 0 0 0 11M19.5 6.5a10 10 0 0 1 0 11"/><text x="12" y="14.2" font-size="5.6" font-weight="800" text-anchor="middle" fill="currentColor" stroke="none" font-family="Arial">ABS</text>',()=>!!car.abs],
+ ["tcs","a",'<path d="M6 13l1.5-4h9L18 13v3H6z M7.5 16v1.5M16.5 16v1.5"/><path d="M6 20c1.2-1 2.4 1 3.6 0M10.2 20c1.2-1 2.4 1 3.6 0M14.4 20c1.2-1 2.4 1 3.6 0"/>',()=>{try{if(tcsState().tc===2)return true}catch(e){}return(car.tcsOn||car.esc)?st.blink||((performance.now()/120|0)%2===0):false}],
+ ["eng","a",'<path d="M5 9h3l1-2h5l1 2h2v2h2v-2h1v7h-1v-2h-2v3h-3l-2 2H8v-3H5z"/>',()=>!!car.fault||!!(st.power&&bxIce()&&!(car.hyb||{}).eng)],
+ ["bat","r",'<rect x="3.5" y="7.5" width="17" height="11" rx="1"/><path d="M7 7.5V5.5M17 7.5V5.5M6.5 13h3M8 11.5v3M14.5 13h3"/>',()=>!!(st.power&&bxIce()&&!(car.hyb||{}).eng)],
+ ["oil","r",'<path d="M3 12h4l3-2h6l4-2-5 7H7l-1-3H3zM20 13.5c0 1-1.5 1-1.5 0s.75-1.5.75-1.5.75.5.75 1.5z"/>',()=>!!(st.power&&bxIce()&&!(car.hyb||{}).eng)],
+ ["tmp","r",'<path d="M12 3v11M12 14a3 3 0 1 0 0 .01M12 6h3M12 9h3M4 20c1.3-1 2.7 1 4 0s2.7 1 4 0 2.7 1 4 0 2.7 1 4 0"/>',()=>(sys.overheat||0)>0],
+ ["fuel","a",'<path d="M5 20V5a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v15M4 20h11M6.5 8h6M14 9h2a1.5 1.5 0 0 1 1.5 1.5V16a1.5 1.5 0 0 0 3 0V8l-2-2"/>',()=>{const T=TRIMS[st.trim]||{},H=car.hyb||{};const f=T.ice||T.hybrid?(H.tank?H.fuel/H.tank:1):H.soc;return st.power&&f!=null&&f<0.12}],
+ ["door","r",'<path d="M7 4h10v16H7zM7 4l-3 3v10l3 3M17 4l3 3v10l-3 3"/>',()=>!!st.doorOpen],
+ ["cc","g",'<path d="M4.5 16a8 8 0 1 1 15 0M12 13l3.5-4"/><circle cx="12" cy="13.5" r="1.3"/>',()=>!!(st.acc||st.cc)],
+ ["hb","b",'<path d="M13 6c4 0 7 2.7 7 6s-3 6-7 6zM3 8h7M3 11h7M3 14h7M3 17h7"/>',()=>!!st.high],
+ ["tr","g",'<path d="M14 5l7 7-7 7v-4H5V9h9z" fill="currentColor" stroke="none"/>',()=>(st.signal===1||st.hazard)&&st.blink]];
+function bxIce(){const T=TRIMS[st.trim]||{};return !!(T.ice&&!T.hybrid)}
+function bxTT(sweep){let el=$("bxTT");const cells=document.querySelector("#ui2 .u2cells");if(!cells)return;
+  if(!el){el=document.createElement("div");el.id="bxTT";el.setAttribute("aria-hidden","true");el.innerHTML=BXTT.map(([k,c,p])=>`<i class="t-${c}" data-k="${k}"><svg viewBox="0 0 24 24">${p}</svg></i>`).join("");cells.appendChild(el)}
+  const kids=el.children;for(let i=0;i<BXTT.length;i++){let on=false;try{on=sweep||!!BXTT[i][3]()}catch(e){}if(kids[i].classList.contains("on")!==on)kids[i].classList.toggle("on",on)}}
 /* needles on a spring: a little overshoot and settle, like a real gauge */
 function bxSpring(k,target,dt){let x=BXU[k]||0,v=BXU[k+"v"]||0;if(!isFinite(x)||!isFinite(v)){x=target;v=0}dt=Math.min(dt,0.25);const n=Math.max(1,Math.ceil(dt/0.008)),h=dt/n;for(let i=0;i<n;i++){v+=((target-x)*170-v*21)*h;x+=v*h}BXU[k]=x;BXU[k+"v"]=v;return x}   /* in small steps, so a slow frame can't throw it off */
 function bxDials(dt){const sc=$("u2spdc"),gc=$("u2gearc");if(!sc||!gc)return;let a=$("bxDS"),b=$("bxDR");
   if(!a){a=document.createElement("canvas");a.id="bxDS";a.setAttribute("aria-hidden","true");sc.appendChild(a)}if(!b){b=document.createElement("canvas");b.id="bxDR";b.setAttribute("aria-hidden","true");gc.insertBefore(b,gc.firstChild)}
   const now=performance.now(),T=TRIMS[st.trim]||{},H=car.hyb||{},v=Math.abs(car.vx||0),kmh=st.units!=="mph",u=spdUnit(v),sm=a.clientWidth<100;
   /* lights up when the car is on (with a needle sweep), dims when it's off */
-  const on=!!st.power;if(on&&!BXU.wasOn&&BXU.o.anim)BXU.sweepT=now;BXU.wasOn=on;BXU.light+=((on?1:0)-BXU.light)*Math.min(1,dt*4);
+  const on=!!st.power;BXU.light+=((on?1:0)-BXU.light)*Math.min(1,dt*4);
   const sw=BXU.sweepT&&now-BXU.sweepT<1500?Math.sin(Math.PI*(now-BXU.sweepT)/1500):0;
   const top=kmh?((T.vmax?T.vmax*3.6:0)>240||(T.kW||0)>330?300:240):((T.vmax?T.vmax*2.237:0)>150||(T.kW||0)>330?180:140);
   const sv=sw>0?sw*top:bxSpring("sv",u,dt),over=!!(sys.over&&sys.limit),pulse=over?0.75+0.25*Math.sin(now/180):1;
-  bxDial(a,{min:0,max:top,val:sv,minor:10,isMajor:v=>v%20===0,label:v=>v%((kmh?40:20)*(sm?2:1))===0?String(v):null,center:String(Math.round(u)),sub:kmh?"km/h":"mph",cCol:over?"#ffb547":"#fff",cAlpha:pulse});
+  bxDial(a,{min:0,max:top,val:sv,minor:10,isMajor:v=>v%20===0,label:v=>v%((kmh?40:20)*(sm?2:1))===0?String(v):null,center:String(Math.round(u)),sub:kmh?"KM/H":"MPH",cCol:over?"#ffb547":"#fff",cAlpha:pulse});
   const D=(typeof DRIVES!=="undefined"&&DRIVES[st.trim])||null,gl=typeof gearLabel==="function"?gearLabel():st.gear;
   if(gl!==BXU.gl){BXU.gl=gl;BXU.gT=now}const ga=BXU.o.anim?clamp((now-(BXU.gT||0))/220,0,1):1;
   if((T.ice||T.hybrid)&&D&&D.red){const mx=Math.ceil((D.red+700)/1000)*1000,rpm=H.eng?(H.rpm||0):0,rv=sw>0?sw*mx:bxSpring("rv",rpm,dt),shift=rpm>D.red-300&&H.eng;
-    bxDial(b,{min:0,max:mx,val:rv,minor:500,isMajor:v=>v%1000===0,label:v=>sm&&v%2000?null:String(v/1000),red:D.red,zones:[[D.red,mx,"#ff5a4a",shift?0.55+0.45*Math.sin(now/45):0.8]],center:gl,cAlpha:ga,sub:"×1000 rpm"})}
+    bxDial(b,{min:0,max:mx,val:rv,minor:500,isMajor:v=>v%1000===0,label:v=>sm&&v%2000?null:String(v/1000),red:D.red,zones:[[D.red,mx,"#ff5a4a",shift?0.55+0.45*Math.sin(now/45):0.8]],center:gl,cAlpha:ga,sub:"×1000 r/min"})}
   else{const P=car.tq&&car.w?car.tq.reduce((s,q,i)=>s+q*car.w[i],0)/1000:0,mx=T.kW||200,p=P>=0?clamp(P/mx,0,1)*100:-clamp(-P/(mx*0.4),0,1)*40,rv=sw>0?-40+sw*140:bxSpring("rv",p,dt);
-    bxDial(b,{min:-40,max:100,zero:0,negCol:"#50d28c",val:rv,minor:10,isMajor:v=>v===-40||v===0||v===50||v===100,label:v=>v===-40?"CHG":String(v),zones:[[-40,0,"rgba(80,210,140,.85)"]],center:gl,cAlpha:ga,sub:"power %"})}}
+    bxDial(b,{min:-40,max:100,zero:0,negCol:"#50d28c",val:rv,minor:10,isMajor:v=>v===-40||v===0||v===50||v===100,label:v=>v===-40?"CHG":String(v),zones:[[-40,0,"rgba(80,210,140,.85)"]],center:gl,cAlpha:ga,sub:"POWER %"})}}
 (function bxInit(){bxApply();
   const wake=()=>{BXU.idle=0;document.body.classList.remove("bxcalm")};
   addEventListener("pointerdown",wake,{passive:true,capture:true});addEventListener("pointermove",e=>{if(e.pointerType==="mouse"&&(Math.abs(e.movementX)+Math.abs(e.movementY))>3)wake()},{passive:true});
   try{const _rt=renderTab;renderTab=function(){const r=_rt.apply(this,arguments);const tb=$("tabBody");if(tb){tb.classList.remove("bxAn");void tb.offsetWidth;tb.classList.add("bxAn")}return r}}catch(e){}
   requestAnimationFrame(bxTick)})();
+/* cabin vibration: engine at idle, the body bouncing over bumps, rough surfaces and the jolt of a hit move the HUD a pixel or two */
+function bxVib(now,dt){const u=$("ui2");if(!u)return;const H=car.hyb||{},drv=!!(st.started&&!st.walk);let x=0,y=0;
+  if(drv){const t=now/1000,eng=H.eng&&bxIce()&&Math.abs(car.vx||0)<3?0.35:0,f=Math.max(12,(H.rpm||700)/60);
+    x+=eng*Math.sin(t*f*6.28)*0.6;y+=eng*Math.sin(t*f*6.28+1.3);
+    const b=clamp(Math.abs(car.vzb||0)*5+(car.rough||0)*60*Math.min(1,Math.abs(car.vx||0)/8),0,3.2);y+=b*(Math.sin(t*23.1)*0.6+Math.sin(t*37.7)*0.4);x+=b*0.35*Math.sin(t*29.3);
+    y+=clamp((car.thd||0)*-3,-2.5,2.5);
+    const k=clamp(sys.shake||0,0,0.4)*9;x+=k*(Math.random()-0.5);y+=k*(Math.random()-0.5)}
+  BXU.vx=(BXU.vx||0)+(x-(BXU.vx||0))*Math.min(1,dt*30);BXU.vy=(BXU.vy||0)+(y-(BXU.vy||0))*Math.min(1,dt*30);
+  u.style.setProperty("--bxsx",BXU.vx.toFixed(2)+"px");u.style.setProperty("--bxsy",BXU.vy.toFixed(2)+"px")}
 function bxTick(){requestAnimationFrame(bxTick);const now=performance.now(),dt=Math.min(0.1,(now-BXU.last)/1000);
   try{const body=document.body,o=BXU.o;if(!body.classList.contains("ui2")){BXU.last=now;return}
+    {const on=!!st.power;if(on&&!BXU.wasOn)BXU.sweepT=BXU.o.anim?now:0;BXU.wasOn=on}
+    if(!document.hidden&&st.started)bxTT(!!(BXU.sweepT&&now-BXU.sweepT<1800));
+    if(o.vib)bxVib(now,dt);else if(BXU.vx||BXU.vy){BXU.vx=BXU.vy=0;const u=$("ui2");if(u){u.style.removeProperty("--bxsx");u.style.removeProperty("--bxsy")}}
     if(o.dials&&!document.hidden){const lo=typeof GFX!=="undefined"&&GFX.q==="lowest";if(!lo||now-(BXU.dT||0)>60){bxDials((now-(BXU.dT||now))/1000||dt);BXU.dT=now}}
     const driving=!!(st.started&&!st.walk&&$("drawer").hidden),v=Math.abs(car.vx||0);
     if(o.auto&&driving&&v>8){BXU.idle+=dt;if(BXU.idle>2.5&&!body.classList.contains("bxcalm"))body.classList.add("bxcalm")}else{BXU.idle=0;if(body.classList.contains("bxcalm"))body.classList.remove("bxcalm")}
