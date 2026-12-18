@@ -21945,11 +21945,11 @@ function bxDials(dt){const sc=$("u2spdc"),gc=$("u2gearc");if(!sc||!gc)return;let
   requestAnimationFrame(bxTick)})();
 /* cabin vibration: engine at idle, the body bouncing over bumps, rough surfaces and the jolt of a hit move the HUD a pixel or two */
 function bxVib(now,dt){const u=$("ui2");if(!u)return;const H=car.hyb||{},drv=!!(st.started&&!st.walk);let x=0,y=0;
-  if(drv){const t=now/1000,eng=H.eng&&bxIce()&&Math.abs(car.vx||0)<3?0.35:0,f=Math.max(12,(H.rpm||700)/60);
+  if(drv){const t=now/1000,eng=H.eng&&bxIce()&&Math.abs(car.vx||0)<3?0.6:0,f=Math.max(12,(H.rpm||700)/60);
     x+=eng*Math.sin(t*f*6.28)*0.6;y+=eng*Math.sin(t*f*6.28+1.3);
-    const b=clamp(Math.abs(car.vzb||0)*5+(car.rough||0)*60*Math.min(1,Math.abs(car.vx||0)/8),0,3.2);y+=b*(Math.sin(t*23.1)*0.6+Math.sin(t*37.7)*0.4);x+=b*0.35*Math.sin(t*29.3);
+    const b=clamp(Math.abs(car.vzb||0)*12+(car.rough||0)*150*Math.min(1,Math.abs(car.vx||0)/8),0,4.5);y+=b*(Math.sin(t*23.1)*0.6+Math.sin(t*37.7)*0.4);x+=b*0.35*Math.sin(t*29.3);
     y+=clamp((car.thd||0)*-3,-2.5,2.5);
-    const k=clamp(sys.shake||0,0,0.4)*9;x+=k*(Math.random()-0.5);y+=k*(Math.random()-0.5)}
+    const k=clamp(sys.shake||0,0,0.4)*16;x+=k*(Math.random()-0.5);y+=k*(Math.random()-0.5)}
   BXU.vx=(BXU.vx||0)+(x-(BXU.vx||0))*Math.min(1,dt*30);BXU.vy=(BXU.vy||0)+(y-(BXU.vy||0))*Math.min(1,dt*30);
   u.style.setProperty("--bxsx",BXU.vx.toFixed(2)+"px");u.style.setProperty("--bxsy",BXU.vy.toFixed(2)+"px")}
 function bxTick(){requestAnimationFrame(bxTick);const now=performance.now(),dt=Math.min(0.1,(now-BXU.last)/1000);
