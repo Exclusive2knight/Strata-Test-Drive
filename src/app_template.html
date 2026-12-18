@@ -1441,6 +1441,16 @@ body.bxincab.incab #ui2 .u2mid{background:none!important;box-shadow:none!importa
   html body.ui2.bxdial #ui2 #bxDR{height:88px!important}
   html body.ui2.bxdial #ui2 .u2cells>.u2view{height:78px!important;max-height:78px!important;min-height:0!important;align-self:center}
   html body.ui2.bxdial #ui2 #u2lim:not([hidden]){width:22px!important;height:28px!important;left:-2px}html body.ui2.bxdial #ui2 #u2lim b{font-size:11px!important}html body.ui2.bxdial #ui2 #u2lim small{font-size:3.6px!important}}
+/* revamp: notifications at the very top, centred, two at most */
+html body #nstack{left:50%!important;right:auto!important;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 6px)!important;width:min(520px,46vw)!important;gap:6px;z-index:70}
+html body #nstack .nr{border-radius:12px;border:1px solid rgba(255,255,255,.16)!important;background:rgba(16,18,22,.88)!important;padding:6px 14px!important;animation:nrTop .25s ease-out;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+html body #nstack .nr.w{border-color:rgba(255,120,90,.55)!important}
+html body #nstack .nr.out{transform:translateY(-14px)}
+@keyframes nrTop{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+@media (pointer:coarse) and (max-height:600px){html body #nstack{width:min(400px,40vw)!important;top:calc(env(safe-area-inset-top,0px) + 4px)!important}html body #nstack .nr{min-height:30px;font-size:12px;padding:4px 10px!important}}
+/* lifted by bxFit when the bottom would be cut off */
+html body.ui2 #ui2 .u2mid,html body.ui2 #ui2 #u2ccb,html body.ui2 #ui2 #u2ev,html body.ui2 #ui2 #u2start,html body.ui2 #ui2 #u2mode,html body.ui2 #ui2 #u2terr{margin-bottom:var(--hudLift,0px)!important}
+html body.ui2 #pedals{margin-bottom:var(--pedLift,0px)!important}
 /* ---- top right v3: one bar: wallet, a divider, then the six buttons in a row (labels show on hover) */
 html body.ui2 #ui2 .u2tr{flex-direction:row!important;align-items:center!important;gap:0!important;padding:5px!important;border-radius:22px;background:var(--card);border:1px solid var(--brd);box-shadow:var(--sh);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 html body.ui2 #ui2 .u2tr .u2wal{background:transparent!important;border:0!important;box-shadow:none!important;padding:0 14px 0 2px!important;gap:10px!important;border-radius:0!important;position:relative}
@@ -4829,7 +4839,9 @@ function findFrame(px,py,psi,prev,zr){if(!isFinite(px)||!isFinite(py)){const e0=
     const proper=p.u>=r0&&p.u<=e.L-r1&&a<=e.W+1.5, valid=p.u>=-r0-1&&p.u<=e.L+r1+1&&a<=e.W+3;
     if(prev&&e===prev.e&&valid){keep={e,p,cs,proper,al}}
     if(!proper&&!valid)continue;
-    const sc=Math.max(0,a-e.W)+(1-al)*25+(proper?0:8);if(sc<bs){bs=sc;best={e,p,cs,proper,al}}}
+    /* revamp: a one-way carriageway is matched by its own pavement (its W runs out across the median to the other carriageway, so both
+       carriageways of a divided freeway scored the same and you could be put on the other one: "wrong way" on the right side of the road) */
+    let sc;if(e.ow){const lo=loOf(e.n),sh=shiftOf(e,clamp(p.u,0,e.L)),t0=lo*LANE-LANE/2-(e.side||0)+sh,t1=(lo+e.n-1)*LANE+LANE/2+(e.shL||0)+sh;sc=Math.max(0,t0-p.t,p.t-t1)+(1-al)*25+(proper?0:8)+(cs<0?6:0)}else sc=Math.max(0,a-e.W)+(1-al)*25+(proper?0:8);if(sc<bs){bs=sc;best={e,p,cs,proper,al}}}
   let pick=null;
   if(keep&&(keep.proper||!(best&&best.proper&&best.e!==keep.e&&best.al>0.7)))pick=keep;else pick=best;
   if(!pick){const e=prev?prev.e:EDGES[0];const p=eProj(e,px,py);pick={e,p,cs:Math.cos(psi-p.h)}}
@@ -8629,7 +8641,7 @@ function slCellBuild(key,L){const B={b:{P:[],N:[],C:[],I:[]},h:{P:[],N:[],C:[],I
 function slFree(o){if(!o)return;if(o.chunks){o.chunks.forEach(slFree);return}if(o.vao&&VAOX){if(VAO_CUR===o.vao)vaoOff();VAOX.deleteVertexArrayOES(o.vao)}for(const k of ["p","n","i","cb"])if(o[k])gl.deleteBuffer(o[k])}
 function slDraw(ex,ey,night){if(!SL.pl){SL.pl=1;for(const k of ["sl_single","sl_double","sl_sidewalk"])propLoad(k);Promise.all(["sl_single","sl_double","sl_sidewalk"].map(k=>propRaw(k))).then(r=>{if(r.every(Boolean))SLC.raw={sl_single:r[0],sl_double:r[1],sl_sidewalk:r[2]}})}
   const lb=G().label,R=lb==="Ultra"||lb==="High"?300:lb==="Medium"?220:150,R2=R*R;
-  if(SLC.raw&&SL.list.length){const CS=SLC.CS;if(!SLC.byCell){SLC.byCell=new Map();for(const l of SL.list){const k=(l.k==="sl_sidewalk"?"w":"")+Math.floor(l.x/CS)+","+Math.floor(l.y/CS);let L=SLC.byCell.get(k);if(!L)SLC.byCell.set(k,L=[]);L.push(l)}}
+  if(SLC.raw&&SL.list.length){const CS=SLC.CS;if(!SLC.byCell){SLC.byCell=new Map();for(const l of SL.list){if(l.k==="pool")continue;const k=(l.k==="sl_sidewalk"?"w":"")+Math.floor(l.x/CS)+","+Math.floor(l.y/CS);let L=SLC.byCell.get(k);if(!L)SLC.byCell.set(k,L=[]);L.push(l)}}
     const f=(SLC.fr=(SLC.fr||0)+1);let built=0;const i0=Math.floor((ex-R)/CS),i1=Math.floor((ex+R)/CS),j0=Math.floor((ey-R)/CS),j1=Math.floor((ey+R)/CS);
     const cf_=gl.isEnabled(gl.CULL_FACE);gl.disable(gl.CULL_FACE);gl.uniform1f(U.uBackOn,0);
     const idM=()=>gl.uniformMatrix4fv(U.uM,false,M4.id());idM();   /* v361: the cell meshes are in world space (a billboard or prop drawn just before left its own matrix set: the median lights vanished) */
@@ -15486,7 +15498,7 @@ function worldScenery(){CUTO.clear();W2P.length=0;LKP.length=0;LK.sky=0;LK.used=
      down 3 m to the drive and on to tEnd metres from the road's centre line; the physics follows it (e.drv). False where the road isn't a kit street */
   const kitDrv=(e,sd,u0,u1,tEnd)=>{if(!(KITW&&e.kwalk!=null))return false;const W=e.W,we=W+0.45+e.kwalk;rampInto(drive,e,sd*(W-0.6),sd*(W+0.02),0.004,0.158,u0,u1);stripInto(drive,e,sd*(W+0.02),sd*we,0.158,u0,u1);
     if(tEnd>we+0.1){rampInto(drive,e,sd*we,sd*Math.min(tEnd,we+3),0.158,0.004,u0,u1);if(tEnd>we+3)stripInto(drive,e,sd*(we+3),sd*tEnd,0.003,u0,u1)}(e.drv||(e.drv=[])).push([sd*(W-0.6),sd*Math.max(tEnd,we),u0,u1]);return true};
-  collReset();SL.list=[];for(const e of EDGES)e.drv=null;
+  collReset();SL.list=[];if(typeof mallSL==="function"&&MALL.coll)mallSL();for(const e of EDGES)e.drv=null;
   if(typeof W2_RB!=="undefined"&&W2)for(const b of W2_RB)if(!b.cul&&b.R>=20){SL.list.push({k:"sl_double",x:b.x,y:b.y,z:hillZ(b.x,b.y),h:(b.x*0.013+b.y*0.007)%Math.PI});collAdd({t:"c",x:b.x,y:b.y,r:0.2,what:"a streetlight"})}   // a double-arm light on each big roundabout's island
   const B=(m,x,y,z0,h,w,d,a)=>boxInto(m,x,z0+h/2,-y,w,h,d,a||0);
   const TE=(m,e,dir,s,o,z0,h,ls,lo)=>{const p=fpt(e,dir,s,o),zz=e.hz?ez(e,dir>0?s:e.L-s):0;boxInto(m,p[0],z0+zz+h/2,-p[1],ls,h,lo,p[2]);return p};
@@ -21148,7 +21160,7 @@ function headlights(cm,fwd,on){
 const SLU=new Float32Array(24);
 function slLights(){SLU.fill(0);const nt=clamp(1-(GT.D??1)*1.4,0,1);if(nt>0.02&&SL.list.length&&U.uSL){const e=CULL.eye||[car.px,0,-car.py],ex=e[0],ey=-e[2],H=[];
     for(const l of SL.list){const dx=l.x-ex,dy=l.y-ey;if(Math.abs(dx)>110||Math.abs(dy)>110)continue;const d2=dx*dx+dy*dy;if(H.length>=6&&d2>=H[H.length-1][0])continue;
-      const arms=l.k==="sl_double"?[2.4,-2.4]:[l.k==="sl_sidewalk"?0.9:2.3],zz=(l.z||0)+(l.k==="sl_sidewalk"?4.1:8.6),w=l.k==="sl_sidewalk"?0.55:1;
+      const pl=l.k==="pool",arms=l.k==="sl_double"?[2.4,-2.4]:[pl?0:l.k==="sl_sidewalk"?0.9:2.3],zz=pl?l.z:(l.z||0)+(l.k==="sl_sidewalk"?4.1:8.6),w=pl?l.w:l.k==="sl_sidewalk"?0.55:1;
       for(const a of arms){H.push([d2,l.x+Math.cos(l.h)*a,l.y+Math.sin(l.h)*a,zz,w])}H.sort((a,b)=>a[0]-b[0]);if(H.length>6)H.length=6}
     H.forEach((q,i)=>SLU.set([q[1],q[3],-q[2],q[4]*nt],i*4))}
   if(U.uSL)gl.uniform4fv(U.uSL,SLU)}
@@ -21517,7 +21529,11 @@ function toast0(msg){msg=String(msg);let el=$("nstack");if(!el){el=document.crea
   const txt=msg.replace(/^\s*(?:\p{Extended_Pictographic}|️|‍|⃣)+\s*/u,"")||msg,dur=touch?clamp(2600+txt.length*35,3000,5500):clamp(3600+txt.length*45,4200,8500);
   const ex=NST.list.find(x=>x.m===msg);if(ex){clearTimeout(ex.t);ex.el.classList.remove("out");ex.t=setTimeout(()=>nstDrop(ex),dur);return}
   const r=document.createElement("div"),w=NST_WARN.test(msg);r.className="nr"+(w?" w":"");r.innerHTML=`<i>${w?'<svg viewBox="0 0 24 24"><path d="M12 2.5 23 21.5H1z" fill="#fff"/><path d="M12 9v6M12 17.6v.4" stroke="#111" stroke-width="2.4" stroke-linecap="round"/></svg>':"!"}</i><span></span>`;r.lastChild.textContent=txt;el.appendChild(r);
-  const x={m:msg,el:r};x.t=setTimeout(()=>nstDrop(x),dur);NST.list.push(x);const maxN=!touch?7:Math.min(innerWidth,innerHeight)<520?1:2;while(NST.list.length>maxN){const o=NST.list[0];clearTimeout(o.t);o.el.remove();NST.list.shift()}}
+  /* revamp: at most two on screen. A new one takes the place of the least important one showing (the oldest of those); one less important
+     than both just goes into the history */
+  const pri=m=>NST_WARN.test(m)?3:NST_KEEP.test(m)?2:1,pn=pri(msg);
+  if(NST.list.length>=2){let lo=null;for(const o of NST.list)if(!lo||pri(o.m)<pri(lo.m))lo=o;if(pri(lo.m)>pn){r.remove();return}clearTimeout(lo.t);lo.el.remove();NST.list=NST.list.filter(o=>o!==lo)}
+  const x={m:msg,el:r};x.t=setTimeout(()=>nstDrop(x),dur);NST.list.push(x)}
 function nstDrop(x){x.el.classList.add("out");NST.list=NST.list.filter(y=>y!==x);setTimeout(()=>x.el.remove(),400)}
 const NONCAR=/\$|💵|💰|🎁|🎉|bank|loan|credit|checking|gig|order|rider|deliver|passenger|phone|text from|call from|spotify|music|song|podcast|radio|account|signed|saved|level|xp\b|achiev|online|player|version|garage|dealer|bought|sold|lease|financ|insurance|ticket|fine\b|toll|e-zpass|photo|replay|clip|test drive|weather|tutorial|settings|graphics|walk|house|home|stock|valet|guest|friend|welcome|camera:|view|seat|units|controls|reset|spawn|teleport|police|cop|wanted|star|race|lap|leaderboard|map|route|destination|navigation|arriv|parked in|park assist|my mode ·|chime|haptic|sound/i;
 function toast(msg){msg=impText(msg);try{if(typeof carMsg==="function"&&CMSG.on&&st.cam===1&&st.started&&!st.walk&&st.power!==false&&!NONCAR.test(String(msg)))return carMsg(msg)}catch(e){}toast0(msg)}
@@ -22232,15 +22248,26 @@ function bxDials(dt){const sc=$("u2spdc"),gc=$("u2gearc");if(!sc||!gc)return;let
   else{BXU.eco=false;const P=car.tq&&car.w?car.tq.reduce((s,q,i)=>s+q*car.w[i],0)/1000:0,mx=T.kW||200,p=P>=0?clamp(P/mx,0,1)*100:-clamp(-P/(mx*0.4),0,1)*40,rv=sw>0?-40+sw*140:bxSpring("rv",p,dt);
     bxDial(b,{min:-40,max:100,zero:0,negCol:"#50d28c",val:rv,minor:10,isMajor:v=>v===-40||v===0||v===50||v===100,label:v=>v===-40?"CHG":String(v),zones:[[-40,0,"rgba(80,210,140,.85)"]],center:gl,cAlpha:ga,sub:"POWER %"})}}
 (function bxInit(){bxApply();
-  try{if(matchMedia("(pointer:coarse) and (max-height:600px)").matches){const ex=$("u2exit"),dk=document.querySelector("#ui2 .u2left .dk");if(ex&&dk)dk.appendChild(ex);const pr=$("u2prs"),u2=$("ui2");if(pr&&u2)u2.appendChild(pr)}}catch(e){}
+  try{const ex=$("u2exit"),pr=$("u2prs");BXU.home={ex:[ex.parentNode,ex.nextSibling],pr:[pr.parentNode,pr.nextSibling]}}catch(e){}bxPhoneDock();
   const wake=()=>{BXU.idle=0;document.body.classList.remove("bxcalm")};
   addEventListener("pointerdown",wake,{passive:true,capture:true});addEventListener("pointermove",e=>{if(e.pointerType==="mouse"&&(Math.abs(e.movementX)+Math.abs(e.movementY))>3)wake()},{passive:true});
   try{const _rt=renderTab;renderTab=function(){const r=_rt.apply(this,arguments);const tb=$("tabBody");if(tb){tb.classList.remove("bxAn");void tb.offsetWidth;tb.classList.add("bxAn")}return r}}catch(e){}
   requestAnimationFrame(bxTick)})();
+/* revamp: the phone layout's moved pieces follow the screen: P R N D out of the hidden row (it stayed hidden if the game was opened in
+   portrait and turned to landscape after), the exit button into the dock; back again on a bigger screen */
+function bxPhoneDock(){try{const ph=matchMedia("(pointer:coarse) and (max-height:600px)").matches,ex=$("u2exit"),pr=$("u2prs"),u2=$("ui2"),dk=document.querySelector("#ui2 .u2left .dk"),H=BXU.home;
+  if(ph){if(ex&&dk&&ex.parentNode!==dk)dk.appendChild(ex);if(pr&&u2&&pr.parentNode!==u2)u2.appendChild(pr)}
+  else if(H){if(ex&&ex.parentNode!==H.ex[0])H.ex[0].insertBefore(ex,H.ex[1]&&H.ex[1].parentNode===H.ex[0]?H.ex[1]:null);if(pr&&pr.parentNode!==H.pr[0])H.pr[0].insertBefore(pr,H.pr[1]&&H.pr[1].parentNode===H.pr[0]?H.pr[1]:null)}}catch(e){}}
+/* and the cluster (dials, car screen or the Tesla screen) always fits above the bottom of what you can actually see: on some phones (Safari
+   with its bars, the home indicator) the bottom of it was cut off. Measured, and lifted by exactly what is missing */
+function bxFit(){try{const m=document.querySelector("#ui2 .u2mid");if(!m||!m.offsetHeight)return;const vv=window.visualViewport,sb=(()=>{let d=BXU.sbEl;if(!d){d=BXU.sbEl=document.createElement("div");d.style.cssText="position:fixed;left:0;bottom:0;width:1px;height:0;padding-bottom:env(safe-area-inset-bottom,0px);visibility:hidden;pointer-events:none";document.body.appendChild(d)}return d.offsetHeight||0})(),lim=(vv?vv.height+vv.offsetTop:innerHeight)-Math.max(3,Math.min(sb,24)),r=m.getBoundingClientRect(),z=r.height/m.offsetHeight||1;
+  let L=BXU.lift||0;if(r.bottom>lim)L+=(r.bottom-lim)/z;else if(L>0&&r.bottom<lim-10)L=Math.max(0,L-(lim-10-r.bottom)/z);if(Math.abs(L-(BXU.lift||0))>0.5){BXU.lift=L;document.body.style.setProperty("--hudLift",L.toFixed(1)+"px")}
+  const pd=$("pedals");if(pd&&pd.offsetHeight){const q=pd.getBoundingClientRect(),zp=q.height/pd.offsetHeight||1;let P=BXU.plift||0;if(q.bottom>lim)P+=(q.bottom-lim)/zp;else if(P>0&&q.bottom<lim-10)P=Math.max(0,P-(lim-10-q.bottom)/zp);if(Math.abs(P-(BXU.plift||0))>0.5){BXU.plift=P;document.body.style.setProperty("--pedLift",P.toFixed(1)+"px")}}}catch(e){}}
 function bxTick(){requestAnimationFrame(bxTick);const now=performance.now(),dt=Math.min(0.1,(now-BXU.last)/1000);
   try{const body=document.body,o=BXU.o;if(!body.classList.contains("ui2")){BXU.last=now;return}
     {const on=!!st.power;if(on&&!BXU.wasOn)BXU.sweepT=BXU.o.anim?now:0;BXU.wasOn=on}
     if(!document.hidden&&st.started)bxTT(!!(BXU.sweepT&&now-BXU.sweepT<1800));
+    if(now-(BXU.fitT||0)>400){BXU.fitT=now;bxPhoneDock();bxFit()}
     {const tsl=!!(BXU.o.brand&&(()=>{try{return isTesla()}catch(e){return false}})());if(tsl!==body.classList.contains("bxTesla"))body.classList.toggle("bxTesla",tsl);if(tsl&&!document.hidden&&now-(BXU.tT||0)>40){BXU.tT=now;bxTesla()}}
     if(o.dials&&!document.hidden){const lo=typeof GFX!=="undefined"&&GFX.q==="lowest";if(!lo||now-(BXU.dT||0)>60){bxDials((now-(BXU.dT||now))/1000||dt);BXU.dT=now}}
     const driving=!!(st.started&&!st.walk&&$("drawer").hidden),v=Math.abs(car.vx||0);
@@ -24094,7 +24121,14 @@ const MALL_BOX=[[-140.2,140.2,-170.2,-109.8,18,"Somerset Collection North"],[-11
   [-185.6,-109.4,79.5,170.5,19.6,"Saks Fifth Avenue"],[109.4,180.6,82,168,19.6,"Neiman Marcus"],[-130.3,220.3,-266.3,-181.7,27,"the parking deck"]];
 function mallColl(){if(MALL.coll)return;MALL.coll=true;
   for(const [X0,X1,Z0,Z1,h,nm] of MALL_BOX){const o={t:"b",x:MALL.cx+(X0+X1)/2,y:MALL.cy-(Z0+Z1)/2,h:0,hl:(X1-X0)/2,hw:(Z1-Z0)/2,z0:MALL.z-0.5,z1:MALL.z+h,what:nm};collAdd(o);COLL_KEEP.push(o)}
-  for(const [X,Y,Z,out] of MALL.lamps||[])if(out&&Y>4&&Math.abs(Z)>24){const o={t:"c",x:MALL.cx+X,y:MALL.cy-Z,r:0.22,what:"a lamp post"};collAdd(o);COLL_KEEP.push(o)}}
+  for(const [X,Y,Z,out,rep] of MALL.lamps||[])if(out&&Y>4&&Math.abs(Z)>24){const o={t:"c",x:MALL.cx+X,y:MALL.cy-Z,r:0.22,what:"a lamp post"};collAdd(o);COLL_KEEP.push(o)}
+  /* the lot's own poles were taken out of the model (tools/mall_strip_poles.py): real double-arm streetlights stand in their place and light the lot;
+     the deck-roof and walkway lamps that stay in the model cast light pools too */
+  mallSL()}
+function mallSL(){if(!MALL.lamps||SL.list.some(l=>l.mall))return;
+  for(const [X,Y,Z,out,rep] of MALL.lamps){if(!out)continue;const x=MALL.cx+X,y=MALL.cy-Z;
+    if(rep)SL.list.push({k:"sl_double",x,y,z:MALL.z||0,h:Math.PI/2,mall:1});else SL.list.push({k:"pool",x,y,h:0,z:(MALL.z||0)+Y,w:Y<5?0.5:0.9,mall:1})}
+  if(SLC.byCell){for(const C of SLC.cells.values()){slFree(C.b);slFree(C.h)}SLC.cells.clear();SLC.byCell=null}}
 function mallDraw(night){if(!MALL.m){if(!MALL.busy&&(MALL.fail||0)<3&&Math.hypot(car.px-MALL.cx,car.py-MALL.cy)<3000)mallLoad();return}
   const cf=gl.isEnabled(gl.CULL_FACE),po=gl.isEnabled(gl.POLYGON_OFFSET_FILL);gl.disable(gl.CULL_FACE);gl.uniformMatrix4fv(U.uM,false,M4.id());gl.activeTexture(gl.TEXTURE0);
   for(const G_ of MALL.m){const M=G_.m,tx=M.t>=0?MALL.tex[M.t]:null;if(M.t>=0&&!(tx&&tx.t))continue;const grd=MALL_GROUND.test(M.n),glass=M.a==="BLEND";
