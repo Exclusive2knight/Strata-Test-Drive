@@ -1343,6 +1343,32 @@ html body.ui2.th-mod #ui2 :is(.u2tl,.u2bar,.u2left .dk,.u2right,#u2prs) button{b
 html body.ui2.th-sport #ui2 :is(#u2ccb,#u2mode,#u2start,#u2ev,#u2terr,#brake,#accel){border-radius:6px!important}
 html body.ui2.th-mod #ui2 :is(#brake,#accel){border-radius:12px!important}
 html body.ui2.th-light #ui2 #u2spd,html body.ui2.th-light #ui2 .u2wal b{color:var(--tx)!important}
+/* ---- Tesla HUD */
+#bxTsl{display:none}
+html body.ui2:not(.bxTesla) #ui2 #bxTsl{display:none!important}
+html body.ui2.bxTesla #ui2 .u2cells{grid-template-columns:minmax(0,1fr)!important;padding-top:16px!important}
+html body.ui2.bxTesla #ui2 .u2cells>#u2spdc,html body.ui2.bxTesla #ui2 .u2cells>#u2gearc,html body.ui2.bxTesla #ui2 .u2cells>.u2view{display:none!important}
+html body.ui2.bxTesla #ui2 #u2stR{display:none!important}
+html body.ui2.bxTesla #ui2 .u2cells>#bxTsl{display:grid!important;grid-template-columns:150px minmax(0,1fr);gap:10px;height:104px;grid-template-rows:minmax(0,1fr);align-items:stretch;background:none!important;overflow:hidden}
+#ui2 #bxTsl .tl{display:flex;flex-direction:column;justify-content:center;gap:2px;padding-left:6px;color:#f2f2f2;font-family:"Gotham SSm","Helvetica Neue",Arial,sans-serif}
+#ui2 #bxTsl.lt .tl{color:#171a20}
+#ui2 #bxTsl .pr{display:flex;gap:9px;font-size:13px;font-weight:500;color:rgba(255,255,255,.35)}#ui2 #bxTsl.lt .pr{color:rgba(0,0,0,.3)}
+#ui2 #bxTsl .pr span.on{color:#fff;font-weight:700}#ui2 #bxTsl.lt .pr span.on{color:#171a20}
+#ui2 #bxTsl .tsp{display:flex;align-items:center;gap:10px}
+#ui2 #bxTsl .tsp b{font-size:40px;line-height:.95;font-weight:300;letter-spacing:-1.5px}
+#ui2 #bxTsl .ap{width:26px;height:26px;fill:none;stroke:rgba(255,255,255,.28);stroke-width:2;transition:stroke .2s,filter .2s}#ui2 #bxTsl.lt .ap{stroke:rgba(0,0,0,.25)}
+#ui2 #bxTsl .ap.av{stroke:rgba(255,255,255,.75)}#ui2 #bxTsl.lt .ap.av{stroke:rgba(0,0,0,.6)}
+#ui2 #bxTsl .ap.on{stroke:#3e6ae1;filter:drop-shadow(0 0 5px rgba(62,106,225,.9))}
+#ui2 #bxTsl .un{font-size:11px;font-weight:600;letter-spacing:.08em;opacity:.55}
+#ui2 #bxTsl .row{display:flex;align-items:center;gap:8px;margin-top:2px}
+#ui2 #bxTsl .lim{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:24px;height:29px;background:#fff;border:2px solid #111;border-radius:4px;color:#111;line-height:1}
+#ui2 #bxTsl .lim small{font-size:5px!important;line-height:1.05!important;font-weight:700;letter-spacing:0!important;color:#111!important;opacity:1!important;margin:0!important}#ui2 #bxTsl .lim b{font-size:14px!important;font-weight:700;color:#111!important;line-height:1!important}
+#ui2 #bxTsl .fsd{font-size:9.5px;font-weight:600;white-space:nowrap;color:#3e6ae1;background:rgba(62,106,225,.14);padding:3px 7px;border-radius:999px}
+#ui2 #bxTsl .top{display:flex;align-items:center;justify-content:space-between;padding-right:4px}#ui2 #bxTsl .bat{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:500;opacity:.8}
+#ui2 #bxTsl .bat>i{display:block;width:26px;height:11px;border:1.5px solid currentColor;border-radius:3px;padding:1px;position:relative}
+#ui2 #bxTsl .bat>i>i{display:block;height:100%;background:currentColor;border-radius:1px}
+#ui2 #bxTsl .vz{width:100%!important;height:100%!important;min-height:0;min-width:0;border-radius:12px;display:block}#ui2 #bxTsl .tl{min-height:0;overflow:hidden}
+@media (max-height:500px){html body.ui2.bxTesla #ui2 .u2cells{padding-top:4px!important}html body.ui2.bxTesla #ui2 .u2cells>#bxTsl{grid-template-columns:62px minmax(0,1fr);height:44px;gap:6px}#ui2 #bxTsl .tsp b{font-size:30px}#ui2 #bxTsl .ap{width:18px;height:18px}#ui2 #bxTsl .pr{font-size:10px;gap:6px}#ui2 #bxTsl .top,#ui2 #bxTsl .fsd,#ui2 #bxTsl .row,#ui2 #bxTsl .un{display:none!important}#ui2 #bxTsl .vz{border-radius:8px}#ui2 #bxTsl .lim{width:19px;height:24px}#ui2 #bxTsl .lim b{font-size:9px}#ui2 #bxTsl .lim small{font-size:3px}}
 /* ---- warning lights: a row of slots across the top of the cluster; only lit ones show */
 #bxTT{display:none}
 html body.ui2 #ui2 .u2cells{position:relative}
@@ -1400,6 +1426,29 @@ body.bxincab.incab #ui2 .u2mid{background:none!important;box-shadow:none!importa
 @media (pointer:coarse) and (max-height:390px){html body.ui2 #ui2 #u2prs{top:calc(env(safe-area-inset-top,0px) + 120px)!important;right:calc(max(10px,calc(env(safe-area-inset-right,0px) - 30px)) + 156px)!important}html body.ui2 #ui2 #u2prs button{height:22px!important;width:30px!important;font-size:12px!important}}
 @media (pointer:coarse) and (max-height:600px) and (max-width:780px){html body.ui2 #ui2 .u2tr .u2bar{flex-wrap:wrap!important;width:106px!important;justify-content:flex-end}html body.ui2 #ui2 .u2right{top:calc(env(safe-area-inset-top,0px) + 120px)!important}}
 /* ---- auto-hide */
+/* ---- top right v3: one bar: wallet, a divider, then the six buttons in a row (labels show on hover) */
+html body.ui2 #ui2 .u2tr{flex-direction:row!important;align-items:center!important;gap:0!important;padding:5px!important;border-radius:22px;background:var(--card);border:1px solid var(--brd);box-shadow:var(--sh);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+html body.ui2 #ui2 .u2tr .u2wal{background:transparent!important;border:0!important;box-shadow:none!important;padding:0 14px 0 2px!important;gap:10px!important;border-radius:0!important;position:relative}
+html body.ui2 #ui2 .u2tr .u2wal::after{content:"";position:absolute;right:0;top:8px;bottom:8px;width:1px;background:var(--brd)}
+html body.ui2 #ui2 .u2tr .u2ring{width:38px;height:38px}
+html body.ui2 #ui2 .u2tr .u2wal b{font-size:19px!important;letter-spacing:-.3px}
+html body.ui2 #ui2 .u2tr .u2wal small{font-size:10.5px!important}
+html body.ui2 #ui2 .u2tr .u2bar{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;gap:2px!important;padding:0 0 0 8px!important;grid-template-columns:none!important;background:transparent!important;border:0!important;box-shadow:none!important}
+html body.ui2 #ui2 .u2tr .u2bar button{position:relative;width:40px!important;height:40px!important;min-height:0!important;border-radius:13px!important;padding:0!important;display:flex!important;align-items:center;justify-content:center;background:transparent!important;border:0!important;box-shadow:none!important;color:var(--tx)!important;transition:background .15s,transform .15s}
+html body.ui2 #ui2 .u2tr .u2bar button:hover{background:var(--sel,rgba(255,255,255,.08))!important}
+html body.ui2 #ui2 .u2tr .u2bar button:active{transform:scale(.92)}
+html body.ui2 #ui2 .u2tr .u2bar button svg{width:19px!important;height:19px!important;margin:0!important}
+html body.ui2 #ui2 .u2tr .u2bar button.g{color:var(--acc)!important}
+html body.ui2 #ui2 .u2tr .u2bar button span{display:block!important;position:absolute;top:calc(100% + 8px);left:50%;transform:translate(-50%,-3px);white-space:nowrap;padding:4px 8px;border-radius:8px;background:var(--card);border:1px solid var(--brd);color:var(--tx)!important;font:500 11px var(--hf)!important;opacity:0;pointer-events:none;transition:opacity .15s,transform .15s}
+html body.ui2 #ui2 .u2tr .u2bar button:hover span{opacity:1;transform:translate(-50%,0)}
+@media (pointer:coarse) and (max-height:600px){
+  html body.ui2 #ui2 .u2tr{flex-direction:column!important;align-items:stretch!important;padding:4px!important;border-radius:16px!important;gap:3px!important}
+  html body.ui2 #ui2 .u2tr .u2wal{padding:2px 6px 3px!important;gap:6px!important}
+  html body.ui2 #ui2 .u2tr .u2wal::after{left:6px;right:6px;top:auto;bottom:-2px;width:auto;height:1px}
+  html body.ui2 #ui2 .u2tr .u2bar{padding:0!important;justify-content:center}
+  html body.ui2 #ui2 .u2tr .u2bar button{width:30px!important;height:30px!important;border-radius:9px!important}
+  html body.ui2 #ui2 .u2tr .u2bar button svg{width:16px!important;height:16px!important}
+  html body.ui2 #ui2 .u2tr .u2bar button span{display:none!important}}
 body.bxcalm #ui2 .u2tl,body.bxcalm #ui2 .u2tr .u2bar,body.bxcalm #ui2 .u2left{opacity:0!important;pointer-events:none}
 @media (pointer:fine){body.bxcalm #ui2 .u2right{opacity:0!important;pointer-events:none}}
 body.bxanim #ui2 .u2tl,body.bxanim #ui2 .u2tr .u2bar,body.bxanim #ui2 .u2left,body.bxanim #ui2 .u2right{transition:opacity .5s ease}
@@ -21606,7 +21655,7 @@ function act(a){ if(typeof a==="string"&&a.startsWith("kb:")){const id=a.slice(3
     case "hudTheme:dark":case "hudTheme:ivory":hudTheme(a.slice(9));toast(a.endsWith("ivory")?"Ivory HUD":"Graphite HUD");break;
     case "bxt:gold":case "bxt:mod":case "bxt:lux":case "bxt:sport":case "bxt:light":BXU.o.theme=a.slice(4);bxSave();bxApply();renderTab();break;
      case "bxc:auto":case "bxc:amber":case "bxc:gold":case "bxc:ice":case "bxc:red":case "bxc:white":case "bxc:green":BXU.o.dcol=a.slice(4);bxSave();renderTab();break;
-     case "bx:sheet":case "bx:anim":case "bx:dials":case "bx:auto":case "bx:incab":bxSet(a.slice(3));break;
+     case "bx:sheet":case "bx:anim":case "bx:dials":case "bx:auto":case "bx:brand":case "bx:incab":bxSet(a.slice(3));break;
      case "uilook:glass":case "uilook:solid":uiLook(a.slice(7));toast(a.endsWith("solid")?"Solid HUD":"Glass HUD");break;
     case "uiz:0.7":case "uiz:0.82":case "uiz:0.92":case "uiz:1":uiScale(+a.slice(4));toast("HUD size set");break;
     case "whlSetup":whlOpen();break;
@@ -21936,24 +21985,27 @@ function renderTab(){if(typeof TABS[st.tab]!=="function")st.tab="cars";$("tabBod
 function openDrawer(){renderTab();$("drawer").hidden=false}
 function closeDrawer(){$("drawer").hidden=true}
 /* ===================== revamp: settings layout, instrument dials and auto-hiding controls (Settings › Car › Interface) ===================== */
-const BXU={o:{sheet:1,anim:1,dials:1,auto:1,dcol:"auto",incab:1,theme:"gold"},last:performance.now(),idle:0,sv:0,rv:0,light:0,font:null};
+const BXU={o:{sheet:1,anim:1,dials:1,auto:1,dcol:"auto",incab:1,theme:"gold",brand:1},last:performance.now(),idle:0,sv:0,rv:0,light:0,font:null};
 try{const s=JSON.parse(localStorage.getItem("mstrata.bx")||"null");if(s)for(const k in BXU.o)if(k in s)BXU.o[k]=s[k];if(!s&&matchMedia("(prefers-reduced-motion: reduce)").matches)BXU.o.anim=0}catch(e){}
 function bxSave(){try{localStorage.setItem("mstrata.bx",JSON.stringify(BXU.o))}catch(e){}}
 function bxApply(){const b=document.body.classList,o=BXU.o;b.remove("uibold","bxreact");b.toggle("uinew",!!o.sheet);b.toggle("bxanim",!!o.anim);b.toggle("bxdial",!!o.dials);b.toggle("bxincab",!!o.incab);b.remove("bxvib");for(const t of ["mod","lux","sport","light"])b.toggle("th-"+t,o.theme===t);BXU.ink=o.theme==="light"?"17,20,24":"255,255,255";BXU.font=null;if(!o.auto)b.remove("bxcalm")}
 function bxSet(k){BXU.o[k]=BXU.o[k]?0:1;bxSave();bxApply();renderTab()}
 function bxHtml(){const s=(k,t,d)=>`<button class="opt bxsw ${BXU.o[k]?"on":""}" data-a="bx:${k}"><b>${t}</b><small>${d}</small></button>`;
-  return `<h3>Interface</h3><div class="grid2">${s("dials","Instrument dials","A speedometer and a rev counter (a power meter in an electric car) with real needles. Off: big digital numbers")}${s("incab","Hide the cluster inside","In the driver's seat the car's own dashboard shows the speed, so the HUD cluster fades away")}${s("sheet","New settings layout","Settings slide in from the side with the road still in view, options in tidy rows. Off: the classic centred window")}${s("anim","Animations","Settings and messages slide and fade in; the dials sweep and light up when you start the car")}${s("auto","Auto-hide controls","The side buttons fade while you're driving; touch the screen, move the mouse or slow down to bring them back")}</div><h3>HUD theme</h3><div class="grid2">${[["gold","Graphite & gold","Warm dark panels with champagne gold (the original)","#d6c4a0"],["mod","Modern","Near-black glass, white text and a blue accent, like a modern EV screen","#3ea6ff"],["lux","Luxury","Deep navy with chrome edges and amber needles","#ffb15c"],["sport","Sport","Carbon black with red accents and sharp corners","#e10600"],["light","Light","Frosted white panels with dark text and green, easy to read in daylight","#16a34a"]].map(([k,t,d,c])=>`<button class="opt ${(BXU.o.theme||"gold")===k?"on":""}" data-a="bxt:${k}"><b><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${c};margin-right:8px"></i>${t}</b><small>${d}</small></button>`).join("")}</div><h3>Cluster colour</h3><div class="grid2">${Object.entries(BXCOL).map(([k,c])=>`<button class="opt ${(BXU.o.dcol||"gold")===k?"on":""}" data-a="bxc:${k}"><b><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${c.arc};margin-right:8px;box-shadow:0 0 6px ${c.arc}"></i>${c.n}</b><small>${k==="auto"?"The dials take the HUD theme's colour":`Lit arcs in ${c.n.toLowerCase()}, ${c.ndl==="#ffffff"?"white":"red-orange"} needles`}</small></button>`).join("")}</div>`}
+  return `<h3>Interface</h3><div class="grid2">${s("brand","Brand HUDs","Tesla gets its own screen with the Autopilot wheel and the live road view; BMW, Mercedes, Porsche, Ford, Toyota and Lexus get dials drawn like theirs")}${s("dials","Instrument dials","A speedometer and a rev counter (a power meter in an electric car) with real needles. Off: big digital numbers")}${s("incab","Hide the cluster inside","In the driver's seat the car's own dashboard shows the speed, so the HUD cluster fades away")}${s("sheet","New settings layout","Settings slide in from the side with the road still in view, options in tidy rows. Off: the classic centred window")}${s("anim","Animations","Settings and messages slide and fade in; the dials sweep and light up when you start the car")}${s("auto","Auto-hide controls","The side buttons fade while you're driving; touch the screen, move the mouse or slow down to bring them back")}</div><h3>HUD theme</h3><div class="grid2">${[["gold","Graphite & gold","Warm dark panels with champagne gold (the original)","#d6c4a0"],["mod","Modern","Near-black glass, white text and a blue accent, like a modern EV screen","#3ea6ff"],["lux","Luxury","Deep navy with chrome edges and amber needles","#ffb15c"],["sport","Sport","Carbon black with red accents and sharp corners","#e10600"],["light","Light","Frosted white panels with dark text and green, easy to read in daylight","#16a34a"]].map(([k,t,d,c])=>`<button class="opt ${(BXU.o.theme||"gold")===k?"on":""}" data-a="bxt:${k}"><b><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${c};margin-right:8px"></i>${t}</b><small>${d}</small></button>`).join("")}</div><h3>Cluster colour</h3><div class="grid2">${Object.entries(BXCOL).map(([k,c])=>`<button class="opt ${(BXU.o.dcol||"gold")===k?"on":""}" data-a="bxc:${k}"><b><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${c.arc};margin-right:8px;box-shadow:0 0 6px ${c.arc}"></i>${c.n}</b><small>${k==="auto"?"The dials take the HUD theme's colour":`Lit arcs in ${c.n.toLowerCase()}, ${c.ndl==="#ffffff"?"white":"red-orange"} needles`}</small></button>`).join("")}</div>`}
 /* cluster colours: the lit arc behind each needle, the needle and its glow */
 const BXCOL={auto:{n:"Match the theme",arc:"#d9c49a",ndl:"#ff6a3d"},gold:{n:"Gold",arc:"#d9c49a",ndl:"#ff6a3d"},amber:{n:"Amber",arc:"#ffb15c",ndl:"#ff5a36"},ice:{n:"Ice blue",arc:"#5cc8ff",ndl:"#ffffff"},red:{n:"Red",arc:"#ff4d4d",ndl:"#ffffff"},white:{n:"White",arc:"#e9e9e9",ndl:"#ff3b30"},green:{n:"Green",arc:"#4fe08c",ndl:"#ffffff"}};
 /* a round gauge: lit arc up to the needle, ticks, numbers, a red zone, a sprung needle, and a digital readout in the gap at the bottom */
 function bxDial(cv,o){const r=cv.getBoundingClientRect();if(r.width<20||r.height<20)return;const dpr=Math.min(2,devicePixelRatio||1),W=Math.round(r.width*dpr),H=Math.round(r.height*dpr);
   if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}const g=cv.getContext("2d");g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,r.width,r.height);
-  const F=BXU.font||(BXU.font=(getComputedStyle(document.body).getPropertyValue("--hf")||"").trim()||"system-ui,sans-serif"),C=BXU.o.dcol==="auto"||!BXCOL[BXU.o.dcol]?BXCOL[{gold:"gold",mod:"ice",lux:"amber",sport:"red",light:"green"}[BXU.o.theme]||"gold"]:BXCOL[BXU.o.dcol],L=BXU.light,IK=BXU.ink||"255,255,255";
+  const F=BXU.font||(BXU.font=(getComputedStyle(document.body).getPropertyValue("--hf")||"").trim()||"system-ui,sans-serif"),BR=BXBR[bxBrand()],C=BR&&(BXU.o.dcol==="auto"||!BXCOL[BXU.o.dcol])?BR:BXU.o.dcol==="auto"||!BXCOL[BXU.o.dcol]?BXCOL[{gold:"gold",mod:"ice",lux:"amber",sport:"red",light:"green"}[BXU.o.theme]||"gold"]:BXCOL[BXU.o.dcol],L=BXU.light,IK=BXU.ink||"255,255,255";
   const w=r.width,h=r.height,R=Math.min(w/2,h/1.82)-2,cx=w/2,cy=R+2,A0=Math.PI*0.75,A1=Math.PI*2.25,ang=v=>A0+(A1-A0)*(clamp(v,o.min,o.max)-o.min)/(o.max-o.min);
   g.globalAlpha=0.35+0.65*L;
-  g.beginPath();g.arc(cx,cy,R,A0,A1);g.strokeStyle=`rgba(${IK},.12)`;g.lineWidth=1;g.stroke();
+  if(BR&&BR.ring==="chrome"){const gr=g.createLinearGradient(cx-R,cy-R,cx+R,cy+R);gr.addColorStop(0,"#f4f6f8");gr.addColorStop(0.5,"#7d8590");gr.addColorStop(1,"#e8ebee");g.beginPath();g.arc(cx,cy,R+1,0,7);g.strokeStyle=gr;g.lineWidth=2.2;g.stroke()}
+  else if(BR&&BR.ring==="seg"){g.save();g.beginPath();const n=7;for(let i=0;i<=n;i++){const a=A0+(A1-A0)*i/n,px=cx+Math.cos(a)*(R+1),py=cy+Math.sin(a)*(R+1);i?g.lineTo(px,py):g.moveTo(px,py)}g.strokeStyle=`rgba(${IK},.35)`;g.lineWidth=1.4;g.stroke();g.restore()}
+  else if(BR&&BR.ring==="bold"){g.beginPath();g.arc(cx,cy,R,0,7);g.fillStyle="rgba(0,0,0,.55)";g.fill();g.strokeStyle=`rgba(${IK},.5)`;g.lineWidth=1.6;g.stroke()}
+  else{g.beginPath();g.arc(cx,cy,R,A0,A1);g.strokeStyle=`rgba(${IK},.12)`;g.lineWidth=1;g.stroke()}
   /* lit arc from rest (or zero) to the needle */
-  const z0=o.zero??o.min,va=ang(o.val),za=ang(z0);if(Math.abs(va-za)>0.002&&L>0.05){g.save();g.beginPath();g.arc(cx,cy,R-3,Math.min(va,za),Math.max(va,za));g.strokeStyle=o.val<z0&&o.negCol?o.negCol:C.arc;g.globalAlpha=(0.35+0.65*L)*0.9;
+  const z0=o.zero??o.min,va=ang(o.val),za=ang(z0);if(C.arc&&Math.abs(va-za)>0.002&&L>0.05){g.save();g.beginPath();g.arc(cx,cy,R-3,Math.min(va,za),Math.max(va,za));g.strokeStyle=o.val<z0&&o.negCol?o.negCol:C.arc;g.globalAlpha=(0.35+0.65*L)*0.9;
     g.shadowColor=o.val<z0&&o.negCol?o.negCol:C.arc;g.shadowBlur=8*L;g.lineWidth=Math.max(2.5,R*0.06);g.lineCap="round";g.stroke();g.restore()}
   for(const z of o.zones||[]){g.save();g.beginPath();g.arc(cx,cy,R-1,ang(z[0]),ang(z[1]));g.strokeStyle=z[2];g.globalAlpha=(0.35+0.65*L)*(z[3]??1);g.lineWidth=2;g.stroke();g.restore()}
   g.textAlign="center";g.textBaseline="middle";g.lineCap="butt";
@@ -21962,7 +22014,7 @@ function bxDial(cv,o){const r=cv.getBoundingClientRect();if(r.width<20||r.height
     const t=maj&&o.label?o.label(v):null;if(t!=null){g.fillStyle=red?"#ff7a6a":`rgba(${IK},.72)`;g.font=`500 ${Math.max(7,R*0.16).toFixed(1)}px ${F}`;g.fillText(t,cx+c*R*0.66,cy+s*R*0.66)}}
   for(const [v,t,col] of o.words||[]){const a=ang(v);g.fillStyle=col||`rgba(${IK},.72)`;g.font=`700 ${Math.max(6.5,R*0.13).toFixed(1)}px ${F}`;g.fillText(t,cx+Math.cos(a)*R*0.64,cy+Math.sin(a)*R*0.64)}
   const c=Math.cos(va),s=Math.sin(va);g.save();g.beginPath();g.moveTo(cx-c*R*0.14,cy-s*R*0.14);g.lineTo(cx+c*(R-3),cy+s*(R-3));g.strokeStyle=C.ndl;g.lineWidth=Math.max(1.6,R*0.035);g.lineCap="round";
-  g.shadowColor=C.ndl;g.shadowBlur=5*L;g.stroke();g.restore();
+  g.shadowColor=C.ndl;g.shadowBlur=5*L;g.stroke();if(C.tip){g.beginPath();g.moveTo(cx+c*(R*0.72),cy+s*(R*0.72));g.lineTo(cx+c*(R-3),cy+s*(R-3));g.strokeStyle=C.tip;g.shadowColor=C.tip;g.stroke()}g.restore();
   g.beginPath();g.arc(cx,cy,R*0.085,0,7);g.fillStyle=IK==="255,255,255"?"#16181d":"#f2f3f5";g.fill();g.strokeStyle=`rgba(${IK},.3)`;g.lineWidth=1;g.stroke();
   const ca=o.cAlpha??1;g.save();g.globalAlpha=(0.35+0.65*L)*ca;g.fillStyle=o.cCol||`rgb(${IK})`;g.font=`600 ${(R*0.36).toFixed(1)}px ${F}`;g.fillText(o.center,cx,cy+R*0.6+(1-ca)*R*0.12);g.restore();
   if(o.sub&&!(o.words&&R<44)){g.fillStyle=o.subCol||`rgba(${IK},.5)`;g.font=`600 ${Math.max(6.5,R*0.12).toFixed(1)}px ${F}`;g.fillText(o.sub,cx,cy-R*0.36)}   /* the unit printed on the face above the hub, as on a real dial */g.globalAlpha=1}
@@ -21987,6 +22039,25 @@ function bxIce(){const T=TRIMS[st.trim]||{};return !!(T.ice&&!T.hybrid)}
 function bxTT(sweep){let el=$("bxTT");const cells=document.querySelector("#ui2 .u2cells");if(!cells)return;
   if(!el){el=document.createElement("div");el.id="bxTT";el.setAttribute("aria-hidden","true");el.innerHTML=BXTT.map(([k,c,p])=>`<i class="t-${c}" data-k="${k}"><svg viewBox="0 0 24 24">${p}</svg></i>`).join("");cells.appendChild(el)}
   const kids=el.children;for(let i=0;i<BXTT.length;i++){let on=false;try{on=sweep||!!BXTT[i][3]()}catch(e){}if(kids[i].classList.contains("on")!==on)kids[i].classList.toggle("on",on)}}
+
+/* ---- brand HUDs (Settings › Car › Interface › Brand HUDs). Tesla: no dials, its own screen: gear, big speed, limit, battery, the
+   Autopilot wheel (grey when it can engage, blue when it's steering) and the live visualization of the road. Other brands: dials
+   drawn the way their clusters look */
+const BXBR={BMW:{arc:"#ff5a1f",ndl:"#ff5a1f",ring:"seg"},"Mercedes-Benz":{arc:"#38d6ff",ndl:"#ffffff",tip:"#ff3b30",ring:"chrome"},"Mercedes-Maybach":{arc:"#e8d3a0",ndl:"#ffffff",tip:"#ff3b30",ring:"chrome"},
+  Porsche:{arc:null,ndl:"#ff2a1a",ring:"bold"},Ford:{arc:"#2f8cff",ndl:"#ffffff",ring:"thin"},Toyota:{arc:"#5ecbff",ndl:"#ff5a36",ring:"thin"},Lexus:{arc:"#f2f2f2",ndl:"#ff6a2a",ring:"chrome"}};
+function bxBrand(){try{return BXU.o.brand?brandS():""}catch(e){return ""}}
+function bxTesla(){const cells=document.querySelector("#ui2 .u2cells");if(!cells)return;let el=$("bxTsl");
+  if(!el){el=document.createElement("div");el.id="bxTsl";el.innerHTML=`<div class="tl"><div class="top"><div class="pr"><span>P</span><span>R</span><span>N</span><span>D</span></div><div class="bat"><i><i></i></i><span>0%</span></div></div><div class="tsp"><b>0</b><svg class="ap" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3.5 11h6l1.5 2h2l1.5-2h6M12 13v8"/></svg></div><div class="row"><span class="lim"><small>SPEED<br>LIMIT</small><b>35</b></span><small class="un">MPH</small><span class="fsd">FSD (Supervised)</span></div></div><canvas class="vz"></canvas>`;cells.appendChild(el)}
+  const T=TRIMS[st.trim]||{},H=car.hyb||{},u=Math.round(spdUnit(Math.abs(car.vx||0))),q=k=>el.querySelector(k);let dark=true;try{dark=tslDark()}catch(e){}
+  el.classList.toggle("lt",!dark);
+  const b=q(".tsp b");if(b.textContent!==String(u))b.textContent=String(u);q(".un").textContent=st.units==="mph"?"MPH":"KM/H";
+  q(".pr").querySelectorAll("span").forEach(x=>x.classList.toggle("on",x.textContent===st.gear));
+  const pil=!!st.pilot,fsd=!!(sys.fsdActive||(pil&&typeof fsdOwned==="function"&&fsdOwned()&&NAV.dest)),avail=!pil&&st.power&&st.gear==="D"&&Math.abs(car.vx||0)>0.5;
+  const ap=q(".ap");ap.classList.toggle("on",pil);ap.classList.toggle("av",avail);q(".fsd").style.display=fsd?"":"none";
+  const lim=q(".lim");if(sys.limit){lim.style.display="";const t=String(st.units==="mph"?Math.round(sys.limit):Math.round(sys.limit*1.609/5)*5);if(lim.lastChild.textContent!==t)lim.lastChild.textContent=t}else lim.style.display="none";
+  const soc=clamp(H.soc??1,0,1);q(".bat i i").style.width=(soc*100).toFixed(0)+"%";q(".bat span").textContent=Math.round(soc*100)+"%";
+  const cv=q(".vz"),r=cv.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1),W=Math.round(r.width*dpr),Hh=Math.round(r.height*dpr);
+  if(W>20&&Hh>20){if(cv.width!==W||cv.height!==Hh){cv.width=W;cv.height=Hh}VZ.dk=dark;VZ.bare=true;try{vizTesla(cv.getContext("2d"),0,0,W,Hh,false)}catch(e){}finally{VZ.dk=null;VZ.bare=false}}}
 /* needles on a spring: a little overshoot and settle, like a real gauge */
 function bxSpring(k,target,dt){let x=BXU[k]||0,v=BXU[k+"v"]||0;if(!isFinite(x)||!isFinite(v)){x=target;v=0}dt=Math.min(dt,0.25);const n=Math.max(1,Math.ceil(dt/0.008)),h=dt/n;for(let i=0;i<n;i++){v+=((target-x)*170-v*21)*h;x+=v*h}BXU[k]=x;BXU[k+"v"]=v;return x}   /* in small steps, so a slow frame can't throw it off */
 function bxDials(dt){const sc=$("u2spdc"),gc=$("u2gearc");if(!sc||!gc)return;let a=$("bxDS"),b=$("bxDR");
@@ -22019,6 +22090,7 @@ function bxTick(){requestAnimationFrame(bxTick);const now=performance.now(),dt=M
   try{const body=document.body,o=BXU.o;if(!body.classList.contains("ui2")){BXU.last=now;return}
     {const on=!!st.power;if(on&&!BXU.wasOn)BXU.sweepT=BXU.o.anim?now:0;BXU.wasOn=on}
     if(!document.hidden&&st.started)bxTT(!!(BXU.sweepT&&now-BXU.sweepT<1800));
+    {const tsl=!!(BXU.o.brand&&(()=>{try{return isTesla()}catch(e){return false}})());if(tsl!==body.classList.contains("bxTesla"))body.classList.toggle("bxTesla",tsl);if(tsl&&!document.hidden&&now-(BXU.tT||0)>40){BXU.tT=now;bxTesla()}}
     if(o.dials&&!document.hidden){const lo=typeof GFX!=="undefined"&&GFX.q==="lowest";if(!lo||now-(BXU.dT||0)>60){bxDials((now-(BXU.dT||now))/1000||dt);BXU.dT=now}}
     const driving=!!(st.started&&!st.walk&&$("drawer").hidden),v=Math.abs(car.vx||0);
     if(o.auto&&driving&&v>8){BXU.idle+=dt;if(BXU.idle>2.5&&!body.classList.contains("bxcalm"))body.classList.add("bxcalm")}else{BXU.idle=0;if(body.classList.contains("bxcalm"))body.classList.remove("bxcalm")}
