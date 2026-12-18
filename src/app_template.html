@@ -19518,7 +19518,14 @@ function abBrandSlug(br){for(const [key,grp] of Object.entries(AB_MAP)){const k=
 /* the browser lives on the phone's screen: one iframe that is never re-created (the phone redraws its screen often, and moving an iframe reloads it),
    laid over the Safari / Chrome app's area and scaled from a 360 px wide phone page. The game keeps running */
 function abFrame(){if(WEB.fr)return WEB.fr;const f=WEB.fr=document.createElement("iframe");f.id="abFr";f.title="Web browser";f.hidden=true;
-  const u=new URL("index.html",abBase());u.searchParams.set("embed","strata");if(WEB.at)u.hash=WEB.at;f.src=u.href;document.body.append(f);addEventListener("message",abMsg);WEB.sync=true;requestAnimationFrame(abSync);return f}
+  const u=new URL("index.html",abBase());u.searchParams.set("embed","strata");if(WEB.at)u.hash=WEB.at;f.src=u.href;document.body.append(f);f.addEventListener("load",()=>abGuard(f));addEventListener("message",abMsg);WEB.sync=true;requestAnimationFrame(abSync);return f}
+/* the sites are the AutoBrowser code in autobrowser/ (the address bar only shows what a real site's address would be). A few of its pages link to
+   the carmakers' real sites: those links stay put, so the phone never leaves the game's copy */
+function abGuard(f){let d;try{d=f.contentDocument}catch(e){return}if(!d||d.__abg)return;d.__abg=1;
+  d.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("a[href]");if(!a)return;let o;try{o=new URL(a.getAttribute("href"),d.baseURI).origin}catch(_){return}
+    if(o!==location.origin){e.preventDefault();e.stopPropagation();abSay("That link goes to the carmaker's real website, which isn't part of the game")}},true);
+  const hook=fr=>{if(fr.__abh)return;fr.__abh=1;fr.addEventListener("load",()=>abGuard(fr));abGuard(fr)};
+  d.querySelectorAll("iframe").forEach(hook);new MutationObserver(()=>d.querySelectorAll("iframe").forEach(hook)).observe(d.documentElement,{childList:true,subtree:true})}
 function abSync(){const f=WEB.fr;if(!f)return;const el=phEl(),sl=PHONE.open&&PHONE.app==="web"&&!PHONE.locked?el.querySelector(".pWebSlot"):null;document.body.classList.toggle("webOpen",!!sl);
   if(!sl||el.hidden){if(!f.hidden)f.hidden=true}else{const r=sl.getBoundingClientRect(),W=360,k=r.width/W;if(r.width>20&&r.height>20){f.hidden=false;const H=Math.round(r.height/k);
     const css=`left:${r.left}px;top:${r.top}px;width:${W}px;height:${H}px;transform:scale(${k})`;if(f._c!==css){f._c=css;f.style.cssText=css}}}
