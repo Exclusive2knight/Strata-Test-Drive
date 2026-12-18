@@ -1368,12 +1368,13 @@ body.bxincab.incab #ui2 .u2mid{background:none!important;box-shadow:none!importa
   /* the row over the cluster goes: P R N D sits above the pedals, "get out" joins the top bar */
   html body.ui2 #ui2 .u2row{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;min-height:0!important;height:0!important;overflow:visible!important}
   html body.ui2 #ui2 .u2row>*{display:none!important}
-  html body.ui2 #ui2 #u2prs{position:fixed!important;right:max(10px,calc(env(safe-area-inset-right,0px) - 30px))!important;bottom:calc(env(safe-area-inset-bottom,0px) + 136px)!important;left:auto!important;top:auto!important;
-    display:flex!important;gap:3px!important;padding:3px!important;border-radius:14px!important;background:var(--card)!important;border:1px solid var(--brd)!important;box-shadow:var(--sh)!important;z-index:5}
-  html body.ui2 #ui2 #u2prs button{width:33px!important;height:30px!important;min-width:0!important;border-radius:10px!important;font:700 14px var(--hf,system-ui)!important}
+  html body.ui2 #ui2 #u2prs{position:fixed!important;right:max(10px,calc(env(safe-area-inset-right,0px) - 30px))!important;top:calc(env(safe-area-inset-top,0px) + 152px)!important;left:auto!important;bottom:auto!important;
+    display:flex!important;flex-direction:column!important;gap:2px!important;padding:3px!important;border-radius:14px!important;background:var(--card)!important;border:1px solid var(--brd)!important;box-shadow:var(--sh)!important;z-index:5}
+  html body.ui2 #ui2 #u2prs button{width:32px!important;height:27px!important;min-width:0!important;border-radius:10px!important;font:700 14px var(--hf,system-ui)!important}
   html body.ui2 #ui2 .u2left .dk #u2exit{display:flex!important;width:32px!important;height:30px!important;align-items:center;justify-content:center;padding:0!important;border-radius:10px!important;background:none!important}
   html body.ui2 #ui2 .u2left .dk #u2exit svg{width:17px!important;height:17px!important;stroke:#ff7b6b!important}
 }
+@media (pointer:coarse) and (max-height:390px){html body.ui2 #ui2 #u2prs{top:calc(env(safe-area-inset-top,0px) + 120px)!important;right:calc(max(10px,calc(env(safe-area-inset-right,0px) - 30px)) + 156px)!important}html body.ui2 #ui2 #u2prs button{height:22px!important;width:30px!important;font-size:12px!important}}
 @media (pointer:coarse) and (max-height:600px) and (max-width:780px){html body.ui2 #ui2 .u2tr .u2bar{flex-wrap:wrap!important;width:106px!important;justify-content:flex-end}html body.ui2 #ui2 .u2right{top:calc(env(safe-area-inset-top,0px) + 120px)!important}}
 /* ---- auto-hide */
 body.bxcalm #ui2 .u2tl,body.bxcalm #ui2 .u2tr .u2bar,body.bxcalm #ui2 .u2left{opacity:0!important;pointer-events:none}
