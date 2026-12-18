@@ -12,7 +12,7 @@ https://exclusive2knight.github.io/Strata-Test-Drive/
 - `models/<key>.json` — one file per car model, fetched on demand.
 - `acc_out/*.json` — people, animals and accessories (rigid-part skinned characters with `anims`).
 - `sounds/` — audio.
-- `autobrowser/` — the AutoBrowser package (carmakers' websites, the `dist/` of AutoBrowser_US_Source.zip, minus `qa/`). The phone's Safari/Chrome app opens it full-screen (`WEB`, `abOpen`); its "Use this build" sends the car to `abApply`, which maps it through `AB_MAP` (website model → game model group), picks the closest trim and colour and opens the game's own configurator to buy it with game money. Only works where it's served from the same origin (GitHub Pages, the local server), so the artifact build hides the app.
+- `autobrowser/` — the AutoBrowser package (carmakers' websites, the `dist/` of AutoBrowser_US_Source.zip, minus `qa/`). The phone's Safari/Chrome app shows it on the phone screen (`WEB`, `abOpen`; one iframe `#abFr` laid over the app area by `abSync`, never re-created); its "Use this build" sends the car to `abApply`, which maps it through `AB_MAP` (website model → game model group), picks the closest trim and colour and opens the game's own configurator to buy it with game money. Only works where it's served from the same origin (GitHub Pages, the local server), so the artifact build hides the app.
 - `docs/CARS.md` — every car with its current data and research status. `docs/RESEARCH_PLAN.md` — what still needs research and the data formats.
 - `tools/` — test and screenshot tools (see below). `tools/research/` holds the raw research JSON behind the drive-mode (`DMODES`) and suspension (`SUSR`) tables that are embedded in the template.
 
