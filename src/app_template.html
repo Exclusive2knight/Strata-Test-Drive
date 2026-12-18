@@ -1423,9 +1423,24 @@ body.bxincab.incab #ui2 .u2mid{background:none!important;box-shadow:none!importa
   html body.ui2 #ui2 .u2left .dk #u2exit{display:flex!important;width:32px!important;height:30px!important;align-items:center;justify-content:center;padding:0!important;border-radius:10px!important;background:none!important}
   html body.ui2 #ui2 .u2left .dk #u2exit svg{width:17px!important;height:17px!important;stroke:#ff7b6b!important}
 }
-@media (pointer:coarse) and (max-height:390px){html body.ui2 #ui2 #u2prs{top:calc(env(safe-area-inset-top,0px) + 120px)!important;right:calc(max(10px,calc(env(safe-area-inset-right,0px) - 30px)) + 156px)!important}html body.ui2 #ui2 #u2prs button{height:22px!important;width:30px!important;font-size:12px!important}}
+@media (pointer:coarse) and (max-height:390px){html body.ui2 #ui2 #u2prs{top:calc(env(safe-area-inset-top,0px) + 150px)!important;right:calc(max(6px,calc(env(safe-area-inset-right,0px) - 44px)) + 6px)!important}html body.ui2 #ui2 #u2prs button{height:22px!important;width:30px!important;font-size:12px!important}}
 @media (pointer:coarse) and (max-height:600px) and (max-width:780px){html body.ui2 #ui2 .u2tr .u2bar{flex-wrap:wrap!important;width:106px!important;justify-content:flex-end}html body.ui2 #ui2 .u2right{top:calc(env(safe-area-inset-top,0px) + 120px)!important}}
 /* ---- auto-hide */
+/* ---- phone cluster v2: wider and lower, with bigger dials (the car screen between them gets shorter, not the dials smaller) */
+@media (pointer:coarse) and (max-height:600px){
+  html body.ui2.bxdial{--midw:min(430px,49vw)!important}
+  @media (max-width:700px){html body.ui2.bxdial{--midw:min(430px,43vw)!important}html body.ui2.bxdial #ui2 .u2cells{grid-template-columns:84px minmax(0,1fr) 84px!important}html body.ui2.bxdial #ui2 #u2spdc,html body.ui2.bxdial #ui2 #u2gearc,html body.ui2.bxdial #ui2 #bxDR{height:80px!important}}
+  html body.ui2.bxdial #ui2 .u2mid{width:var(--midw)!important;zoom:1!important}
+  html body.ui2.bxdial #ui2 #u2ccb,html body.ui2.bxdial #ui2 #u2ev{left:calc(50% - var(--midw)/2 - 46px)!important}
+  html body.ui2.bxdial #ui2 #u2start{left:calc(50% + var(--midw)/2 + 6px)!important}
+  html body.ui2.bxdial #ui2 #u2mode,html body.ui2.bxdial #ui2 #u2terr{left:calc(50% + var(--midw)/2 + 58px)!important;right:auto!important}
+  /* P R N D: always straight under the turn-signal strip, right-aligned with it (it slid off beside the strip on shorter screens) */
+  html body.ui2 #ui2 #u2prs{top:calc(env(safe-area-inset-top,0px) + 152px)!important;right:calc(max(6px,calc(env(safe-area-inset-right,0px) - 44px)) + 6px)!important;left:auto!important}
+  html body.ui2.bxdial #ui2 .u2cells{grid-template-columns:96px minmax(0,1fr) 96px!important;padding:13px 4px 3px!important;align-items:center!important}
+  html body.ui2.bxdial #ui2 #u2spdc,html body.ui2.bxdial #ui2 #u2gearc{height:88px!important}
+  html body.ui2.bxdial #ui2 #bxDR{height:88px!important}
+  html body.ui2.bxdial #ui2 .u2cells>.u2view{height:78px!important;max-height:78px!important;min-height:0!important;align-self:center}
+  html body.ui2.bxdial #ui2 #u2lim:not([hidden]){width:22px!important;height:28px!important;left:-2px}html body.ui2.bxdial #ui2 #u2lim b{font-size:11px!important}html body.ui2.bxdial #ui2 #u2lim small{font-size:3.6px!important}}
 /* ---- top right v3: one bar: wallet, a divider, then the six buttons in a row (labels show on hover) */
 html body.ui2 #ui2 .u2tr{flex-direction:row!important;align-items:center!important;gap:0!important;padding:5px!important;border-radius:22px;background:var(--card);border:1px solid var(--brd);box-shadow:var(--sh);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 html body.ui2 #ui2 .u2tr .u2wal{background:transparent!important;border:0!important;box-shadow:none!important;padding:0 14px 0 2px!important;gap:10px!important;border-radius:0!important;position:relative}
@@ -7022,7 +7037,10 @@ const EW=[];{let a=0;for(const e of EDGES){a+=spW(e);EW.push(a)}}
 function laneIdx(c){return clamp(Math.round(c.offT/LANE)-loOf(c.e.n),0,c.e.n-1+(c.inBay?1:0))}
 /* v334: an AI car's heading can't snap: it turns at most a car-like rate per step (no more "drifting" or twitching where a junction path or a lane change
    bends sharply); big changes (a respawn, a spin-out) still apply at once */
-function carPose(c){const pw=c.wh;carPose0(c);if(pw===undefined||c.fixed||c.dyn||c.kind!=="ai"||c.stunned>0||c.slid||c.jn&&c.jn.mv&&c.jn.mv.t==="U"||c.uEnd>0&&(c.uEnd--,true))return;const d=wrapPi(c.wh-pw);if(Math.abs(d)<0.7){const mx=0.01+Math.abs(c.v||0)*0.0035;c.wh=pw+clamp(d,-mx,mx)}}
+function carPose(c){const pw=c.wh;carPose0(c);if(pw===undefined||c.fixed||c.dyn||c.kind!=="ai"||c.stunned>0||c.slid||c.jn&&c.jn.mv&&c.jn.mv.t==="U"||c.uEnd>0&&(c.uEnd--,true))return;const d=wrapPi(c.wh-pw),ds=c.ppx!==undefined?Math.hypot(c.wx-c.ppx,c.wy-c.ppy):0;c.ppx=c.wx;c.ppy=c.wy;
+  /* revamp: the body turns into a new road the way a car does: its heading follows the path over about the car's own wheelbase (eased by the
+     distance it has rolled), so the yaw builds up into a turn and unwinds out of it instead of switching at the junction line */
+  if(Math.abs(d)<0.9&&ds<6){const k=Math.min(1,ds/2.4),mx=0.02+Math.abs(c.v||0)*0.006;c.wh=pw+clamp(d*k,-mx,mx)}}
 function carPose0(c){if(c.fixed||c.dyn)return;if(c.jn){const P=c.jn.P,q=pathAt(P,c.jn.d),f=c.jn.ex!==undefined?Math.max(0,1-c.jn.d/10):0;c.wx=q[0]+(f?c.jn.ex*f:0);c.wy=q[1]+(f?c.jn.ey*f:0);c.wh=q[2]+(f?c.jn.eh*f:0);   // into a junction: ease from where the car really is onto the turning path over the first 10 m
 c.wz=P.z0+(P.z1-P.z0)*clamp(c.jn.d/Math.max(P.L,0.1),0,1);c.wp=0}
   else{const q=fpt(c.e,c.dir,c.s,c.off+(c.wob||0));c.wx=q[0];c.wy=q[1];c.wh=q[2]+(c.head||0);if(c.e.hz){const u=c.dir>0?c.s:c.e.L-c.s;c.wz=ez(c.e,u);c.wp=Math.atan((ez(c.e,u+c.dir)-ez(c.e,u-c.dir))/2)}else{c.wz=0;c.wp=0}}}
@@ -14088,12 +14106,21 @@ void main(){
       base=mix(base,vec3(0.4,0.33,0.25)*(0.8+0.4*n),smoothstep(0.05,0.14,sl+bn*0.08-0.04)*(0.35+0.4*bn));base=mix(base,vec3(0.36,0.34,0.31)*(0.75+0.5*n),smoothstep(0.2,0.34,sl+bn*0.06));}
 #endif
   }
- if(uTy.x>0.5){float r=length(vL.yz);if(r>uTy.y*0.86){float s=atan(vL.y,vL.z)*uTy.y,l=vL.x,g=0.0;
-   if(uTy.x<1.5){g=max(step(0.84,fract(l/0.055+0.5)),step(0.9,fract(s/0.03+l*4.0)));}
-   else if(uTy.x<2.5){g=step(0.86,fract(l/0.075+0.5))+step(0.94,fract(s/0.05))*step(0.3,abs(l)/0.12);}
-   else if(uTy.x<3.5){g=max(step(0.8,fract(l/0.045+0.5)),step(0.82,fract(s/0.022+abs(fract(l/0.03)-0.5)*1.4)));}
-   else{float row=floor(l/0.05);g=max(step(0.7,fract(s/0.075+row*0.5)),step(0.78,fract(l/0.05)));}
-   base*=mix(1.0,0.28,clamp(g,0.0,1.0));}}
+ if(uTy.x>0.5){float tP=uTy.x>9.5?uTy.x-10.0:uTy.x;   /* revamp: tyres. The tread (ribs, circumferential grooves, lateral grooves and sipes, notched shoulder blocks you see from the side) and the
+     sidewall (a raised lettering band, the rim-protector ridge, a touch lighter than the tread) drawn on the plain tyre of every car. Fades with distance so it never shimmers */
+   float R=uTy.y,r=length(vL.yz),l=vL.x,a=atan(vL.y,vL.z),sa=a*R,al=abs(l),dE=length(uEye-vW),fd=1.0-smoothstep(4.0,24.0,dE),rn=r/R;
+   float band=smoothstep(0.885,0.93,rn),g=0.0;
+   if(band>0.001){float sh=step(0.062,al);
+     if(tP<1.5){g=max(max(1.0-smoothstep(0.0045,0.0075,abs(al-0.031)),1.0-smoothstep(0.003,0.0055,al)),sh*step(0.82,fract(sa/0.034+al*1.8)));g=max(g,(1.0-sh)*step(0.93,fract(sa/0.0125+al*3.5))*0.7);}
+     else if(tP<2.5){g=max(max(1.0-smoothstep(0.006,0.009,abs(al-0.024)),1.0-smoothstep(0.005,0.008,abs(al-0.058))),sh*step(0.86,fract(sa/0.042))*step(0.072,al));}
+     else if(tP<3.5){g=max(1.0-smoothstep(0.004,0.007,abs(al-0.045)),step(0.78,fract(sa/0.024+abs(fract(l/0.03)-0.5)*1.4)));g=max(g,step(0.9,fract(sa/0.008+al*2.0))*0.6);}
+     else{float row=floor((l+0.2)/0.048);g=max(step(0.66,fract(sa/0.07+row*0.5)),1.0-smoothstep(0.006,0.01,abs(fract((l+0.2)/0.048)-0.5)*0.048));g=max(g,sh*step(0.5,fract(sa/0.07+0.25)));}
+     g=clamp(g,0.0,1.0)*band*fd;base*=mix(1.0,0.2,g);}
+   float sw=(1.0-band)*step(0.62,rn)*step(uTy.x,9.5);
+   if(sw>0.001){float lb=smoothstep(0.745,0.752,rn)*(1.0-smoothstep(0.835,0.842,rn)),wd=fract(a*0.95+0.13),word=step(0.08,wd)*(1.0-step(0.36,wd))+step(0.55,wd)*(1.0-step(0.68,wd));
+     vec2 cell=vec2(floor(sa/0.0095),floor(rn*R/0.019));float gl=step(0.32,h(cell))*step(0.18,fract(sa/0.0095))*step(0.12,fract(rn*R/0.019));
+     float ring=(1.0-smoothstep(0.0,0.006,abs(rn-0.875)))*0.9+(1.0-smoothstep(0.0,0.004,abs(rn-0.69)))*0.5;
+     base*=1.12+lb*word*gl*0.85*fd+ring*0.35;}}
  vec4 sfx=vec4(0.0);float sfe=0.0;if(uSfO.w>0.5&&N.y>0.6){vec2 sq2=(vec2(vW.x,-vW.z)-uSfO.xy)/uSfO.z;if(sq2.x>0.0&&sq2.y>0.0&&sq2.x<1.0&&sq2.y<1.0){vec4 hz=texture2D(uSfH,sq2);float gz=(hz.r*65280.0+hz.g*255.0)/100.0-100.0;if(hz.a>0.5&&abs(vW.y-gz)<0.45){sfx=texture2D(uSfT,sq2);sfe=smoothstep(0.0,0.06,min(min(sq2.x,sq2.y),min(1.0-sq2.x,1.0-sq2.y)));}}}   /* (only at ground level: not on cars, roofs or anything up off it) */   /* revamp: the simulated surface round you */
  if(uWX.x>0.003){float up=smoothstep(0.35,0.8,N.y);float nz=n2(vL.xz*0.8)*0.6+n2(vL.xz*5.0)*0.4;float cov=clamp((uWX.x*1.8-0.12-nz*0.5)*(uPat>1.5&&uPat<2.5||uPat>9.5&&uPat<10.5?0.95:1.0),0.0,1.0)*up*(1.0-tun);vec2 sq=(vec2(vW.x,-vW.z)-uSnO.xy)/uSnO.z;if(uSnO.z>0.0&&sq.x>0.0&&sq.y>0.0&&sq.x<1.0&&sq.y<1.0){vec4 sm=texture2D(uSnT,sq);cov*=1.0-sm.r;base=mix(base,base*vec3(0.78,0.74,0.7),sm.a*up*0.6);}if(sfe>0.0)cov=mix(cov,smoothstep(0.03,0.32,sfx.b)*up*(1.0-tun),sfe);base=mix(base,vec3(0.86,0.88,0.92),cov);if(sfe>0.0)base=mix(base,base*vec3(0.8,0.78,0.75),sfx.a*sfe*cov*0.7);}   // snow cover on anything facing up (roads less: tyre tracks)
  if(uWX.y>0.01&&(uPat>1.5&&uPat<2.5||uPat>9.5&&uPat<10.5||uWetT>0.5))base*=1.0-0.32*uWX.y*(1.0-tun);   // wet asphalt is darker
@@ -14205,6 +14232,13 @@ let VEH=VEH_STRATA;const KITS={};
 // ---- real tires: the model's tire is measured (outer radius, rim radius, width) and a detailed tire is built to that size,
 // with real tread (grooves, sipes, blocks or lugs for the tyre type you fitted), rounded shoulders and a bulging sidewall. Your car only.
 function tireDim(P){let R=0,r0=9,x0=9,x1=-9;for(let i=0;i<P.length;i+=3){const r=Math.hypot(P[i+1],P[i+2]);if(r>R)R=r;if(r<r0)r0=r;if(P[i]<x0)x0=P[i];if(P[i]>x1)x1=P[i]}return {R,r0:Math.max(r0,R*0.55),x0,x1}}
+/* revamp: the same tread as the shader draws (l across in metres from the centre, sa around in metres), 0 rubber .. 1 groove */
+function treadG(pat,l,sa){const al=Math.abs(l),fr=x=>x-Math.floor(x),ss=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t)},st=(e,x)=>x>=e?1:0,sh=st(0.062,al);let g=0;
+  if(pat<1.5){g=Math.max(1-ss(0.0045,0.0075,Math.abs(al-0.031)),1-ss(0.003,0.0055,al),sh*st(0.82,fr(sa/0.034+al*1.8)));g=Math.max(g,(1-sh)*st(0.93,fr(sa/0.0125+al*3.5))*0.7)}
+  else if(pat<2.5)g=Math.max(1-ss(0.006,0.009,Math.abs(al-0.024)),1-ss(0.005,0.008,Math.abs(al-0.058)),sh*st(0.86,fr(sa/0.042))*st(0.072,al));
+  else if(pat<3.5){g=Math.max(1-ss(0.004,0.007,Math.abs(al-0.045)),st(0.78,fr(sa/0.024+Math.abs(fr(l/0.03)-0.5)*1.4)));g=Math.max(g,st(0.9,fr(sa/0.008+al*2))*0.6)}
+  else{const row=Math.floor((l+0.2)/0.048);g=Math.max(st(0.66,fr(sa/0.07+row*0.5)),1-ss(0.006,0.01,Math.abs(fr((l+0.2)/0.048)-0.5)*0.048));g=Math.max(g,sh*st(0.5,fr(sa/0.07+0.25)))}
+  return Math.min(1,Math.max(0,g))}
 function tireTread(pat,l,sm){const al=Math.abs(l),fr=x=>x-Math.floor(x),band=(c,w)=>Math.max(0,1-Math.abs(l-c)/w),step_=(e0,x)=>x>e0?1:0;
   if(pat===2){return Math.max(band(0.38,0.1),band(-0.38,0.1),band(0,0.05)*0.6,al>0.72?step_(0.8,fr(sm/0.055)):0)}
   if(pat===3){const v=fr(sm/0.038+al*0.9);return Math.max(band(0.5,0.06),band(-0.5,0.06),band(0.17,0.05),band(-0.17,0.05),step_(0.86,v)*(al<0.98?1:0),step_(0.9,fr(sm/0.012+al*2))*0.55)}
@@ -14217,10 +14251,10 @@ const TYRE_SW={"ps4s":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA
 function tyreSide(D){const inch=Math.round(D.r0*2/0.0254),k=inch<=19?"alenza":inch>=21?"pzero":"ps4s";let t=TYRE_SWT[k];if(t)return t.ok?t.tex:null;
   t=TYRE_SWT[k]={ok:false};const im=new Image();im.onload=()=>{const tx=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tx);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.REPEAT);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);t.tex=tx;t.ok=true};im.src=TYRE_SW[k];return null}
-function genTire(D,pat){const NA=160,NL=26,NS=16,xc=(D.x0+D.x1)/2,hwb=(D.x1-D.x0)/2,sr=Math.min(0.028,hwb*0.22),hw=hwb-sr-0.006,R=D.R,depth=pat===4?0.016:pat===3?0.011:0.008,P=[],N=[],I=[],TWO=Math.PI*2;
+function genTire(D,pat){const NA=360,NL=40,NS=16,xc=(D.x0+D.x1)/2,hwb=(D.x1-D.x0)/2,sr=Math.min(0.028,hwb*0.22),hw=hwb-sr-0.006,R=D.R,depth=pat===4?0.018:pat===3?0.012:0.009,P=[],N=[],I=[],TWO=Math.PI*2;
   // tread: a height field over (across, around); the shoulders curve down at each edge
   const rows=[];for(let i=0;i<=NL;i++){const l=-1.25+2.5*i/NL;rows.push(l)}
-  const rad=(l,j)=>{const al=Math.abs(l),sm=j/NA*TWO*R;if(al<=1)return R-depth*tireTread(pat,l,sm);const t=(al-1)/0.25*Math.PI/2,g=pat===4&&al<1.18?tireTread(4,Math.sign(l)*0.99,sm):0;return R-sr*(1-Math.cos(t))-depth*g};
+  const rad=(l,j)=>{const al=Math.abs(l),sm=j/NA*TWO*R,lm=Math.sign(l)*(Math.min(al,1)*hw+(al>1?sr*Math.sin((al-1)/0.25*Math.PI/2):0));if(al<=1)return R-depth*treadG(pat,lm,sm);const t=(al-1)/0.25*Math.PI/2,g=al<1.2?treadG(pat,lm,sm)*(1-(al-1)/0.2):0;return R-sr*(1-Math.cos(t))-depth*1.4*g};   /* revamp: the shoulder blocks are notched too, and that is what you see of the tread from the side */
   const xOf=l=>{const al=Math.abs(l);return al<=1?xc+l*hw:xc+Math.sign(l)*(hw+sr*Math.sin((al-1)/0.25*Math.PI/2))};
   const base=0;for(let i=0;i<=NL;i++)for(let j=0;j<=NA;j++){const l=rows[i],a=j/NA*TWO,r=rad(l,j%NA),x=xOf(l);P.push(x,r*Math.sin(a),r*Math.cos(a));
     const dl=(rad(rows[Math.min(NL,i+1)],j%NA)-rad(rows[Math.max(0,i-1)],j%NA))/Math.max(1e-4,xOf(rows[Math.min(NL,i+1)])-xOf(rows[Math.max(0,i-1)])),ds=(rad(l,(j+1)%NA)-rad(l,(j+NA-1)%NA))/(2*TWO*R/NA);
@@ -15220,7 +15254,8 @@ function w2Fill(r){const P=[],Nn=[],I=[],C=[];const gz=(x,y)=>groundAt(x,y).h;
 // Every placed copy is baked into a few big world meshes coloured per vertex (matte, semi-gloss, glass), split into map cells and culled by distance,
 // so hundreds of houses cost a handful of draw calls. Collision boxes come from props/colliders.json.
 // footprints (local x min/max, z min/max; the front faces +z)
-const W2_FP={sig_cam:[-0.1,0.1,-0.1,0.1],sig_dog:[-0.2,0.2,-0.2,0.2],sig_v:[-0.2,0.2,-0.2,0.2],sig_vb:[-0.2,0.2,-0.2,0.2],sig_fya:[-0.2,0.2,-0.2,0.2],g_rail4:[-0.2,0.2,-0.2,0.2],g_rail8:[-0.2,0.2,-0.2,0.2],g_railend:[-0.2,0.2,-0.2,0.2],b_auto_parts_shop:[-7.8,7.8,-6.2,7.3],b_auto_service_4_bay:[-12.3,12.3,-9.3,9.4],b_bakery:[-4.8,4.8,-4.2,5.3],b_bmw_dealership:[-13.3,13.3,-12.3,15.2],
+const FWCAM=[];
+const W2_FP={sig_c4:[-0.3,0.3,-0.3,0.3],sig_c3:[-0.3,0.3,-0.3,0.3],cam_mast:[-0.5,0.5,-0.5,0.5],cam_gantry:[-0.5,0.5,-0.5,0.5],sig_pole:[-0.2,0.2,-0.2,0.2],sig_ped:[-0.2,0.2,-0.2,0.2],sig_fyab:[-0.2,0.2,-0.2,0.2],sig_cam:[-0.1,0.1,-0.1,0.1],sig_dog:[-0.2,0.2,-0.2,0.2],sig_v:[-0.2,0.2,-0.2,0.2],sig_vb:[-0.2,0.2,-0.2,0.2],sig_fya:[-0.2,0.2,-0.2,0.2],g_rail4:[-0.2,0.2,-0.2,0.2],g_rail8:[-0.2,0.2,-0.2,0.2],g_railend:[-0.2,0.2,-0.2,0.2],b_auto_parts_shop:[-7.8,7.8,-6.2,7.3],b_auto_service_4_bay:[-12.3,12.3,-9.3,9.4],b_bakery:[-4.8,4.8,-4.2,5.3],b_bmw_dealership:[-13.3,13.3,-12.3,15.2],
   b_bungalow:[-5.4,5.4,-4.9,6.1],b_chevrolet_dealership:[-16.3,16.3,-12.8,15.7],b_clothing_boutique:[-5.8,5.8,-4.7,5.8],b_corner_cafe:[-5.2,5.2,-4.7,5.8],b_duplex:[-8.9,8.9,-5.9,6.8],
   b_electronics_store:[-7.2,7.2,-5.7,6.8],b_farmhouse:[-6.4,6.4,-5.9,7.9],b_ford_dealership:[-15.3,15.3,-12.3,15.2],b_luxury_house:[-10.3,10.3,-7.3,8.2],b_mercedes_dealership:[-15.3,15.3,-13.3,16.2],
   b_modern_house:[-6.3,6.3,-6.3,7.2],b_neighborhood_market:[-8.2,8.2,-6.7,7.8],b_pharmacy:[-6.8,6.8,-5.2,6.3],b_quick_service_2_bay:[-6.3,6.3,-7.3,7.5],b_ranch_house:[-8.4,8.4,-5.4,6.6],
@@ -15586,9 +15621,25 @@ if(!rectFree(k,x,y,fa))return false;w2Put(k,x,y,fa,0);return true};
       const onLvl=!KITW||sgZ<2||(()=>{const G0=GREF;GREF=sgZ;const g=groundAt(x,y);GREF=G0;return Math.abs(g.h-sgZ)<1})();   /* (up on an overpass: on its sidewalk, not out in the air beside it) */
       if(!inRoad&&onLvl){if(k){p=[x,y,p[2]]}return p}}if(KITW){p=p.slice();p.bad=true}return p};   /* (bad: nowhere off the road within reach, e.g. across a wide overpass) */
   sgReset();let sgZ=0;
+  /* revamp: country crossroads (outside town, minor roads): the owner's four-way pendant cluster hung over the middle of the junction from span wires
+     to a pole on each corner; at a T, the three-way cluster with the face toward the missing road taken off */
+  const sigCluster=n=>{const L=n.legs.filter(l=>l.e.n>=1);if(L.length<3||L.length>4)return false;const gz=Math.max(SZ(n.x,n.y),n.z||0);let a;
+    if(L.length===4)a=L[0].h;else{const d=[0,1,2,3].map(k=>L[0].h+k*Math.PI/2),miss=d.find(x=>!L.some(l=>Math.abs(wrapPi(l.h-x))<0.6));if(miss===undefined)return false;a=miss+Math.PI}
+    const faces=(L.length===4?[0,1,2,3]:[0,1,3]).map(k=>a+k*Math.PI/2),zc=gz+6.1;
+    for(const l of L){const d=faces.reduce((b_,x)=>Math.abs(wrapPi(x-l.h))<Math.abs(wrapPi(b_-l.h))?x:b_,faces[0]);if(Math.abs(wrapPi(d-l.h))>0.7)return false}
+    w2Put(L.length===4?"sig_c4":"sig_c3",n.x,n.y,a,zc);
+    for(const l of L){const d=faces.reduce((b_,x)=>Math.abs(wrapPi(x-l.h))<Math.abs(wrapPi(b_-l.h))?x:b_,faces[0]);SIGH.push({t:"ball",x:n.x+Math.cos(d)*0.70,y:n.y+Math.sin(d)*0.70,h:d+Math.PI,z:zc,n,g:l.grp,sp:0.38})}
+    const S_=[...L].sort((p_,q_)=>wrapPi(p_.h-L[0].h)-wrapPi(q_.h-L[0].h)),top=[n.x,n.y,zc+1.75];
+    for(let i=0;i<S_.length;i++){const l1=S_[i],l2=S_[(i+1)%S_.length];let gap=wrapPi(l2.h-l1.h);if(gap<=0)gap+=2*Math.PI;const bis=l1.h+gap/2,r_=Math.hypot(hwOf(l1.e),hwOf(l2.e))+(gap>2.5?hwOf(l1.e):0)+2.2;
+      const q=offRoad([n.x+Math.cos(bis)*r_,n.y+Math.sin(bis)*r_,bis-Math.PI/2],bis-Math.PI/2);if(q.bad)continue;const gq=Math.max(SZ(q[0],q[1]),n.z||0);
+      w2Put("sig_pole",q[0],q[1],bis+Math.PI,gq);collAdd({t:"c",x:q[0],y:q[1],r:0.22});
+      const W_=u=>[q[0]+(top[0]-q[0])*u,q[1]+(top[1]-q[1])*u,gq+7.45+(top[2]-gq-7.45)*u-0.35*4*u*(1-u)];let prv=W_(0);for(let k=1;k<=10;k++){const c_=W_(k/10);tubeInto(sigPole,prv,c_,0.016,0.016,5);prv=c_}}
+    return true};
   for(const n of NODES){if(n.kind!=="x")continue;const rX=Math.max(...n.legs.map(l=>l.r));sgZ=n.z||0;
+    n.sigClu=W2&&n.ctrl==="signal"&&!inCity(n.x,n.y)&&Math.max(...n.legs.map(l2=>l2.rank))<5&&sigCluster(n);
     for(const l of n.legs){if(l.e.n<1||l.e.ow&&l.end!==1)continue;const e=l.e,dir=l.end===1?1:-1,lo=loOf(e.n),hi=lo+e.n-1,sideO=lo*LANE-LANE/2-e.side;
-      if(n.ctrl==="signal"){const KL=kitLeg(n,l),hb=l.h+Math.PI,sF=KL&&KL.length>4?e.L+(KL[4]-n.x)*Math.cos(hb)+(KL[5]-n.y)*Math.sin(hb):e.L+rX+1.5,p=KL&&KL.length>4?[KL[4],KL[5],fpt(e,dir,sF,0)[2]]:offRoad(fpt(e,dir,sF,sideO-1.2),fpt(e,dir,sF,sideO-1.2)[2]),ph=p[2],fx=Math.cos(ph),fy=Math.sin(ph),gz=Math.max(SZ(p[0],p[1]),n.z||0);
+      if(n.ctrl==="signal"){if(n.sigClu)continue;const KL=kitLeg(n,l),hb=l.h+Math.PI,crossW=Math.max(0,...n.legs.filter(o=>o!==l).map(o=>hwOf(o.e)*Math.abs(Math.sin(o.h-l.h)))),sC=e.L+crossW+1.1,pC=W2?offRoad(fpt(e,dir,sC,sideO-1.1),fpt(e,dir,sC,sideO-1.1)[2]):{bad:true},useC=!pC.bad&&Math.hypot(pC[0]-fpt(e,dir,sC,sideO-1.1)[0],pC[1]-fpt(e,dir,sC,sideO-1.1)[1])<7,   /* revamp: on the far right corner, right at the kerb, not out along the next block */
+          sF=useC?sC:KL&&KL.length>4?e.L+(KL[4]-n.x)*Math.cos(hb)+(KL[5]-n.y)*Math.sin(hb):e.L+rX+1.5,p=useC?pC:KL&&KL.length>4?[KL[4],KL[5],fpt(e,dir,sF,0)[2]]:offRoad(fpt(e,dir,sF,sideO-1.2),fpt(e,dir,sF,sideO-1.2)[2]),ph=p[2],fx=Math.cos(ph),fy=Math.sin(ph),gz=Math.max(SZ(p[0],p[1]),n.z||0);
         // galvanised steel pole on a base plate, a tapered mast arm reaching out over the lanes
         let span=W2&&!inCity(p[0],p[1])&&Math.max(...n.legs.map(l2=>l2.rank))<5;   // country crossroads: the heads hang from a steel cable strung between two wooden-look poles
         let wire=null;
@@ -15598,17 +15649,18 @@ if(!rectFree(k,x,y,fa))return false;w2Put(k,x,y,fa,0);return true};
           for(const [P_,Z_] of [[p,gz],[p2,gz2]]){tubeInto(sigPole,[P_[0],P_[1],Z_],[P_[0],P_[1],Z_+7.6],0.16,0.12,10);B(sigPole,P_[0],P_[1],Z_,0.06,0.5,0.5,ph);collAdd({t:"c",x:P_[0],y:P_[1],r:0.2})}
           const W_=u=>{const x=p[0]+(p2[0]-p[0])*u,y=p[1]+(p2[1]-p[1])*u;return [x,y,zt+(zt2-zt)*u-0.7*4*u*(1-u)]};let prv=W_(0);for(let i=1;i<=10;i++){const c_=W_(i/10);tubeInto(sigPole,prv,c_,0.018,0.018,5);prv=c_}   // the messenger cable, sagging in the middle
           const D_=Math.hypot(p2[0]-p[0],p2[1]-p[1])||1;wire=q=>{const u=clamp(((q[0]-p[0])*(p2[0]-p[0])+(q[1]-p[1])*(p2[1]-p[1]))/(D_*D_),0,1);return W_(u)[2]}}
-        else{tubeInto(sigPole,[p[0],p[1],gz],[p[0],p[1],gz+7.4],0.17,0.12,12);B(sigPole,p[0],p[1],gz,0.06,0.55,0.55,ph);B(sigPole,p[0],p[1],gz+7.4,0.05,0.27,0.27,ph);collAdd({t:"c",x:p[0],y:p[1],r:0.2});
-        const tip=fpt(e,dir,sF,(hi+(e.bay&&e.bay[dir]?1:0))*LANE+0.9);tubeInto(sigPole,[p[0],p[1],gz+6.45],[tip[0],tip[1],gz+6.75],0.12,0.065,10);
-        {const g1=fpt(e,dir,sF,sideO-1.2+(hi*LANE+0.9-(sideO-1.2))*0.3);tubeInto(sigPole,[p[0],p[1],gz+7.25],[g1[0],g1[1],gz+6.55],0.035,0.035,6)}   // tie rod
-        if(W2){const u=0.42;w2Put("sig_cam",p[0]+(tip[0]-p[0])*u,p[1]+(tip[1]-p[1])*u,tip[2]+Math.PI,gz+6.45+0.3*u+0.07)}}   // the vehicle-detection camera on top of the mast arm, looking down the approach
+        else{const AZ=W2?6.95:6.45;   /* revamp: the owner's galvanised pole (base plate, anchor bolts, foundation, handhole, clamps); the arm comes out of its clamp */
+        if(W2)w2Put("sig_pole",p[0],p[1],ph+Math.PI,gz);else{tubeInto(sigPole,[p[0],p[1],gz],[p[0],p[1],gz+7.4],0.17,0.12,12);B(sigPole,p[0],p[1],gz,0.06,0.55,0.55,ph);B(sigPole,p[0],p[1],gz+7.4,0.05,0.27,0.27,ph)}collAdd({t:"c",x:p[0],y:p[1],r:0.22});
+        const tip=fpt(e,dir,sF,(hi+(e.bay&&e.bay[dir]?1:0))*LANE+0.9);tubeInto(sigPole,[p[0],p[1],gz+AZ],[tip[0],tip[1],gz+AZ+0.3],0.12,0.065,10);
+        {const g1=fpt(e,dir,sF,sideO-1.2+(hi*LANE+0.9-(sideO-1.2))*0.3);tubeInto(sigPole,[p[0],p[1],gz+(W2?7.3:7.25)],[g1[0],g1[1],gz+AZ+0.1],0.035,0.035,6)}   // tie rod
+        if(W2){const u=0.42;w2Put("sig_cam",p[0]+(tip[0]-p[0])*u,p[1]+(tip[1]-p[1])*u,tip[2]+Math.PI,gz+AZ+0.3*u+0.1+0.405)}}   // the vehicle-detection camera on top of the mast arm, looking down the approach
         const L_=e.n>=2,bayH=!!(e.bay&&e.bay[dir]),hiB=hi+(bayH?1:0);
-        for(let k=lo;k<=hiB;k++){const at=(sideO-1.2)+(hi*LANE+0.9-(sideO-1.2))*0,q=fpt(e,dir,sF-0.05,k*LANE),armZ=wire?wire(q):gz+6.45+0.3*((k*LANE-(sideO-1.2))/(hiB*LANE+0.9-(sideO-1.2))),zc=wire?armZ-0.75:gz+5.62;
+        for(let k=lo;k<=hiB;k++){const at=(sideO-1.2)+(hi*LANE+0.9-(sideO-1.2))*0,q=fpt(e,dir,sF-0.05,k*LANE),armZ=wire?wire(q):gz+(W2?6.95:6.45)+0.3*((k*LANE-(sideO-1.2))/(hiB*LANE+0.9-(sideO-1.2))),zc=wire?armZ-0.85:gz+(W2?5.95:5.62);
           const fy4=!n.noLeft&&(bayH?k===hiB:L_&&k===hi);   /* v38.1: a Michigan-left light has plain three-light heads over every lane (no left-turn arrow head: there is no left turn) */
           if(W2){   // the owner's signal heads: real cast housings, doors, tunnel visors and reflective backplates (yellow downtown, black elsewhere; a 4-lamp flashing-yellow-arrow head over the left lane)
-            const city=inCity(q[0],q[1]),dog=fy4&&!bayH&&city&&n.cyc.L&&n.cyc.L[l.grp]>0,kind=dog?"dog":fy4?"fya4":"ball",zh=fy4&&!dog?zc-0.18:zc,top=zh+(kind==="fya4"?0.8:0.62);
-            w2Put(dog?"sig_dog":fy4?"sig_fya":city?"sig_v":"sig_vb",q[0]-fx*0.05,q[1]-fy*0.05,q[2]+Math.PI,zh);boxInto(sigPole,q[0],(top+armZ)/2,-q[1],0.07,Math.max(0.05,armZ-top),0.07,q[2]);
-            SIGH.push({t:kind,x:q[0]-fx*0.19,y:q[1]-fy*0.19,h:q[2],z:zh,n,g:l.grp,sp:0.355});continue}
+            const city=inCity(q[0],q[1]),dog=fy4&&!bayH&&city&&n.cyc.L&&n.cyc.L[l.grp]>0,kind=dog?"dog":fy4?"fya4":"ball",zh=fy4&&!dog?zc-0.19:zc,top=zh+(kind==="fya4"?0.93:0.735);
+            w2Put(dog?"sig_dog":fy4?(city?"sig_fya":"sig_fyab"):city?"sig_v":"sig_vb",q[0]-fx*0.05,q[1]-fy*0.05,q[2]+Math.PI,zh);boxInto(sigPole,q[0],(top+armZ)/2,-q[1],0.06,Math.max(0.05,armZ-top),0.06,q[2]);
+            SIGH.push({t:kind,x:q[0]-fx*0.19,y:q[1]-fy*0.19,h:q[2],z:zh,n,g:l.grp,sp:0.38,dx:0.185});continue}
           boxInto(sigH,q[0],zc,-q[1],0.26,1.08,0.36,q[2]);boxInto(sigH,q[0],(zc+0.54+armZ)/2,-q[1],0.07,armZ-zc-0.54,0.07,q[2]);   // housing and hanger
           {const bx=q[0]+fx*0.14,by=q[1]+fy*0.14,sx=-Math.sin(q[2]),sy=Math.cos(q[2]);boxInto(sigBP,bx,zc,-by,0.02,1.3,0.6,q[2]);
             boxInto(sigY,bx,zc+0.68,-by,0.02,0.06,0.72,q[2]);boxInto(sigY,bx,zc-0.68,-by,0.02,0.06,0.72,q[2]);for(const sd of [1,-1])boxInto(sigY,bx+sx*0.33*sd,zc,-(by+sy*0.33*sd),0.02,1.3,0.06,q[2])}   // backplate with its yellow reflective border
@@ -15616,7 +15668,8 @@ if(!rectFree(k,x,y,fa))return false;w2Put(k,x,y,fa,0);return true};
           for(const dz of [0.35,0,-0.35]){octInto(lens,lx,ly,zc+dz,q[2],0.15,0.02,16,0);visorInto(sigH,lx+fx*0.02,ly+fy*0.02,zc+dz,q[2],0.172,0.28)}
           SIGH.push({t:fy4?"fya":"ball",x:lx-fx*0.03,y:ly-fy*0.03,h:q[2],z:zc,n,g:l.grp})}
         // pedestrian signal on the pole for people crossing alongside this traffic, with a push button
-        {const px=p[0]-fx*0.3,py=p[1]-fy*0.3,pz=gz+3.0;boxInto(sigH,px,pz,-py,0.2,0.46,0.48,ph);boxInto(sigH,p[0]-fx*0.18,pz,-(p[1]-fy*0.18),0.12,0.08,0.08,ph);
+        if(W2&&!span){w2Put("sig_ped",p[0],p[1],ph+Math.PI,gz);SIGH.push({t:"ped",x:p[0]-fx*0.455,y:p[1]-fy*0.455,h:ph,z:gz+2.45,n,g:l.grp,big:1})}   /* revamp: the owner's countdown pedestrian signal and accessible push button, on the signal pole */
+        else{const px=p[0]-fx*0.3,py=p[1]-fy*0.3,pz=gz+3.0;boxInto(sigH,px,pz,-py,0.2,0.46,0.48,ph);boxInto(sigH,p[0]-fx*0.18,pz,-(p[1]-fy*0.18),0.12,0.08,0.08,ph);
           boxInto(lens,px-fx*0.11,pz,-(py-fy*0.11),0.012,0.4,0.42,ph);visorInto(sigH,px-fx*0.1,py-fy*0.1,pz-0.03,ph,0.25,0.12,7);
           const bx=p[0]-fx*0.2+Math.sin(ph)*0.0,by=p[1]-fy*0.2;boxInto(sigH,bx,gz+1.05,-by,0.06,0.16,0.11,ph);octInto(sigY,bx-fx*0.035,by-fy*0.035,gz+1.05,ph,0.025,0.012,10,0);
           SIGH.push({t:"ped",x:px-fx*0.135,y:py-fy*0.135,h:ph,z:pz,n,g:l.grp})}}
@@ -15631,6 +15684,15 @@ if(!rectFree(k,x,y,fa))return false;w2Put(k,x,y,fa,0);return true};
          const pl=[{shape:"oct",w:0.76,h:0.76,cy:2.1+0.38,face:sgFace("stop",0.76,0.76,SG_PAINT.stop)}];if(n.ctrl==="allstop")pl.push({shape:"rect",w:0.46,h:0.15,cy:1.97,face:sgFace("allway",0.46,0.15,SG_PAINT.allway)});if(!onRd(p))sgPut({x:p[0],y:p[1],z:gz,f:p[2]+Math.PI,plates:pl});
          const myLanes=e.ow?e.n:e.n,leftSide=e.ow?-(sideO-0.95):(e.m>2.5?(-(e.m/2)+1.0)*(dir>0?1:1):null);
          if(myLanes>=2&&leftSide!==null){const q=fpt(e,dir,s,e.ow?-sideO+0.95:mAt(e,dir>0?s:e.L-s)/2-1.0-shiftOf(e,dir>0?s:e.L-s))   /* in the median, 1 m from its kerb */,gq=W2?(e.hz?ez(e,dir>0?s:e.L-s):0):0;sgPut({x:q[0],y:q[1],z:gq,f:q[2]+Math.PI,plates:pl})}}}}
+  /* revamp: freeway traffic cameras (the owner's pack). High-mast pan-tilt-zoom cameras beside the freeways every couple of kilometres,
+     and an overhead truss with three cameras over each I-38 carriageway, away from interchanges and bridges */
+  if(KITW&&W2){FWCAM.length=0;const F=EDGES.filter(e=>e.type==="fwyc"&&!e.hz&&!e.br&&!e.ov&&e.L>700);let k=0,gan={};
+    const clear=(x,y,r)=>{for(const f of edgesNear(x,y,r+30)){if(f.type==="fwyc"||f.n<1)continue;const q=eProj(f,x,y);if(q.u>-r&&q.u<f.L+r&&Math.abs(q.t)<hwOf(f)+r)return false}return w2Free(x,y,r*0.5)};
+    for(const e of F){const lo=loOf(e.n),tR=lo*LANE-LANE/2-e.side,tL=(lo+e.n-1)*LANE+LANE/2+e.shL;
+      for(let s=320;s<e.L-320;s+=1500){const q=fpt(e,1,s,tR-2.2),p=offRoad(q,q[2]);if(p.bad||!clear(p[0],p[1],6))continue;const gz=SZ(p[0],p[1]);
+        w2Put("cam_mast",p[0],p[1],q[2]-Math.PI/2,gz);collAdd({t:"c",x:p[0],y:p[1],r:0.35,what:"a camera pole"});FWCAM.push({x:p[0],y:p[1],z:gz+15.1,k:"mast"});k++}
+      if(e.name==="I-38"&&!gan[e.a.i+"_"+e.b.i]&&Object.keys(gan).length<4&&e.L>1200){const s=e.L*0.5,c=fpt(e,1,s,(tR+tL)/2),pr=fpt(e,1,s,tR-1.2),pl=fpt(e,1,s,tL+1.2);
+        if(clear(pr[0],pr[1],10)&&clear(pl[0],pl[1],10)){gan[e.a.i+"_"+e.b.i]=1;w2Put("cam_gantry",c[0],c[1],c[2]+Math.PI,SZ(c[0],c[1]));for(const P_ of [pr,pl])collAdd({t:"c",x:P_[0],y:P_[1],r:0.45,what:"the camera gantry"})}}}}
   /* v38.1: Michigan-left signs. At each no-left light, a NO LEFT TURN sign on the right of every approach (and in the median of the boulevard),
      a green LEFT TURNS / USE U-TURN AHEAD sign 45 m before the light on the boulevard, and a U-TURN ONLY sign in the median where each crossover bay starts */
   for(const n of NODES){if(n.noLeft)for(const l of n.legs){const e=l.e;if(e.n<1||e.ow&&l.end!==1)continue;const dir=l.end===1?1:-1,lo=loOf(e.n),sideO=lo*LANE-LANE/2-e.side,div=e.m>0.8;
@@ -20925,7 +20987,7 @@ function drawCar0(model,paint,lit,spin,dF,dR,glassPass,ride,simple,wofs){
     gl.uniformMatrix4fv(U.uM,false,chain(model,M4.T(hub[0],hub[1]-ride+(wofs?wofs[i]:0),hub[2]),M4.rY(a),M4.rZ(camR),M4.rX(-spin[i])));
     if(simple&&CAR_FAR){const D_=(K.objs["tire_"+n]||{}).dim,R=(D_&&D_.R)||K.R||0.36,wd=D_&&D_.x1!=null?Math.abs(D_.x1-D_.x0):0.24,cx=D_&&D_.x1!=null?(D_.x0+D_.x1)/2:0;const lo=wheelLo(),M=chain(model,M4.T(hub[0],hub[1]-ride+(wofs?wofs[i]:0),hub[2]),M4.rY(a),M4.T(cx,0,0),M4.S(wd,R,R));
       gl.uniformMatrix4fv(U.uM,false,M);bind(lo.t);mat([0.035,0.035,0.037],null,0.15,10);gl.drawElements(gl.TRIANGLES,lo.t.count,gl.UNSIGNED_SHORT,0);bind(lo.r);mat([0.55,0.56,0.58],null,0.6,40);gl.drawElements(gl.TRIANGLES,lo.r.count,gl.UNSIGNED_SHORT,0);return}
-    for(const part of ["rim_"+n,"tire_"+n]){let o=K.objs[part],pt=false;if(!simple&&part[0]==="t"&&o&&o.dim&&WHL_ME&&TREAD_OK){const pat=TYRES[st.tyre||"allseason"].pat,ck="pt_"+n+pat;if(!K[ck])try{K[ck]=genTire(o.dim,pat)}catch(e){K[ck]=null}if(K[ck]){o=K[ck];pt=true}}bind(o);if(WHL_ME&&part[0]==="t"&&o.dim||WHL_ME&&part[0]==="t"&&K.objs[part].dim){const D_=o.dim||K.objs[part].dim,dr=tireVisDrop(i,D_);if(dr>0.002){gl.uniform4f(U.uFl,dr,D_.R,D_.r0,dr*0.55);gl.uniform3f(U.uFlD,(D_.x0+D_.x1)/2,-Math.cos(spin[i]),-Math.sin(spin[i]))}}gl.uniform2f(U.uTy,part[0]==="t"&&!pt?(simple?1:TYRES[st.tyre||"allseason"].pat):0,K.R||0.36);for(const [g,start,count] of o.groups){if(g==="strata_tire_side"){const m=mats.tire||colMat("strata_tire"),tx=tyreSide(o.dim||K.objs[part].dim);if(tx){gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tx);mat(m.c.map(v=>Math.max(v,0.05)*2.4),m.e,m.sp,m.sh,1,6)}else mat(m.c,m.e,m.sp,m.sh);gl.drawElements(gl.TRIANGLES,count,gl.UNSIGNED_SHORT,start*2);continue}const m=mats[g.replace("strata_","")]||colMat(g);mat(m.c,m.e,m.sp,m.sh);gl.drawElements(gl.TRIANGLES,count,gl.UNSIGNED_SHORT,start*2)}gl.uniform4f(U.uFl,0,0,0,0)}});;
+    for(const part of ["rim_"+n,"tire_"+n]){let o=K.objs[part],pt=false;if(!simple&&part[0]==="t"&&o&&o.dim&&WHL_ME&&TREAD_OK){const pat=TYRES[st.tyre||"allseason"].pat,ck="pt_"+n+pat;if(!K[ck])try{K[ck]=genTire(o.dim,pat)}catch(e){K[ck]=null}if(K[ck]){o=K[ck];pt=true}}bind(o);if(WHL_ME&&part[0]==="t"&&o.dim||WHL_ME&&part[0]==="t"&&K.objs[part].dim){const D_=o.dim||K.objs[part].dim,dr=tireVisDrop(i,D_);if(dr>0.002){gl.uniform4f(U.uFl,dr,D_.R,D_.r0,dr*0.55);gl.uniform3f(U.uFlD,(D_.x0+D_.x1)/2,-Math.cos(spin[i]),-Math.sin(spin[i]))}}gl.uniform2f(U.uTy,part[0]==="t"?(pt?10+TYRES[st.tyre||"allseason"].pat:simple?1:TYRES[st.tyre||"allseason"].pat):0,K.R||0.36);for(const [g,start,count] of o.groups){if(g==="strata_tire_side"){const m=mats.tire||colMat("strata_tire"),tx=tyreSide(o.dim||K.objs[part].dim);if(tx){gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tx);mat(m.c.map(v=>Math.max(v,0.05)*2.4),m.e,m.sp,m.sh,1,6)}else mat(m.c,m.e,m.sp,m.sh);gl.drawElements(gl.TRIANGLES,count,gl.UNSIGNED_SHORT,start*2);continue}const m=mats[g.replace("strata_","")]||colMat(g);mat(m.c,m.e,m.sp,m.sh);gl.drawElements(gl.TRIANGLES,count,gl.UNSIGNED_SHORT,start*2)}gl.uniform4f(U.uFl,0,0,0,0)}});;
   gl.uniform2f(U.uTy,0,0);if(dOn)gl.uniform1f(U.uDentOn,1);if(WHL_ME&&!simple)try{coiloverDraw(model,W,ride,wofs,K)}catch(e){}if(two)gl.enable(gl.CULL_FACE)
 }
 // the coilovers in the wheel wells: a spring round a damper behind each wheel, from the hub up into the arch, squashing and stretching with the suspension
@@ -21248,17 +21310,17 @@ function render(dt){
   // signal lamps: only the lit lenses nearby are drawn, all in one go: round balls, flashing-yellow left arrows, and WALK / hand / countdown
   {const ex=eye[0],ez=-eye[2],T=st.clock||0,BK=[0,1,2,3,4,5].map(()=>({P:[],N:[],I:[]})),blink=(T%1)<0.5;
     for(const H of SIGH){const dx=H.x-ex,dy=H.y-ez,d2=dx*dx+dy*dy;if(d2>640000||(H.t==="ped"&&d2>62500))continue;
-      if(H.t==="ped"){const P_=pedState(H.n,H.g,T);if(P_.s==="walk")flatInto(BK[4],H.x,H.y,H.z,H.h,PED_WALK.map(p=>p.map(([x,z])=>[x*1.6-0.1,z*1.6])));
-        else if(P_.s==="dw"||blink)flatInto(BK[3],H.x,H.y,H.z,H.h,PED_HAND.map(p=>p.map(([x,z])=>[x*1.5-0.1,z*1.5+0.02])));
-        if(P_.s==="flash"){const r=Math.min(99,P_.rem);flatInto(BK[3],H.x,H.y,H.z,H.h,[...(r>=10?digitPolys(Math.floor(r/10),0.07,0):[]),...digitPolys(r%10,0.15,0)])}continue}
+      if(H.t==="ped"){const P_=pedState(H.n,H.g,T),k_=H.big?1.25:1;if(P_.s==="walk")flatInto(BK[4],H.x,H.y,H.z,H.h,PED_WALK.map(p=>p.map(([x,z])=>[(x*1.6-0.1)*k_,z*1.6*k_])));
+        else if(P_.s==="dw"||blink)flatInto(BK[3],H.x,H.y,H.z,H.h,PED_HAND.map(p=>p.map(([x,z])=>[(x*1.5-0.1)*k_,(z*1.5+0.02)*k_])));
+        if(P_.s==="flash"){const r=Math.min(99,P_.rem),k_=H.big?1.25:1;flatInto(BK[3],H.x,H.y,H.z,H.h,[...(r>=10?digitPolys(Math.floor(r/10),0.07*k_,0):[]),...digitPolys(r%10,0.15*k_,0)])}continue}
       if(H.t==="arrowb"){flatInto(BK[5],H.x+Math.cos(H.h)*0.04,H.y+Math.sin(H.h)*0.04,H.z,H.h,[rectP(-1.2,-0.6,1.2,0.6)]);if((T%1.2)<0.7)flatInto(BK[1],H.x,H.y,H.z,H.h,SIG_ARROW.map(P=>P.map(([a_,b_])=>[a_*9,b_*6])));continue}
       if(H.t==="wzsig"){const s=wzGoLamp(H.Z,H.dir),z=s==="red"?H.z+0.35:s==="yellow"?H.z:H.z-0.35;octInto(BK[s==="red"?0:s==="yellow"?1:2],H.x,H.y,z,H.h,0.152,0.008,16,0);continue}
       if(H.t==="sch"){if(schoolOn()&&((T%1)<0.5)===(H.ph>0))octInto(BK[1],H.x,H.y,H.z,H.h,0.1,0.008,12,0);continue}
       if(H.n&&H.n.sigOv==="dark")continue;const ls=sigState(H.n,H.g,T);
-      if(H.t==="fya4"){const lt=sigLeft(H.n,H.g,T),z=H.z+(lt==="red"?0.5325:lt==="yellow"?0.1775:lt==="fya"?-0.1775:-0.5325);if(lt==="fya"&&!blink)continue;flatInto(BK[lt==="red"?0:lt==="green"?2:1],H.x,H.y,z,H.h,SIG_ARROW);continue}   // red arrow, steady yellow arrow, flashing yellow arrow, green arrow
-      if(H.t==="dog"){const lt=sigLeft(H.n,H.g,T),rx=Math.sin(H.h),ry=-Math.cos(H.h),at=(dx_,dz_,B_,arrow)=>{const X=H.x+rx*dx_,Y=H.y+ry*dx_;if(arrow)flatInto(B_,X,Y,H.z+dz_,H.h,SIG_ARROW);else octInto(B_,X,Y,H.z+dz_,H.h,0.152,0.008,16,0)};
-        if(ls==="red")at(0,0.355,BK[0]);else if(ls==="yellow")at(0.177,0,BK[1]);else at(0.177,-0.355,BK[2]);   // the balls follow the through phase
-        if(lt==="green")at(-0.177,-0.355,BK[2],1);else if(lt==="yellow"&&ls!=="yellow")at(-0.177,0,BK[1],1);continue}   // the arrows: green while turning left is protected, yellow as it ends   // red arrow, steady yellow arrow, flashing yellow arrow (turn left, yielding)
+      if(H.t==="fya4"){const lt=sigLeft(H.n,H.g,T),sp4=(H.sp||0.355),z=H.z+(lt==="red"?1.5:lt==="yellow"?0.5:lt==="fya"?-0.5:-1.5)*sp4;if(lt==="fya"&&!blink)continue;flatInto(BK[lt==="red"?0:lt==="green"?2:1],H.x,H.y,z,H.h,SIG_ARROW);continue}   // red arrow, steady yellow arrow, flashing yellow arrow, green arrow
+      if(H.t==="dog"){const lt=sigLeft(H.n,H.g,T),rx=Math.sin(H.h),ry=-Math.cos(H.h),dS=H.sp||0.355,dX=H.dx||0.177,at=(dx_,dz_,B_,arrow)=>{const X=H.x+rx*dx_,Y=H.y+ry*dx_;if(arrow)flatInto(B_,X,Y,H.z+dz_,H.h,SIG_ARROW);else octInto(B_,X,Y,H.z+dz_,H.h,0.152,0.008,16,0)};
+        if(ls==="red")at(0,dS,BK[0]);else if(ls==="yellow")at(dX,0,BK[1]);else at(dX,-dS,BK[2]);   // the balls follow the through phase
+        if(lt==="green")at(-dX,-dS,BK[2],1);else if(lt==="yellow"&&ls!=="yellow")at(-dX,0,BK[1],1);continue}   // the arrows: green while turning left is protected, yellow as it ends   // red arrow, steady yellow arrow, flashing yellow arrow (turn left, yielding)
       if(H.t==="fya"){const z=ls==="red"?H.z+0.35:ls==="yellow"?H.z:H.z-0.35;if(ls==="green"&&!blink)continue;flatInto(BK[ls==="red"?0:1],H.x,H.y,z,H.h,SIG_ARROW);continue}
       const sp_=H.sp||0.35,z=ls==="red"?H.z+sp_:ls==="yellow"?H.z:H.z-sp_;octInto(BK[ls==="red"?0:ls==="yellow"?1:2],H.x,H.y,z,H.h,0.152,0.008,16,0)}
     if(!SCN.lit||SCN.lit.length<6){SCN.lit=[0,1,2,3,4,5].map(()=>({p:gl.createBuffer(),n:gl.createBuffer(),i:gl.createBuffer(),count:0,type:gl.UNSIGNED_SHORT}))}
@@ -21294,7 +21356,7 @@ function render(dt){
     for(const [dist,c] of vis){if(dist>240||c.kind==="parked"||c.kind==="remote"&&!c.li)continue;if(++k>14)break;const om=aiMat(c);
       gl.uniform2fv(U.uShC,[c.wx,-c.wy]);gl.uniform2fv(U.uShF,[Math.cos(c.wh),-Math.sin(c.wh)]);gl.uniformMatrix4fv(U.uM,false,chain(om,M4.T(0,0.06,-12),M4.S(9,0.02,22)));mat([0,0,0],[0.95,0.9,0.78],0,1,0.3*nt,8);gl.drawElements(gl.TRIANGLES,36,gl.UNSIGNED_SHORT,0)}
     gl.disable(gl.POLYGON_OFFSET_FILL);gl.depthMask(true);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.disable(gl.BLEND)}}
-  TREAD_OK=PM.on||G().trees&&!cam2&&!(st.cam===1&&!st.walk)&&Math.hypot(eye[0]-cm[12],eye[1]-cm[13],eye[2]-cm[14])<16;
+  TREAD_OK=!window.NO_TREAD&&(PM.on||G().trees&&!cam2&&!(st.cam===1&&!st.walk)&&Math.hypot(eye[0]-cm[12],eye[1]-cm[13],eye[2]-cm[14])<16);
   if(cam2!=="rear"&&cam2!=="dash"){dentOn(true);WHL_ME=true;drawCar(cm,myPaint(),lit,car.spin,car.dF,car.dR,false,car.height-tuneLow(),false,car.defl.map(d=>d));WHL_ME=false;dentOn(false);}
   if(!cam2&&mirOn()&&MIR.fresh){gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,MIR.tex);bind(SCN.box);
     for(const [c,hw,hh,[u0,u1,v0,v1]] of mirrorGlass()){const Og=M4.p(cm,[c[0]+hw,c[1]-hh,c[2]]),Ug=M4.d(cm,[-2*hw,0,0]),Vg=M4.d(cm,[0,2*hh,0]),du=u1-u0,dv=v1-v0;
