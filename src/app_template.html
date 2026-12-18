@@ -3329,7 +3329,9 @@ const RT={
   sd:{n:2,m:-2*LANE,shR:0.6,lim:40,z:"c",rank:4,col:"c",kerb:true,walk:2.0,edgeL:true,label:"Service drive",ow:true},
   // airport: one-way three-lane roadways in and out, and the four-lane terminal curb roads (arrivals below, departures on the deck above)
   aw:{n:3,m:-3*LANE,shR:2.0,shL:1.0,lim:40,z:"r",rank:4,col:"h",edgeL:true,label:"Airport road",ow:true},
-  curb:{n:3,m:-3*LANE,shR:0.6,shL:0.4,lim:15,z:"c",rank:4,col:"c",kerb:true,walk:4.0,edgeL:true,label:"Terminal curb",ow:true}};
+  curb:{n:3,m:-3*LANE,shR:0.6,shL:0.4,lim:15,z:"c",rank:4,col:"c",kerb:true,walk:4.0,edgeL:true,label:"Terminal curb",ow:true},
+  // revamp: the lanes through a highway facility (rest area, weigh station, toll plaza): the facility model is the road surface, so nothing is generated for them
+  svc:{n:1,m:-LANE,shR:0,lim:15,z:"c",rank:2,col:"h",label:"Service road",ow:true,site:true}};
 // the new world (Westport, Fairhaven, Millbrook, Mount Kestrel) takes over from Westport at 3 pm Eastern on Oct 23 2026 (19:00 UTC).
 // Before then it can be tried with ?world=2; after it, ?world=1 still opens Westport
 const W2_AT=Date.UTC(2026,9,23,19,0,0);
@@ -3440,9 +3442,11 @@ const UG_STALLS="1,-39.15,-29.25,1.5708;1,-36.45,-29.25,1.5708;1,-33.75,-29.25,1
 const UG_STALLS_L=()=>UG_STALLS.split(";").map(r=>r.split(",").map(Number));
 const SITES=[{k:"hotel",ground:true,cx:3530,cy:-444,z:0,name:"Harbor Crest Hotel",x0:-100,x1:140,z0:-42,z1:45.2,holes:[[-29.5,-18,8,37]]},
   {k:"ugarage",stalls:UG_STALLS_L(),cx:3925,cy:-730,z:0,name:"Exchange Plaza Garage",x0:-45,x1:45,z0:-35,z1:60,holes:[[-40.5,-31.5,23,56],[30,42,23.5,52],[-24,-15,45.5,55],[2,11,45.5,55]],park:true}];
-const siteIn=(x,y,m)=>{for(const S of SITES){const X=x-S.cx,Z=S.cy-y,mm=m||0;if(X>S.x0-mm&&X<S.x1+mm&&Z>S.z0-mm&&Z<S.z1+mm)return S}return null};
+/* revamp: a site can be turned (S.a: the model's +X axis heading); model X/Z from a world point */
+const siteXZ=(S,x,y)=>{if(!S.a)return [x-S.cx,S.cy-y];const c=Math.cos(S.a),s=Math.sin(S.a),dx=x-S.cx,dy=y-S.cy;return [dx*c+dy*s,dx*s-dy*c]};
+const siteIn=(x,y,m)=>{for(const S of SITES){const [X,Z]=siteXZ(S,x,y),mm=m||0;if(X>S.x0-mm&&X<S.x1+mm&&Z>S.z0-mm&&Z<S.z1+mm)return S}return null};
 /* terrain grid cells over a ramp opening are left out (the opening is under the slab otherwise) */
-function siteHole(x0,x1,y0,y1){if(!W2)return false;for(const S of SITES)for(const [a,b,c,d] of S.holes){const X0=S.cx+a,X1=S.cx+b,Y0=S.cy-d,Y1=S.cy-c;if(x1>X0&&x0<X1&&y1>Y0&&y0<Y1)return true}return false}
+function siteHole(x0,x1,y0,y1){if(!W2)return false;for(const S of SITES)for(const [a,b,c,d] of (S.a?[]:S.holes)){const X0=S.cx+a,X1=S.cx+b,Y0=S.cy-d,Y1=S.cy-c;if(x1>X0&&x0<X1&&y1>Y0&&y0<Y1)return true}return false}
 const MALL={cx:-3100,cy:0,z:-0.12,X0:-480,X1:426,Z0:-336,Z1:345,d:null,busy:false,fail:0,grid:null,coll:false,m:null};
 if(KITW&&KITMAP&&KITMAP.mall){MALL.cx=KITMAP.mall.cx;MALL.cy=KITMAP.mall.cy}   /* revamp: the new world puts the mall where its layout says */
 const inMall=(x,y,m)=>{const X=x-MALL.cx,Z=MALL.cy-y,mm=m||0;return X>MALL.X0-mm&&X<MALL.X1+mm&&Z>MALL.Z0-mm&&Z<MALL.Z1+mm};
@@ -3951,7 +3955,65 @@ function buildNetKit(){const K=KITMAP;for(const [x,y,ctrl,z] of K.nodes){const o
   /* the mall's six-lane Grand River Ave through its middle (the model was made round it), the same three stretches as the old map, moved with the mall */
   /* revamp: M-59's ends at the cloverleaf: 60 m of the game's own four-lane road from where its two carriageways meet to the five-lane street */
   if(K.clover)for(const [px,py,qx,qy] of K.clover.links){mkRoad("art","M-59",[[px,py],[qx,qy]],{m:3.6,lim:45});const nP=N(px,py);nP.noU=1;nP.ctrl="free"}   /* (no turning back from one carriageway into the other there) */
-  if(K.mall){const S=(x,y)=>[x+MALL.cx+3100,y+MALL.cy];mkRoad("blvd","Grand River Ave",[S(-2710,0),S(-2950,0)],{lim:45,tp:[5,150]});mkRoad("blvd","Grand River Ave",[S(-2950,0),S(-3360,0)],{lim:45});mkRoad("blvd","Grand River Ave",[S(-3600,0),S(-3360,0)],{lim:45,tp:[5,150]})}}
+  if(K.mall){const S=(x,y)=>[x+MALL.cx+3100,y+MALL.cy];mkRoad("blvd","Grand River Ave",[S(-2710,0),S(-2950,0)],{lim:45,tp:[5,150]});mkRoad("blvd","Grand River Ave",[S(-2950,0),S(-3360,0)],{lim:45});mkRoad("blvd","Grand River Ave",[S(-3600,0),S(-3360,0)],{lim:45,tp:[5,150]})}
+  try{facNet()}catch(e){console.error('facilities',e)}}
+
+/* revamp: the highway facilities (the owner's pack): a rest area and a weigh station beside I-38 (one each way) and a toll plaza on M-59.
+   Each is a drivable site model laid along a straight stretch of carriageway, with an exit ramp curving off to its entrance and an entrance ramp
+   back on from its exit; the toll plaza takes the whole carriageway through it (the freeway between its ramps is closed and hidden).
+   Model frame: traffic runs toward -Z, +X is the right-hand side; entry at Z=+145 */
+const FAC={list:[],cut:[]};
+const FAC_DEF={rest:{k:"fac_rest",name:"I-38 Rest Area",x0:-84.5,x1:84.7,z0:-146,z1:146,entry:[0,145],exit:[18,-145],road:"I-38",n:3,gap:80,
+    routes:[[[0,145],[0,122]],"fork",[[0,122],[-2.47,115.81],[-4.71,109.26],[-8.3,103.32],[-12.25,98.62],[-16.85,94.22],[-21.94,90.04],[-27.35,86.01],[-32.91,82.06],[-38.48,78.12],[-43.89,74.1],[-48.98,69.95],[-53.58,65.59],[-57.53,60.94],[-61.12,55.07],[-63.36,48.6],[-64.0,42.5],[-62.95,36.28],[-59.92,30.74],[-55.24,26.5],[-49.44,24.02],[-3,23.5],[3.1,22.6],[8.67,19.96],[13.23,15.82],[16.4,10.54],[17.9,4.56],[18,-145]]]},
+  weigh:{k:"fac_weigh",name:"I-38 Weigh Station",opp:1,x0:-33.5,x1:97.5,z0:-166,z1:151,entry:[0,150],exit:[-11,-165],road:"I-38",n:3,gap:80,
+    routes:[[[0,150],[0.0,80.0],[-0.11,73.67],[-0.51,67.05],[-1.25,60.32],[-2.24,54.3],[-3.56,48.12],[-5.01,42.29],[-6.65,35.88],[-8.05,29.87],[-9.28,23.33],[-10.15,16.84],[-10.69,10.47],[-10.95,4.41],[-11,-165]]]},
+  toll:{k:"fac_toll",name:"M-59 Toll Plaza",x0:-18.5,x1:18.6,z0:-146,z1:146,entry:[0,145],exit:[0,-145],road:"M-59",n:2,gap:5,toll:true,
+    routes:"toll"}};
+function facNet(){if(!KITW||!KITMAP)return;const used=[];const cityB=(KITMAP.city||[]).concat(KITMAP.city2?[[KITMAP.city2.x-500,KITMAP.city2.x+500,KITMAP.city2.y-500,KITMAP.city2.y+500]]:[]);
+  let bb=null;const mkBB=()=>bb=EDGES.map(e=>{let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const p of e.pts0){x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);y0=Math.min(y0,p[1]);y1=Math.max(y1,p[1])}return [x0,x1,y0,y1]});
+  const segD=(x,y,e)=>{let d=1e9;const P=e.pts0;for(let i=1;i<P.length;i++){const ax=P[i-1][0],ay=P[i-1][1],bx=P[i][0]-ax,by=P[i][1]-ay,L2=bx*bx+by*by||1,t=clamp(((x-ax)*bx+(y-ay)*by)/L2,0,1);d=Math.min(d,Math.hypot(x-ax-bx*t,y-ay-by*t))}return d};
+  const hwOfE=f=>f.ow?f.n*LANE/2+(f.side||0)+(f.shL||0)+1:Math.abs(f.m)/2+f.n*LANE+(f.side||0);
+  const pick=(D,avoid)=>{mkBB();const C=EDGES.filter(e=>e.kit&&e.type==="fwyc"&&e.name===D.road&&e.n===D.n&&!e.zp&&!e.kspan&&!e.hz&&!e.br&&!e.ov);
+    for(const e of C){const lo=loOf(e.n),tR=lo*LANE-LANE/2-e.side,tL=(lo+e.n-1)*LANE+LANE/2+e.shL,Dx=-tR+D.gap-D.x0,Lr=D.toll?110:Math.max(170,Dx*1.45),span=Math.max(D.z1,-D.z0)+Lr+20;
+      for(let sc=span+20;sc<e.L-span-20;sc+=20){const h0=eAt(e,sc).h;let ok=true;for(let d=-span;d<=span&&ok;d+=20)if(Math.abs(wrapPi(eAt(e,sc+d).h-h0))>0.015)ok=false;if(!ok)continue;
+        const c0=eAt(e,sc),dir=[Math.cos(h0),Math.sin(h0)],rt=[Math.sin(h0),-Math.cos(h0)],cx=c0.x+rt[0]*Dx,cy=c0.y+rt[1]*Dx,a=h0-Math.PI/2;
+        FAC.dbg=FAC.dbg||{};const dbg=k=>{FAC.dbg[k]=(FAC.dbg[k]||0)+1};dbg('straight');if(avoid.some(q=>Math.hypot(q[0]-cx,q[1]-cy)<1800||q[2]!==undefined&&D.opp&&Math.abs(wrapPi(h0-q[2]))<2)){dbg('avoid');continue}
+        if(cityB.some(b=>cx>b[0]-400&&cx<b[1]+400&&cy>b[2]-400&&cy<b[3]+400)||aptW(cx,cy)>0||mallW(cx,cy)>0||KITMAP.mtn&&Math.hypot(cx-(KITMAP.mtn.x||0),cy-(KITMAP.mtn.y||0))<1500){dbg('area');continue}
+        // nothing else (another road) within the footprint and 25 m round it
+        const W=(X,Z)=>[cx+X*Math.cos(a)+Z*Math.sin(a),cy+X*Math.sin(a)-Z*Math.cos(a)],pts=[];for(let X=D.x0;X<=D.x1+20;X+=10)for(let Z=D.z0-20;Z<=D.z1+20;Z+=10)pts.push(W(X,Z));
+        let X0=1e9,X1=-1e9,Y0=1e9,Y1=-1e9;for(const p of pts){X0=Math.min(X0,p[0]);X1=Math.max(X1,p[0]);Y0=Math.min(Y0,p[1]);Y1=Math.max(Y1,p[1])}
+        for(let i=0;i<EDGES.length&&ok;i++){const f=EDGES[i];if(f===e)continue;const b=bb[i];if(b[1]<X0-20||b[0]>X1+20||b[3]<Y0-20||b[2]>Y1+20)continue;for(const p of pts)if(segD(p[0],p[1],f)<hwOfE(f)+6){ok=false;FAC.dbg['hit:'+f.name]=(FAC.dbg['hit:'+f.name]||0)+1;if(!FAC.h1&&f.name==='I-38'){const pp=p;FAC.h1={e:e.i,f:f.i,fa:[f.a.x|0,f.a.y|0],fb:[f.b.x|0,f.b.y|0],ea:[e.a.x|0,e.a.y|0],eb:[e.b.x|0,e.b.y|0],p:[pp[0]|0,pp[1]|0],c:[cx|0,cy|0],sc,d:segD(pp[0],pp[1],f).toFixed(1)}}break}}
+        if(!ok)continue;return {e,sc,h0,dir,rt,cx,cy,a,tR,tL,Lr,Dx}}}return null};
+  // cut a kit carriageway in two at s (a straight stretch): a merge node there, the same road either side
+  const split=(e,s)=>{const q=eAt(e,s),P=e.pts0;let bi=1,bd=1e9;for(let i=1;i<P.length;i++){const ax=P[i-1][0],ay=P[i-1][1],bx=P[i][0]-ax,by=P[i][1]-ay,L2=bx*bx+by*by||1,t=clamp(((q.x-ax)*bx+(q.y-ay)*by)/L2,0,1),d=Math.hypot(q.x-ax-bx*t,q.y-ay-by*t);if(d<bd){bd=d;bi=i}}
+    const P1=P.slice(0,bi).map(p=>p.slice()).concat([[q.x,q.y]]),P2=[[q.x,q.y]].concat(P.slice(bi).map(p=>p.slice()));const o={};for(const k of Object.keys(e))if(!["i","a","b","S","L","pts0","T","W","type","name"].includes(k))o[k]=e[k];
+    N(q.x,q.y,{ctrl:"merge",noU:1});const e1=E(e.type,e.name,P1,{...o}),e2=E(e.type,e.name,P2,{...o});dropE(e);return [e1,e2]};
+  /* take an edge out without renumbering the kit's edges (the kit's own tables are keyed by edge number): the newest edge (always one of ours) moves into its slot */
+  const dropE=e=>{const ix=EDGES.indexOf(e);for(const n of NODES)n.E=n.E.filter(r=>r.e!==e);const last=EDGES.pop();if(last!==e){EDGES[ix]=last;last.i=ix}};
+  const avoid=[];
+  for(const key of ["rest","weigh","toll"]){let D=FAC_DEF[key];let S=null;for(const alt of D.toll?[{road:"M-59",n:2},{road:"I-38",n:3}]:[{}]){for(const g of D.toll?[5,8,12]:[80,60,45,32]){S=pick({...D,...alt,gap:g},avoid);if(S)break}if(S)break}if(!S){console.warn("no spot for",key);continue}avoid.push([S.cx,S.cy,S.h0]);if(D.toll)D={...D,name:S.e.name+" Toll Plaza"};
+    const {e,sc,dir,rt,cx,cy,a,tR,Lr}=S,W=(X,Z)=>[cx+X*Math.cos(a)+Z*Math.sin(a),cy+X*Math.sin(a)-Z*Math.cos(a)];
+    const sEnt=sc-D.entry[1],sExit=sc-D.exit[1],sA=sEnt-Lr,sM=sExit+Lr;   /* along the carriageway: diverge, entry, exit, merge */
+    const [eA,eRest]=split(e,sA),[eMid,eB]=split(eRest,sM-sA);
+    const A=eAt(eA,eA.L),M=eAt(eB,0),ent=W(...D.entry),ext=W(...D.exit),sh=-tR+1.6;
+    /* the ramps: S-curves sampled every 6 m: off the carriageway into the gore over the first 70 m, then a smooth swing out to the site,
+       reached running straight; the way back on is the mirror image */
+    const ss=t=>t<=0?0:t>=1?1:t*t*(3-2*t),sCurve=(P0,lat1,L,rev)=>{const pts=[];const n=Math.max(4,Math.round(L/6));
+      for(let k=0;k<=n;k++){const x=L*k/n,q=rev?L-x:x,y=sh*ss(q/70)+(lat1-sh)*ss((q-70)/Math.max(40,L-120));pts.push([P0[0]+dir[0]*x+rt[0]*(rev?y:y),P0[1]+dir[1]*x+rt[1]*(rev?y:y)])}return pts};
+    const Lin=(ent[0]-A.x)*dir[0]+(ent[1]-A.y)*dir[1],latIn=(ent[0]-A.x)*rt[0]+(ent[1]-A.y)*rt[1],Lout=(M.x-ext[0])*dir[0]+(M.y-ext[1])*dir[1],latOut=(ext[0]-M.x)*rt[0]+(ext[1]-M.y)*rt[1];
+    const pin=sCurve([A.x,A.y],latIn,Lin,false);pin[0]=[A.x,A.y];pin[pin.length-1]=ent.slice();
+    const pout=sCurve([ext[0]-rt[0]*latOut,ext[1]-rt[1]*latOut],latOut,Lout,true);pout[0]=ext.slice();pout[pout.length-1]=[M.x,M.y];
+    const N0=N(ent[0],ent[1],{ctrl:"merge",noU:1,fac:key}),N1=N(ext[0],ext[1],{ctrl:"merge",noU:1,fac:key});
+    const r2=D.toll?{n:2,m:-2*LANE}:{};E("ramp",D.name+(D.toll?"":" exit"),pin,{lim:D.toll?45:40,fac:key,...r2});
+    E("ramp",D.name+(D.toll?"":" entrance"),pout,{lim:D.toll?45:40,fac:key,...r2});
+    // the lanes through it
+    const R2=D.routes;if(R2==="toll"){const F_=W(0,100),J_=W(0,-95);N(F_[0],F_[1],{ctrl:"merge",noU:1,fac:key});N(J_[0],J_[1],{ctrl:"merge",noU:1,fac:key});const o2={lim:25,site:1,fac:key,n:2,m:-2*LANE};
+      E("svc",D.name,[W(0,145),F_],o2);E("svc",D.name,[J_,W(0,-145)],o2);for(const x of [-2.9,2.9])E("svc",D.name,[F_,W(x*0.5,78),W(x,58),W(x,30),W(x,-30),W(x,-55),W(x*0.5,-75),J_].map(p=>p.length?p:p),{lim:20,site:1,fac:key,booth:x<0})}
+    else if(R2[1]==="fork"){const fk=W(...R2[0][1]);N(fk[0],fk[1],{ctrl:"merge",noU:1,fac:key});E("svc",D.name,R2[0].map(p=>W(...p)),{lim:15,site:1,fac:key});E("svc",D.name,R2[2].map(p=>W(...p)),{lim:15,site:1,fac:key})}
+    else for(const r of R2)E("svc",D.name,r.map(p=>W(...p)),{lim:15,site:1,fac:key});
+    if(D.toll){dropE(eMid);
+      const m0=eAt(eMid,eMid.L/2),lo=loOf(eMid.n),tc=(tR+S.tL)/2;FAC.cut.push({x:m0.x-Math.sin(m0.h)*tc,y:m0.y+Math.cos(m0.h)*tc,hl:eMid.L/2-90,hw:(S.tL-tR)/2+0.4,h:m0.h,z:3,depth:4})}   /* the closed stretch of carriageway: hidden at road level */
+    SITES.push({k:D.k,cx,cy,a,z:0,name:D.name,x0:D.x0,x1:D.x1,z0:D.z0,z1:D.z1,holes:[],fac:key});FAC.list.push({key,name:D.name,x:cx,y:cy,a,toll:!!D.toll})}}
 /* v40: the regions planned from the road kit (tools/kitmaps/knet.py): the old roads they replace come out (matched by their end points) and the
    planned ones go in, with their kit lane widths, medians and crossovers. Edges and nodes are renumbered after */
 function kitNetApply(){const K=KIT_NET;if(!(KITOLD&&K))return;
@@ -7931,7 +7993,7 @@ function ucutGround(x,y){for(const C of UCUT.list){const dx=x-C.x,dy=y-C.y;if(dx
 /* water spreads along the gutter, not over the kerb: half its width is about a lane and a half */
 function ucutHalf(C){return C.kind==="hydrant"?5:LANE*0.95}
 /* the holes as cut-outs of the road and the ground (the shader's cut boxes) */
-function pitUniforms(){const L=UCUT.list.filter(C=>C.depth>0.05);if(!L.length)return false;const A=new Float32Array(32),B=new Float32Array(32);L.slice(0,8).forEach((C,i)=>{A.set([C.x,C.y,C.hl,C.hw],i*4);B.set([C.z-C.depth,Math.cos(C.h),Math.sin(C.h),C.z+0.25],i*4)});gl.uniform4fv(U.uMC,A);gl.uniform4fv(U.uMC2,B);return true}
+function pitUniforms(fac){const L=(fac?FAC.cut:[]).concat(UCUT.list.filter(C=>C.depth>0.05));if(!L.length)return false;const A=new Float32Array(32),B=new Float32Array(32);L.slice(0,8).forEach((C,i)=>{A.set([C.x,C.y,C.hl,C.hw],i*4);B.set([C.z-C.depth,Math.cos(C.h),Math.sin(C.h),C.z+0.25],i*4)});gl.uniform4fv(U.uMC,A);gl.uniform4fv(U.uMC2,B);return true}
 function ucutHydrant(o){const e=[...edgesNear(o.x,o.y,20)][0];if(!e)return;const p=eProj(e,o.x,o.y);const C=ucutMake(e,p.u,"hydrant");C.x=o.x;C.y=o.y;C.z=groundAt(o.x,o.y).h||0;UCUT.list.push(C);toast("💦 You knocked over a fire hydrant: it's gushing! The water department will shut it off")}
 /* drawing: the crew's kit (worksite models), the hole's walls and floor, the pipe, the dirt pile, the water */
 function ucutDraw(ex,ey){const t=performance.now()/1000;
@@ -9798,7 +9860,7 @@ function navPlaces(){const L=[],add=(name,sub,x,y,h,ic)=>{if(x==null||!isFinite(
   if(W2)try{if(STARTS.harbor)add("Harbor Point","City · the new downtown of towers",STARTS.harbor.x,STARTS.harbor.y,STARTS.harbor.h,"🏙️");
     if(STARTS.city)add("Downtown Westport","City · Main St",STARTS.city.x,STARTS.city.y,STARTS.city.h,"🏙️");
     {const [x,y]=hvW(HV.stand[0],HV.stand[1]);add("Harbor Crest Hotel & Casino","Hotel · valet, casino with slots, blackjack and roulette · Capitol Ave",x,y,0,"🏨");L[L.length-1].kw="casino valet hotel"}
-    {const S=SITES.find(q=>q.k==="ugarage");if(S)add("Exchange Plaza Garage","Underground parking · entrance on Exchange St",S.cx+38.5,S.cy-75,0,"🅿️")}}catch(e){}
+    {const S=SITES.find(q=>q.k==="ugarage");if(S)add("Exchange Plaza Garage","Underground parking · entrance on Exchange St",S.cx+38.5,S.cy-75,0,"🅿️")}}catch(e){}try{for(const F of FAC.list)add(F.name,F.toll?"Toll plaza · cash or E-ZPass":F.key==="rest"?"Rest area · restrooms, vending, picnic area":"Weigh station · trucks",F.x,F.y,0,F.toll?"🛣️":F.key==="rest"?"🛋️":"⚖️")}catch(e){}
   if(W2)try{const NM={b_corner_cafe:["Corner Café","Café","☕"],b_clothing_boutique:["Boutique","Clothing","👗"],b_electronics_store:["Electronics store","Electronics","📱"],b_neighborhood_market:["Corner market","Groceries","🛒"],b_pharmacy:["Pharmacy","Pharmacy","💊"],b_bakery:["Bakery","Bakery","🥐"],b_restaurant:["Restaurant","Restaurant","🍽️"],b_auto_parts_shop:["Auto parts","Auto parts","🔩"],lk_market:["Corner market","Groceries","🛒"],lk_strip:["Shops","Shopping","🛍️"]};
     const seen=new Set();for(const o of W2P){const n=NM[o.k];if(!n||!inCity(o.x,o.y))continue;const f=navSnap({x:o.x,y:o.y,h:0}),nm=`${n[0]} · ${f?f.e.name:"downtown"}`;if(seen.has(nm))continue;seen.add(nm);add(nm,`${o.x>1000?"Fairhaven":"Westport"} downtown · street parking`,o.x,o.y,0,n[2])}}catch(e){}
   return L.sort((a,b)=>a.d-b.d)}
@@ -14514,7 +14576,7 @@ function rkBuild(drive,lot,pad){const B={P:[],N:[],I:[],C:[]},cell=new Set(),K=(
       const ar=(xs[1]-xs[0])*(ys[2]-ys[0])-(xs[2]-xs[0])*(ys[1]-ys[0]);if(Math.abs(ar)<1e-6)continue;
       for(let x=x0;x<=x1;x++)for(let y=y0;y<=y1;y++){const px=x+0.5,py=y+0.5,w0=((xs[1]-px)*(ys[2]-py)-(xs[2]-px)*(ys[1]-py))/ar,w1=((xs[2]-px)*(ys[0]-py)-(xs[0]-px)*(ys[2]-py))/ar,w2=1-w0-w1;if(w0>-0.15&&w1>-0.15&&w2>-0.15)cell.add(K(px,py))}}}
   let sink=0;const push=(pts,uv,nr)=>{const k=B.P.length/3;for(let i=0;i<pts.length;i++){B.P.push(pts[i][0],pts[i][2]-sink,-pts[i][1]);B.N.push(nr[i][0],nr[i][1],nr[i][2]);B.C.push(uv[i][0],uv[i][1],0)}return k};
-  for(const e of EDGES){e.rkH=null;if(e.n<1||e.T.col==="d"||e.T.dirt)continue;const city=!!e.T.kerb,fw=!!e.T.rumble,rural=!city&&!fw&&e.T.col==="h"&&e.type!=="ramp"&&!/sd|svc|service/.test(e.type);if(!city&&!fw&&!rural)continue;if(KITW&&e.kit&&fw&&!city)continue;sink=0;   /* a kit street's own pieces draw its kerbs and sidewalks: this copy (kept for the kerb heights) goes out of sight under them (on an overpass, where the median opens, it cut across the lanes as a slab) */   /* revamp: the kit's freeways and ramps have their own embankments (this strip ran across the street at every diamond interchange, where a ramp's first stretch crosses to the junction's middle) */
+  for(const e of EDGES){e.rkH=null;if(e.site||e.n<1||e.T.col==="d"||e.T.dirt)continue;const city=!!e.T.kerb,fw=!!e.T.rumble,rural=!city&&!fw&&e.T.col==="h"&&e.type!=="ramp"&&!/sd|svc|service/.test(e.type);if(!city&&!fw&&!rural)continue;if(KITW&&e.kit&&fw&&!city)continue;sink=0;   /* a kit street's own pieces draw its kerbs and sidewalks: this copy (kept for the kerb heights) goes out of sight under them (on an overpass, where the median opens, it cut across the lanes as a slab) */   /* revamp: the kit's freeways and ramps have their own embankments (this strip ran across the street at every diamond interchange, where a ramp's first stretch crosses to the junction's middle) */
     /* v363: city sidewalks run right up to the crossing street's kerb line, so the corners are filled and both streets' sidewalks meet (they used to stop at the
        junction's turning radius, leaving a bare gap at every side street). The corner and the crosswalk band stay flush, a kerb ramp beyond them */
     const wt=end=>{const n=end===0?e.a:e.b,kt=kerbTrim(e,end);if(!city||n.kind!=="x"||!n.legs)return [kt,kt];const me_=n.legs.find(l=>l.e===e&&l.end===end);if(!me_)return [kt,kt];let hp=0,wp=0;
@@ -14681,7 +14743,8 @@ function kitDraw(){if(!KITW&&!KITOLD)return false;kitLoad();if(!KIT.m)return KIT
   if(KIT.tex){gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,KIT.tex);const wet=st.surface==="wet";mat(st.surface==="snow"?[1.2,1.22,1.25]:wet?[0.86,0.86,0.89]:[1,1,1],null,wet?0.5:0.12,wet?60:20,1,6);if(U.uWetT)gl.uniform1f(U.uWetT,1)}else mat([0.3,0.3,0.3],null,0.1,20);
   if(KITOLD&&U.uMC&&MCUT.length){const ex=LAST_EYE?LAST_EYE[0]:car.px,ey=LAST_EYE?-LAST_EYE[2]:car.py,L=MCUT.map(c=>[Math.max(0,Math.abs(c.x-ex)-c.hx)+Math.max(0,Math.abs(c.y-ey)-c.hy),c]).sort((a,b)=>a[0]-b[0]).slice(0,8),A=new Float32Array(32),B=new Float32Array(32);
     L.forEach(([d,c],i)=>{if(d>400)return;A.set([c.x,c.y,c.hx,c.hy],i*4);B[i*4]=c.z});gl.uniform4fv(U.uMC,A);gl.uniform4fv(U.uMC2,B);gl.uniform1f(U.uMCn,1)}
-  draw(KIT.m);if(U.uWetT)gl.uniform1f(U.uWetT,0);if(U.uMCn&&!KITW)gl.uniform1f(U.uMCn,0);return true}
+  if(KITW&&U.uMC&&FAC.cut.length){pitUniforms(true);gl.uniform1f(U.uMCn,1)}   /* revamp: the toll plaza's closed stretch of carriageway is cut out of the kit road (only the kit: then back to just the crews' holes) */
+  draw(KIT.m);if(KITW&&U.uMC&&FAC.cut.length)gl.uniform1f(U.uMCn,pitUniforms()?1:0);if(U.uWetT)gl.uniform1f(U.uWetT,0);if(U.uMCn&&!KITW)gl.uniform1f(U.uMCn,0);return true}
 /* v38.1: where the kit's raised median is cut away (Michigan-left crossovers and their U-turn bays): axis-aligned boxes, built once after the network */
 const MCUT=[];let LAST_EYE=null;function mcutBuild(){MCUT.length=0;const box=(P,z)=>{const xs=P.map(p=>p[0]),ys=P.map(p=>p[1]);MCUT.push({x:(Math.min(...xs)+Math.max(...xs))/2,y:(Math.min(...ys)+Math.max(...ys))/2,hx:(Math.max(...xs)-Math.min(...xs))/2,hy:(Math.max(...ys)-Math.min(...ys))/2,z})};
   for(const n of NODES)if(n.xo){const c=Math.cos(n.xo.h),s_=Math.sin(n.xo.h),a=n.xo.len/2,w=n.xo.w/2+0.3;box([[n.x+c*a-s_*w,n.y+s_*a+c*w],[n.x-c*a+s_*w,n.y-s_*a-c*w],[n.x+c*a+s_*w,n.y+s_*a-c*w],[n.x-c*a-s_*w,n.y-s_*a+c*w]],n.z||0)}
@@ -14882,7 +14945,7 @@ function buildWorld(){try{mtnBuild()}catch(e){console.error(e)}try{gridSites()}c
   const JN={p:{P:[],N:[],I:[],C:[],jk:4},k:M_(),w:M_()};   /* (the paved part carries road-kit texture coordinates: asphalt like the roads round it) */
   const road={c:M_(),h:M_(),d:M_()},wear={c:M_(),h:M_(),d:M_()},bikeL=M_(),white=M_(),yellow=M_(),kerb=M_(),walk=M_(),rumble=M_(),zebra=M_(),stopL=M_(),green=M_();
   road.c.C=[];road.h.C=[];road.c.jk=4;road.h.jk=7;walk.C=[];walk.kind=5;const mfC=m=>meshFrom(m.P,m.N,m.I,m.C&&m.C.length===m.P.length?m.C:undefined);
-  for(const e of EDGES){if(KITW&&e.kit)continue;   /* revamp: in the kit world only the roads with no kit piece (the airport's) are generated */const R=road[e.T.col],u0=e.p0,u1=e.L-e.p1,nL=e.n*LANE,sd=e.side,tp=!!e.tp;
+  for(const e of EDGES){if(KITW&&e.kit||e.site)continue;   /* revamp: in the kit world only the roads with no kit piece (the airport's) are generated */const R=road[e.T.col],u0=e.p0,u1=e.L-e.p1,nL=e.n*LANE,sd=e.side,tp=!!e.tp;
     const m2=tp?(u=>mAt(e,u)/2):e.m/2,F=f=>tp?f:f(0),M2=u=>tp?m2(u):m2;   // sideways positions follow the median where it tapers
     const mu0=tp?e.tp[0]+8:0;   // where a tapering median is wide enough for kerbs and grass
     RKY={xway:0.006,blvd:0.0045,ave:0.003,art:0.003,ramp:0}[e.type]??0.0015;RKE=u=>(e.T.col==="c"?1:e.type==="xway"?2:3)*10000+Math.min(9,e.n)*1000+Math.round((clamp(M2(u),-19.9,79)+20)*10);
@@ -15264,7 +15327,7 @@ const W2_FP={sig_c4:[-0.3,0.3,-0.3,0.3],sig_c3:[-0.3,0.3,-0.3,0.3],cam_mast:[-0.
   t_ornamental_tree:[-1.5,1.8,-1.8,1.7],f_mcdonalds:[-22.5,22.5,-22.5,24.5],f_burger_king:[-23.5,23.5,-22.5,24.5],f_wendys:[-22,22,-22,24],f_taco_bell:[-21.5,21.5,-22,24],f_chick_fil_a:[-23.5,23.5,-23.5,25.5],f_kfc:[-22,22,-22.5,24.5],t_palm:[-4.6,4.6,-4.6,4.6],t_pine_small:[-1.8,1.8,-1.7,1.7],t_pine_tall:[-3.8,3.8,-3.7,3.7]};
 const W2P=[];       // placed copies: {k, x, y, a (the way the front faces), z}
 // put a model down facing heading a; it also blocks that ground for anything placed later
-function w2Put(k,x,y,a,z){const f=W2_FP[k];if(!f)return null;if(W2&&inMall(x,y,15))return {k,x,y,a,z:0,off:1};const o={k,x,y,a,z:z??hillZ(x,y)};W2P.push(o);if(k.startsWith("lk_")){const q=lkPut(k,x,y,a,o.z);if(q)o.z=q.z}if(k[0]==="b"||k[0]==="f"||k[0]==="l")BLD_LIST.push([x,y,Math.max(-f[0],f[1],-f[2],f[3]),Math.max(-f[0],f[1],-f[2],f[3])]);return o}
+function w2Put(k,x,y,a,z){const f=W2_FP[k];if(!f)return null;if(W2&&inMall(x,y,15)||FAC.list.length&&SITES.some(S=>S.fac&&siteIn(x,y,6)===S))return {k,x,y,a,z:0,off:1};const o={k,x,y,a,z:z??hillZ(x,y)};W2P.push(o);if(k.startsWith("lk_")){const q=lkPut(k,x,y,a,o.z);if(q)o.z=q.z}if(k[0]==="b"||k[0]==="f"||k[0]==="l")BLD_LIST.push([x,y,Math.max(-f[0],f[1],-f[2],f[3]),Math.max(-f[0],f[1],-f[2],f[3])]);return o}
 // is this circle clear of every model already placed?
 function w2Free(x,y,r){if(RAILK&&railD(x,y)<r+7)return false;for(const o of W2P){const f=W2_FP[o.k],R=Math.max(-f[0],f[1],-f[2],f[3]);if(Math.hypot(o.x-x,o.y-y)<R+r)return false}return true}
 // local model point -> world: front (+z) along heading a, +x to its left, +y up
@@ -15427,7 +15490,7 @@ function worldScenery(){CUTO.clear();W2P.length=0;LKP.length=0;LK.sky=0;LK.used=
   if(typeof W2_RB!=="undefined"&&W2)for(const b of W2_RB)if(!b.cul&&b.R>=20){SL.list.push({k:"sl_double",x:b.x,y:b.y,z:hillZ(b.x,b.y),h:(b.x*0.013+b.y*0.007)%Math.PI});collAdd({t:"c",x:b.x,y:b.y,r:0.2,what:"a streetlight"})}   // a double-arm light on each big roundabout's island
   const B=(m,x,y,z0,h,w,d,a)=>boxInto(m,x,z0+h/2,-y,w,h,d,a||0);
   const TE=(m,e,dir,s,o,z0,h,ls,lo)=>{const p=fpt(e,dir,s,o),zz=e.hz?ez(e,dir>0?s:e.L-s):0;boxInto(m,p[0],z0+zz+h/2,-p[1],ls,h,lo,p[2]);return p};
-  const treeAt=(x,y,hb,big)=>{const hgt=(big?7:5)+r()*(big?9:3.5),rad=(big?2:1.5)+r()*(big?2:1.1),seg=7,z=-y;if(treeOnRoad(x,y))return;TREEP.set(Math.round(x*2)+","+Math.round(y*2),{h:hgt,r:rad,g:hb});
+  const treeAt=(x,y,hb,big)=>{const hgt=(big?7:5)+r()*(big?9:3.5),rad=(big?2:1.5)+r()*(big?2:1.1),seg=7,z=-y;if(treeOnRoad(x,y)||FAC.list.length&&SITES.some(S=>S.fac&&siteIn(x,y,8)===S))return;TREEP.set(Math.round(x*2)+","+Math.round(y*2),{h:hgt,r:rad,g:hb});
     for(let i=0;i<seg;i++){const a0=i/seg*Math.PI*2,a1=(i+1)/seg*Math.PI*2,c0=[Math.cos(a0),Math.sin(a0)],c1=[Math.cos(a1),Math.sin(a1)];
       const b=tree.P.length/3;tree.P.push(x,hgt+hb,z,x+c0[0]*rad,hgt*0.28+hb,z+c0[1]*rad,x+c1[0]*rad,hgt*0.28+hb,z+c1[1]*rad);
       tree.N.push(...norm([(c0[0]+c1[0])/2,0.5,(c0[1]+c1[1])/2]),...norm([c0[0],0.5,c0[1]]),...norm([c1[0],0.5,c1[1]]));tree.I.push(b,b+2,b+1)}
@@ -15580,7 +15643,7 @@ if(!rectFree(k,x,y,fa))return false;w2Put(k,x,y,fa,0);return true};
     if(h>48){B(bld[mi],x,y,0,15,w,d);B(bld[(mi+2)%5],x,y,15,h-15,w*0.72,d*0.72);B(roofs,x,y,h,2.5,w*0.3,d*0.3)}else{B(bld[mi],x,y,0,h,w,d);B(roofs,x,y,h,0.6,w*0.92,d*0.92)}
     collAdd({t:"b",x,y,h:0,hl:w/2,hw:d/2});BLD_LIST.push([x,y,w/2,d/2])}}
   // ---- along every road: lamps, street trees, houses in the subdivisions, trees in the boulevard medians
-  for(const e of EDGES){const W=hwOf(e),k0=kerbTrim(e,0)+6,k1=e.L-kerbTrim(e,1)-6,T=e.T;if(k1<=k0)continue;
+  for(const e of EDGES){if(e.site)continue;const W=hwOf(e),k0=kerbTrim(e,0)+6,k1=e.L-kerbTrim(e,1)-6,T=e.T;if(k1<=k0)continue;
     if(e.type==="ave"||e.type==="st"){for(let u=k0+22;u<k1-6;u+=72)for(const sd of [1,-1]){   // benches, bins and bike racks along the downtown walks
         const p=ePt(e,u,sd*(W+T.walk-0.7)),q=ePt(e,u+3.2,sd*(W+T.walk-0.6));if(clear(p[0],p[1],0.6)){const a=p[2];B(furn,p[0],p[1],0.42,0.06,1.8,0.5,a);B(furn,p[0]+Math.cos(a+Math.PI/2)*sd*0.25,p[1]+Math.sin(a+Math.PI/2)*sd*0.25,0.45,0.45,1.8,0.06,a);
           for(const k of [-0.8,0.8])B(furn,p[0]+Math.cos(a)*k,p[1]+Math.sin(a)*k,0,0.42,0.06,0.45,a);collAdd({t:"b",x:p[0],y:p[1],h:a,hl:0.9,hw:0.3,z0:-0.3,z1:1,what:"a bench"})}
@@ -15787,7 +15850,7 @@ if(!rectFree(k,x,y,fa))return false;w2Put(k,x,y,fa,0);return true};
     for(let k=0;k<5;k++){const a=k/5*Math.PI*2+0.4,rr=ri*0.55;treeAt(b.x+Math.cos(a)*rr,b.y+Math.sin(a)*rr,z+0.16,false)}collAdd({t:"c",x:b.x,y:b.y,r:ri-0.2,z0:z-0.5,z1:z+3,what:"the roundabout island"})}
   SCN.rbI=W2_RB.length?{k:meshFrom(rbK.P,rbK.N,rbK.I),g:meshFrom(rbG.P,rbG.N,rbG.I)}:null;
   // ---- asphalt repairs and sealed cracks
-  for(const e of EDGES){if(e.T.dirt)continue;const u0=e.r0+4,u1=e.L-e.r1-4;for(let u=u0+r()*20;u<u1;u+=14+r()*36){const t=(r()-0.5)*2*(e.m/2+e.n*LANE),k=r();if(e.m>0&&Math.abs(t)<e.m/2+0.5)continue;
+  for(const e of EDGES){if(e.T.dirt||e.site)continue;const u0=e.r0+4,u1=e.L-e.r1-4;for(let u=u0+r()*20;u<u1;u+=14+r()*36){const t=(r()-0.5)*2*(e.m/2+e.n*LANE),k=r();if(e.m>0&&Math.abs(t)<e.m/2+0.5)continue;
     const zz=e.hz?ez(e,u):0;if(k<0.22){const len=2+r()*7,wid=1+r()*2.6,p=ePt(e,u,t);boxInto(r()<0.6?patchD:patchL,p[0],0.0015+zz,-p[1],len,0.003,wid,p[2])}
     else if(k<(e.T.col==="c"?0.75:0.5)){let uu=u,tt=t,ang=(r()-0.5)*1.2;for(let n=0;n<4+r()*6;n++){const L_=0.6+r()*1.4,p=ePt(e,uu+Math.cos(ang)*L_/2,tt+Math.sin(ang)*L_/2);
       boxInto(crack,p[0],0.0025+zz,-p[1],Math.abs(Math.cos(ang))*L_+0.05,0.002,Math.abs(Math.sin(ang))*L_+0.05,p[2]);uu+=Math.cos(ang)*L_;tt+=Math.sin(ang)*L_;ang+=(r()-0.5)*1.1}}}}
@@ -24049,7 +24112,7 @@ function mallDraw(night){if(!MALL.m){if(!MALL.busy&&(MALL.fail||0)<3&&Math.hypot
    ramps, the helix): the ground under you is the layer nearest your height, so you can drive down the ramps and round the helix.
    Their walls and columns are solid boxes; the ramp openings are cut out of the land and the downtown slab. Loaded within 1.6 km */
 var SITE_ON=false;
-function siteGround(x,y){for(const S of SITES){const g=S.g;if(!g)continue;const X=x-S.cx,Z=S.cy-y,fi=(X-g.x0)/g.s,fj=(Z-g.z0)/g.s,i=Math.floor(fi),j=Math.floor(fj);if(i<0||j<0||i>=g.w||j>=g.h)continue;
+function siteGround(x,y){for(const S of SITES){const g=S.g;if(!g)continue;const [X,Z]=siteXZ(S,x,y),fi=(X-g.x0)/g.s,fj=(Z-g.z0)/g.s,i=Math.floor(fi),j=Math.floor(fj);if(i<0||j<0||i>=g.w||j>=g.h)continue;
   const ref=GREF-S.z,W_=g.w,H_=g.h,D=g.d;let best=null,bd=1e9,any=false;for(let L=0;L<g.L;L++){const v=D[(L*H_+j)*W_+i];if(v===-32768)continue;any=true;const h=v/100;if(h>ref+1.2)continue;const dd=h<=ref+0.75?ref-h:(h-ref)*4+3;if(dd<bd){bd=dd;best=h}}
   if(best!==null&&ref<-1&&best<ref-2.0)best=null;   /* (2 m, not 1: a jump or a bump lifts you a metre off your floor, and it must still be your floor; the next floor down is 3.6 m) */   /* underground there is nowhere to drop more than a metre (the floors join by ramps): the edge of a helix or a floor is a kerb, not a cliff */
   if(best===null){if(ref<-1){let nb=null,nd=1e9;for(let r=1;r<=8&&nb===null;r++)for(let dj=-r;dj<=r;dj++)for(let di=-r;di<=r;di++){if(Math.max(Math.abs(di),Math.abs(dj))!==r)continue;const ii=i+di,jj=j+dj;if(ii<0||jj<0||ii>=W_||jj>=H_)continue;for(let L=0;L<g.L;L++){const v=D[(L*H_+jj)*W_+ii];if(v===-32768)continue;const h=v/100,q=Math.abs(h-ref);if(h<=ref+1.2&&h>=ref-1.0&&q<nd){nd=q;nb=h}}}return {h:S.z+(nb??ref),mu:1.0,kind:"pad",site:S}}continue}   /* underground with no floor at your level (a gap between floor cells, or past the edge of a floor): keep your height, the walls stop you. (It used to sink you 0.5 m a step, which fell for ever) */
@@ -24070,14 +24133,14 @@ function siteLoad(S){if(S.busy||S.m)return;S.busy=true;
   txFetch("props/site/"+S.k+".json").then(d=>{const L=[],ox=S.cx,oz=-S.cy;S.tex=d.tex.map(t=>txTex(t.u,t.clamp));
     for(const [mi,chs] of Object.entries(d.m)){const M=d.mats[+mi],G_={m:M,chunks:[],dd:/floor|asphalt|concrete|paint|stripe|line|marking|carpet/i.test(M.n)?700:2400};
       for(const ch of chs){const p=b64(ch.p,Int16Array),n=b64(ch.n,Int8Array),idx=b64(ch.i,Uint16Array),uv=ch.t?b64(ch.t,Int16Array):null,k=ch.k,o=ch.o,nv=p.length/3,P=new Float32Array(nv*3),N=new Float32Array(nv*3),C=new Float32Array(nv*3);const mn=[1e9,1e9,1e9],mx=[-1e9,-1e9,-1e9];
-        for(let v=0;v<nv;v++){const x=p[v*3]/k+o[0]+ox,y=p[v*3+1]/k+o[1]+S.z,z=p[v*3+2]/k+o[2]+oz;P[v*3]=x;P[v*3+1]=y;P[v*3+2]=z;N[v*3]=n[v*3]/127;N[v*3+1]=n[v*3+1]/127;N[v*3+2]=n[v*3+2]/127;
+        const ca=Math.cos(S.a||0),sa=Math.sin(S.a||0);for(let v=0;v<nv;v++){const X=p[v*3]/k+o[0],Z_=p[v*3+2]/k+o[2],x=S.cx+X*ca+Z_*sa,y=p[v*3+1]/k+o[1]+S.z,z=-(S.cy+X*sa-Z_*ca);P[v*3]=x;P[v*3+1]=y;P[v*3+2]=z;const nx=n[v*3]/127,nz=n[v*3+2]/127;N[v*3]=nx*ca+nz*sa;N[v*3+1]=n[v*3+1]/127;N[v*3+2]=-(nx*sa-nz*ca);
           if(uv){C[v*3]=uv[v*2]/ch.ts;C[v*3+1]=uv[v*2+1]/ch.ts}else{C[v*3]=M.f[0];C[v*3+1]=M.f[1];C[v*3+2]=M.f[2]}
           if(x<mn[0])mn[0]=x;if(y<mn[1])mn[1]=y;if(z<mn[2])mn[2]=z;if(x>mx[0])mx[0]=x;if(y>mx[1])mx[1]=y;if(z>mx[2])mx[2]=z}
         const m=upload(P,N,idx,C);m.c=[0,1,2].map(a=>(mn[a]+mx[a])/2);m.r=Math.hypot(mx[0]-m.c[0],mx[1]-m.c[1],mx[2]-m.c[2]);G_.chunks.push(m)}
       L.push(G_)}
     L.sort((a,b)=>(a.m.a==="BLEND"&&a.m.t<0)-(b.m.a==="BLEND"&&b.m.t<0));
     const g=d.grid;S.g={x0:g.x0,z0:g.z0,s:g.s,w:g.w,h:g.h,L:g.L,d:b64(g.d,Int16Array)};SITE_ON=true;
-    if(!S.coll){S.coll=true;for(const [X0,X1,Z0,Z1,Y0,Y1] of siteWallsClip(S.g,d.walls)){const o={t:"b",x:S.cx+(X0+X1)/2,y:S.cy-(Z0+Z1)/2,h:0,hl:(X1-X0)/2,hw:(Z1-Z0)/2,z0:S.z+Y0,z1:S.z+Y1,what:"a wall"};collAdd(o);COLL_KEEP.push(o)}}
+    if(!S.coll){S.coll=true;for(const [X0,X1,Z0,Z1,Y0,Y1] of siteWallsClip(S.g,d.walls)){const Xc=(X0+X1)/2,Zc=(Z0+Z1)/2,ca=Math.cos(S.a||0),sa=Math.sin(S.a||0),o={t:"b",x:S.cx+Xc*ca+Zc*sa,y:S.cy+Xc*sa-Zc*ca,h:S.a||0,hl:(X1-X0)/2,hw:(Z1-Z0)/2,z0:S.z+Y0,z1:S.z+Y1,what:"a wall"};collAdd(o);COLL_KEEP.push(o)}}
     S.m=L;S.busy=false;if(S.park)try{siteParked(S)}catch(e){console.error(e)}}).catch(e=>{S.busy=false;S.fail=(S.fail||0)+1;console.warn("site",S.k,e)})}
 /* the garage's stalls (from the pack's inventory): about half of them taken */
 function siteParked(S){if(S.parked)return;S.parked=true;const L=S.stalls||[];for(const [lv,X,Z,hd] of L){if(Math.random()>0.55)continue;const x=S.cx+X,y=S.cy-Z;GREF=S.z+(lv===2?-7.2:-3.6)+0.5;const g=groundAt(x,y);GREF=car.zb||0;
@@ -25307,7 +25370,7 @@ function revMatchShift(ng,og){const H=car.hyb,D=DRIVES[st.trim],G=D.gears;if(!H.
   if(inp.thr>0.3){H.rpm=Math.max(H.rpm,rpmT*0.9);return}OWN.pj={d:Math.max(0,rpmT-H.rpm)}}
 function lurchTick(){const J=OWN.pj;if(!J||manClutchIn())return;OWN.pj=null;if(J.d<900)return;const k=Math.min(1.4,J.d/3500);car.vx-=Math.sign(car.vx)*k;try{haptic(120,0.6)}catch(e){}beep(120,0.12,"sawtooth",0.15);if(!OWN.lrSaid){OWN.lrSaid=1;carMsg("Lurch! Blip the throttle while the clutch is in to match the revs on a downshift")}}
 // ---- the tick (once a frame, from the safety tick) and the daily jobs
-function ownTick(dt){if(!st.started)return;try{cwTick(dt);dirtTick(dt)}catch(e){console.error(e)}try{if(CW._d!==GT.day){if(CW._d!==undefined)ggDaily();CW._d=GT.day}}catch(e){}try{tcamTick(dt)}catch(e){console.error(e)}try{aucTick(dt)}catch(e){console.error(e)}try{heatTick(dt)}catch(e){}try{brakeHeatTick(dt)}catch(e){}try{alignTick(dt)}catch(e){}try{thiefTick(dt)}catch(e){}try{alarmTick(dt)}catch(e){}try{nearMissTick(dt)}catch(e){}try{insTick(dt)}catch(e){}try{otaTick(dt)}catch(e){}try{recallTick(dt)}catch(e){}try{offTick(dt)}catch(e){}try{lurchTick()}catch(e){}try{nvDraw()}catch(e){}try{airTick(dt)}catch(e){}try{tollTick(dt)}catch(e){console.error(e)}try{valetTick(dt)}catch(e){console.error(e)}try{orTick()}catch(e){}
+function ownTick(dt){if(!st.started)return;try{cwTick(dt);dirtTick(dt)}catch(e){console.error(e)}try{if(CW._d!==GT.day){if(CW._d!==undefined)ggDaily();CW._d=GT.day}}catch(e){}try{tcamTick(dt)}catch(e){console.error(e)}try{aucTick(dt)}catch(e){console.error(e)}try{heatTick(dt)}catch(e){}try{brakeHeatTick(dt)}catch(e){}try{alignTick(dt)}catch(e){}try{thiefTick(dt)}catch(e){}try{alarmTick(dt)}catch(e){}try{nearMissTick(dt)}catch(e){}try{insTick(dt)}catch(e){}try{otaTick(dt)}catch(e){}try{recallTick(dt)}catch(e){}try{offTick(dt)}catch(e){}try{lurchTick()}catch(e){}try{nvDraw()}catch(e){}try{airTick(dt)}catch(e){}try{tollTick(dt)}catch(e){console.error(e)}try{facTick(dt)}catch(e){console.error(e)}try{valetTick(dt)}catch(e){console.error(e)}try{orTick()}catch(e){}
   if(!OWN.otaApplied){OWN.otaApplied=1;otaApplyAll()}
   if(OWN.recEff&&OWN.recEff.hv&&sys.fuel==="plug"){const T_=TRIMS[st.trim],H_=car.hyb;if(!T_.plug&&H_.soc>=0.8){sys.fuel=null;sys.hose=null;carMsg("🔋 Charging stopped at 80% (open recall: high-voltage battery software)")}}
   const d=GT.day||1;if(d!==OWN.day){if(OWN.day){try{otaDayTick()}catch(e){}try{recallDayTick()}catch(e){}}OWN.day=d;recallFx()}
@@ -25343,6 +25406,18 @@ function tollInto(){const e=TOLL.e;if(!e)return;const c0=fpt(e,1,TOLL.s,0);if((c
     dBox("tollR",mx-Math.cos(a[2])*1,my-Math.sin(a[2])*1,g+5.3,10,0.45,w,a[2]);   // canopy
     for(let i=0;i<e.n;i++){const p=fpt(e,dir,sP-4.8,(lo+i)*LANE),cash=i===0;dBox(cash?"cash":"ezp",p[0],p[1],g+4.75,0.15,0.5,1.7,p[2]);
       if(cash){const op=(TOLL.gate[dir]||0)>0,pv=fpt(e,dir,sP+1.5,(lo-0.5)*LANE+0.55),mid=fpt(e,dir,sP+1.5,lo*LANE);if(op)dBox("tArmR",pv[0],pv[1],g+1.0,0.08,2.6,0.08,p[2]);else{dBox("tArmR",mid[0],mid[1],g+0.95,0.09,0.1,2.9,p[2]);dBox("tArmW",mid[0],mid[1],g+0.95,0.095,0.1,0.6,p[2])}}}}}
+/* revamp: the toll plaza on I-38 (the owner's model): stop at a booth and pay cash, or roll through with E-ZPass; without a tag a toll-by-plate bill
+   comes in the mail. Also a word as you pull into the rest area or the weigh station */
+function facTick(dt){if(st.walk||!FAC.list.length)return;for(const F of FAC.list){const S=SITES.find(q=>q.fac===F.key);if(!S||Math.abs(car.px-S.cx)>400||Math.abs(car.py-S.cy)>400){F.prevZ=undefined;continue}
+  const [X,Z]=siteXZ(S,car.px,car.py),inside=X>S.x0&&X<S.x1&&Z>S.z0&&Z<S.z1,sp=Math.abs(car.vx);
+  if(inside&&!F.said){F.said=1;toast(F.toll?`🛣️ ${F.name} · $${TOLL.fee.toFixed(2)} · stop at a booth to pay cash, or keep rolling with E-ZPass${OWN.tag?" (you have a tag)":""}`:F.key==="rest"?`🛋️ ${F.name}: restrooms, vending, picnic shelter and parking for cars and trucks`:`⚖️ ${F.name}: trucks must enter; cars use the bypass lane`)}
+  if(!inside&&Z>S.z1+40)F.said=0;
+  if(!F.toll)continue;if(Math.abs(X)<14&&Z>0&&Z<14&&sp<0.5)F.stopT=(F.stopT||0)+dt;
+  const pz=F.prevZ;F.prevZ=Z;if(pz===undefined||!(pz>0&&Z<=0&&Math.abs(X)<16))continue;const fee=TOLL.fee*(TRL&&TRL.on?2:1);
+  if((F.stopT||0)>0.8){ECON.cash-=fee;bankTx(`Toll · ${F.name} (cash)`,-fee);bankSave();beep(880,.08,"sine",.15);toast(`🧾 Paid $${fee.toFixed(2)} cash. "Drive safe!"`)}
+  else if(OWN.tag){ECON.cash-=fee;bankTx(`E-ZPass toll · ${F.name}`,-fee);bankSave();beep(1320,.06,"sine",.12);toast(`E-ZPass: $${fee.toFixed(2)}`)}
+  else{const f=fee+5;toast(`📷 No E-ZPass and no stop at the booth: a toll-by-plate bill ($${f.toFixed(2)}) will be mailed to you`);setTimeout(()=>{ECON.cash-=f;bankTx(`Toll-by-plate invoice · ${F.name}`,-f);bankSave()},20000)}
+  F.stopT=0}}
 function tollTick(dt){tollSetup();const e=TOLL.e;if(!e)return;for(const d in TOLL.gate)if(TOLL.gate[d]>0)TOLL.gate[d]-=dt;if(st.walk)return;const M=me();if(!M||M.e!==e){TOLL.prev={};return}
   const dir=M.dir,ds=M.s-tollSp(dir),lane=clamp(Math.round(M.off/LANE)-loOf(e.n),0,e.n-1),sp=Math.abs(car.vx),axles=TRL.on?2:1,fee=TOLL.fee*axles,key=dir;
   if(ds>-700&&ds<-500&&!TOLL.said[key]){TOLL.said[key]=1;TOLL.paid[key]=false;toast(`🛣️ Toll plaza ahead · $${fee.toFixed(2)}${axles>1?" (with trailer)":""} · right lane CASH (stop at the booth), other lanes E-ZPass${OWN.tag?" (you have a tag)":" only"}`)}
