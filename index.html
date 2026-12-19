@@ -1719,6 +1719,12 @@ html body #drawer #tabBody .opt.bxsw.on::after{background:var(--gold)!important}
    codes and no secret. Remembered on the device, but checked against the list on every load, so deleting the line locks that person out.
    It keeps people out who weren't given a code; it isn't real security (the check runs in the browser) */
 (function(){try{if(!/^\/mission-strata(\/|$)/i.test(location.pathname)||!/github\.io$/.test(location.hostname))return;var K="gate2",P="strata-access:";
+  /* Discord login: fill these three in (Discord developer portal: the app's Client ID; Discord with Developer Mode on: right-click the server >
+     Copy Server ID, Server Settings > Roles > right-click the tester role > Copy Role ID), and add this page's address as an OAuth2 redirect.
+     Then the page asks people to log in with Discord and lets in only members of the server who have that role (the access codes stop being used).
+     The check uses Discord's own login, so nobody can pose as someone else; it still runs in the browser, and the files stay public on GitHub */
+  var DC={client:"",guild:"",role:""},DK="gateDC",RU=location.origin+location.pathname;
+  if(DC.client&&DC.guild&&DC.role)return dcGate();
   try{localStorage.removeItem("gate")}catch(e){}
   var css=document.createElement("style");css.textContent="body>*:not(#gateBox){visibility:hidden!important}#gateBox{position:fixed;inset:0;z-index:2147483647;display:flex!important;visibility:visible!important;opacity:1!important;align-items:center;justify-content:center;background:#0b0d10;font:16px system-ui,sans-serif;color:#e8e8e8}#gateBox *{visibility:visible!important}#gateBox form{background:#16191e;padding:28px 26px;border-radius:14px;width:320px;max-width:calc(100vw - 32px);box-sizing:border-box;text-align:center;box-shadow:0 10px 40px #0008}#gateBox h2{margin:0 0 6px;font-size:20px}#gateBox p{margin:0 0 16px;color:#9aa;font-size:14px}#gateBox label{display:block;text-align:left;font-size:13px;color:#9aa;margin:10px 0 4px}#gateBox input{width:100%;box-sizing:border-box;padding:11px 12px;border-radius:9px;border:1px solid #333;background:#0b0d10;color:#fff;font-size:17px}#gateBox input.code{letter-spacing:2px;text-align:center;text-transform:uppercase}#gateBox button{margin-top:16px;width:100%;padding:11px;border:0;border-radius:9px;background:#e8e8e8;color:#111;font-weight:600;font-size:15px;cursor:pointer}#gateBox button:disabled{opacity:.6}#gateBox .bad{color:#f77;font-size:13px;min-height:18px;margin-top:10px}#gateBox.wait form{display:none}";
   (document.head||document.documentElement).appendChild(css);
@@ -1735,7 +1741,31 @@ html body #drawer #tabBody .opt.bxsw.on::after{background:var(--gold)!important}
     f.addEventListener("submit",function(e){e.preventDefault();var u=nu(iu.value),c=nc(ic.value);if(!u||!c){b.textContent="Fill in both.";return}bt.disabled=true;
       Promise.all([sha(P+u+":"+c),list]).then(function(r){bt.disabled=false;var h=r[0],S=r[1];if(!S){b.textContent="Couldn't check your code. Check your connection and try again.";return}
         if(S[h]){try{localStorage.setItem(K,JSON.stringify({u:u,h:h}))}catch(e){}done(u)}else{b.textContent="That code doesn't match that Discord username.";ic.value="";ic.focus()}})})};
-  if(document.body)show();else document.addEventListener("DOMContentLoaded",function(){show()})}catch(e){}})();</script>
+  if(document.body)show();else document.addEventListener("DOMContentLoaded",function(){show()})
+  function dcGate(){
+    try{localStorage.removeItem(K)}catch(e){}
+    var css=document.createElement("style");css.textContent="body>*:not(#gateBox){visibility:hidden!important}#gateBox{position:fixed;inset:0;z-index:2147483647;display:flex!important;visibility:visible!important;align-items:center;justify-content:center;background:#0b0d10;font:16px system-ui,sans-serif;color:#e8e8e8}#gateBox *{visibility:visible!important}#gateBox .card{background:#16191e;padding:28px 26px;border-radius:14px;width:320px;max-width:calc(100vw - 32px);box-sizing:border-box;text-align:center;box-shadow:0 10px 40px #0008}#gateBox h2{margin:0 0 6px;font-size:20px}#gateBox p{margin:0 0 18px;color:#9aa;font-size:14px}#gateBox button{width:100%;padding:12px;border:0;border-radius:9px;background:#5865f2;color:#fff;font-weight:600;font-size:15px;cursor:pointer;min-height:44px}#gateBox .bad{color:#f77;font-size:13px;min-height:18px;margin-top:12px}#gateBox.wait .card{display:none}";
+    (document.head||document.documentElement).appendChild(css);
+    var d,done=function(u){try{window.STRATA_TESTER=u}catch(e){}if(d)d.remove();css.remove()};
+    var api=function(tok){return fetch("https://discord.com/api/v10/users/@me/guilds/"+DC.guild+"/member",{headers:{Authorization:"Bearer "+tok}}).then(function(r){
+      if(r.status===401)return {bad:"expired"};if(r.status===404||r.status===403)return {bad:"notin"};if(!r.ok)return {bad:"net"};return r.json().then(function(m){return (m.roles||[]).indexOf(DC.role)>=0?{ok:1,u:(m.user&&(m.user.global_name||m.user.username))||""}:{bad:"norole"}})}).catch(function(){return {bad:"net"}})};
+    var MSG={notin:"You're not in the Discord server. Join it first, then try again.",norole:"You don't have the tester role in the Discord server yet.",expired:"Your Discord login ran out. Log in again.",net:"Couldn't reach Discord. Check your connection and try again.",state:"That login didn't come from this page. Try again."};
+    var login=function(){var st=Math.random().toString(36).slice(2)+Date.now().toString(36);try{sessionStorage.setItem("dcState",st)}catch(e){}
+      location.href="https://discord.com/oauth2/authorize?client_id="+encodeURIComponent(DC.client)+"&response_type=token&redirect_uri="+encodeURIComponent(RU)+"&scope="+encodeURIComponent("identify guilds.members.read")+"&state="+st+"&prompt=none"};
+    var check=function(tok,exp){api(tok).then(function(r){if(r.ok){try{localStorage.setItem(DK,JSON.stringify({t:tok,e:exp}))}catch(e){}done(r.u);return}
+      try{localStorage.removeItem(DK)}catch(e){}if(r.bad==="net"&&mem)return done("");form(MSG[r.bad])})};
+    var form=function(m){d.className="";d.querySelector(".bad").textContent=m||""};
+    var mem=null;try{mem=JSON.parse(localStorage.getItem(DK)||"null")}catch(e){}
+    var h=new URLSearchParams(location.hash.slice(1)),tok=h.get("access_token"),err=h.get("error");
+    if(tok||err){var st=h.get("state"),want=null;try{want=sessionStorage.getItem("dcState");sessionStorage.removeItem("dcState")}catch(e){}history.replaceState(null,"",RU+location.search);
+      if(err)tok=null,mem=null;else if(!want||st!==want){tok=null;err="state"}}
+    var go=function(){d=document.createElement("div");d.id="gateBox";d.className="wait";d.innerHTML='<div class="card"><h2>Mission Strata</h2><p>Private test build for testers in the Discord server.</p><button type="button">Log in with Discord</button><div class="bad"></div></div>';
+      document.body.appendChild(d);d.querySelector("button").onclick=login;
+      ["keydown","keyup","keypress","pointerdown","mousedown","touchstart","wheel"].forEach(function(t){d.addEventListener(t,function(e){e.stopPropagation()})});
+      if(tok)check(tok,Date.now()+(+h.get("expires_in")||604800)*1000);else if(err)form(err==="state"?MSG.state:"Discord login was cancelled.");
+      else if(mem&&mem.t&&mem.e>Date.now()+60000)check(mem.t,mem.e);else{mem=null;form("")}};
+    if(document.body)go();else document.addEventListener("DOMContentLoaded",go)}
+}catch(e){}})();</script>
 <script data-boot>(function(){var p=0;window.__bootP=0;var t=setInterval(function(){if(window.__bootReal){clearInterval(t);return}p+=(0.7-p)*0.025;window.__bootP=p;var a=document.getElementById("bootArc"),n=document.getElementById("bootNeedle"),c=document.getElementById("bootPct");if(a)a.setAttribute("stroke-dasharray",(p*100).toFixed(1)+" 100");if(n)n.style.setProperty("--a",(-135+p*270)+"deg");if(c)c.textContent=String(Math.round(p*100))},120)})()</script>
 <div id="news">
   <div class="nc">
