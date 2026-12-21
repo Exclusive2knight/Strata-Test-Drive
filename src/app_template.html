@@ -826,7 +826,7 @@ body.ui2.sbOpen.pc #sensorBox{bottom:150px}
 #ph2 .oa .oaRng{font-weight:300;letter-spacing:-.02em;line-height:1}#ph2 .oa .oaRng small{color:var(--oaMut)}
 #ph2 .oa .oaEn{display:inline-flex;align-items:center;gap:4px;font-size:14px}
 #ph2 .oa .oaLine{display:flex;align-items:center;gap:8px}#ph2 .oa .oaLine.sp{justify-content:space-between}
-#ph2 .oa .oaCarW{position:relative;margin:0 -18px}#ph2 .oa canvas.oaCar{width:100%;height:100%;display:block;background:none;border-radius:0;margin:0}
+#ph2 .oa .oaCarW{position:relative;margin:0 -18px}#ph2 .oa canvas.oaCar{width:auto;max-width:100%;height:100%;display:block;margin:0 auto!important;background:none;border-radius:0;margin:0}
 #ph2 .oa .oaQuick{display:flex;gap:8px;justify-content:space-between}
 #ph2 .oa .oaCmd{flex:1;display:flex;flex-direction:column;align-items:center;gap:7px;border:0;background:var(--oaCard);border-radius:10px;padding:12px 4px;font-size:12px;transition:transform .12s,background .2s}
 #ph2 .oa .oaCmd:active{transform:scale(.94)}#ph2 .oa .oaBody>.oaCmd{flex:0 0 auto}
@@ -839,6 +839,7 @@ body.ui2.sbOpen.pc #sensorBox{bottom:150px}
 #ph2 .oa .oaSpin{width:18px;height:18px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:oaSp .7s linear infinite;display:block}
 @keyframes oaSp{to{transform:rotate(360deg)}}
 #ph2 .oa .oaRow{display:flex;align-items:center;gap:13px;width:100%;border:0;background:none;text-align:left;padding:12px 0;border-bottom:1px solid color-mix(in srgb,var(--oaMut) 18%,transparent)}
+#ph2 .oa.oaTight .oaRow{padding:6px 0;gap:10px}#ph2 .oa.oaTight .oaBody{gap:7px;padding-bottom:6px}#ph2 .oa.oaTight .oaCmd{padding:7px 4px;gap:4px}#ph2 .oa.oaTight .oaCmd.rnd i{width:42px;height:42px}#ph2 .oa.oaTight .oaCap{margin-top:2px}#ph2 .oa.oaTight .oaHd{margin-top:0}#ph2 .oa.oaTight .oaTabs{padding-bottom:16px}
 #ph2 .oa .oaRow span{flex:1;display:flex;flex-direction:column}#ph2 .oa .oaRow small{color:var(--oaMut);font-size:12px}#ph2 .oa .oaRow b{font-weight:500}
 #ph2 .oa .oaRow>i{color:var(--oaMut);display:grid;place-items:center}
 #ph2 .oa .oaCard{display:flex;flex-direction:column;gap:6px;width:100%;text-align:left;border:0;background:var(--oaCard);border-radius:12px;padding:13px}
@@ -13383,7 +13384,18 @@ function oaApp(){const B=oaBrand(),S=oaState();if(!B)return phHdr("Car")+`<div c
   const tabs=B.tabs.length&&!OA.sheet?`<nav class="oaTabs">${B.tabs.map(t=>`<button data-a="oat" data-v="${t}" class="${(OA.tab===t||t==="vehicle"&&!B.tabs.includes(OA.tab))?"on":""}">${oaSy({vehicle:"car",energy:"bolt",location:"pin",explore:"bulb",service:"wrench",account:"user"}[t],21)}<span>${t==="vehicle"?"Vehicle":t[0].toUpperCase()+t.slice(1)}</span></button>`).join("")}</nav>`:"";
   return `<div class="oa fam-${B.fam}${B.dark?" dk":""}" style="--oaBg:${B.bg};--oaInk:${B.ink};--oaMut:${B.mut};--oaCard:${B.card};--oaTint:${B.fam==="tesla"?"#3e6ae1":B.acc}"><div class="oaBody">${body}${B.fam!=="tesla"&&!OA.sheet&&OA.tab==="vehicle"?`<div class="oaFoot">${oaSy("shieldchk",12)} Vehicle status<button data-a="oas" data-v="status">Details</button></div>`:""}</div>${tabs}</div>`}
 /* the car picture and the location map in the app: the real 3D model of your car (three-quarter front), and the game map around it */
-function oaPaint(el){{const o=el.querySelector(".oa"),w=o&&o.parentElement?o.parentElement.clientWidth:0;if(o&&w){const z=Math.max(0.55,Math.min(1.25,w/300));if(Math.abs((+o.style.zoom||1)-z)>0.01){o.style.zoom=z;o.style.setProperty("--oaTop",(40/z).toFixed(1)+"px")}}}   /* v40: the app is laid out for a 300 px-wide screen; smaller phones (and the phone on a real phone) scale it down so nothing wraps or spills */
+var OA_FIT={};
+/* v40: the app is laid out for a 300 px-wide screen and scaled to the phone's width; the home page also fits on one screen with no scrolling
+   (the car picture gets shorter first, then everything shrinks a little). The fit is worked out once per phone size and car and reused,
+   so the app doesn't jump around while it refreshes */
+function oaFitApply(o,f){o.classList.toggle("oaTight",!!f.t);o.style.zoom=f.z;o.style.setProperty("--oaTop",(40/f.z).toFixed(1)+"px");const cw=o.querySelector(".oaCarW");if(cw&&f.ch)cw.style.height=f.ch+"px"}
+function oaPaint(el){{const o=el.querySelector(".oa"),P=o&&o.parentElement;if(o&&P&&P.clientWidth){const w=P.clientWidth,h=P.clientHeight,home=!OA.sheet,key=[w,h,OA.sheet||"",OA.tab||"",st.trim||""].join("|");
+  let f=OA_FIT[key];if(f){oaFitApply(o,f)}else{const z0=Math.max(0.55,Math.min(1.25,w/300));f={z:z0,ch:0};oaFitApply(o,f);
+    if(home&&h){const cw=o.querySelector(".oaCarW");let over=o.getBoundingClientRect().height-P.getBoundingClientRect().height+(o.querySelector(".oaTabs")?0:8);
+      if(over>1&&cw){const c0=parseFloat(cw.style.height)||cw.getBoundingClientRect().height/z0;f.ch=Math.round(Math.max(70,c0-over/z0));oaFitApply(o,f);over=o.getBoundingClientRect().height-P.getBoundingClientRect().height+(o.querySelector(".oaTabs")?0:8)}
+      if(over>1){f.t=1;oaFitApply(o,f);over=o.getBoundingClientRect().height-P.getBoundingClientRect().height+(o.querySelector(".oaTabs")?0:8)}
+      if(over>1){f.z=Math.max(0.4,z0*P.getBoundingClientRect().height/(P.getBoundingClientRect().height+over));oaFitApply(o,f)}}
+    OA_FIT[key]=f}}}
 const c=el.querySelector(".oaCar");if(c){MINI.use=performance.now();MINI.app=performance.now();MINI.ang=2.45;MINI.el=0.3;MINI.fov=0.3;const g=c.getContext("2d",{willReadFrequently:true});g.clearRect(0,0,c.width,c.height);if(!miniDraw(g,c.width/2,c.height*0.56,c.height/3.4)){try{car3d(g,c.width/2,c.height*0.6,c.height*0.9,0.34,{})}catch(e){}}}
   const m=el.querySelector(".oaMapC");if(m&&typeof miniMap==="function"){try{miniMap(m.getContext("2d"),0,0,m.width,m.height,420,{bg:"#e8eaed",road:"#ffffff",route:"#3e6ae1"})}catch(e){}}}
 
@@ -22741,11 +22753,13 @@ const BXBR={BMW:{arc:"#ff5a1f",ndl:"#ff5a1f",ring:"seg"},"Mercedes-Benz":{arc:"#
   Porsche:{arc:null,ndl:"#ff2a1a",ring:"bold"},Ford:{arc:"#2f8cff",ndl:"#ffffff",ring:"thin"},Toyota:{arc:"#5ecbff",ndl:"#ff5a36",ring:"thin"},Lexus:{arc:"#f2f2f2",ndl:"#ff6a2a",ring:"chrome"}};
 function bxBrand(){try{return BXU.o.brand?brandS():""}catch(e){return ""}}
 /* v40: the middle HUD block (speed, screen, PRND) shrinks to fit the space between the controls on each side, so on smaller or notched phones it isn't cut off or covered */
-function midFit(){const m=document.querySelector("#ui2 .u2mid");if(!m||!m.offsetParent)return;m.style.removeProperty("zoom");const base=parseFloat(getComputedStyle(m).zoom)||1,r=m.getBoundingClientRect(),W=innerWidth;if(!r.width)return;
+var MIDK="";
+function midFit(force){const m=document.querySelector("#ui2 .u2mid");if(!m||!m.offsetParent)return;const W=innerWidth,k=W+"x"+innerHeight+"|"+document.body.className;if(!force&&k===MIDK)return;MIDK=k;
+  m.style.removeProperty("zoom");const base=parseFloat(getComputedStyle(m).zoom)||1,r=m.getBoundingClientRect();if(!r.width)return;
   let L=0,R=0;for(const el of document.querySelectorAll("#ui2 *,#controls *,#pedals,#accel,#brake")){if(el===m||m.contains(el)||el.contains(m)||!el.offsetParent)continue;const cs=getComputedStyle(el);if(cs.position!=="fixed"&&cs.position!=="absolute")continue;const q=el.getBoundingClientRect();if(q.width<20||q.height<20||q.width>W*0.6)continue;
     if(q.bottom<r.top+8||q.top>r.bottom)continue;if(q.right<=W/2)L=Math.max(L,q.right);else if(q.left>=W/2)R=Math.max(R,W-q.left)}
-  const room=W-2*Math.max(L,R)-12;if(room>0&&r.width>room){m.style.setProperty("zoom",String(Math.max(0.55,base*room/r.width)),"important")}}
-addEventListener("resize",()=>setTimeout(midFit,60));setInterval(()=>{try{midFit()}catch(e){}},1500);
+  const room=W-2*Math.max(L,R)-12;if(room>0&&r.width>room)m.style.setProperty("zoom",String(Math.max(0.55,base*room/r.width)),"important")}
+addEventListener("resize",()=>setTimeout(()=>midFit(true),120));setInterval(()=>{try{midFit()}catch(e){}},1500);
 function bxTesla(){const cells=document.querySelector("#ui2 .u2cells");if(!cells)return;let el=$("bxTsl");
   if(!el){el=document.createElement("div");el.id="bxTsl";el.innerHTML=`<div class="tl"><div class="top"><div class="pr"><span>P</span><span>R</span><span>N</span><span>D</span></div><div class="bat"><i><i></i></i><span>0%</span></div></div><div class="tsp"><b>0</b><svg class="ap" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3.5 11h6l1.5 2h2l1.5-2h6M12 13v8"/></svg></div><div class="row"><span class="lim"><small>SPEED<br>LIMIT</small><b>35</b></span><small class="un">MPH</small><span class="fsd">FSD (Supervised)</span></div></div><canvas class="vz"></canvas>`;cells.appendChild(el)}
   const T=TRIMS[st.trim]||{},H=car.hyb||{},u=Math.round(spdUnit(Math.abs(car.vx||0))),q=k=>el.querySelector(k);let dark=true;try{dark=tslDark()}catch(e){}
