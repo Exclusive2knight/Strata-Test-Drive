@@ -813,10 +813,10 @@ body.ui2.sbOpen.pc #sensorBox{bottom:150px}
 #ph2 .pAppV{flex:1;overflow-y:auto;background:var(--pbg);color:#111;padding:0 12px 34px;scrollbar-width:none;margin-top:-34px;padding-top:36px}
 #ph2 .pAppV.pOA{padding:0}
 #ph2 .oa{min-height:100%;display:flex;flex-direction:column;background:var(--oaBg);color:var(--oaInk);font:15px/1.35 -apple-system,"SF Pro Text",system-ui,sans-serif}
-#ph2 .oa .oaBody{flex:1;padding:40px 18px 14px;display:flex;flex-direction:column;gap:12px}
+#ph2 .oa .oaBody{flex:1;padding:var(--oaTop,40px) 18px 14px;display:flex;flex-direction:column;gap:12px}
 #ph2 .oa button{font:inherit;color:inherit;cursor:pointer}
 #ph2 .oa .oaHd{display:flex;align-items:center;justify-content:space-between;margin-top:4px}
-#ph2 .oa .oaVeh{display:flex;align-items:center;gap:7px;border:0;background:none;padding:8px 0}
+#ph2 .oa .oaVeh{display:flex;align-items:center;gap:7px;border:0;background:none;padding:8px 0;min-width:0;max-width:calc(100% - 44px)}#ph2 .oa .oaVeh b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #ph2 .oa .oaVeh.pill{background:var(--oaCard);border-radius:99px;padding:8px 13px}
 #ph2 .oa .oaAcct{border:0;background:none;color:var(--oaMut);width:40px;height:40px}
 #ph2 .oa .oaMut{color:var(--oaMut)}
@@ -13383,7 +13383,8 @@ function oaApp(){const B=oaBrand(),S=oaState();if(!B)return phHdr("Car")+`<div c
   const tabs=B.tabs.length&&!OA.sheet?`<nav class="oaTabs">${B.tabs.map(t=>`<button data-a="oat" data-v="${t}" class="${(OA.tab===t||t==="vehicle"&&!B.tabs.includes(OA.tab))?"on":""}">${oaSy({vehicle:"car",energy:"bolt",location:"pin",explore:"bulb",service:"wrench",account:"user"}[t],21)}<span>${t==="vehicle"?"Vehicle":t[0].toUpperCase()+t.slice(1)}</span></button>`).join("")}</nav>`:"";
   return `<div class="oa fam-${B.fam}${B.dark?" dk":""}" style="--oaBg:${B.bg};--oaInk:${B.ink};--oaMut:${B.mut};--oaCard:${B.card};--oaTint:${B.fam==="tesla"?"#3e6ae1":B.acc}"><div class="oaBody">${body}${B.fam!=="tesla"&&!OA.sheet&&OA.tab==="vehicle"?`<div class="oaFoot">${oaSy("shieldchk",12)} Vehicle status<button data-a="oas" data-v="status">Details</button></div>`:""}</div>${tabs}</div>`}
 /* the car picture and the location map in the app: the real 3D model of your car (three-quarter front), and the game map around it */
-function oaPaint(el){const c=el.querySelector(".oaCar");if(c){MINI.use=performance.now();MINI.app=performance.now();MINI.ang=2.45;MINI.el=0.3;MINI.fov=0.3;const g=c.getContext("2d",{willReadFrequently:true});g.clearRect(0,0,c.width,c.height);if(!miniDraw(g,c.width/2,c.height*0.56,c.height/3.4)){try{car3d(g,c.width/2,c.height*0.6,c.height*0.9,0.34,{})}catch(e){}}}
+function oaPaint(el){{const o=el.querySelector(".oa"),w=o&&o.parentElement?o.parentElement.clientWidth:0;if(o&&w){const z=Math.max(0.55,Math.min(1.25,w/300));if(Math.abs((+o.style.zoom||1)-z)>0.01){o.style.zoom=z;o.style.setProperty("--oaTop",(40/z).toFixed(1)+"px")}}}   /* v40: the app is laid out for a 300 px-wide screen; smaller phones (and the phone on a real phone) scale it down so nothing wraps or spills */
+const c=el.querySelector(".oaCar");if(c){MINI.use=performance.now();MINI.app=performance.now();MINI.ang=2.45;MINI.el=0.3;MINI.fov=0.3;const g=c.getContext("2d",{willReadFrequently:true});g.clearRect(0,0,c.width,c.height);if(!miniDraw(g,c.width/2,c.height*0.56,c.height/3.4)){try{car3d(g,c.width/2,c.height*0.6,c.height*0.9,0.34,{})}catch(e){}}}
   const m=el.querySelector(".oaMapC");if(m&&typeof miniMap==="function"){try{miniMap(m.getContext("2d"),0,0,m.width,m.height,420,{bg:"#e8eaed",road:"#ffffff",route:"#3e6ae1"})}catch(e){}}}
 
 
@@ -22739,6 +22740,12 @@ function bxTT(sweep){let el=$("bxTT");const cells=document.querySelector("#ui2 .
 const BXBR={BMW:{arc:"#ff5a1f",ndl:"#ff5a1f",ring:"seg"},"Mercedes-Benz":{arc:"#38d6ff",ndl:"#ffffff",tip:"#ff3b30",ring:"chrome"},"Mercedes-Maybach":{arc:"#e8d3a0",ndl:"#ffffff",tip:"#ff3b30",ring:"chrome"},
   Porsche:{arc:null,ndl:"#ff2a1a",ring:"bold"},Ford:{arc:"#2f8cff",ndl:"#ffffff",ring:"thin"},Toyota:{arc:"#5ecbff",ndl:"#ff5a36",ring:"thin"},Lexus:{arc:"#f2f2f2",ndl:"#ff6a2a",ring:"chrome"}};
 function bxBrand(){try{return BXU.o.brand?brandS():""}catch(e){return ""}}
+/* v40: the middle HUD block (speed, screen, PRND) shrinks to fit the space between the controls on each side, so on smaller or notched phones it isn't cut off or covered */
+function midFit(){const m=document.querySelector("#ui2 .u2mid");if(!m||!m.offsetParent)return;m.style.removeProperty("zoom");const base=parseFloat(getComputedStyle(m).zoom)||1,r=m.getBoundingClientRect(),W=innerWidth;if(!r.width)return;
+  let L=0,R=0;for(const el of document.querySelectorAll("#ui2 *,#controls *,#pedals,#accel,#brake")){if(el===m||m.contains(el)||el.contains(m)||!el.offsetParent)continue;const cs=getComputedStyle(el);if(cs.position!=="fixed"&&cs.position!=="absolute")continue;const q=el.getBoundingClientRect();if(q.width<20||q.height<20||q.width>W*0.6)continue;
+    if(q.bottom<r.top+8||q.top>r.bottom)continue;if(q.right<=W/2)L=Math.max(L,q.right);else if(q.left>=W/2)R=Math.max(R,W-q.left)}
+  const room=W-2*Math.max(L,R)-12;if(room>0&&r.width>room){m.style.setProperty("zoom",String(Math.max(0.55,base*room/r.width)),"important")}}
+addEventListener("resize",()=>setTimeout(midFit,60));setInterval(()=>{try{midFit()}catch(e){}},1500);
 function bxTesla(){const cells=document.querySelector("#ui2 .u2cells");if(!cells)return;let el=$("bxTsl");
   if(!el){el=document.createElement("div");el.id="bxTsl";el.innerHTML=`<div class="tl"><div class="top"><div class="pr"><span>P</span><span>R</span><span>N</span><span>D</span></div><div class="bat"><i><i></i></i><span>0%</span></div></div><div class="tsp"><b>0</b><svg class="ap" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3.5 11h6l1.5 2h2l1.5-2h6M12 13v8"/></svg></div><div class="row"><span class="lim"><small>SPEED<br>LIMIT</small><b>35</b></span><small class="un">MPH</small><span class="fsd">FSD (Supervised)</span></div></div><canvas class="vz"></canvas>`;cells.appendChild(el)}
   const T=TRIMS[st.trim]||{},H=car.hyb||{},u=Math.round(spdUnit(Math.abs(car.vx||0))),q=k=>el.querySelector(k);let dark=true;try{dark=tslDark()}catch(e){}
