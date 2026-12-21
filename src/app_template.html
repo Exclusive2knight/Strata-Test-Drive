@@ -19397,7 +19397,10 @@ function pmDraw(soft){const el=$("pm");if(!el)return;if(soft){for(const i of el.
   <div class="pmShot pmP">${PM.last?`<button data-p="dl" class="pmDl">⬇</button>`:""}<button data-p="shot" class="pmGo" aria-label="Take the photo"></button></div>`;
   PM.fb("pmF",1);PM.fb("pmB",-1)}
 const gtFmt=m=>{m=((Math.round(m)%1440)+1440)%1440;const h=Math.floor(m/60),mm=String(m%60).padStart(2,"0");return `${h%12||12}:${mm} ${h<12?"AM":"PM"}`};
-addEventListener("keydown",e=>{if(e.key==="F8"){e.preventDefault();PM.on?pmClose():pmOpen();return}if(!PM.on)return;const t=e.target;if(t&&(t.tagName==="INPUT"||t.tagName==="SELECT"))return;e.stopPropagation();e.preventDefault();const k=(e.key||"").toLowerCase();
+/* revamp: F9 shows (and copies) exactly where you are, so a bug can be reported with a spot that can be found: x, y, the road and the nearest place */
+function whereAmI(){const x=st.walk?st.walk.x:car.px,y=st.walk?st.walk.y:car.py;let rd="",bd=1e9;for(const e of edgesNear(x,y,40)){const q=eProj(e,x,y);if(q.u<0||q.u>e.L)continue;if(Math.abs(q.t)<bd){bd=Math.abs(q.t);rd=e.name}}
+  let pl="";try{const L=mapsList();if(L&&L[0])pl=L[0].name}catch(e){}const t=`📍 ${Math.round(x)}, ${Math.round(y)}${rd?" · "+rd:""}${pl?" · near "+pl:""}`;try{navigator.clipboard&&navigator.clipboard.writeText(t)}catch(e){}toast(t+" (copied)");return t}
+addEventListener("keydown",e=>{if(e.key==="F9"){e.preventDefault();whereAmI();return}if(e.key==="F8"){e.preventDefault();PM.on?pmClose():pmOpen();return}if(!PM.on)return;const t=e.target;if(t&&(t.tagName==="INPUT"||t.tagName==="SELECT"))return;e.stopPropagation();e.preventDefault();const k=(e.key||"").toLowerCase();
   if(k==="escape")pmClose();else if(k==="enter"||k==="f9")pmShot();else if(k==="h"){PM.hidePanel=!PM.hidePanel;pmDraw()}else PM.keys[k]=true},true);
 addEventListener("keyup",e=>{if(!PM.on)return;PM.keys[(e.key||"").toLowerCase()]=false;e.stopPropagation()},true);
 // ---- v155 achievements: unlocked once, saved with the game (and to your account), listed in the Account panel
@@ -20547,7 +20550,7 @@ function ph2Gx(k){const d=GT.day||1;try{switch(k){
       street:G?(G.t==="A"?NAV.dest.name:G.name||navText(G)):"Finding your route",mins:G?Math.max(1,Math.round(G.eta/60)):0,left:G?distTxt(G.left):"",arr:G?new Date(gDate().getTime()+G.eta*1000*60*(GT.speed??GT_RATE*clockMul())).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"}):""}:null,
       speed:Math.round(Math.abs(car.vx)*2.237),limit:sys.limit||0,home:NX.home?NX.home.name:"",work:NX.work?NX.work.name:"",favs:NX.favs.map(f=>f.name),rec:(NX.rec||[]).slice(0,5).map(f=>f.name),stops:NX.stops.length,voice:(NX.set[app]||NX_DEF).voice,layer:(NX.set[app]||NX_DEF).layer,nohwy:!!st.navNoHwy,notoll:!!NX.noToll,share:!!NX.share,ov:!!NX.ov,places:L.slice(0,60).map((p_,i)=>({i,name:p_.name,sub:p_.sub||"",ic:p_.ic||"📍",d:distTxt(p_.d),st:!!p_.st})),reports:k==="waze"?Object.keys(NXR||{}):[]}}
   case "web":return {k,ok:!!WEB.ok,at:WEB.at||""};
-  case "settings":return {k,walls:PH_WALLS.map(w=>w[PHONE.os==="android"?1:0]),wall:PHONE.wall%PH_WALLS.length,cell:CELL.line?CELL_CO[CELL.line.carrier].name:""};
+  case "settings":return {k,walls:PH_WALLS.map(w=>w[PHONE.os==="android"?1:0]),wall:PHONE.wall%PH_WALLS.length,cell:CELL.line?CELL_CO[CELL.line.carrier].name:"",loc:(()=>{const x=st.walk?st.walk.x:car.px,y=st.walk?st.walk.y:car.py;return Math.round(x)+", "+Math.round(y)})()};
   }}catch(e){console.warn("ph2Gx",k,e)}return null}
 const ph2Txt=h=>{const d=document.createElement("div");d.innerHTML=h;return (d.textContent||"").replace(/\s+/g," ").trim()};
 /* the game's live map, the web browser and Google's result pages stay real game elements: they sit in the host's light DOM and the app shows them
@@ -20641,6 +20644,7 @@ async function ph2Act(action,p,ctx){p=p||{};const w=ph2Win(),cur=w.MissionStrata
       if(PH2.sellAsk!==v){PH2.sellAsk=v;setTimeout(()=>{if(PH2.sellAsk===v)PH2.sellAsk=null},5000);return no(`Tap Sell again to sell it for ${money(val)}${owe?` (${money(Math.min(owe,val))} pays off its loan)`:""}`)}PH2.sellAsk=null;
       if(L){L.bal-=Math.min(owe,val);if(L.bal<=0.5)BANK.loans=BANK.loans.filter(x=>x!==L)}ECON.cash+=val-Math.min(owe,val);bankTx(`Sold ${G.name||TRIMS[G.trim].name}`,val-Math.min(owe,val));
       if(G.auction&&val>G.auction.paid)try{achHit("flip")}catch(e){}GARAGE.splice(GARAGE.indexOf(G),1);garageSave();if(st.garageId===G.gid){st.garageId=null;st.used=null}bankSave();toast(`Sold for ${money(val)}`);return ok()}
+    if(a==="g_loc"){whereAmI();return ok()}
     if(a==="g_open"){const k=PH2_GAME[v]||v;PHONE.app=k;PHONE.sub=null;phRender(true);return ok()}
     if(a==="g_rep"){try{nxReport(v)}catch(e){return no("Couldn't send that report")}return ok()}
     if(a==="g_go"){const [c,i]=v.split(":");NX.app0=nxAppOf(PHONE.app);nxAct(c==="home"||c==="work"?"sv:"+c:c==="fav"?"fv:"+i:"rec:"+i);if(!NX.sel)return no("Set it first");nxAct("go");return ok()}
