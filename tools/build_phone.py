@@ -44,8 +44,8 @@ def main():
     css = mini(scope_css(rd("styles.css")), "css") + (
         ":host{display:block;container-type:size;container-name:np;overflow:hidden;text-align:left;line-height:normal;letter-spacing:normal}"
         ".npBody{position:relative;width:100%;height:100%;overflow:hidden;transform:translateZ(0)}")
-    code = "\n".join([rd("core.js"), "const StrataCore=window.StrataCore;", rd("runtime.js"), rd("apps.js"), rd("events.js"),
-                      "window.__switch=id=>{if(!APP.names[id])return;Object.assign(APP,{id,name:APP.names[id]});Object.assign(ui,{page:'home',tab:'home',search:'',photo:null,thread:'',mail:''});try{closeModal()}catch(e){}render()};"])
+    code = "\n".join([rd("core.js"), "const StrataCore=window.StrataCore;", rd("runtime.js"), rd("apps.js"), rd("game_apps.js"), rd("events.js"), "ui.stock='';",
+                      "window.__switch=id=>{if(!APP.names[id])return;Object.assign(APP,{id,name:APP.names[id]});Object.assign(ui,{page:'home',tab:'home',search:'',photo:null,thread:'',mail:'',stock:''});try{closeModal()}catch(e){}render()};"])
     body = ("function PH2_MAKE(host,cfg,hooks){const RW=window,SR=host.shadowRoot;\n"
             "const W={APP_CONFIG:cfg,APP_ASSETS:{},MissionStrata:hooks.MissionStrata,GAME_DATE:hooks.GAME_DATE,AudioContext:RW.AudioContext,webkitAudioContext:RW.webkitAudioContext,"
             "addEventListener:(t,f,o)=>{if(t!=='message'&&t!=='storage')RW.addEventListener(t,f,o)},dispatchEvent:()=>true};\n"

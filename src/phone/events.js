@@ -5,6 +5,7 @@ function alarmForm(){openModal('Add Alarm',formFields(field('Time','time','time'
 function transferForm(){openModal('Transfer money',formFields(selectField('To','to',['Savings','Checking','Maya Brooks','Jordan Ellis'])+field('Amount','amount','number','','min="0.01" step="0.01" required')+`<p class="helper">Available game funds ${cash(C.available(model))}</p>`,'Transfer','transfer'));}
 function accountInfo(title,text){openModal(title,`<div class="info-panel">${I('info',38)}<h3>${esc(title)}</h3><p>${text}</p></div>`);}
 const uiActions={
+ gReport:()=>openModal('Report',`<div class="g-report-grid">${(model.gx&&model.gx.reports||[]).map(r=>button('game.act',esc(r),{a:'g_rep',v:r},'secondary')).join('')}</div>`), /* game edit */
  close:closeModal,scrim:e=>{if(e.target.classList.contains('scrim'))closeModal();},
  tab:(v)=>{ui.tab=v;ui.search='';ui.page='home';ui.storeApp=null;render();document.querySelector('#main-scroll')?.scrollTo(0,0);},
  back:()=>{ui.page='home';render();},
@@ -147,6 +148,7 @@ document.addEventListener('submit',async e=>{const form=e.target.closest('[data-
  case 'bid':ok=await act('auction.bid',{amount:Number(d.amount)});break;
  case 'reserveRide':ui.destination=d.destination;ui.page='ride';ok=await act('calendar.add',{title:'Reserved ride to '+d.destination,date:d.date,time:d.time});break;
  case 'rental':ok=await act('rental.reserve',{id:d.id,days:Number(d.days)});if(ok)ui.tab='bookings';break;
+ case 'game':ok=await act('game.form',d);if(ok&&d._a==='gg')ui.search='';break; /* game edit */
  }
  if(ok){closeModal();render();}
 });

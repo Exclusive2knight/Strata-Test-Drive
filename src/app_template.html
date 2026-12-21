@@ -20040,7 +20040,7 @@ function phRender(force){const el=phEl();if(!PHONE.open){el.hidden=true;return}e
   const d=gDate(),hh=d.getHours(),mm=String(d.getMinutes()).padStart(2,"0"),tm=`${hh%12||12}:${mm}`,bat=Math.round(100-((GT.day||1)*7+GT.min/60*2)%80);
   const oaL=PHONE.app==="car"&&!PHONE.locked&&typeof oaBrand==="function"&&oaBrand(),stc=oaL?` style="color:${oaL.ink}"`:"",status=ios?`<div class="pSt"${stc}><span>${tm}</span><i class="isl"></i><span>▂▄▆ 5G <b class="bt">${bat}</b></span></div>`:`<div class="pSt"${stc}><span>${tm}</span><i class="hole"></i><span>5G ▂▄▆ ${bat}%</span></div>`;
   const wall=PH_WALLS[PHONE.wall%PH_WALLS.length][ios?0:1];let body="";
-  const ios_=ios;if(!M_&&!(PHONE.kiosk&&PHONE.app==="rent"))body=phStore();else if(PHONE.shut)body=`<div class="pBoot shut"><i class="spin"></i></div>`;else if(PHONE.dead)body=`<div class="pBoot dead" data-a="power"><small>Press the side button to turn on</small></div>`;else if(PHONE.boot)body=`<div class="pBoot"><b class="logo">${ios_?"◉":"✳"}</b><i class="bar"><em></em></i></div>`;else if(PHONE.off)body=`<div class="pBoot dead" data-a="power"></div>`;else if(PHONE.pwOff)body=`<div class="pPwOff"><button data-a="pwoff"><i>⏻</i>slide to power off</button><button data-a="power" class="cx">Cancel</button></div>`;else if(PHONE.call)body=phCall();else if(PHONE.locked)body=phLock(d,tm);else if(!PHONE.app)body=phHome(d);else if(PHONE.app==="web")body=`<div class="pAppV pWebV"><div class="pWebSlot">${WEB.fr?"":"<i class=\"spin\"></i>"}</div></div>`;else if(ph2Use(PHONE.app)){body=`<div class="pAppV pNpV ${PHONE.os==="android"?"and":"ios"}"><div class="pNpSlot"><i class="spin"></i></div></div>`}else body=`<div class="pAppV${PHONE.app==="maps"?" pMaps":""}${PHONE.app==="car"?" pOA":""}"${PHONE.app==="car"&&oaBrand()?` style="background:${oaBrand().bg}"`:""}>${phApp(PHONE.app)}</div>`;
+  const ios_=ios;if(!M_&&!(PHONE.kiosk&&PHONE.app==="rent"))body=phStore();else if(PHONE.shut)body=`<div class="pBoot shut"><i class="spin"></i></div>`;else if(PHONE.dead)body=`<div class="pBoot dead" data-a="power"><small>Press the side button to turn on</small></div>`;else if(PHONE.boot)body=`<div class="pBoot"><b class="logo">${ios_?"◉":"✳"}</b><i class="bar"><em></em></i></div>`;else if(PHONE.off)body=`<div class="pBoot dead" data-a="power"></div>`;else if(PHONE.pwOff)body=`<div class="pPwOff"><button data-a="pwoff"><i>⏻</i>slide to power off</button><button data-a="power" class="cx">Cancel</button></div>`;else if(PHONE.call)body=phCall();else if(PHONE.locked)body=phLock(d,tm);else if(!PHONE.app)body=phHome(d);else if(PHONE.app==="web"&&!ph2Use("web"))body=`<div class="pAppV pWebV"><div class="pWebSlot">${WEB.fr?"":"<i class=\"spin\"></i>"}</div></div>`;else if(ph2Use(PHONE.app)){if(PH_3P[PHONE.app]&&!phHas(PHONE.app))PHONE.app="store";body=`<div class="pAppV pNpV ${PHONE.os==="android"?"and":"ios"}"><div class="pNpSlot"><i class="spin"></i></div></div>`}else body=`<div class="pAppV${PHONE.app==="maps"?" pMaps":""}${PHONE.app==="car"?" pOA":""}"${PHONE.app==="car"&&oaBrand()?` style="background:${oaBrand().bg}"`:""}>${phApp(PHONE.app)}</div>`;
   const nav=ios?`<div class="pBar" data-a="home"></div>`:`<div class="pNav"><button data-a="recents">|||</button><button data-a="home">○</button><button data-a="back">‹</button></div>`;
   const dark_=M_&&(PHONE.dead||PHONE.boot||PHONE.off||PHONE.shut),fx=PHONE.fx&&performance.now()-PHONE.fx.t<440?" fx-"+PHONE.fx.k:"";const html_=`<div class="pScr${fx}" style="background:${dark_?"#000":PHONE.app&&!PHONE.locked?"var(--pbg)":wall}">${dark_?"":status}${body}${dark_?"":nav}</div><button class="pPw" data-a="power" aria-label="Side button"></button><button class="pX" data-a="close" aria-label="Close phone">✕</button>${fold?`<button class="pFold" data-a="fold" aria-label="Fold or unfold">${PHONE.unf?"Fold":"Unfold"}</button>`:""}`;
   if(!force&&(PHONE.held||el._h===html_)){if(PHONE.app==="car")try{oaPaint(el)}catch(e){}return}el._h=html_;const sc=[...el.querySelectorAll("*")].filter(x=>x.scrollTop>0).map(x=>[x.className,x.scrollTop]);el.innerHTML=html_;for(const [c,t] of sc){const x=c&&el.getElementsByClassName(String(c).split(" ")[0])[0];if(x)x.scrollTop=t}try{ph2Place(el)}catch(e){console.warn(e)}if(PHONE.app==="car")try{oaPaint(el)}catch(e){}}
@@ -20470,7 +20470,8 @@ function cellAct(a,v){CELL.err="";
 // right inside the phone (no iframe, no separate page): tools/build_phone.py wraps it as PH2_MAKE (spliced in below), which renders into a shadow
 // root on #npHost, placed in the phone's app area. One instance per phone OS; __switch(id) changes app. The game owns the data: it projects cash, texts, mail, photos, weather and game time into the app with
 // MissionStrataPhone.setState and handles every action in ph2Act. Things only the phone keeps (alarms, events, music, notes) are saved in strata.phone2.
-const PH2_APPS={msgs:"messages",phone:"phone",mail:"mail",clock:"clock",cal:"calendar",weather:"weather",photos:"photos",music:"music",settings:"settings",wallet:"wallet"};
+const PH2_APPS={msgs:"messages",phone:"phone",mail:"mail",clock:"clock",cal:"calendar",weather:"weather",photos:"photos",music:"music",settings:"settings",wallet:"wallet",
+  web:"browser",bank:"northline",maps:"maps",gmaps:"googlemaps",waze:"waze",google:"google",store:"store",stocks:"stocks",garage:"garage",gig:"jobs",auction:"auction",lotto:"lottery",uber:"uber",rent:"rental"};
 const PH2_GAME={browser:"web",northline:"bank",wallet:"wallet",maps:"maps",googlemaps:"gmaps",waze:"waze",music:"music",phone:"phone",messages:"msgs",mail:"mail",weather:"weather",clock:"clock",calendar:"cal",photos:"photos",settings:"settings",google:"google",store:"store",stocks:"stocks",garage:"garage",jobs:"gig",auction:"auction",lottery:"lotto",uber:"uber",rental:"rent"};
 const PH2_DEV={iphone17:"iphone17",iphone17pro:"iphone17pro",iphoneduo:"iphoneduo",moto:"motog",pixel10:"pixel10",s26u:"s26ultra",zfold8:"fold8"};
 const PH2_CONTACTS=[["Mom","(555) 010-0142","#a87dc3"],["Northline Bank","(555) 010-0100","#0b6b4e"],["Dealer","(555) 010-0120","#467da6"],["Roadside Assistance","(555) 010-0199","#e89a30"],["Pizza Place","(555) 010-0177","#d0453a"]];
@@ -20479,6 +20480,55 @@ try{PH2.L=JSON.parse(localStorage.getItem("strata.phone2")||"{}")||{}}catch(e){}
 /*PHONE_APPS*/
 PH2.ok=typeof PH2_MAKE==="function";
 const ph2Use=k=>PH2.ok&&!!PH2_APPS[k];
+/* the game's own data for the app on screen (model.gx): the new apps draw it in their style (src/phone/game_apps.js) and their buttons send
+   game.act {a,v}: the same actions the old phone screens used (phAct), or game.form for the ones that take typed values */
+const ph2M2=n=>Math.round(n*100)/100;
+function ph2Gx(k){const d=GT.day||1;try{switch(k){
+  case "bank":{const C=BANK.card;return {k,cash:ph2M2(ECON.cash),card:{bal:ph2M2(C.bal),limit:C.limit,apr:C.apr,minDue:ph2M2(C.minDue||0),due:C.due,left:ph2M2(Math.max(0,(C.minDue||0)-(C.paidCycle||0)))},score:BANK.score,ontime:BANK.ontime,late:BANK.late,autopay:!!BANK.autopay,
+    loans:BANK.loans.map(l=>{const G=l.kind==="lease"?GARAGE.find(g=>g.loanId===l.id):null;return {id:l.id,kind:l.kind,name:l.name,bal:ph2M2(l.bal),pay:ph2M2(l.pay),apr:l.apr,nextDue:l.nextDue,pastDue:ph2M2(l.pastDue||0),buyout:G?leaseBuyCost(G):0}}),
+    max:bankMax(),apr:bankAprFor("personal"),pastDue:bankPastDue(),tx:BANK.tx.slice(0,60).map(t=>({desc:t.desc,day:t.day,t:t.t,acct:t.acct||"Checking",amt:ph2M2(t.amt)}))}}
+  case "stocks":{let val=0,cost=0;for(const x in STK.own){val+=STK.own[x].n*STK.p[x];cost+=STK.own[x].cost}
+    return {k,cash:ph2M2(ECON.cash),val:ph2M2(val),cost:ph2M2(cost),list:STK_LIST.map(([s_,nm,sec,,,,y])=>{const p=STK.p[s_],o=STK.open[s_],O=STK.own[s_],H=(STK.hist[s_]||[]);const step=Math.max(1,Math.floor(H.length/60));
+      return {s:s_,n:nm,sec,y:y||0,p:ph2M2(p),ch:Math.round((p/o-1)*10000)/100,own:O?{n:O.n,cost:ph2M2(O.cost)}:null,h:H.filter((_,i)=>i%step===0||i===H.length-1).map(v=>ph2M2(v))}})}}
+  case "gig":{const S=GIG_SVC[GIG.svc],O=GIG.offer,J=GIG.job;let job=null,offer=null,valet=null;
+    if(J){const s_=J.stops[J.i],el=(st.clock||0)-J.t0,left=J.limit?Math.max(0,J.limit-el):null,dd=Math.hypot(s_.x-(st.walk?st.walk.x:car.px),s_.y-(st.walk?st.walk.y:car.py));
+      job={svc:J.svc,ic:GIG_SVC[J.svc].ic,i:J.i+1,n:J.stops.length,label:s_.label,dist:ftS(dd),left:left!=null?`${Math.floor(left/60)}:${String(Math.floor(left%60)).padStart(2,"0")}`:null,pay:ph2M2(J.pay),tip:ph2M2(J.tip||0),meter:J.svc==="taxi"&&J.i>0?`${money2(3.5+(J.dist||0)/1609.34*2.8)} · ${((J.dist||0)/1609.34).toFixed(2)} mi`:null}}
+    else if(O){offer={svc:O.svc,ic:GIG_SVC[O.svc].ic,secs:Math.max(0,Math.ceil((O.exp-performance.now())/1000)),total:ph2M2(O.pay+O.tip),tip:ph2M2(O.tip||0),what:O.svc==="pkg"?`${O.stops.length-1} packages`:O.svc==="food"?O.stops[0].name.split(" · ")[0]:O.stops[0].who+" · rider",mi:O.mi,mins:O.mins}}
+    if(GIG.svc==="valet"){const T=VALET.task,SP=valetStandPt(),P=st.walk?{x:st.walk.x,y:st.walk.y}:{x:car.px,y:car.py},dd=SP?Math.round(Math.hypot(SP.x-P.x,SP.y-P.y)):0;
+      valet={on:!!VALET.on,hotel:typeof W2!=="undefined"&&!!W2,place:VALET.on?VL().place:"",cars:VALET.cars||0,earned:ph2M2(VALET.earned||0),dist:ftS(dd),
+        title:!VALET.on?"":VALET.cur?(T&&T.type==="fetch"?`Bring ticket #${T.rec.ticket} to the stand`:`Park ${T&&T.rec?T.rec.who+"'s car":"the car"} in a free stall`):T?(T.type==="park"?`${T.rec.who} is waiting with a ${TRIMS[T.rec.trim].short||TRIMS[T.rec.trim].name}`:`Ticket #${T.rec.ticket}: level ${T.rec.level}`):dd>45?"Walk to the valet stand":"Waiting for the next guest…",
+        lot:(VALET.lot||[]).map(r=>`#${r.ticket} (L${r.level})`).join(", ")}}
+    return {k,svc:GIG.svc,svcs:Object.entries(GIG_SVC).map(([x,v])=>({k:x,name:v.name,short:v.short,ic:v.ic,col:v.col,desc:v.desc})),name:S.name,desc:S.desc,rating:GIG.rating,earned:ph2M2(GIG.earned),trips:GIG.trips,online:!!GIG.online,offer,job,valet}}
+  case "auction":{const L=aucLots(),nd=aucDayOf(AUC.w),live=aucLive()&&nd===d;
+    return {k,live,next:nd,day:d,lots:L.map(l=>{const T=TRIMS[l.trim];return {id:l.id,n:l.id.split("_")[1]*1+1,name:usedName(T,l.yr),miles:l.miles,kind:l.kind,fix:l.fix||0,cond:l.cond||"",val:l.val,bid:l.bid,who:l.who,ai:l.aiN||1,done:!!l.done,inc:aucInc(l.bid),
+      tl:l.done?(l.who==="you"?"Won":"Sold"):!live?`Closes ${gtFmt(l.end)}`:(m=>m<60?`${m} min left`:`${Math.floor(m/60)} h ${m%60} min left`)(Math.max(0,Math.round(l.end-GT.min)))}})}}
+  case "lotto":return {k,scratch:SCRATCH.map(([n,p,T],i)=>({i,n,p,top:T[0][1],odds:Math.round(1/T.reduce((a,x)=>a+x[0],0))})),last:LOT.lastS?{n:LOT.lastS.n,prize:LOT.lastS.prize||0}:null,jack:LOT.jack,
+    mine:LOT.tix.filter(t=>t.d>=d).map(t=>`${t.n.join(" ")} · ${t.m}`),res:LOT.res?{day:LOT.res.day,nums:LOT.res.nums.join(" "),mb:LOT.res.mb,total:LOT.res.total||0}:null,spent:LOT.spent,won:LOT.won};
+  case "uber":{const U=UBER,W=st.walk;let ride=null;
+    if(U.ph){const c=U.c,dd=c?Math.hypot(c.wx-(W?W.x:car.px),c.wy-(W?W.y:car.py)):0;ride={ph:U.ph,eta:Math.max(1,Math.round(dd/9/60)),driver:U.driver?`${U.driver.name} · ★ ${U.driver.rate}`:"",plate:U.driver?U.driver.plate:"",car:c?ubCarName(c):"",dest:U.dest?U.dest.name:"",fare:ph2M2(U.q?U.q.fare:0),min:U.q?Math.round(U.q.min):0,apt:!!(U.q&&U.q.apt),fee:U.ph==="wait"||U.t>120,paid:ph2M2(U.fare||0),dname:U.driver?U.driver.name:""}}
+    const L=U.list=ubPlaces();return {k,rating:U.rating,walking:!!W,ride,places:ride?[]:L.slice(0,40).map((p_,i)=>{const q=ubQuote(p_);return {i,name:p_.name,sub:p_.sub||"",ic:p_.ic||"📍",fare:ph2M2(q.fare),min:Math.round(q.min)}})}}
+  case "rent":{const R=RENT.on;return {k,on:R?{name:TRIMS[R.trim].name,rate:R.rate,days:Math.max(1,d-R.day0+1),own:TRIMS[R.own.trim].short||"car"}:null,near:rentNear(),
+    fleet:RENT_FLEET.map(([t,cls,rate],i)=>TRIMS[t]?{i,name:TRIMS[t].group.split(" · ")[0],cls,short:TRIMS[t].short||TRIMS[t].name,rate}:null).filter(Boolean)}}
+  case "garage":return {k,cur:st.garageId||"",cars:GARAGE.map(G=>{const mi=Math.round((G.odoM||0)/1609.34),L=garageLoan(G);return {gid:G.gid,name:G.name||TRIMS[G.trim].name,how:G.how,price:G.price||0,day:G.day||1,mi,value:garageValue(G,mi),owe:L?Math.ceil(L.bal):0,wreck:!!G.wreck,auction:G.auction?G.auction.paid:0}}),
+    driving:TRIMS[st.trim].name,test:!garageCur()};
+  case "store":{const dl=PHONE.dl||{},ios=PHONE.os==="ios";return {k,ios,apps:Object.entries(PH_3P).filter(([x])=>x!=="gmaps"||!ios).map(([x,[dev,sub,rt,sz]])=>{const a=PH_APPS.find(y=>y[0]===x);return {k:x,name:a[1],col:a[2],ic:a[3],dev,sub,rt,sz,has:PH_INST.includes(x),dl:dl[x]!=null?Math.round(dl[x]*100):null}})}}
+  case "google":{const R=GG.res||[];return {k,q:GG.q||"",page:!!GG.page,hist:(GG.hist.length?GG.hist:["car wash near me","e-zpass","weather"]).slice(0,6),tab:GG.tab||"all",fix:GG.fix||"",orig:GG.orig||"",n:GG.n||0,t:GG.t||0,ans:GG.ans?ph2Txt(GG.ans.h):"",
+    res:R.map((r,i)=>({i,title:r.d.title,url:r.d.url,snip:r.d.snip,mi:r.d.pl?(Math.hypot(r.d.pl.x-plX(),r.d.pl.y-plY())/1609).toFixed(1):null,car:r.d.kind==="car"}))}}
+  case "maps":case "gmaps":case "waze":{const G=NAV.g,L=PHONE._pl=mapsList();const app=nxAppOf(k);
+    return {k,app,nav:NAV.dest?{dest:NAV.dest.name,ar:{L:"↰",R:"↱",S:"↑",U:"↶",RB:"⟳",X:"↗",RX:"↗",M:"↗",A:"📍"}[G&&G.t]||"↑",dist:G?(G.d<160?`${Math.max(50,Math.round(G.d*3.281/50)*50)} ft`:`${(G.d/1609.34).toFixed(G.d<16000?1:0)} mi`):"",
+      street:G?(G.t==="A"?NAV.dest.name:G.name||navText(G)):"Finding your route",mins:G?Math.max(1,Math.round(G.eta/60)):0,left:G?distTxt(G.left):"",arr:G?new Date(gDate().getTime()+G.eta*1000*60*(GT.speed??GT_RATE*clockMul())).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"}):""}:null,
+      speed:Math.round(Math.abs(car.vx)*2.237),limit:sys.limit||0,places:L.slice(0,60).map((p_,i)=>({i,name:p_.name,sub:p_.sub||"",ic:p_.ic||"📍",d:distTxt(p_.d),st:!!p_.st})),reports:k==="waze"?Object.keys(NXR||{}):[]}}
+  case "web":return {k,ok:!!WEB.ok,at:WEB.at||""};
+  }}catch(e){console.warn("ph2Gx",k,e)}return null}
+const ph2Txt=h=>{const d=document.createElement("div");d.innerHTML=h;return (d.textContent||"").replace(/\s+/g," ").trim()};
+/* the game's live map, the web browser and Google's result pages stay real game elements: they sit in the host's light DOM and the app shows them
+   through a <slot name="g"> (so the game's own drawing code, styles and taps keep working) */
+function ph2Slot(k){const I=PH2.inst&&PH2.inst[PH2.os];if(!I)return;let L=I.h.querySelector(':scope>[slot="g"]');const want=nxAppOf(k)?"map":k==="web"&&WEB.ok?"web":k==="google"&&GG.page?"gg":"";
+  if(!want){if(L)L.remove();return}if(!L){L=document.createElement("div");L.slot="g";L.className="npG";I.h.append(L)}
+  if(want==="map"){if(L.dataset.k!=="map"){L.dataset.k="map";L.innerHTML=`<canvas id="phMap" data-fit="1" style="position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none"></canvas>`;setTimeout(()=>{try{phMapDraw()}catch(e){}},30)}}
+  else if(want==="web"){if(L.dataset.k!=="web"){L.dataset.k="web";L.innerHTML=`<div class="pWebSlot" style="position:absolute;inset:0"></div>`;try{abFrame()}catch(e){}}}
+  else{const h=`<div class="gg">${ggPage(GG.page)}</div>`;if(L.dataset.k!=="gg"||L._h!==h){L.dataset.k="gg";L._h=h;L.innerHTML=h}}}
+
 const PH2_LOCAL=["drafts","alarms","timer","stopwatch","events","music","browser","settings","transit","keysLocked","reports","favorites","recents","call","tickets","lotteryRound","tuning","installed"];
 function ph2KeepLocal(st_){for(const k of PH2_LOCAL)if(st_&&st_[k]!==undefined)PH2.L[k]=st_[k];PH2.L.recents=(PH2.L.recents||[]).slice(0,40);try{localStorage.setItem("strata.phone2",JSON.stringify(PH2.L))}catch(e){}}
 function ph2Wx(){const c=WX.cur,n=st.night,t=Math.round(ambF()),d=GT.day||1,h0=Math.floor(hourNow());
@@ -20500,7 +20550,7 @@ function ph2Proj(){const me=CELL.line&&CELL.line.number,now=Date.now();
   return {bankBalance:Math.round(ECON.cash*100)/100,savings:0,transactions:BANK.tx.slice(0,30).map((x,i)=>({id:"gx"+i,name:x.desc,category:x.amt>0?"Income":"Purchase",amount:x.amt,date:now-i*3600000})),
     contacts,messages:threads,mail:[...TCAM.mail.map((M,i)=>({id:"t"+i,from:"Westport Traffic Court",subject:`$${M.fine} fine · ${M.why}`,preview:M.car||"",body:`${M.why}.\n\nVehicle: ${M.car||"your car"}\nDay ${M.day} · ${M.t}\n\nFine: $${M.fine}, paid from your account.`,unread:!M.read,date:now-i*3600000}))],
     photos:PHOTO.list.map((P,i)=>({id:"p"+i,car:"ph"+i,title:P.car||"Photo",when:`Day ${P.day} · ${P.t}`,favorite:!!P.fav})),
-    weatherCity:"Westport",wx:ph2Wx(),game:{time:PH2.app==="clock"?`Day ${GT.day||1} · ${gtClock()}`:`Day ${GT.day||1}`},activeCar:"cur",ownedCars:["cur"],
+    gx:ph2Gx(PHONE.app),weatherCity:"Westport",wx:ph2Wx(),game:{time:PH2.app==="clock"?`Day ${GT.day||1} · ${gtClock()}`:`Day ${GT.day||1}`},activeCar:"cur",ownedCars:["cur"],
     settings:{...(PH2.L.settings||{wifi:true,bluetooth:false,airplane:false,dark:false,notifications:true,volume:65,brightness:80,textSize:100}),bluetooth:!!st.phoneConn,device:PH2_DEV[PHONE.model]||"iphone17pro"}}}
 function ph2Assets(){return {cars:[{id:"cur",name:TRIMS[st.trim].name,price:0},...PHOTO.list.map((P,i)=>({id:"ph"+i,name:P.car||"Photo",image:P.url,price:0}))]}}
 function ph2State(){const base={};for(const k of PH2_LOCAL)if(PH2.L[k]!==undefined)base[k]=PH2.L[k];if(!PH2.L.seeded){base.recents=[];base.events=[];base.drafts=[];PH2.L.seeded=1}return {...base,...ph2Proj()}}
@@ -20517,7 +20567,7 @@ function ph2Inst(os){PH2.inst=PH2.inst||{};if(PH2.inst[os])return PH2.inst[os];c
 function ph2Place(el){const sl=el.querySelector(".pNpSlot");if(!sl||!PH2.ok)return;const os=PHONE.os==="android"?"android":"ios",app=PH2_APPS[PHONE.app],I=ph2Inst(os);PH2.os=os;
   if(I.app!==app){I.app=app;try{I.w.MissionStrataPhone.setAssets(ph2Assets());I.w.MissionStrataPhone.setState(ph2Proj());PH2.last=null;I.w.__switch(app)}catch(e){console.warn(e)}}
   else if(PH2.app!==app||!I.h.isConnected)ph2Push();PH2.app=app;
-  if(I.h.parentNode!==sl){sl.textContent="";sl.append(I.h)}ph2Fit()}
+  if(I.h.parentNode!==sl){sl.textContent="";sl.append(I.h)}try{ph2Slot(PHONE.app)}catch(e){console.warn(e)}ph2Fit()}
 function ph2Fit(){const I=PH2.inst&&PH2.inst[PH2.os];if(!I||!I.h.isConnected)return;const sl=I.h.parentNode,w=sl.clientWidth,hh=sl.clientHeight;if(w<20||hh<20)return;
   const W=Math.max(w,360),z=w/W,css=`width:${W}px;height:${Math.round(hh/z)}px;zoom:${z}`;if(I.h._c!==css){I.h._c=css;I.h.style.cssText=css}}
 addEventListener("resize",()=>setTimeout(ph2Fit,50));
@@ -20553,6 +20603,24 @@ async function ph2Act(action,p,ctx){p=p||{};const w=ph2Win(),cur=w.MissionStrata
       if(old){ECON.cash+=back;bankTx(`Sold phone: ${old[1]}`,back)}PHONE.model=null;phBuy(k);if(PHONE.model!==k){if(old){ECON.cash-=back;PHONE.model=old[0]}return no("Couldn't buy that phone")}PHONE.app="settings";phSave();bankSave();phRender(true);return ok()}
     if(p.key==="bluetooth"){phoneConnect(!!p.value);return ok()}break}
   case "weather.applyToGame":case "weather.city":return no("The weather here is the game's live weather in Westport");
+  case "game.act":{const a=String(p.a||""),v=p.v==null?"":String(p.v);if(!a)return no("Nothing to do");
+    if(a==="g_drive"){const G=GARAGE.find(g=>g.gid===v);if(!G)return no("That car isn't in your garage");if(G.gid===st.garageId)return no("You're already driving it");if(!st.walk&&Math.abs(car.vx)>0.5)return no("Stop the car first");
+      if(!(await garageLoad(G)))return no("Couldn't load that car");try{garageSpawn(G)}catch(e){}return ok()}
+    if(a==="g_sell"){const G=GARAGE.find(g=>g.gid===v);if(!G)return no("That car isn't in your garage");const mi=Math.round((G.odoM||0)/1609.34),val=garageValue(G,mi),L=garageLoan(G),owe=L?Math.ceil(L.bal):0;
+      if(PH2.sellAsk!==v){PH2.sellAsk=v;setTimeout(()=>{if(PH2.sellAsk===v)PH2.sellAsk=null},5000);return no(`Tap Sell again to sell it for ${money(val)}${owe?` (${money(Math.min(owe,val))} pays off its loan)`:""}`)}PH2.sellAsk=null;
+      if(L){L.bal-=Math.min(owe,val);if(L.bal<=0.5)BANK.loans=BANK.loans.filter(x=>x!==L)}ECON.cash+=val-Math.min(owe,val);bankTx(`Sold ${G.name||TRIMS[G.trim].name}`,val-Math.min(owe,val));
+      if(G.auction&&val>G.auction.paid)try{achHit("flip")}catch(e){}GARAGE.splice(GARAGE.indexOf(G),1);garageSave();if(st.garageId===G.gid){st.garageId=null;st.used=null}bankSave();toast(`Sold for ${money(val)}`);return ok()}
+    if(a==="g_open"){const k=PH2_GAME[v]||v;PHONE.app=k;PHONE.sub=null;phRender(true);return ok()}
+    if(a==="g_rep"){try{nxReport(v)}catch(e){return no("Couldn't send that report")}return ok()}
+    if(a==="g_ggback"){if(GG.page){GG.page=null}else{GG.res=null;GG.q=""}phRender(true);return ok()}
+    phAct(a,v,{dataset:{a,v},classList:{contains:()=>false},closest:()=>null});return ok()}
+  case "game.form":{const a=String(p._a||"");
+    if(a==="borrow"){PHONE.amt=Math.max(1000,Math.min(1000000,Math.round(+p.amount||0)));PHONE.term=+p.term||260;phAct("borrow");return ok()}
+    if(a==="stk"){const n=Math.floor(+p.n||0);if(n<1)return no("Enter how many shares");phAct(p.side==="sell"?"stks":"stkb",`${p.s}:${n}`);return ok()}
+    if(a==="gg"){try{ggSearch(String(p.q||""))}catch(e){}return ok()}
+    if(a==="mq"){PHONE.mq=String(p.q||"");return ok()}
+    return no("Unknown form")}
+  case "search.query":{try{ggSearch(String(p.query||""))}catch(e){}return ok()}
   }
   // everything else runs the app's own rules; any money it moves comes out of (or goes into) your real game cash
   let next;try{next=w.StrataCore.apply(cur,action,p,Date.now())}catch(e){return no(e.message||"That didn't work")}

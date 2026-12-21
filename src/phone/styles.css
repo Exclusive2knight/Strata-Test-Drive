@@ -45,3 +45,24 @@
 
 /* Mission Strata game hooks */
 .game-skip{margin:0 0 14px}.game-skip .plain-row>span{display:flex;flex-direction:column;align-items:flex-start;gap:2px}.game-skip .plain-row small{opacity:.6;font-size:.75rem}.game-skip-row{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}.game-skip-row .small-button{flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;gap:5px}
+
+/* Mission Strata game screens */
+.g-slot{position:relative;width:100%;height:100%;min-height:0}.g-slot.g-map{position:absolute;inset:0}.g-page{padding:0!important;position:relative}.g-page .g-slot{min-height:100%}
+.g-web{flex:1;min-height:0;position:relative;height:100%}.g-web .g-slot{position:absolute;inset:0}
+.g-chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.g-scroll{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.g-scroll>*{flex:none}
+.g-row-actions{display:flex;gap:8px;justify-content:flex-end;margin:-4px 0 10px}
+.g-score{font-weight:700;color:var(--accent);padding:0 8px}
+.g-switch{min-height:0;padding:0}.g-switch .switch{display:inline-block;width:51px;height:31px;border-radius:16px;background:#c9c9ce;position:relative;transition:background .2s}.g-switch .switch.on{background:#34c759}.g-switch .switch i{position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 4px #0003;transition:left .2s}.g-switch .switch.on i{left:22px}
+.g-lot{background:var(--card);border-radius:var(--radius);padding:14px 16px;margin:0 0 12px}.g-lot h3{margin:4px 0 2px}.g-lot-top{display:flex;justify-content:space-between;gap:8px;align-items:center}.g-lot-top small{color:var(--muted);font-weight:600}
+.g-tag{font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px;background:#1d5f8a;color:#fff;white-space:nowrap}.g-tag.rare{background:#9a6b00}.g-tag.wreck{background:#b3261e}
+.live-pill.off{background:var(--card);color:var(--fg)}
+.g-offer{border:2px solid var(--accent)}
+.g-static{position:static!important;box-shadow:none!important;padding:16px 0!important}
+.g-where{display:flex;align-items:center;gap:10px;padding:14px 16px;border-radius:14px;background:var(--card);margin:6px 0 12px}
+.ride-option .g-ico,.g-emoji{font-size:22px;display:inline-grid;place-items:center}.ride-option strong small{display:block;font-weight:400;color:var(--muted)}
+.g-progress{width:70px;height:6px;border-radius:3px;background:var(--line);overflow:hidden}.g-progress i{display:block;height:100%;background:var(--accent)}
+.g-ans p{margin:4px 0}
+.g-turn{position:absolute;left:12px;right:12px;top:12px;z-index:3;display:flex;gap:12px;align-items:center;background:#0b8043;color:#fff;border-radius:16px;padding:12px 14px;box-shadow:0 4px 14px #0004}.g-turn.waze{background:#33ccff;color:#0b2a38}.g-turn.maps{background:#1c1c1e}.g-turn .g-arrow{font:700 36px/1 system-ui}.g-turn b{display:block;font-size:22px}.g-turn small{display:block;font-size:14px;opacity:.92;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.g-turn>span:last-child{min-width:0}
+.g-speed{display:flex;align-items:center;gap:6px;margin:6px 0 12px}.g-limit{border:2px solid var(--fg);border-radius:6px;padding:1px 6px;font-weight:800}.g-speed b{font-size:20px}
+.g-report-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.g-col{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0}.g-col small{color:var(--muted)}
