@@ -5143,6 +5143,44 @@ function tcsProf(){const T=TRIMS[st.trim],g=T.group||"",b=g.split(" ")[0],S=(n,t
   if(b==="Volvo")return {b:"ESC Sport",s:[S("ESC Sport mode: more wheel slip, stability control steps in later",1,1)]};
   return {b:"Traction control",s:[S("Traction control off: the wheels can spin. Stability control stays on",2,0)]}}
 function tcsState(){const P=tcsProf(),v=st.tcsLv|0,S=v?P.s[v-1]:null;return {tc:S?S.tc:0,esc:P.noEsc?3:S?S.esc:0}}
+/* v40 ADAS profiles: each brand's driver-assist suite as the real car does it (owner's manuals and maker pages, Dec 2026). Speeds in mph.
+   lka: lane keeping nudge / departure alert window · lc: lane centring window (0 = stop & go) · lcm: lane changes none | signal (tap the
+   signal, it moves over when clear) | auto (also passes slower cars by itself) · resume: s stopped before you must tap the accelerator / RES ·
+   nag: hands-off s to first warning, second warning, give-up · esc: what it does then (off, brake jolt then off, or slow to a stop in lane with
+   the hazards) · esa: evasive steering (only ever adds to YOUR swerve, like every real one) · elk: emergency lane keeping triggers (car in the
+   blind spot, oncoming traffic over the centre line, road edge) · aeb: braking windows (vehicles, people/bikes, stationary) · repo: shifts
+   over in its lane for big/close cars beside you · pda: Toyota Proactive Driving Assist (eases away from people and parked cars) */
+function adp(){const k=st.trim;if(ADP.k===k&&ADP.p)return ADP.p;const T=TRIMS[k]||{},g=T.group||"",b=g.split(" ")[0],y=+(g.match(/(\d{4})\s*$/)||[0,2024])[1],std=T.std||"",pn=T.pilotName||"",
+  P={b,y,lka:[40,120],lc:[18,120],lcm:null,lcmV:[40,120],resume:Infinity,nag:[12,17,22],esc:"off",esa:{v:[18,90],mode:"adj"},elk:{bs:[25,120]},aeb:{veh:[3,120],vru:[3,50]},repo:0,pda:false,tag:""},
+  esaStd=/evasive|emergency steer|steering support|evasion|steering assist(?! ?\+)/i.test(std)&&!/lane departure alert with steering assist$/i.test(std);
+  const ver=(std.match(/Safety (?:Sense|System\+?)\s*(P|C|2\.0|2\.5\+|2\.5|3\.0|4\.0)?/i)||[])[1]||"";
+  if(T.tesla||b==="Tesla"){Object.assign(P,{tag:"tesla",lka:[40,90],lc:[0,90],resume:Infinity,esc:"stop",esa:null,elk:{bs:[y>=2021?30:40,90],edge:[y>=2021?30:40,90],onc:[y>=2021?30:40,90]},aeb:{veh:[3,124],vru:[3,124]}})}
+  else if(b==="Toyota"||b==="Lexus"){const v=ver.toUpperCase(),new3=v==="3.0"||v==="4.0"||(!v&&y>=2024),p25=v==="2.5+"||new3||(!v&&y>=2021);
+    Object.assign(P,{tag:"tss",lka:[32,120],lc:[p25?0:32,120],lcm:/Teammate|Advanced Drive/i.test(pn+std)?"signal":"none",resume:3,nag:[15,20,25],esc:new3?"stop":"off",
+      esa:(v==="2.5"||p25)?{v:[25,50],mode:"lane",vru:v==="2.5"}:null,elk:{edge:v==="P"||v==="C"?null:[32,120]},aeb:{veh:[7,110],vru:[7,50]},repo:new3?25:0,pda:new3})}
+  else if(b==="Honda"||b==="Acura"){const tja=/Traffic Jam Assist/i.test(std)||y>=2023;Object.assign(P,{tag:"honda",lka:[45,90],lc:[tja?0:45,90],lcm:/Pilot|Hands-free/i.test(pn)?"auto":"none",resume:0,nag:[10,15,20],esc:"off",esa:null,elk:{edge:[45,90]},aeb:{veh:[3,120],vru:[3,62]}})}
+  else if(b==="Hyundai"||b==="Kia"||b==="Genesis"){const hda=/Highway Driving Assist/i.test(pn+std),hda2=/(Highway Driving Assist|HDA)\s*(II|2)\b/i.test(pn+std)||(hda&&y>=2023&&/IONIQ|EV9|EV6|GV|G80|G90|Palisade|Telluride|Santa Fe/i.test(g)),nw=y>=2023;
+    Object.assign(P,{tag:"hk",lka:[40,112],lc:[0,112],lcm:hda2?"signal":"none",lcmV:[40,112],resume:3,nag:[15,25,35],esc:nw?"stop":"off",esa:nw?{v:[40,47],mode:"lane",vru:!/Kia (EV9|K4)|Hyundai (IONIQ 9|Palisade · 202[6-9])/.test(g)}:null,
+      elk:{bs:[37,120],onc:nw?[37,112]:null},aeb:{veh:[6,112],vru:[6,50]},repo:hda?40:0})}
+  else if(b==="Ford"||b==="Lincoln"){const bc=/BlueCruise|ActiveGlide/i.test(pn+std),bv=y>=2026?1.5:y>=2023?1.2:1.0,cp2=/Assist 2\.0|Co-Pilot360 2\.0|Assist\+/i.test(std)||y>=2021;
+    Object.assign(P,{tag:"ford",bc,bv,lka:[40,120],lc:[0,bc?85:85],lcm:bc&&bv>=1.5?"auto":bc&&bv>=1.2?"signal":"none",lcmV:[40,85],resume:3,nag:[15,20,25],esc:bc?"stop":"off",esa:esaStd||cp2?{v:[20,90],mode:"adj"}:null,
+      elk:{edge:cp2?[40,120]:null,bs:cp2?[40,120]:null},aeb:{veh:[3,120],vru:[3,50]},repo:bc&&bv>=1.2?40:0})}
+  else if(/^(Chevrolet|GMC|Cadillac|Buick)$/.test(b)){const sc=/Super Cruise/i.test(pn+std);Object.assign(P,{tag:"gm",sc,lka:[37,112],lc:[0,90],lcm:sc?(y>=2021?"auto":"none"):"none",lcmV:[40,90],resume:sc?Infinity:3,nag:[15,20,25],esc:sc?"stop":"off",esa:null,elk:{},aeb:{veh:[5,80],vru:[5,50]}})}
+  else if(b==="Nissan"||b==="Infiniti"){const pp2=/ProPILOT Assist 2/i.test(pn+std);Object.assign(P,{tag:"nissan",lka:[37,120],lc:[0,90],lcm:pp2?"signal":"none",lcmV:[40,90],resume:y>=2021?30:3,nag:[10,15,20],esc:y>=2023?"stop":"brake",esa:null,elk:{},aeb:{veh:[3,120],vru:[3,37]}})}
+  else if(b==="Subaru"){Object.assign(P,{tag:"subaru",lka:[37,90],lc:[y>=2020?0:37,90],lcm:/EyeSight X|Lane Change/i.test(std)?"signal":"none",resume:3,nag:[15,20,25],esc:"off",esa:/Emergency Steering/i.test(std)?{v:[10,50],mode:"adj"}:null,elk:{bs:y>=2023?[37,90]:null},aeb:{veh:[1,120],vru:[1,50]}})}
+  else if(b==="Mazda"){Object.assign(P,{tag:"mazda",lka:[37,120],lc:[0,y>=2024?90:40],lcm:y>=2026&&/CX-5/.test(g)?"signal":"none",resume:3,nag:[10,15,20],esc:y>=2024?"stop":"off",esa:null,elk:y>=2021?{bs:[37,120],edge:[37,120]}:{},aeb:{veh:[2,90],vru:[6,50]}})}
+  else if(b==="Volvo"||b==="Polestar"){Object.assign(P,{tag:"volvo",lka:[40,120],lc:[0,80],lcm:y>=2025?"signal":"none",lcmV:[40,90],resume:3,nag:[15,20,30],esc:"stop",esa:y>=2016?{v:[31,62],mode:"adj"}:null,elk:y>=2017?{bs:[37,87],edge:[40,87],onc:[37,87]}:{},aeb:{veh:[3,120],vru:[3,50]}})}
+  else if(/^Mercedes|^Maybach/.test(b)){Object.assign(P,{tag:"mb",lka:[37,120],lc:[0,130],lcm:y>=2025?"auto":"signal",lcmV:[50,110],resume:30,nag:[15,30,45],esc:"stop",esa:{v:[12,43],mode:"adj"},elk:{bs:[19,120],onc:[37,120]},aeb:{veh:[4,155],vru:[4,43],stat:62}})}
+  else if(b==="BMW"||b==="MINI"){const ha=/Professional|Highway Assist/i.test(pn+std);Object.assign(P,{tag:"bmw",lka:[44,130],lc:[0,130],lcm:ha?(y>=2024?"auto":"signal"):"none",lcmV:[44,85],resume:30,nag:[10,20,30],esc:"stop",esa:ha?{v:[25,99],mode:"adj"}:null,elk:{bs:[44,130]},aeb:{veh:[3,155],vru:[3,53]}})}
+  else if(b==="Volkswagen"||b==="Audi"){Object.assign(P,{tag:"vag",lka:[40,130],lc:[0,99],lcm:y>=2024?"signal":"none",lcmV:[56,99],resume:3,nag:[15,30,45],esc:"stop",esa:esaStd?{v:[20,90],mode:"adj"}:null,elk:{bs:[40,130]},aeb:{veh:[3,130],vru:[3,40]}})}
+  else if(/^(Jeep|Ram|Dodge|Chrysler|Alfa|Fiat)$/.test(b)){Object.assign(P,{tag:"stla",lka:[37,112],lc:[0,90],lcm:"none",resume:2,nag:[15,20,30],esc:"off",esa:null,elk:{},aeb:{veh:[3,120],vru:[3,37]}})}
+  else if(b==="Rivian"||b==="Lucid"){Object.assign(P,{tag:b.toLowerCase(),lka:[40,90],lc:[0,85],lcm:"signal",lcmV:[40,85],resume:Infinity,nag:[15,20,30],esc:"stop",esa:null,elk:{bs:[40,90],edge:[40,90]},aeb:{veh:[3,120],vru:[3,50]}})}
+  else if(b==="Porsche"){Object.assign(P,{tag:"porsche",lka:[40,130],lc:[0,130],lcm:y>=2024?"signal":"none",lcmV:[56,130],resume:30,nag:[15,30,45],esc:"stop",esa:null,elk:{bs:[40,130]},aeb:{veh:[3,155],vru:[3,53]}})}
+  else if(b==="Land"||b==="Range"||b==="Jaguar"){Object.assign(P,{tag:"jlr",lka:[40,112],lc:[0,112],lcm:"none",resume:3,nag:[15,20,30],esc:"off",esa:null,elk:{bs:[40,112]},aeb:{veh:[3,100],vru:[3,50]}})}
+  if(T.tjaMax&&P.lc)P.lc[0]=0;if(P.esa&&!esaStd&&!/volvo|mb|tesla|tss|hk/.test(P.tag)&&T.no&&T.no.includes("esa"))P.esa=null;
+  ADP.k=k;ADP.p=P;return P}
+const ADP={k:null,p:null};const MPH=2.23694;
+function adpIn(r,sp){if(!r)return false;const m=sp*MPH;return m>=r[0]&&m<=r[1]}
 function esaName(){const b=(TRIMS[st.trim].group||"").split(" ")[0];return b==="Toyota"||b==="Lexus"?"Emergency Steering Assist":b==="BMW"?"Evasion aid":b==="Volvo"?"City Safety steering support":b==="Audi"?"Evasive steering assist":"Evasive Steering Assist"}
 function has(f){const T=TRIMS[st.trim];if(T&&T.tesla&&TESLA_FSD.includes(f)&&!fsdOwned())return false;if(f==="autopark"&&T&&T.real&&typeof pkSys==="function"&&!pkSys())return false;if(T&&T.real)return !(T.no||[]).includes(f)||pkgAdds(f)||f==="esa"&&pkgAdds("autoEmergencySteer");const p=FEAT_PKG[f];return !p||!!st.pkgs[p]}
 function enforcePkgs(){if(enforcePkgs.k!==st.trim){enforcePkgs.k=st.trim;try{OWN.ct=Math.max(5,(ambF()-32)/1.8);car.hyb.bt=null;SAFE.btSaid=0}catch(e){}st.tcsLv=0;st.tcsOff=false;if(!st.levOff)st.leveling=true;if(has("esa")&&!st.esaOff)st.esa=true}for(const f of (TRIMS[st.trim].no||[]))if(typeof st[f]==="boolean"&&!pkgAdds(f))st[f]=false;for(const f of ["pilot","autoLC","esa","elk","matrix","autoHigh","cornering","leveling"])if(!has(f))st[f]=false;if(!has("tech")&&st.cam>=2)st.cam=0;if(!has("tech")&&st.panel==="chassis")st.panel="sensors"}
@@ -10531,6 +10569,8 @@ function vizDraw(g,x,y,w,h,big){const M=me(),T=TRIMS[st.trim],dark=VZ.dk?true:is
   // Autosteer / lane centring: your lane's lines in blue; lane keeping assist steering you back: green
   const tes=isTesla(),lkaOn=!tes&&sys.lkaState==="nudge",lkaRdy=!tes&&sys.lkaState==="ready";
   if(((ap&&!fsdA)||lkaOn||lkaRdy)&&!M.inJ){g.fillStyle=TSL.rainbow&&tes?`hsl(${performance.now()*0.15%360},95%,60%)`:ap?"#3e6ae1":lkaOn?"#34c759":"rgba(52,199,89,.5)";g.beginPath();const myK=clamp(Math.round(M.off/LANE),M.lo,M.hi);for(const o of [myK-0.5,myK+0.5].map(k=>k*LANE))for(let d=-8;d<Math.min(110,M.L-M.s+20);d+=3){const a=fpt(M.e,M.dir,M.s+d,o-0.12),b=fpt(M.e,M.dir,M.s+d+3,o-0.12),c=fpt(M.e,M.dir,M.s+d+3,o+0.12),e2=fpt(M.e,M.dir,M.s+d,o+0.12);const P=[a,b,c,e2].map(p=>{const [f,l]=Fr(p[0],p[1]);return Pj(f,l,0)});if(P.every(Boolean)){g.moveTo(P[0][0],P[0][1]);for(let i=1;i<4;i++)g.lineTo(P[i][0],P[i][1]);g.closePath()}}g.fill()}
+  if(tes&&!M.inJ&&(sys.elkT>0||sys.lkaState==="nudge"||sys.ldw)){const sd=sys.elkT>0?sys.elkSide:Math.sign(sys.e||0)||1,myK=clamp(Math.round(M.off/LANE),M.lo,M.hi),o=(myK+0.5*sd)*LANE;
+    g.fillStyle=sys.elkT>0?"#ff3b30":"rgba(255,59,48,.75)";g.beginPath();for(let d=-6;d<Math.min(60,M.L-M.s+20);d+=3){const P=[[d,o-0.14],[d+3,o-0.14],[d+3,o+0.14],[d,o+0.14]].map(([dd,oo])=>{const p=fpt(M.e,M.dir,M.s+dd,oo),[f,l]=Fr(p[0],p[1]);return Pj(f,l,0.01)});if(P.every(Boolean)){g.moveTo(P[0][0],P[0][1]);for(let i=1;i<4;i++)g.lineTo(P[i][0],P[i][1]);g.closePath()}}g.fill()}
   // FSD's planned path: a blue ribbon on the road
   const lotPP=!fsdA&&sys.summon&&sys.summon.drive&&sys.summon.pts?(()=>{const S_=sys.summon,o=[];let d=0;for(let i=S_.idx||0;i<S_.pts.length&&d<80;i++){if(i>(S_.idx||0))d+=Math.hypot(S_.pts[i][0]-S_.pts[i-1][0],S_.pts[i][1]-S_.pts[i-1][1]);o.push([S_.pts[i][0],S_.pts[i][1],d])}return o})():null;
   if((fsdA&&sys.fsdPts)||lotPP){g.fillStyle=TSL.rainbow?`hsl(${performance.now()*0.12%360},95%,60%)`:"rgba(62,106,225,.9)";g.beginPath();const pp=(lotPP||sys.fsdPts).filter(p=>p[2]<=80);
@@ -10562,6 +10602,7 @@ function vizDraw(g,x,y,w,h,big){const M=me(),T=TRIMS[st.trim],dark=VZ.dk?true:is
       const L=o.len||4.7,W=o.wid||1.85,k=kindOf(o),H=k==="van"?2.9:k==="truck"?1.9:k==="suv"?1.75:1.45,m=vzModel(L,W,H,k);
       const lead=sys.lead&&sys.lead.o===o,blind=st.signal&&it.f<3&&it.f>-8&&((sys.bsmL&&it.l>0)||(sys.bsmR&&it.l<0));
       const aebHit=lead&&(sys.fcw||sys.aebState==="braking"),pul=0.75+0.25*Math.sin(performance.now()/90);   /* v351: like the real car, the vehicle Automatic Emergency Braking is reacting to turns red */
+      if((o.sig||o.haz)&&(performance.now()%760)<400){const rel=wrapPi((o.wh||0)-car.psi),cr=Math.cos(rel),sr=Math.sin(rel);for(const sd of o.haz?[-1,1]:[o.sig<0?1:-1])for(const fx of [L/2,-L/2]){const lx=W/2*sd,f_=it.f+fx*cr-lx*sr,l_=it.l+fx*sr+lx*cr,p=Pj(f_,l_,it.z+0.75);if(p){const r=Math.max(1.6,Fc/p[2]*0.32);g.fillStyle="rgba(255,170,30,.95)";g.beginPath();g.arc(p[0],p[1],r,0,7);g.fill()}}}
       drawModel(m,it.f,it.l,it.z,wrapPi((o.wh||0)-car.psi),aebHit?[Math.round(255*pul),38,38]:blind?[224,60,52]:lead&&(ap||st.acc)?[120,148,236]:pal.car,{fog,tail:o.brk||o.brake?"rgba(255,40,40,.95)":null});continue}
     if(it.k==="ped"){const p=Pj(it.f,it.l,it.z),t=Pj(it.f,it.l,it.z+1.75);if(!p||!t)continue;const r=Math.max(1.5,(p[1]-t[1])*0.13),pAeb=sys.lead&&sys.lead.o===it.o&&(sys.fcw||sys.aebState==="braking"),c=pAeb?"#ff3b30":rgb(mix(dark?[222,226,230]:[90,96,102],pal.bg,fog));g.fillStyle=c;g.beginPath();g.arc(t[0],t[1]+r,r,0,7);g.fill();rr2(g,t[0]-r*1.1,t[1]+r*2.3,r*2.2,p[1]-t[1]-r*2.3,r);g.fill();continue}
     if(it.k==="chg"){const b=Pj(it.f,it.l,it.z),t=Pj(it.f,it.l,it.z+1.6);if(!b||!t)continue;const hh=b[1]-t[1],ww=Math.max(2,hh*0.26);g.fillStyle=`rgba(0,0,0,${dark?0.4:0.2})`;g.beginPath();g.ellipse(b[0],b[1],ww*1.1,ww*0.35,0,0,7);g.fill();
@@ -10581,6 +10622,7 @@ function vizDraw(g,x,y,w,h,big){const M=me(),T=TRIMS[st.trim],dark=VZ.dk?true:is
       if(brk){const p=Pj(-3.2,0,0);if(p){const r=Fc/p[2]*2.6,gl=g.createRadialGradient(p[0],p[1],0,p[0],p[1],r);gl.addColorStop(0,"rgba(255,30,30,.45)");gl.addColorStop(1,"rgba(255,30,30,0)");g.fillStyle=gl;g.beginPath();g.ellipse(p[0],p[1],r,r*0.45,0,0,7);g.fill()}}
       // headlights on: two soft beams on the road ahead
       if(st.lights&&st.power!==false){for(const sd of [-1,1]){const a=Pj(2.3,sd*0.7,0.05),b=Pj(26,sd*2.8+0.9*sd,0.05),c=Pj(26,sd*0.2,0.05);if(a&&b&&c){const gr=g.createLinearGradient(a[0],a[1],(b[0]+c[0])/2,(b[1]+c[1])/2);gr.addColorStop(0,st.high?"rgba(255,250,225,.55)":"rgba(255,250,225,.38)");gr.addColorStop(1,"rgba(255,250,225,0)");g.fillStyle=gr;g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.lineTo(c[0],c[1]);g.closePath();g.fill()}}}
+      if(ap&&tes){const p=Pj(0,0,0);if(p){const r=Fc/p[2]*3.1,pu=0.8+0.2*Math.sin(performance.now()/600),gl=g.createRadialGradient(p[0],p[1],0,p[0],p[1],r);gl.addColorStop(0,`rgba(62,120,255,${0.62*pu})`);gl.addColorStop(0.55,`rgba(62,106,225,${0.28*pu})`);gl.addColorStop(1,"rgba(62,106,225,0)");g.fillStyle=gl;g.beginPath();g.ellipse(p[0],p[1],r,r*0.42,0,0,7);g.fill()}}   /* FSD v14: the blue underglow while it's driving */
       // your own car: the real 3D model in its paint, with its real brake lights, indicators and tail lamps
       const pc=Pj(0,0,0.7);if(pe<0.01&&!(pc&&miniDraw(g,pc[0],pc[1],Fc/pc[2])))drawModel(m,0,0,0,0,(()=>{const c=myPaint();return [0,1,2].map(i=>Math.pow(clamp(c[i],0,1),1/2.2)*255)})(),{roof:[22,24,27],glass:[30,33,37],tail:brk?"rgba(255,45,45,1)":"rgba(150,20,25,.95)"})}}
   // top: gear, speed, set speed, limit, hold, lights, Autopilot / FSD status
@@ -13720,11 +13762,15 @@ function assist(dt){
   // ---- evasive steering assist: driver swerves in an emergency, the car adds steering into a free lane and steadies it
   if(sys.esa&&!st.esa){sys.esa=null}
   if(sys.esa){const E=sys.esa;E.t+=dt;sys.esaDelta=pathDelta(M,he,E.target,0.07,3.0);
-    if(E.t>5||(Math.abs(M.off-E.target)<0.35&&Math.abs(he)<0.02&&E.t>1)){logResult(`Evasive steering assist moved the car ${ftS(Math.abs(M.off-E.off0))} into the ${E.dir>0?"left":"right"} lane`);sys.esa=null;sys.esaDelta=0}}
+    if(E.t>(E.inLane?2.5:5)||(Math.abs(M.off-E.target)<0.35&&Math.abs(he)<0.02&&E.t>1)){logResult(E.inLane?`${esaName()} steered you ${ftS(Math.abs(M.off-E.off0))} to the ${E.dir>0?"left":"right"} inside your lane`:`${esaName()} moved the car ${ftS(Math.abs(M.off-E.off0))} into the ${E.dir>0?"left":"right"} lane`);sys.esa=null;sys.esaDelta=0}}
   else sys.esaDelta=0;
-  if(st.esa&&!sys.esa&&lead&&ttc<3.0&&sp>8&&Math.abs(inp.steer)>0.12){
-    const dir=inp.steer<0?1:-1, tgtLane=laneOf(M.off)+dir;
-    if(tgtLane>=M.lo&&tgtLane<=M.hi&&laneClearFor(S,dir)){sys.esa={dir,t:0,off0:M.off,target:tgtLane*LANE};beep(1500,.1,"square",.2);toast(esaName())}}
+  const PF=adp(),EW=PF.esa;sys.adp=PF;const LCM=PF.lcm==='none'&&(TRIMS[st.trim].no||[]).includes('autoLC')&&has('autoLC')?'signal':PF.lcm;sys.lcm=LCM;
+  /* v40: like every production system, it only ever adds to a swerve YOU start, inside the car's own speed window. Toyota and Hyundai/Kia steer around it
+     within your lane (Toyota TSS 2.5 people only, Kia/Hyundai when braking alone can't avoid it); Volvo, Mercedes, Ford, BMW, Subaru use the free lane beside you */
+  if(st.esa&&EW&&!sys.esa&&lead&&ttc<3.0&&adpIn(EW.v,sp)&&(!EW.vru||lead.vru||lead.o&&(lead.o.kind==="ped"||lead.o.kind==="bike"))&&Math.abs(inp.steer)>0.12){
+    const dir=inp.steer<0?1:-1, myL=laneOf(M.off), tgtLane=myL+dir;
+    if(EW.mode==="lane"){const t=myL*LANE+dir*Math.min(0.85,LANE/2-1.0+0.2);sys.esa={dir,t:0,off0:M.off,target:t,inLane:true};beep(1500,.1,"square",.2);toast(esaName())}
+    else if(tgtLane>=M.lo&&tgtLane<=M.hi&&laneClearFor(S,dir)){sys.esa={dir,t:0,off0:M.off,target:tgtLane*LANE};beep(1500,.1,"square",.2);toast(esaName())}}
   // ---- AEB + forward collision warning, v333 rewrite. Modelled on how the production systems and the US rule (FMVSS 127) describe it:
   // stage 1 a warning (sound + red BRAKE), stage 2 a brake jolt / partial braking of about 0.4-0.5 g, stage 3 full braking to a stop,
   // with brake assist topping up a driver who brakes too softly. Your own brake pedal is never reduced (the car always takes the harder of the two).
@@ -13749,8 +13795,9 @@ function assist(dt){
   else if(sys.aebCancel>0||!sys.aebArm){stage=0}
   else if(aebOvr&&stage>0){stage=0;sys.aebCancel=2.5;sys.aebArm=false;carMsg("Emergency braking cancelled: you took over")}
   else{
-    const full=threat&&(sp>2.8||stage===3)&&(ttc<aebT(2)&&need>4.5||need>6.5||sp<6&&lead.stat&&gap<1.2+sp*0.6&&inp.thr<0.3);
-    const part=threat&&sp>2.8&&(ttc<aebT(1)&&need>3||sys.fcwT>0.6&&need>3.5);
+    const isV=lead&&lead.o&&lead.o.kind!=="deer"&&(lead.vru||lead.o.kind==="ped"||lead.o.kind==="bike"),AW=PF.aeb,mph=sp*MPH,inWin=stage>0||!lead||(isV?mph<=AW.vru[1]:lead.stat&&AW.stat?mph<=AW.stat:mph<=AW.veh[1]);
+    const full=inWin&&threat&&(sp>2.8||stage===3)&&(ttc<aebT(2)&&need>4.5||need>6.5||sp<6&&lead.stat&&gap<1.2+sp*0.6&&inp.thr<0.3);
+    const part=inWin&&threat&&sp>2.8&&(ttc<aebT(1)&&need>3||sys.fcwT>0.6&&need>3.5);
     /* once it has started braking it keeps going until the danger is over (closing speed gone), riding out a sensor dropout of up to 0.4 s */
     sys.aebLost=lead?0:(sys.aebLost||0)+dt;const keep=sys.aebLost<0.4&&(!lead||!ignore&&rel>0.3&&gap<Math.max(sp*3.5+6,30));
     if(full)stage=3;else if(stage===3&&!keep)stage=0;
@@ -13831,11 +13878,21 @@ function assist(dt){
   // three dangers: a car in the blind spot, the oncoming carriageway with traffic coming, the edge of the road.
   // It eases in, steers back to the centre of the lane you came from, lets go once you are settled, and gives way if you steer firmly against it.
   sys.elkDelta=0; sys.elk=0; const latV=sp*Math.sin(he)+car.vy;
-  if(st.elk&&sp>11&&!sys.esa&&!sys.elkT&&st.gear==="D"&&!(sys.elkCool>0)){
-    const tLine=(dist)=>latV!==0?dist/Math.abs(latV):99; let why=null, tgt=laneOf(M.off)*LANE;
-    if(st.bsm&&!st.signal&&Math.abs(inp.steer)<0.15&&((bl&&latV>0.25&&e>0.45)||(br&&latV<-0.25&&e<-0.45)))why="a car in your blind spot";
-    if(why){sys.elkT=3.5;sys.elkTarget=tgt;sys.elkG=0;sys.elkWhy=why;sys.elkSide=Math.sign(latV);
-      beep(880,.09,"sine",.28);setTimeout(()=>beep(660,.14,"sine",.28),110);toast("Blind spot assist: car in your blind spot");logResult("Blind spot assist steered you back from a car in your blind spot");
+  /* v40: each brand's own triggers and speed windows. Blind spot (Hyundai/Kia BCA 37+ mph, Ford Blind Spot Assist, Volvo, Mercedes, BMW...),
+     oncoming traffic over the centre line (Volvo Oncoming Lane Mitigation 37-87 mph, Mercedes, newer Hyundai/Kia, Tesla), and the road edge
+     (Volvo Run-off Road Mitigation 40-87 mph, Toyota Road Edge Detection, Honda Road Departure Mitigation 45-90, Ford, Mazda, Tesla). Tesla's
+     Emergency Lane Departure Avoidance works 30-90 mph (40-90 on older cars) and chimes with the lane line in red on the screen. */
+  if(st.elk&&!sys.esa&&!sys.elkT&&st.gear==="D"&&!(sys.elkCool>0)&&sp>4){
+    const EK=PF.elk||{},myL=laneOf(M.off); let why=null,kind=null, tgt=myL*LANE;
+    const calm=!st.signal&&!st.hazard&&Math.abs(inp.steer)<0.15;
+    if(st.bsm&&adpIn(EK.bs,sp)&&calm&&((bl&&latV>0.25&&e>0.45)||(br&&latV<-0.25&&e<-0.45))){why="a car in your blind spot";kind="bs"}
+    if(!why&&adpIn(EK.onc,sp)&&calm&&!M.e.ow&&!M.inJ&&myL===M.hi&&latV>0.25&&e>0.45){const tc=(M.lEdge-(M.off+BODY_HW))/Math.max(latV,0.1);
+      if(tc<1.6&&S.list.some(t=>t.v<-1&&t.lat>1.2&&t.lat<6&&t.ds>-2&&t.ds<Math.max(25,(sp-t.v)*3.5))){why="oncoming traffic";kind="onc"}}
+    if(!why&&adpIn(EK.edge,sp)&&calm&&!M.inJ&&myL===M.lo&&latV<-0.25&&e<-0.5){const tc=((M.off-BODY_HW)-M.rEdge)/Math.max(-latV,0.1);if(tc<1.4){why="the edge of the road";kind="edge"}}
+    if(why){sys.elkT=3.5;sys.elkTarget=tgt;sys.elkG=0;sys.elkWhy=why;sys.elkKind=kind;sys.elkSide=Math.sign(latV);
+      const t=PF.tag,nm=t==="tesla"?"Emergency Lane Departure Avoidance":t==="volvo"?(kind==="onc"?"Oncoming Lane Mitigation":kind==="edge"?"Run-off Road Mitigation":"Blind Spot Information steer assist"):t==="hk"?(kind==="bs"?"Blind-Spot Collision-Avoidance Assist":"Forward Collision-Avoidance Assist: Lane-Change Oncoming"):
+        t==="tss"?"Lane Departure Alert: Road Edge Detection":t==="honda"?"Road Departure Mitigation":t==="ford"?(kind==="bs"?"Blind Spot Assist":"Lane-Keeping System: Road Edge Detection"):t==="mb"?(kind==="bs"?"Active Blind Spot Assist":"Active Lane Keeping Assist"):t==="mazda"?(kind==="bs"?"Blind Spot Assist":"Road Keep Assist"):t==="bmw"?"Lane Change Warning with active return":"Emergency Lane Keeping";
+      sys.elkName=nm;if(!(t==="tesla"&&playS("ts_fcw",0.5))){beep(880,.09,"sine",.28);setTimeout(()=>beep(660,.14,"sine",.28),110)}toast(`${nm}: ${why}`);logResult(`${nm} steered you back from ${why}`);
       if(navigator.vibrate)navigator.vibrate([60,40,60]);knob.classList.add("shake");setTimeout(()=>knob.classList.remove("shake"),600)}}
   if(sys.elkT>0){sys.elkT-=dt;
     const against=inp.steer*sys.elkSide<-0.45, settled=Math.abs(M.off-sys.elkTarget)<0.45&&Math.abs(latV)<0.35;
@@ -13867,14 +13924,16 @@ function assist(dt){
   sys.fsdActive=false;if(!st.pilot&&FSD.a)fsdReset();
   if(!st.pilot)sys.pilotState="off";
   else if(isTesla()&&fsdOwned()){if(st.gear!=="D"||car.offroad){sys.pilotState="standby";fsdReset()}else if(Math.abs(inp.steer)>0.3&&!(sys.p2pGrace>0)){st.pilot=false;fsdReset();sys.pilotState="off";toast("FSD disengaged: you steered");logResult("FSD disengaged by steering")}else{sys.pilotState="active";sys.fsdActive=true;if(!st.acc)st.acc=true;fsdDrive(dt,M,S)}}
-  else if(sp<(TRIMS[st.trim].tjaMax?0.5:8)||st.gear!=="D"||car.offroad||sys.esa||(TRIMS[st.trim].pilotHwy&&zoneAt(M.s)==="c"))sys.pilotState="standby";
+  else if(sp<Math.max(0.5,(TRIMS[st.trim].tjaMax?0:PF.lc[0])/MPH)||sp>PF.lc[1]/MPH+0.5||st.gear!=="D"||car.offroad||sys.esa||(TRIMS[st.trim].pilotHwy&&zoneAt(M.s)==="c")){if(sys.pilotState==="active"&&!sys.lcWinMsg){sys.lcWinMsg=true;carMsg(`${TRIMS[st.trim].pilotName||"Steering assist"} on standby: works ${PF.lc[0]?PF.lc[0]+"-":"up to "}${PF.lc[1]} mph`)}sys.pilotState="standby"}
+  else if(LCM==="none"&&st.signal&&!st.hazard&&!sys.pilotLC&&!(RF&&rwXFor(M))){sys.pilotState="override";sys.pilotLC=null;sys.lcWinMsg=false}   /* no lane change assist: the steering lets go while you signal, so you change lanes yourself (Toyota LTA, Honda LKAS, Volvo, Nissan...) */
   else if(override){sys.pilotState="override";sys.pilotLC=null}
   else{
     const lane=laneOf(M.off),RX=rwXFor(M); let waiting=false;
     /* v361: the freeway crossover work zone: over into the lane that stays open (signal, wait for a gap, like a zipper merge), then the temporary path across */
     if(RX&&RX.want!=null&&!sys.pilotLC&&!(st.signal&&st.signalT<3)){const dir=Math.sign(RX.want-lane);if(dir){if(st.signal!==(dir>0?-1:1)){st.signal=dir>0?-1:1;st.signalT=3;toast("Pilot: lane closed ahead, moving over")}
       if(laneClearFor(S,dir,true)){sys.pilotLC={target:(lane+dir)*LANE,dir};logResult("Pilot moved over for the work zone")}else waiting=true}}
-    if(!RX&&!sys.pilotLC&&st.autoLC&&st.acc){   // pass slower traffic, then move back right
+    sys.lcWinMsg=false;
+    if(!RX&&!sys.pilotLC&&st.autoLC&&st.acc&&(LCM===null||LCM==="auto")&&adpIn(PF.lcmV,sp)){   // pass slower traffic, then move back right (only systems that really do it: BlueCruise 1.5, Super Cruise, Mercedes, BMW)
       const slow=lead&&gap<90&&lead.v<st.accSet-2.2&&lead.v>3&&!(M.sStop!==undefined&&M.sStop-M.s<150); sys.slowT=slow?(sys.slowT||0)+dt:0;   // not a queue at a light
       /* v37.1: back to the right as soon as there's a safe gap there (the same check as any lane change), unless the car ahead in that lane is slower
          than your set speed and you'd only have to pass it again. It used to want 35 m behind to 110 m ahead empty for 15-20 s, so on a busy road it sat in the left lane. */
@@ -13885,33 +13944,53 @@ function assist(dt){
     }
     /* issue #189: a system with automatic lane change (Super Cruise, BlueCruise, Pilot Assist...) changes lanes on the signal even when the
        car's plain lane centring can't (noSigLC). Before, it put its own blinker on to pass and then never moved over. */
-    const sigLC=!TRIMS[st.trim].noSigLC||st.autoLC;
+    const sigLC=LCM===null?(!TRIMS[st.trim].noSigLC||st.autoLC):(LCM!=="none"&&adpIn(PF.lcmV,sp));
     if(st.signal&&!st.hazard&&!sys.pilotLC&&sigLC&&st.signalT<2){waiting=true}   // signal on for 2 s first (more than the 3 blinks the law asks for)
     else if(st.signal&&!st.hazard&&!sys.pilotLC&&sigLC){const dir=st.signal===-1?1:-1, tl=lane+dir;
       if(tl<M.lo||tl>M.hi){st.signal=0}else if(laneClearFor(S,dir,true)){sys.pilotLC={target:tl*LANE,dir};logResult(`Pilot changed lanes to the ${dir>0?"left":"right"}`)}
       else waiting=true}
     if(sys.pilotLC){sys.pilotState="changing";sys.pilotDelta=pathDelta(M,he,sys.pilotLC.target,0.05,1.5,0.75,0.55);   /* v37.1: about 3 s across, like the real systems (was 4.5 s) */
       if(Math.abs(M.off-sys.pilotLC.target)<0.25&&Math.abs(he)<0.02){sys.pilotLC=null;st.signal=0}}
-    else{sys.pilotState=waiting?"waiting":"active";sys.pilotDelta=RX&&RX.off!=null?pathDelta(M,he,RX.off,0.09+WB*Math.abs(M.k),1.0,0.6,0.5,RX.ff):pathDelta(M,he,lane*LANE,0.07+WB*Math.abs(M.k),0.8,0.5,0.5)}
+    else{sys.pilotState=waiting?"waiting":"active";
+      /* v40 in-lane repositioning: BlueCruise 1.2+ and Hyundai/Kia HDA (over 40 mph) move over a little in the lane away from a truck or a close car beside you; Toyota TSS 3.0 offset passing does the same for people and parked cars at the lane edge */
+      let want=0;if(PF.repo&&sp*MPH>PF.repo&&!M.inJ){let L_=0,R_=0;for(const t of S.list){const side=Math.round((M.off+t.lat)/LANE)-lane;const big=(t.o.len||4.7)>6.5,near=Math.abs(t.lat)<LANE+0.25;
+          if(Math.abs(side)===1&&t.ds>-CARLEN-4&&t.ds<CARLEN+8&&(big||near)){if(side>0)L_=Math.max(L_,big?0.4:0.28);else R_=Math.max(R_,big?0.4:0.28)}
+          if(PF.pda&&side===0&&t.ds>0&&t.ds<30&&(t.vru||t.o.kind==="parked"||t.v<0.5)&&Math.abs(t.lat)>0.9){if(t.lat>0)L_=Math.max(L_,0.45);else R_=Math.max(R_,0.45)}}
+        want=L_&&R_?0:R_-L_}
+      sys.repo=(sys.repo||0)+(want-(sys.repo||0))*Math.min(1,dt*0.8);
+      sys.pilotDelta=RX&&RX.off!=null?pathDelta(M,he,RX.off,0.09+WB*Math.abs(M.k),1.0,0.6,0.5,RX.ff):pathDelta(M,he,lane*LANE+sys.repo,0.07+WB*Math.abs(M.k),0.8,0.5,0.5)}
   }
   // hands-on systems (Lane Tracing Assist): warn if your hands have been off the wheel, then switch off
   {const T=TRIMS[st.trim],handsOn=T.handsOn||(T.tjaMax&&sp>T.tjaMax);
    sys.nag=0;if(st.attn!==false&&T.tesla&&st.pilot&&(sys.pilotState==="active"||sys.pilotState==="changing"||sys.pilotState==="waiting")){const fsd=fsdOwned();sys.handsT=(fsd?(SCR.focus&&st.cam===1):!(Math.abs(inp.steer)>0.02||inp.padActive))?(sys.handsT||0)+dt:0;
      const w1=fsd?5:30,w2=fsd?12:42,off=fsd?18:55;if(sys.handsT>w1){sys.nag=1;if(!sys.handsW){sys.handsW=true;if(!playS(fsd?"ts_alert":"ts_hands",0.45))beep(980,.1,"sine",.2);toast(fsd?"Pay attention to the road":"Apply slight turning force to steering wheel")}}
      if(sys.handsT>w2){sys.nag=2;if((performance.now()%600)<dt*1000*1.2&&!playS("ts_hands",0.5))beep(1200,.12,"square",.25)}
-     if(sys.handsT>off){st.pilot=false;st.acc=false;sys.handsT=0;sys.handsW=false;sys.apStrike=true;beep(400,.5,"square",.3);tsS("unavail",0.6);toast("Autosteer unavailable for the rest of this drive");logResult("Autopilot strike: ignored the reminders")}
+     if(sys.handsT>off&&!sys.nagStop){sys.nagStop={who:"Autopilot",tesla:true};st.hazard=true;tsS("unavail",0.6);toast("Take over immediately: Autosteer is slowing the car to a stop");logResult("Autopilot strike: ignored the reminders, slowed to a stop with the flashers")}
      if(sys.handsT<1)sys.handsW=false}
    else if(st.attn!==false&&st.pilot&&handsOn&&(sys.pilotState==="active"||sys.pilotState==="changing")){sys.handsT=Math.abs(inp.steer)>0.02||inp.padActive?0:(sys.handsT||0)+dt;
      /* v351: the warning is on the instrument cluster, like the real cars (amber, then red and flashing), with the brand's chime; no pop-up */
-     if(sys.handsT>12){sys.nagG=sys.handsT>17?2:1;if(!sys.handsW){sys.handsW=true;bChime("warn")}if(sys.nagG===2&&(performance.now()%900)<dt*1000*1.2)bChime("alert")}else sys.nagG=0;
-     if(sys.handsT>22){st.pilot=false;sys.handsT=0;sys.handsW=false;sys.nagG=0;bChime("alert");carMsg(`${T.pilotName} off: no hands detected`)}
+      /* v40: each brand's timing and what it does when you keep ignoring it: switch off (Toyota TSS 2.x, Honda, Stellantis), a brake jolt then off
+         (Nissan ProPILOT), or slow to a stop in the lane with the hazards on (Toyota TSS 3.0 Emergency Driving Stop System, Hyundai/Kia, Volvo, Mercedes, BMW, VW, BlueCruise, Super Cruise) */
+      const [n1,n2,n3]=PF.nag||[12,17,22];
+      if(sys.handsT>n1){sys.nagG=sys.handsT>n2?2:1;if(!sys.handsW){sys.handsW=true;bChime("warn")}if(sys.nagG===2&&(performance.now()%900)<dt*1000*1.2)bChime("alert")}else sys.nagG=0;
+      if(sys.handsT>n3&&!sys.nagStop){if(PF.esc==="stop"){sys.nagStop={who:T.pilotName};st.hazard=true;bChime("alert");carMsg(`⚠️ ${T.pilotName}: no response, slowing to a stop in the lane`);logResult(`${T.pilotName} stopped the car in its lane: no hands detected`)}
+        else{if(PF.esc==="brake")sys.nagTap=0.45;st.pilot=false;sys.handsT=0;sys.handsW=false;sys.nagG=0;bChime("alert");carMsg(`${T.pilotName} off: no hands detected`)}}
      if(sys.handsT<1)sys.handsW=false}else{sys.handsT=0;sys.nagG=0;if(st.attn===false){sys.apStrike=false}}}
+  if(sys.nagStop){const N=sys.nagStop;if(!st.pilot||Math.abs(inp.steer)>0.08||inp.brk>0.1||inp.thr>0.15){sys.nagStop=null;st.hazard=false;sys.handsT=0;sys.handsW=false;sys.nagG=0;if(N.tesla){st.pilot=false;st.acc=false;sys.apStrike=true;toast("Autosteer unavailable for the rest of this drive")}else if(st.pilot){carMsg("You're driving: the stop was cancelled")}}
+    else if(Math.abs(car.vx)<0.3){sys.nagStop=null;st.pilot=false;st.acc=false;sys.epb=true;sys.handsT=0;sys.handsW=false;sys.nagG=0;if(N.tesla)sys.apStrike=true;carMsg(`${N.who||"Assist"} stopped the car: parking brake on, hazards flashing`)}}
+  if(sys.nagTap>0){sys.nagTap-=dt}
+  // ---- Toyota Proactive Driving Assist (TSS 3.0 / 4.0): with your foot off the accelerator it eases away from a pedestrian, cyclist or parked car at the edge
+  // of your lane and brakes gently as you come up to them. Driver-assist only: a tiny steering bias you can overrule with a finger.
+  sys.pdaDelta=0;sys.pdaB=0;
+  if(PF.pda&&st.lka&&!(sys.pilotState==="active"||sys.pilotState==="changing"||sys.pilotState==="waiting")&&st.gear==="D"&&sp>5&&sp<22&&inp.thr<0.05&&Math.abs(inp.steer)<0.06&&!M.inJ&&!sys.esa&&!(sys.elkT>0)){let best=null;
+    for(const t of S.list){if(t.ds<3||t.ds>35)continue;const k=t.o.kind,stat=t.vru||k==="parked"||k==="bike"||k==="ped"||(t.v<0.5&&Math.abs(t.lat)>1);if(!stat)continue;const cl=Math.abs(t.lat-latPred(t.ds))-((t.o.wid||0.6)/2)-BODY_HW;if(cl>0&&cl<1.0&&(!best||t.ds<best.ds))best={...t,cl}}
+    if(best){const dir=best.lat>0?-1:1;sys.pdaDelta=dir*clamp((1.0-best.cl)*0.012,0,0.01);if(best.vru&&sp>8)sys.pdaB=0.08;sys.pda=true}else sys.pda=false}else sys.pda=false;
   // ---- lane keep assist: only a nudge back when you drift onto a line (it does not steer for you)
   sys.lkaDelta=0; sys.ldw=false;
   const pilotOn=sys.pilotState==="active"||sys.pilotState==="changing"||sys.pilotState==="waiting";
   if(!st.lka)sys.lkaState="off";
   else if(pilotOn)sys.lkaState="pilot";
-  else if(sp<17.9||st.gear!=="D"||car.offroad||M.inJ)sys.lkaState="standby";
+  else if(!adpIn(PF.lka,sp)||st.gear!=="D"||car.offroad||M.inJ)sys.lkaState="standby";
   /* v37: over the centre line (passing on a two-lane road, or into a turn lane on the left) you meant to be there: lane
      keeping lets you go until you're back in your own lane, then stays quiet a moment so it doesn't snap you back.
      The right-hand edge of the road keeps its full nudge. */
@@ -13927,8 +14006,9 @@ function assist(dt){
     if(Math.abs(inp.steer)>0.06||(Math.abs(latV)>0.15&&inp.steer*Math.sign(latV)<-0.025)){sys.lkaDelta=0;sys.lkaHold=2.5;sys.lkaState="paused"}
     sys.lkaDelta=clamp(sys.lkaDelta,-0.03,0.03)}
   if((isTesla()&&TOPT.ldaM==="warn")||st.lkaMode==="alert")sys.lkaDelta=0;
+  if(sys.pdaDelta&&sys.lkaState!=="nudge")sys.lkaDelta=sys.pdaDelta;
   if(sys.lkaHold>0)sys.lkaHold-=dt;
-  if(st.lka&&!pilotOn&&st.lkaMode!=="aid"&&Math.abs(e)>(LKS[st.lkaSens]||LKS.standard)[4]&&sp>17.9&&!st.signal&&!M.inJ&&!(sys.lkaHold>0)){sys.ldw=true;sys.ldwSide=-Math.sign(e);sys.ldwT=performance.now()}
+  if(st.lka&&!pilotOn&&st.lkaMode!=="aid"&&Math.abs(e)>(LKS[st.lkaSens]||LKS.standard)[4]&&adpIn(PF.lka,sp)&&!st.signal&&!M.inJ&&!(sys.lkaHold>0)){sys.ldw=true;sys.ldwSide=-Math.sign(e);sys.ldwT=performance.now()}
   if(sys.ldw&&!sys.ldwWas)bChime("warn");
   sys.ldwWas=sys.ldw;
   if(sys.driftT>0){sys.driftT-=dt;sys.drift=-0.012*(1-Math.exp(-(6-sys.driftT)));sys.lkaLog.maxE=Math.max(sys.lkaLog.maxE,Math.abs(e));
@@ -13953,8 +14033,18 @@ function assist(dt){
       if(sys.stopSign&&!sys.ssGo&&sys.stopSign.d>-1&&sys.stopSign.d-1.2<g2){g2=Math.max(0.05,sys.stopSign.d-1.2);vL=0;if(sp<0.25)sys.accBrk=Math.max(sys.accBrk,0.35)}
       const ss=(st.accClose?2.2:3)+Math.max(0,sp*Tg+sp*(sp-vL)/(2*Math.sqrt(1.6*(st.accClose?3.6:3)))); const vSet=Math.min(st.accSet,curveV(M.s+sp*1.5)); const a=1.6*(1-Math.pow(Math.max(sp,0)/vSet,4)-Math.pow(ss/Math.max(g2,0.1),2));
       const aDes=clamp(a,-6,2.0); sys.accState=lead&&g2<120?"following":"set";
-      if(aDes>=0)sys.accThr=clamp(0.08+aDes*0.18+(st.accSet-sp)*0.02,0,0.8);else sys.accBrk=clamp(-aDes/10,0,0.7)}
+      if(aDes>=0)sys.accThr=clamp(0.08+aDes*0.18+(st.accSet-sp)*0.02,0,0.8);else sys.accBrk=clamp(-aDes/10,0,0.7);
+      /* v40 stop & go as each brand does it: Toyota, Hyundai/Kia, Ford, Subaru, Mazda, Volvo move off by themselves if the car ahead goes within about 3 s
+         (Stellantis 2 s, Nissan 30 s on newer cars, Mercedes/BMW/Porsche 30 s); stopped longer, it holds until you tap the accelerator (or RES).
+         Honda's Low-Speed Follow always waits for you; Tesla, Super Cruise, Rivian and Lucid always go by themselves. */
+      const rs=PF.resume;if(sp<0.3&&g2<40){sys.accStopT=(sys.accStopT||0)+dt;if(rs!==Infinity&&sys.accStopT>rs&&!sys.accResHold&&!sys.fsdActive){sys.accResHold=true}}else if(sp>0.6)sys.accStopT=0;
+      if(sys.accResHold){if(inp.thr>0.06||inp.thrT>0.06||sys.accRES){sys.accResHold=false;sys.accRES=false;sys.accStopT=0;sys.accResMsg=false}
+        else{sys.accThr=0;sys.accBrk=Math.max(sys.accBrk,0.35);sys.accState="stopped";if(lead&&lead.v>1&&gap>4&&!sys.accResMsg){sys.accResMsg=true;tick(1);carMsg("Traffic is moving: tap the accelerator or press RES to go")}}}}
   }
+  if(!st.acc){sys.accResHold=false;sys.accStopT=0}
+  if(sys.nagStop){sys.accThr=0;sys.accBrk=Math.max(sys.accBrk,Math.abs(car.vx)>9?0.2:0.26);sys.accState="stopping"}
+  if(sys.nagTap>0)sys.accBrk=Math.max(sys.accBrk,0.32);
+  if(sys.pdaB&&!st.acc)sys.accBrk=Math.max(sys.accBrk,sys.pdaB);
 }
 // steer toward a lateral target: desired sideways speed -> desired heading -> steering angle (plus road curvature)
 function pathDelta(M,he,target,maxD,vlatMax,gain=0.9,tau=0.45,ff=0){const v=Math.max(car.vx,5);   /* ff: the heading the path itself takes across the lanes (the crossover) */
@@ -22023,7 +22113,7 @@ function act(a){ if(typeof a==="string"&&a.startsWith("kb:")){const id=a.slice(3
     case "gP":shiftTo("P");break; case "gR":shiftTo("R");break; case "gN":shiftTo("N");break; case "gD":shiftTo("D");break;
     case "epb":{const v=Math.abs(car.vx);if(sys.epb){if(st.gear==="P"){toast("In Park: shift to D or R and press Go to release");break}if(inp.brk<0.2&&v<0.5){toast("Press the brake to release the parking brake");beep(500,.1,"square",.12);break}sys.epb=false;beep(330,.08,"square",.12);toast("Parking brake released")}
       else{sys.epb=true;beep(250,.12,"square",.14);if(v>=2){sys.epbStop=true;toast("Emergency stop with the parking brake")}else toast("Parking brake on")}}break;
-    case "acc":if(st.acc){st.acc=false;toast("Adaptive cruise off");try{if(!isTesla())bChime("info")}catch(e){}}else if(st.gear!=="D")toast("Shift to D to use cruise");
+    case "acc":if(st.acc&&sys.accResHold){sys.accRES=true;toast("Resume");break}if(st.acc){st.acc=false;toast("Adaptive cruise off");try{if(!isTesla())bChime("info")}catch(e){}}else if(st.gear!=="D")toast("Shift to D to use cruise");
       else{st.acc=true;st.accSet=Math.max(car.vx,st.units==="mph"?8.94:8.33);toast(`Adaptive cruise set to ${fmtSpeed(st.accSet)}`);try{if(!isTesla())bChime("info")}catch(e){}}if(!st.acc&&st.pilot){st.pilot=false;sys.pilotLC=null}tick(1);break;
     case "accUp":if(st.pilot&&isTesla()&&fsdOwned()){const P_=["sloth","chill","standard","hurry","madmax"],i=Math.min(4,P_.indexOf(TSL.profile)+1);TSL.profile=P_[i];toast(`Speed profile: ${P_[i]}`);break}st.accSet=Math.min(st.accSet+(st.units==="mph"?2.2352:1.3889),55);break;
     case "accDown":if(st.pilot&&isTesla()&&fsdOwned()){const P_=["sloth","chill","standard","hurry","madmax"],i=Math.max(0,P_.indexOf(TSL.profile)-1);TSL.profile=P_[i];toast(`Speed profile: ${P_[i]}`);break}st.accSet=Math.max(st.accSet-(st.units==="mph"?2.2352:1.3889),8);break;
@@ -22373,7 +22463,7 @@ function bxTesla(){const cells=document.querySelector("#ui2 .u2cells");if(!cells
   const b=q(".tsp b");if(b.textContent!==String(u))b.textContent=String(u);q(".un").textContent=st.units==="mph"?"MPH":"KM/H";
   q(".pr").querySelectorAll("span").forEach(x=>x.classList.toggle("on",x.textContent===st.gear));
   const pil=!!st.pilot,fsd=!!(sys.fsdActive||(pil&&typeof fsdOwned==="function"&&fsdOwned()&&NAV.dest)),avail=!pil&&st.power&&st.gear==="D"&&Math.abs(car.vx||0)>0.5;
-  const ap=q(".ap");ap.classList.toggle("on",pil);ap.classList.toggle("av",avail);q(".fsd").style.display=fsd?"":"none";
+  const ap=q(".ap");ap.classList.toggle("on",pil);ap.classList.toggle("av",avail);ap.style.display=sys.fsdActive?"none":"";const fl=q(".fsd");fl.style.display=fsd?"":"none";{const tx=sys.fsdActive?"Self-Driving":"FSD (Supervised)";if(fl.textContent!==tx)fl.textContent=tx}
   const lim=q(".lim");if(sys.limit){lim.style.display="";const t=String(st.units==="mph"?Math.round(sys.limit):Math.round(sys.limit*1.609/5)*5);if(lim.lastChild.textContent!==t)lim.lastChild.textContent=t}else lim.style.display="none";
   const soc=clamp(H.soc??1,0,1);q(".bat i i").style.width=(soc*100).toFixed(0)+"%";q(".bat span").textContent=Math.round(soc*100)+"%";
   const cv=q(".vz"),r=cv.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1),W=Math.round(r.width*dpr),Hh=Math.round(r.height*dpr);

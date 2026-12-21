@@ -5,7 +5,7 @@ SIM(40,t=>{const g=Math.hypot(c.wx-car.px,c.wy-car.py);minG=Math.min(minG,g);con
 out.push(`ACC follow: minGap ${minG.toFixed(1)} maxDec ${maxDec.toFixed(1)} endV ${car.vx.toFixed(1)} lead ${c.v.toFixed(1)} gap@30-40 ${(gaps.reduce((a,b)=>a+b,0)/gaps.length).toFixed(1)} (2s gap = ${(c.v*1.8).toFixed(1)}) hits ${hits} acc=${st.acc}`);
 // 2 ACC stop & go: lead stops then goes
 prep("hwy",20);placeTest("slow");c=cars.find(x=>x.kind==="test");act("acc");st.accSet=24;minG=999;let stopped=false,resumed=false;
-SIM(60,t=>{if(t>15&&t<25){c.v0=0;c.v=Math.max(0,c.v-4*0.02)}else if(t>=25){c.v0=12}const g=Math.hypot(c.wx-car.px,c.wy-car.py);minG=Math.min(minG,g);if(car.vx<0.2&&t>15)stopped=true;if(stopped&&car.vx>5)resumed=true});
+SIM(60,t=>{if(t>15&&t<25){c.v0=0;c.v=Math.max(0,c.v-4*0.02)}else if(t>=25){c.v0=12}if(t>=25.5&&t<25.7)inp.thrT=0.2;else inp.thrT=0;   /* stopped longer than 3 s: a Toyota waits for a tap of the accelerator (or RES) */const g=Math.hypot(c.wx-car.px,c.wy-car.py);minG=Math.min(minG,g);if(car.vx<0.2&&t>15)stopped=true;if(stopped&&car.vx>5)resumed=true});
 out.push(`ACC stop&go: minGap ${minG.toFixed(1)} stopped ${stopped} resumed ${resumed} acc=${st.acc} hits ${hits} v ${car.vx.toFixed(1)}`);
 // 3 cut-in at 50 mph with ACC
 prep("hwy",22.4);act("acc");st.accSet=22.4;placeTest("cutin");c=cars.find(x=>x.kind==="test");minG=999;
@@ -16,7 +16,7 @@ SIM(90,t=>{sys.handsT=0;const M=me();const e=Math.abs(M.off-M.lo*LANE+LANE/2*0);
 out.push(`Pilot hwy: maxErr ${maxE.toFixed(2)} meanErr ${(sumE/n).toFixed(3)} pilot=${st.pilot} state=${sys.pilotState} v ${car.vx.toFixed(1)} hits ${hits}`);
 // 5 Pilot in city (curves/junctions)
 prep("city",12);act("pilot");maxE=0;sumE=0;n=0;
-SIM(60,t=>{sys.handsT=0;const M=me(),ce=Math.abs(M.off-laneOf(M.off)*LANE);if(t>3&&!sys.pilotLC&&!M.jn){maxE=Math.max(maxE,ce);sumE+=ce;n++}});
+SIM(60,t=>{sys.handsT=0;if(sys.accResHold)sys.accRES=true;   /* the driver presses RES after a long stop at a light */const M=me(),ce=Math.abs(M.off-laneOf(M.off)*LANE);if(t>3&&!sys.pilotLC&&!M.jn){maxE=Math.max(maxE,ce);sumE+=ce;n++}});
 out.push(`Pilot city: maxErr ${maxE.toFixed(2)} meanErr ${(sumE/Math.max(1,n)).toFixed(3)} pilot=${st.pilot} state=${sys.pilotState} v ${car.vx.toFixed(1)} hits ${hits} off ${car.offroad}`);
 // 6 LKA drift test at 55 mph
 prep("hwy",24.6);placeTest("drift");SIM(10,t=>{inp.thrT=0.25});out.push(`LKA drift: ${LOG.slice(0,2).join(" / ")} offroad ${car.offroad}`);
