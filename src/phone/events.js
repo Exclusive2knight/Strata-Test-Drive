@@ -5,6 +5,9 @@ function alarmForm(){openModal('Add Alarm',formFields(field('Time','time','time'
 function transferForm(){openModal('Transfer money',formFields(selectField('To','to',['Savings','Checking','Maya Brooks','Jordan Ellis'])+field('Amount','amount','number','','min="0.01" step="0.01" required')+`<p class="helper">Available game funds ${cash(C.available(model))}</p>`,'Transfer','transfer'));}
 function accountInfo(title,text){openModal(title,`<div class="info-panel">${I('info',38)}<h3>${esc(title)}</h3><p>${text}</p></div>`);}
 const uiActions={
+ gPlace:v=>{const p=(model.gx&&model.gx.places||[]).find(x=>String(x.i)===String(v));if(!p)return;openModal(esc(p.name),`<p class="muted">${esc(p.d)} · ${esc(p.sub)}</p><div class="g-report-grid">${button('game.act',I('navigate',16)+' Go',{a:'navplace',v:String(p.i)},'primary')}${button('game.act','🏠 Set as Home',{a:'g_set',v:'home:'+p.i},'secondary')}${button('game.act','💼 Set as Work',{a:'g_set',v:'work:'+p.i},'secondary')}${button('game.act','⭐ Save',{a:'g_set',v:'fav:'+p.i},'secondary')}</div>`);}, /* game edit */
+ gAddStop:()=>{ui.gStop=!ui.gStop;ui.search='';render();}, /* game edit */
+ gLayers:()=>openModal('Map type',`<div class="g-report-grid">${[['def','Default'],['sat','Satellite'],['ter','Terrain']].map(([k,n])=>button('game.act',n,{a:'nx',v:'lay:'+k},model.gx&&model.gx.layer===k?'primary':'secondary')).join('')}</div>`), /* game edit */
  gReport:()=>openModal('Report',`<div class="g-report-grid">${(model.gx&&model.gx.reports||[]).map(r=>button('game.act',esc(r),{a:'g_rep',v:r},'secondary')).join('')}</div>`), /* game edit */
  close:closeModal,scrim:e=>{if(e.target.classList.contains('scrim'))closeModal();},
  tab:(v)=>{ui.tab=v;ui.search='';ui.page='home';ui.storeApp=null;render();document.querySelector('#main-scroll')?.scrollTo(0,0);},
