@@ -1,19 +1,17 @@
 #!/usr/bin/env python3
-"""Build the phone apps (src/phone/, from the Mission_Strata_Phone_Apps package) into two files the game loads in the phone screen:
+"""Turn the phone apps (src/phone/, from the Mission_Strata_Phone_Apps package) into code that runs inside the game's own phone.
 
-  phone/ios.html      every app in the iOS style
-  phone/android.html  every app in the Android style (with the Roboto font)
-
-The game opens one of them in an iframe with ?app=<id> (messages, phone, mail, clock, calendar, weather, photos, music, settings, wallet...)
-and connects it through window.MissionStrata.onAction / MissionStrataPhone.setState (see phone2* in src/app_template.html).
-Scripts and styles are minified with esbuild (whitespace and syntax only: the apps use global names).
-Run by build.py; standalone: python3 tools/build_phone.py
+Writes src/phone/bundle.gen.js, which build.py splices into the game at /*PHONE_APPS*/. It defines
+  PH2_CSS            the apps' stylesheet, scoped for a shadow root (:root -> :host, body -> .npBody,
+                     width @media rules -> @container rules so they follow the phone's screen, not the browser window)
+  PH2_MAKE(host,cfg,hooks)  runs the apps' code (core, runtime, apps, events) in a closure against that shadow root
+                     instead of a page of its own; returns the app's window-like object (MissionStrataPhone, __switch(id)).
+No iframe and no separate page: the game phone hosts the apps directly. Run by build.py.
 """
-import base64, json, os, subprocess
+import json, os, re, subprocess
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(HERE, "src", "phone")
-OUT = os.path.join(HERE, "phone")
 ESBUILD = "/opt/npm-tools/node_modules/esbuild/bin/esbuild"
 APPS = [("browser", "Safari", "Chrome"), ("northline", "Northline", "Northline"), ("wallet", "Wallet", "Wallet"), ("maps", "Maps", "Maps"),
         ("googlemaps", "Google Maps", "Google Maps"), ("waze", "Waze", "Waze"), ("music", "Music", "YouTube Music"), ("phone", "Phone", "Phone"),
@@ -25,33 +23,44 @@ APPS = [("browser", "Safari", "Chrome"), ("northline", "Northline", "Northline")
 
 def mini(code, loader):
     try:
-        r = subprocess.run([ESBUILD, "--loader=" + loader, "--minify-whitespace", "--minify-syntax", "--target=es2020", "--legal-comments=none",
-                            "--charset=utf8", "--log-level=error"], input=code, capture_output=True, text=True, check=True)
-        return r.stdout
-    except Exception as e:  # no esbuild: ship it as is
+        return subprocess.run([ESBUILD, "--loader=" + loader, "--minify-whitespace", "--minify-syntax", "--target=es2020", "--legal-comments=none",
+                               "--charset=utf8", "--log-level=error"], input=code, capture_output=True, text=True, check=True).stdout
+    except Exception as e:
         print("build_phone: not minified:", e)
         return code
 
 
+def scope_css(css):
+    css = re.sub(r":root\[([^\]]+)\]", r":host([\1])", css)
+    css = re.sub(r":root\b", ":host", css)
+    css = re.sub(r"(^|[{}])body\{", r"\1.npBody{", css)
+    css = re.sub(r"@media\s*\(\s*(min|max)-width", r"@container np (\1-width", css)
+    css = re.sub(r"(\d+(?:\.\d+)?)dvh", r"\1%", css).replace("100vw", "100%")
+    return css
+
+
 def main():
     rd = lambda f: open(os.path.join(SRC, f), encoding="utf-8").read()
-    css = mini(rd("styles.css"), "css")
-    js = mini("\n".join(rd(f) for f in ["core.js", "runtime.js", "apps.js", "events.js"]), "js")
-    raw = open(os.path.join(SRC, "Roboto.woff2"), "rb").read()
-    font = ("/* Roboto, SIL Open Font License 1.1 (src/phone/Roboto-LICENSE.txt) */@font-face{font-family:Roboto;src:url(data:font/woff2;base64,"
-            + base64.b64encode(raw).decode() + ") format('woff2');font-weight:100 900;font-style:normal;font-display:swap}")
-    os.makedirs(OUT, exist_ok=True)
+    css = mini(scope_css(rd("styles.css")), "css") + (
+        ":host{display:block;container-type:size;container-name:np;overflow:hidden;text-align:left;line-height:normal;letter-spacing:normal}"
+        ".npBody{position:relative;width:100%;height:100%;overflow:hidden;transform:translateZ(0)}")
+    code = "\n".join([rd("core.js"), "const StrataCore=window.StrataCore;", rd("runtime.js"), rd("apps.js"), rd("events.js"),
+                      "window.__switch=id=>{if(!APP.names[id])return;Object.assign(APP,{id,name:APP.names[id]});Object.assign(ui,{page:'home',tab:'home',search:'',photo:null,thread:'',mail:''});try{closeModal()}catch(e){}render()};"])
+    body = ("function PH2_MAKE(host,cfg,hooks){const RW=window,SR=host.shadowRoot;\n"
+            "const W={APP_CONFIG:cfg,APP_ASSETS:{},MissionStrata:hooks.MissionStrata,GAME_DATE:hooks.GAME_DATE,AudioContext:RW.AudioContext,webkitAudioContext:RW.webkitAudioContext,"
+            "addEventListener:(t,f,o)=>{if(t!=='message'&&t!=='storage')RW.addEventListener(t,f,o)},dispatchEvent:()=>true};\n"
+            "const D={querySelector:s=>SR.querySelector(s),querySelectorAll:s=>SR.querySelectorAll(s),getElementById:i=>SR.getElementById(i),get activeElement(){return SR.activeElement},"
+            "documentElement:host,addEventListener:(t,f,o)=>SR.addEventListener(t,f,o),removeEventListener:(t,f,o)=>SR.removeEventListener(t,f,o),createElement:t=>RW.document.createElement(t)};\n"
+            "const L={search:'?app='+cfg.id,href:''},S={getItem:()=>JSON.stringify(hooks.initState()),setItem:(k,v)=>{try{hooks.save(JSON.parse(v))}catch(e){}},removeItem:()=>{}};\n"
+            "(function(window,document,location,localStorage,globalThis,self){\n" + code + "\n})(W,D,L,S,W,W);\nreturn W}")
+    js = mini(body, "js")
+    out = []
     for os_, col in (("ios", 1), ("android", 2)):
-        names = {a[0]: a[col] for a in APPS}
-        cfg = {"id": "messages", "name": names["messages"], "os": os_, "names": names, "routes": {}}
-        html = ('<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
-                '<meta name="color-scheme" content="light dark"><title>Mission Strata phone</title><style>' + (font if os_ == "android" else "") + css +
-                '</style></head><body><div id="root"></div><div id="toast" class="toast" role="status" aria-live="polite"></div><div id="modal"></div>'
-                '<script>window.addEventListener("error",e=>window.__APP_ERROR=e.message);window.APP_CONFIG=' + json.dumps(cfg) +
-                ';window.APP_ASSETS={};</script><script>' + js.replace("</script", "<\\/script") + "</script></body></html>")
-        p = os.path.join(OUT, os_ + ".html")
-        open(p, "w", encoding="utf-8").write(html)
-        print("phone/%s.html %d KB" % (os_, len(html) // 1024))
+        out.append((os_, {a[0]: a[col] for a in APPS}))
+    gen = ("/* generated by tools/build_phone.py from src/phone/ (the Mission_Strata_Phone_Apps package): do not edit */\n"
+           "const PH2_CSS=" + json.dumps(css) + ";\nconst PH2_NAMES=" + json.dumps(dict(out)) + ";\n" + js)
+    open(os.path.join(SRC, "bundle.gen.js"), "w", encoding="utf-8").write(gen)
+    print("src/phone/bundle.gen.js %d KB" % (len(gen) // 1024))
 
 
 if __name__ == "__main__":
