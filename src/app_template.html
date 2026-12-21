@@ -1409,7 +1409,7 @@ html body.ui2.th-mod #ui2 :is(.u2tl,.u2bar,.u2left .dk,.u2right,#u2prs) button{b
 html body.ui2.th-sport #ui2 :is(#u2ccb,#u2mode,#u2start,#u2ev,#u2terr,#brake,#accel){border-radius:6px!important}
 html body.ui2.th-mod #ui2 :is(#brake,#accel){border-radius:12px!important}
 html body.ui2.th-light #ui2 #u2spd,html body.ui2.th-light #ui2 .u2wal b{color:var(--tx)!important}
-.sWeb{white-space:nowrap}#abFr{position:fixed;z-index:41;}body.building #ph2{z-index:900}body.building #abFr{z-index:901}.pScr:has(.pWebV){background:#101214!important;color:#fff}#abFr{position:fixed;border:0;transform-origin:0 0;background:#101214;left:0;top:0}#abFr[hidden]{display:none}.pWebV{padding:0!important;margin-top:0!important;overflow:hidden!important;display:flex;background:#101214!important}.pWebSlot{flex:1;display:flex;align-items:center;justify-content:center}.abIc{font-size:1.05em;filter:saturate(1.2)}
+.sWeb{white-space:nowrap}#abFr{position:fixed;z-index:41;}body.building #ph2{z-index:900}body.building #abFr{z-index:901}.pScr:has(.pWebV){background:#101214!important;color:#fff}#abFr{position:fixed;border:0;transform-origin:0 0;background:#101214;left:0;top:0}#abFr[hidden]{display:none}#npFr{position:fixed;z-index:41;border:0;transform-origin:0 0;background:#fff;left:0;top:0;color-scheme:light dark}#npFr[hidden]{display:none}body.building #npFr{z-index:901}.pNpV{padding:0!important;margin-top:0!important;overflow:hidden!important;display:flex;background:#fff!important}.pNpSlot{flex:1;display:flex;align-items:center;justify-content:center}.pWebV{padding:0!important;margin-top:0!important;overflow:hidden!important;display:flex;background:#101214!important}.pWebSlot{flex:1;display:flex;align-items:center;justify-content:center}.abIc{font-size:1.05em;filter:saturate(1.2)}
 /* ---- Tesla HUD */
 #bxTsl{display:none}
 html body.ui2:not(.bxTesla) #ui2 #bxTsl{display:none!important}
@@ -20037,7 +20037,7 @@ function phRender(force){const el=phEl();if(!PHONE.open){el.hidden=true;return}e
   const d=gDate(),hh=d.getHours(),mm=String(d.getMinutes()).padStart(2,"0"),tm=`${hh%12||12}:${mm}`,bat=Math.round(100-((GT.day||1)*7+GT.min/60*2)%80);
   const oaL=PHONE.app==="car"&&!PHONE.locked&&typeof oaBrand==="function"&&oaBrand(),stc=oaL?` style="color:${oaL.ink}"`:"",status=ios?`<div class="pSt"${stc}><span>${tm}</span><i class="isl"></i><span>▂▄▆ 5G <b class="bt">${bat}</b></span></div>`:`<div class="pSt"${stc}><span>${tm}</span><i class="hole"></i><span>5G ▂▄▆ ${bat}%</span></div>`;
   const wall=PH_WALLS[PHONE.wall%PH_WALLS.length][ios?0:1];let body="";
-  const ios_=ios;if(!M_&&!(PHONE.kiosk&&PHONE.app==="rent"))body=phStore();else if(PHONE.shut)body=`<div class="pBoot shut"><i class="spin"></i></div>`;else if(PHONE.dead)body=`<div class="pBoot dead" data-a="power"><small>Press the side button to turn on</small></div>`;else if(PHONE.boot)body=`<div class="pBoot"><b class="logo">${ios_?"◉":"✳"}</b><i class="bar"><em></em></i></div>`;else if(PHONE.off)body=`<div class="pBoot dead" data-a="power"></div>`;else if(PHONE.pwOff)body=`<div class="pPwOff"><button data-a="pwoff"><i>⏻</i>slide to power off</button><button data-a="power" class="cx">Cancel</button></div>`;else if(PHONE.call)body=phCall();else if(PHONE.locked)body=phLock(d,tm);else if(!PHONE.app)body=phHome(d);else if(PHONE.app==="web")body=`<div class="pAppV pWebV"><div class="pWebSlot">${WEB.fr?"":"<i class=\"spin\"></i>"}</div></div>`;else body=`<div class="pAppV${PHONE.app==="maps"?" pMaps":""}${PHONE.app==="car"?" pOA":""}"${PHONE.app==="car"&&oaBrand()?` style="background:${oaBrand().bg}"`:""}>${phApp(PHONE.app)}</div>`;
+  const ios_=ios;if(!M_&&!(PHONE.kiosk&&PHONE.app==="rent"))body=phStore();else if(PHONE.shut)body=`<div class="pBoot shut"><i class="spin"></i></div>`;else if(PHONE.dead)body=`<div class="pBoot dead" data-a="power"><small>Press the side button to turn on</small></div>`;else if(PHONE.boot)body=`<div class="pBoot"><b class="logo">${ios_?"◉":"✳"}</b><i class="bar"><em></em></i></div>`;else if(PHONE.off)body=`<div class="pBoot dead" data-a="power"></div>`;else if(PHONE.pwOff)body=`<div class="pPwOff"><button data-a="pwoff"><i>⏻</i>slide to power off</button><button data-a="power" class="cx">Cancel</button></div>`;else if(PHONE.call)body=phCall();else if(PHONE.locked)body=phLock(d,tm);else if(!PHONE.app)body=phHome(d);else if(PHONE.app==="web")body=`<div class="pAppV pWebV"><div class="pWebSlot">${WEB.fr?"":"<i class=\"spin\"></i>"}</div></div>`;else if(ph2Use(PHONE.app)){ph2Frame();body=`<div class="pAppV pNpV ${PHONE.os==="android"?"and":"ios"}"><div class="pNpSlot"><i class="spin"></i></div></div>`}else body=`<div class="pAppV${PHONE.app==="maps"?" pMaps":""}${PHONE.app==="car"?" pOA":""}"${PHONE.app==="car"&&oaBrand()?` style="background:${oaBrand().bg}"`:""}>${phApp(PHONE.app)}</div>`;
   const nav=ios?`<div class="pBar" data-a="home"></div>`:`<div class="pNav"><button data-a="recents">|||</button><button data-a="home">○</button><button data-a="back">‹</button></div>`;
   const dark_=M_&&(PHONE.dead||PHONE.boot||PHONE.off||PHONE.shut),fx=PHONE.fx&&performance.now()-PHONE.fx.t<440?" fx-"+PHONE.fx.k:"";const html_=`<div class="pScr${fx}" style="background:${dark_?"#000":PHONE.app&&!PHONE.locked?"var(--pbg)":wall}">${dark_?"":status}${body}${dark_?"":nav}</div><button class="pPw" data-a="power" aria-label="Side button"></button><button class="pX" data-a="close" aria-label="Close phone">✕</button>${fold?`<button class="pFold" data-a="fold" aria-label="Fold or unfold">${PHONE.unf?"Fold":"Unfold"}</button>`:""}`;
   if(!force&&(PHONE.held||el._h===html_)){if(PHONE.app==="car")try{oaPaint(el)}catch(e){}return}el._h=html_;const sc=[...el.querySelectorAll("*")].filter(x=>x.scrollTop>0).map(x=>[x.className,x.scrollTop]);el.innerHTML=html_;for(const [c,t] of sc){const x=c&&el.getElementsByClassName(String(c).split(" ")[0])[0];if(x)x.scrollTop=t}if(PHONE.app==="car")try{oaPaint(el)}catch(e){}}
@@ -20462,6 +20462,93 @@ function cellAct(a,v){CELL.err="";
   if(a==="cl_cancel"){if(!CELL.cx){CELL.cx=1;toast("Tap Cancel service again: you'll lose your number");setTimeout(()=>{CELL.cx=0},4000);return true}CELL.cx=0;
     cellRpc("phone_cancel",{}).then(()=>{CELL.line=null;CELL.due=0;CELL.owe=0;CELL.texts=[];CELL.last=0;cellSave();toast("Phone service cancelled");phRender(true)}).catch(e=>{CELL.err=e.message;phRender(true)});return true}
   return false}
+
+// ======================================================================= NEW PHONE APPS (revamp): the Mission_Strata_Phone_Apps package, built by
+// tools/build_phone.py into phone/ios.html and phone/android.html (every app in one file, ?app=<id> picks it). One iframe (#npFr) is laid over the
+// phone's app area (like the web browser). The game owns the data: it projects cash, texts, mail, photos, weather and game time into the app with
+// MissionStrataPhone.setState and handles every action in ph2Act. Things only the phone keeps (alarms, events, music, notes) are saved in strata.phone2.
+const PH2_APPS={msgs:"messages",phone:"phone",mail:"mail",clock:"clock",cal:"calendar",weather:"weather",photos:"photos",music:"music",settings:"settings",wallet:"wallet"};
+const PH2_GAME={browser:"web",northline:"bank",wallet:"wallet",maps:"maps",googlemaps:"gmaps",waze:"waze",music:"music",phone:"phone",messages:"msgs",mail:"mail",weather:"weather",clock:"clock",calendar:"cal",photos:"photos",settings:"settings",google:"google",store:"store",stocks:"stocks",garage:"garage",jobs:"gig",auction:"auction",lottery:"lotto",uber:"uber",rental:"rent"};
+const PH2_DEV={iphone17:"iphone17",iphone17pro:"iphone17pro",iphoneduo:"iphoneduo",moto:"motog",pixel10:"pixel10",s26u:"s26ultra",zfold8:"fold8"};
+const PH2_CONTACTS=[["Mom","(555) 010-0142","#a87dc3"],["Northline Bank","(555) 010-0100","#0b6b4e"],["Dealer","(555) 010-0120","#467da6"],["Roadside Assistance","(555) 010-0199","#e89a30"],["Pizza Place","(555) 010-0177","#d0453a"]];
+var PH2={ok:false,fr:null,app:null,os:null,L:{},alarmMin:-1};
+try{PH2.L=JSON.parse(localStorage.getItem("strata.phone2")||"{}")||{}}catch(e){}
+(function ph2Probe(){if(!/^https?:$/.test(location.protocol))return;fetch(new URL("phone/ios.html",location.href).href,{method:"HEAD"}).then(r=>{PH2.ok=r.ok;try{if(PHONE.open)phRender(true)}catch(e){}}).catch(()=>{})})();
+const ph2Use=k=>PH2.ok&&!!PH2_APPS[k];
+const PH2_LOCAL=["drafts","alarms","timer","stopwatch","events","music","browser","settings","transit","keysLocked","reports","favorites","recents","call","tickets","lotteryRound","tuning","installed"];
+function ph2KeepLocal(st_){for(const k of PH2_LOCAL)if(st_&&st_[k]!==undefined)PH2.L[k]=st_[k];PH2.L.recents=(PH2.L.recents||[]).slice(0,40);try{localStorage.setItem("strata.phone2",JSON.stringify(PH2.L))}catch(e){}}
+function ph2Wx(){const c=WX.cur,n=st.night,t=Math.round(ambF()),d=GT.day||1,h0=Math.floor(hourNow());
+  const ico=k=>k==="rain"?"rain":k==="snow"?"snow":k==="fog"?"cloud":n?"cloud":"sun",nm=k=>k==="rain"?(WX.stormy?"Thunderstorms":"Rain"):k==="snow"?"Snow":k==="fog"?"Fog":n?"Clear":"Sunny";
+  const rnd=i=>{const x=Math.sin((d+i)*12.9898)*43758.5453;return x-Math.floor(x)};
+  return {city:"Westport",temp:t,cond:nm(c),hi:t+Math.round(3+rnd(1)*6),lo:t-Math.round(6+rnd(2)*8),note:WX.next!==c?`${nm(WX.next)} on the way.`:`${nm(c)} for the next few hours.`,
+    hours:[0,1,2,3,4,5].map(i=>{const h=(h0+i)%24;return [i?`${h%12||12}${h<12?"AM":"PM"}`:"Now",i<2?ico(c):ico(WX.next),t+Math.round((i&&h>=6&&h<15?1:-1)*i*0.8)]}),
+    days:["Today","+1","+2","+3","+4","+5","+6"].map((x,i)=>{const k=i?["clear","clear","rain","clear","fog","snow","clear"][Math.floor(rnd(i+5)*7)]:c,hi=t+Math.round(rnd(i+9)*8-3);return [i?new Date(2026,9,d+i).toLocaleDateString("en-US",{weekday:"short"}):"Today",ico(k==="snow"&&hi>36?"rain":k),hi-9,hi]}),
+    wind:Math.round(4+rnd(3)*12),windTxt:WX.stormy?"Strong gusts":"Light breeze",feels:t-(c==="rain"?3:1),feelsTxt:c==="rain"?"Wet roads make it feel colder.":"Close to the actual temperature.",
+    road:c==="snow"?(t<=32?"Icy":"Slushy"):c==="rain"?"Wet":"Dry",roadTxt:c==="snow"?"Leave extra room to stop.":c==="rain"?"Longer stopping distances.":"Good grip.",vis:c==="fog"?0.4:c==="snow"?2:c==="rain"?5:10,visTxt:c==="fog"?"Use low beams.":"Clear view."}}
+function ph2Proj(){const me=CELL.line&&CELL.line.number,now=Date.now();
+  const threads=[];if(me){const by={};for(const t of CELL.texts){const o=t.from_num===me?t.to_num:t.from_num;if(o[0]==="-")continue;(by[o]=by[o]||[]).push(t)}
+    for(const [n,L] of Object.entries(by))threads.push({id:"n:"+n,name:cellName(n),color:"#5a9c7a",sub:"Text message · "+cellFmt(n),unread:L.filter(t=>t.to_num===me&&!t.read).length,_t:Date.parse(L[L.length-1].created_at||0)||now,items:L.map(t=>({from:t.from_num===me?"me":"them",text:t.body,date:Date.parse(t.created_at||0)||now}))})}
+  const gm={};BANK.msgs.forEach((m,i)=>{(gm[m.from]=gm[m.from]||[]).push([m,i])});
+  for(const [f,L] of Object.entries(gm))threads.push({id:"g:"+f,name:f,color:"#467da6",sub:`Day ${L[0][0].day} · ${L[0][0].t}`,unread:L.filter(x=>x[0].unread).length,_t:now-L[0][1]*60000-1,items:L.slice().reverse().map(([m,i])=>({from:"them",text:m.text,date:now-i*60000}))});
+  threads.sort((a,b)=>(b.unread>0)-(a.unread>0)||b._t-a._t);
+  const contacts=[...PH2_CONTACTS.map(([n,num,c])=>({id:"c:"+n,name:n==="Dealer"?`${(TRIMS[st.trim].group||"").split(" ")[0]} Dealer`:n,number:num,color:c})),...Object.entries(CELL.names).map(([n,nm])=>({id:"n:"+n,name:nm,number:cellFmt(n),color:"#5a9c7a"}))];
+  const T=TRIMS[st.trim];
+  return {bankBalance:Math.round(ECON.cash*100)/100,savings:0,transactions:BANK.tx.slice(0,30).map((x,i)=>({id:"gx"+i,name:x.desc,category:x.amt>0?"Income":"Purchase",amount:x.amt,date:now-i*3600000})),
+    contacts,messages:threads,mail:[...TCAM.mail.map((M,i)=>({id:"t"+i,from:"Westport Traffic Court",subject:`$${M.fine} fine · ${M.why}`,preview:M.car||"",body:`${M.why}.\n\nVehicle: ${M.car||"your car"}\nDay ${M.day} · ${M.t}\n\nFine: $${M.fine}, paid from your account.`,unread:!M.read,date:now-i*3600000}))],
+    photos:PHOTO.list.map((P,i)=>({id:"p"+i,car:"ph"+i,title:P.car||"Photo",when:`Day ${P.day} · ${P.t}`,favorite:!!P.fav})),
+    weatherCity:"Westport",wx:ph2Wx(),game:{time:`Day ${GT.day||1} · ${gtClock()}`},activeCar:"cur",ownedCars:["cur"],
+    settings:{...(PH2.L.settings||{wifi:true,bluetooth:false,airplane:false,dark:false,notifications:true,volume:65,brightness:80,textSize:100}),bluetooth:!!st.phoneConn,device:PH2_DEV[PHONE.model]||"iphone17pro"}}}
+function ph2Assets(){return {cars:[{id:"cur",name:TRIMS[st.trim].name,price:0},...PHOTO.list.map((P,i)=>({id:"ph"+i,name:P.car||"Photo",image:P.url,price:0}))]}}
+function ph2State(){const base={};for(const k of PH2_LOCAL)if(PH2.L[k]!==undefined)base[k]=PH2.L[k];if(!PH2.L.seeded){base.recents=[];base.events=[];base.drafts=[];PH2.L.seeded=1}return {...base,...ph2Proj()}}
+function ph2Push(){const w=PH2.fr&&PH2.fr.contentWindow;try{if(w&&w.MissionStrataPhone){w.MissionStrataPhone.setState(ph2Proj())}}catch(e){}}
+function ph2Frame(){if(PH2.fr)return PH2.fr;const f=PH2.fr=document.createElement("iframe");f.id="npFr";f.title="Phone app";f.hidden=true;document.body.append(f);
+  f.addEventListener("load",()=>{let w;try{w=f.contentWindow}catch(e){return}if(!w||!w.MissionStrataPhone)return;w.GAME_DATE=()=>gDate();w.MissionStrata={onAction:ph2Act};try{w.MissionStrataPhone.setAssets(ph2Assets())}catch(e){}ph2Push()});requestAnimationFrame(ph2Sync);return f}
+function ph2Load(app){const f=ph2Frame(),os=PHONE.os==="android"?"android":"ios";if(PH2.app===app&&PH2.os===os)return;PH2.app=app;PH2.os=os;
+  try{const cur=JSON.parse(localStorage.getItem("mission-strata-phone-v2")||"{}");localStorage.setItem("mission-strata-phone-v2",JSON.stringify({...cur,...ph2State(),version:1}))}catch(e){}
+  f.src=new URL(`phone/${os}.html?app=${app}&gd=${+gDate()}`,location.href).href}
+function ph2Sync(){const f=PH2.fr;if(!f)return;const el=phEl(),on=PHONE.open&&!PHONE.locked&&!PHONE.call&&ph2Use(PHONE.app),sl=on?el.querySelector(".pNpSlot"):null;
+  if(on)ph2Load(PH2_APPS[PHONE.app]);
+  if(!sl||el.hidden){if(!f.hidden)f.hidden=true}else{const r=sl.getBoundingClientRect();if(r.width>20&&r.height>20){const W=Math.max(r.width,360),k=r.width/W,H=Math.round(r.height/k);f.hidden=false;
+    const css=`left:${r.left}px;top:${r.top}px;width:${W}px;height:${H}px;transform:scale(${k})`;if(f._c!==css){f._c=css;f.style.cssText=css}}}
+  requestAnimationFrame(ph2Sync)}
+/* game time alarms: the phone's alarms ring on the game clock, whether or not the Clock app is open */
+function ph2AlarmTick(){const m=Math.floor(GT.min||0);if(m===PH2.alarmMin)return;const prev=PH2.alarmMin;PH2.alarmMin=m;if(prev<0||!phModel())return;
+  for(const a of PH2.L.alarms||[]){if(!a.enabled)continue;const [h,mm]=a.time.split(":").map(Number),t=h*60+mm,hit=prev<=m?(t>prev&&t<=m):(t>prev||t<=m);
+    if(hit&&a.lastFired!==`${GT.day}:${t}`){a.lastFired=`${GT.day}:${t}`;ph2KeepLocal({});toast(`⏰ ${a.label||"Alarm"} · ${gtClock()}`);try{for(let i=0;i<3;i++)setTimeout(()=>beep(1320,.12,"square",.08),i*260)}catch(e){}}}}
+setInterval(()=>{try{ph2AlarmTick()}catch(e){}if(PH2.fr&&!PH2.fr.hidden&&PH2.app!=="music")ph2Push()},1000);
+const ph2Num=v=>{let d=String(v||"").replace(/\D/g,"");if(d.length===7)d="555"+d;return d.length===10?d:""};
+async function ph2Act(action,p,ctx){p=p||{};const w=PH2.fr.contentWindow,cur=w.MissionStrataPhone.getState(),ok=()=>({ok:true,state:ph2Proj()}),no=m=>({ok:false,error:m});tick(1);
+  switch(action){
+  case "game.skip":GT.min=(+p.hour||6)*60;st.night=GT.min/60<6||GT.min/60>=20;GT.lastN=st.night;PH2.alarmMin=Math.floor(GT.min);return ok();
+  case "game.skipDays":phAct("skip",p.by||"day");return ok();
+  case "game.photoMode":phAct("pmode");return ok();
+  case "game.quickPhoto":phAct("phshot");return ok();
+  case "phone.openApp":{const k=PH2_GAME[p.id];if(!k)return no("That app isn't on this phone");PHONE.app=k;PHONE.sub=null;phRender(true);return ok()}
+  case "messages.send":{const id=String(p.id||""),txt=String(p.text||"").trim();if(!txt)return no("Type a message");
+    if(id.startsWith("g:"))return no("This is an automatic message: replies don't go anywhere");
+    let n=id.startsWith("n:")?id.slice(2):ph2Num(p.name);if(!n&&p.name){const e=Object.entries(CELL.names).find(([,nm])=>nm.toLowerCase()===String(p.name).trim().toLowerCase());if(e)n=e[0]}
+    if(!n)return no("Type the player's phone number, like (555) 201-4417");
+    if(!CELL.line)return no("You don't have a phone number yet. Get one in the Cellular app");
+    try{const r=await cellRpc("phone_send",{p_to:n,p_body:txt});CELL.texts.push({id:r.id,from_num:CELL.line.number,to_num:n,body:txt,read:true,created_at:new Date().toISOString()});cellSave();setTimeout(cellPoll,1500);return ok()}catch(e){return no(e.message||"Couldn't send")}}
+  case "messages.read":{const id=String(p.id||"");if(id.startsWith("n:")&&CELL.line){const n=id.slice(2),U=CELL.texts.filter(t=>t.from_num===n&&t.to_num===CELL.line.number&&!t.read);U.forEach(t=>t.read=true);cellSave();if(U.length)cellRpc("phone_read",{p_upto:Math.max(...U.map(t=>t.id))}).catch(()=>{})}
+    else if(id.startsWith("g:")){BANK.msgs.forEach(m=>{if(m.from===id.slice(2))m.unread=false});bankSave()}return ok()}
+  case "contacts.add":{const n=ph2Num(p.number);if(!n)return no("Enter a 10-digit number, like (555) 201-4417");CELL.names[n]=String(p.name||"").trim().slice(0,30)||cellFmt(n);cellSave();return ok()}
+  case "mail.read":case "mail.delete":{const i=+String(p.id||"").replace(/^t/,"");if(!/^t\d+$/.test(p.id||""))break;const M=TCAM.mail[i];if(M){if(action==="mail.read")M.read=true;else TCAM.mail.splice(i,1);tcamSave()}return ok()}
+  case "photos.delete":case "photos.favorite":{const i=+String(p.id||"").replace(/^p/,""),P=PHOTO.list[i];if(!P)return no("Photo not found");if(action==="photos.delete")PHOTO.list.splice(i,1);else P.fav=!P.fav;try{localStorage.setItem("mstrata.photos",JSON.stringify(PHOTO.list))}catch(e){}try{w.MissionStrataPhone.setAssets(ph2Assets())}catch(e){}return ok()}
+  case "phone.call":{const nm=String(p.name||""),num=String(p.number||""),C=PH2_CONTACTS.find(c=>c[1]===num||nm===c[0]||(c[0]==="Dealer"&&/Dealer$/.test(nm)));
+    if(C){const who=C[0]==="Dealer"?`${(TRIMS[st.trim].group||"").split(" ")[0]} Dealer`:C[0];PH2.L.recents=[{name:who,number:C[1],type:"Outgoing",date:Date.now()},...(PH2.L.recents||[])];ph2KeepLocal({});phAct("call",who);return ok()}
+    return no(ph2Num(num)?"Calls to players aren't available yet. Send a text instead":"No one answers at that number")}
+  case "settings.change":{if(p.key==="device"){const k=Object.keys(PH2_DEV).find(x=>PH2_DEV[x]===p.value),m=PHONES.find(x=>x[0]===k),old=phModel();if(!m)return no("Unknown phone");if(k===PHONE.model)return ok();
+      const back=old?Math.round(old[3]/2):0;if(ECON.cash+back<m[3])return no(`You need ${money(m[3]-back)} more for the ${m[1]} (your ${old?old[1]:"phone"} sells for ${money(back)})`);
+      if(old){ECON.cash+=back;bankTx(`Sold phone: ${old[1]}`,back)}PHONE.model=null;phBuy(k);if(PHONE.model!==k){if(old){ECON.cash-=back;PHONE.model=old[0]}return no("Couldn't buy that phone")}PHONE.app="settings";phSave();bankSave();phRender(true);return ok()}
+    if(p.key==="bluetooth"){phoneConnect(!!p.value);return ok()}break}
+  case "weather.applyToGame":case "weather.city":return no("The weather here is the game's live weather in Westport");
+  }
+  // everything else runs the app's own rules; any money it moves comes out of (or goes into) your real game cash
+  let next;try{next=w.StrataCore.apply(cur,action,p,Date.now())}catch(e){return no(e.message||"That didn't work")}
+  const d=Math.round(((next.bankBalance||0)-(cur.bankBalance||0))*100)/100;if(d){if(d<0&&ECON.cash<-d)return no("Not enough money");ECON.cash+=d;const tx=(next.transactions||[])[0];bankTx(tx&&tx.name||"Phone purchase",d);bankSave()}
+  if(action==="phone.call"||action==="phone.end"){next.recents=(next.recents||[]).slice(0,40)}
+  ph2KeepLocal(next);return {ok:true,state:{...next,...ph2Proj()}}}
 function phApp(k){const T=TRIMS[st.trim],H=car.hyb;if(k==="cell")return cellApp();if(k==="msgs")return cellMsgs();if(k==="store")return phStoreApp();if(PH_3P[k]&&!phHas(k)){PHONE.app="store";return phStoreApp()}if(k==="google")return ggApp();if(k==="waze"||k==="gmaps")return nxPhone(k);if(k==="maps")return nxPhone(PHONE.os==="ios"?"amaps":"gmaps");if(k==="uber")return uberApp();if(k==="rent")return rentApp();if(k==="gig")return gigApp();if(k==="photos")return photosApp();if(k==="mail")return mailApp();if(k==="auction")return aucApp();if(k==="lotto")return lotApp();if(k==="stocks")return stkApp();
   if(k==="bank"){const C=BANK.card,s=PHONE.sub||"acct";const tabs=`<div class="tabs">${[["acct","Accounts"],["loan","Borrow"],["pay","Pay"],["act","Activity"]].map(([x,n])=>`<button class="${s===x?"on":""}" data-a="sub" data-v="${x}">${n}</button>`).join("")}</div>`;
     let h=phHdr("Northline Bank",`<span class="sc">${BANK.score}</span>`)+tabs;

@@ -30,6 +30,9 @@ html = html.replace("@/*ASSET_REF*/main/", "@" + (ref or "main") + "/")
 html = html.replace("<title>Mission Strata</title>", '<title>Mission Strata</title><meta name="description" content="Mission Strata: a realistic driving simulator in your browser with real cars, drive modes, suspension, a city, freeway and traffic.">', 1)
 out = os.path.join(here, "dev.html"); open(out, "w").write(html)
 print(out, os.path.getsize(out) // 1024, "KB,", len(keys), "car models  (readable build for tests, not published)")
+# the phone apps (src/phone/ -> phone/ios.html, phone/android.html)
+import subprocess as _sp, sys as _sys
+_sp.run([_sys.executable, os.path.join(here, "tools", "build_phone.py")])
 # the published builds are minified and site-locked: index.html (GitHub Pages) and dist/artifact.html (private Claude artifact, no lock)
 import subprocess, sys
 for a in ([], ["--nolock"]):
