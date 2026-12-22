@@ -1,0 +1,2 @@
+(async()=>{const out=[];for(const k of ["rav4_19","rav4g_xle","camry25","rav4h_lim"]){await loadModel(TRIMS[k].model);setTrim(k,true);resetCar({free:true,x:1716,y:-650,h:Math.PI/2});st.power=true;st.started=true;st.gear="P";car.vx=0;SIM(4,()=>{});
+ const K=kitOf(TRIMS[k].model);out.push(k+" defl "+car.defl.map(d=>d.toFixed(3))+" height "+(+car.height).toFixed(3)+" pitch "+(+(car.pitch||0)).toFixed(3)+" hubs "+JSON.stringify(K.wheels.FL)+JSON.stringify(K.wheels.RL))}return out.join("\n")})()
