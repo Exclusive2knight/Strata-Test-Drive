@@ -1,0 +1,2 @@
+/* writes out the proving ground road's middle line for tools/import_mpg.py: Q="?world=kit" python3 tools/run.py tools/tests/mpg_road.js | head -1 > tools/mpg_road.json */
+(()=>{const L=EDGES.filter(e=>e.mpgRd).sort((a,b)=>a.mpgRd-b.mpgRd),o=[];for(const e of L)for(let u=0;u<=e.L;u+=5){const p=eAt(e,Math.min(u,e.L));o.push([e.mpgRd,+p.x.toFixed(2),+p.y.toFixed(2),+ez(e,u).toFixed(3)])}return JSON.stringify(o)})()

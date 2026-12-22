@@ -1,6 +1,6 @@
 /* the Michigan Proving Ground: every route's middle line must have a drivable surface at its own height, and a car must be able to
    follow the oval at speed, the underpass, a grade and a trail without falling through or hitting anything */
-(async()=>{const out={},wait=ms=>new Promise(r=>setTimeout(r,ms)),go=async k=>{setMap(k);for(let i=0;i<400;i++){await wait(100);mpgTick();mpgHold();if(MPG.surf&&mpgTileOk()&&!MPG.hold&&MPG.nBusy===0&&[...MPG.tiles.values()].every(t=>t.ok))return true}return false};
+(async()=>{const out={},wait=ms=>new Promise(r=>setTimeout(r,ms)),go=async k=>{typeof k==="string"?setMap(k):resetCar(k);for(let i=0;i<400;i++){await wait(100);mpgTick();mpgHold();if((typeof k!=="string"&&!mpgIn(car.px,car.py)&&MPG.surf||MPG.surf&&mpgTileOk())&&!MPG.hold&&MPG.nBusy===0&&[...MPG.tiles.values()].every(t=>t.ok))return true}return false};
 out.load=await go("mpg_ovalsouth");
 const csv=(await (await fetch("tools/tests/mpg_lines.json")).json());let n=0,bad=[],worst=0;
 for(const [nm,pts] of csv)for(let i=0;i<pts.length;i++){const [X,Y,Z]=pts[i];GREF=MPG.z+Y+0.4;const g=mpgGround(MPG.cx+X,MPG.cy-Z),d=g.h-MPG.z-Y;n++;worst=Math.max(worst,Math.abs(d));if(Math.abs(d)>0.25||g.kind==="grass")bad.push(nm+"@"+i+" "+d.toFixed(2)+" "+g.kind)}
@@ -19,5 +19,15 @@ out.oval=await follow("mpg_ovalsouth","Banked oval",-3,45,60);
 out.under=await follow("mpg_underpass",null,0,14,20);
 out.grade=await follow("mpg_mountainascent","Main grade",-1.8,12,20);
 out.trail=await follow("mpg_hiddenlake","Hidden Lake circuit",0,11,20);
+/* the road in: from the county road's turnoff, and the last stretch over the join onto Fisher Road */
+{const E1=EDGES.find(e=>e.mpgRd===1),E2=EDGES.find(e=>e.mpgRd===2),ln=[];for(const e of [E1,E2])for(let u=0;u<e.L-(e===E2?11:0);u+=4){const q=eAt(e,u);ln.push([q.x-MPG.cx,ez(e,u)-MPG.z,MPG.cy-q.y])}for(const q of csv.find(c=>c[0]==="Fisher Road")[1].slice(1))ln.push(q);csv.push(["in",ln]);
+ let bad=0,w=0,no=0;for(let i=1;i<ln.length;i++){const a=ln[i-1],b=ln[i],d=Math.hypot(b[0]-a[0],b[2]-a[2]);if(d>0.5)w=Math.max(w,Math.abs(b[1]-a[1])/d);GREF=b[1]+MPG.z+0.4;const g=groundAt(MPG.cx+b[0],MPG.cy-b[2]);if(!/road/.test(g.kind))no++;if(Math.abs(g.h-b[1]-MPG.z)>0.15)bad++}
+ let side=0,sw=0;for(let u=0;u<E2.L-20;u+=7)for(const t of [-30.2,-29.8,-9,9,29.8,30.2]){const p=ePt(E2,u,t),p2=ePt(E2,u,t*1.01);GREF=60;const d=Math.abs(groundAt(p[0],p[1]).h-groundAt(p2[0],p2[1]).h);sw=Math.max(sw,d);if(d>0.35)side++}
+ out.roadLine={pts:ln.length,offRoad:no,heightOff:bad,maxGrade:+w.toFixed(3),vergeSteps:side,vergeWorst:+sw.toFixed(2)};
+ const at=(e,u)=>{const q=fpt(e,1,u,laneOff(e,0));return {x:q[0],y:q[1],h:q[2],z:ez(e,u)+0.3,free:true}};
+ out.roadIn=await follow(at(E1,40),"in",-1.8,22,40);out.gate=await follow(at(E2,E2.L-420),"in",-1.8,18,36)}
+/* the signs: each plate box once, none on top of another; how many solid parts */
+{let n=0,dup=0;const seen=new Set();for(let i=0;i<12;i++)for(let j=0;j<8;j++){const d=await (await fetch(`props/mpg/t_${i}_${j}.json`)).json();for(const b of d.bx)if(b[7]){n++;const k=b.map(v=>v.toFixed(2)).join();if(seen.has(k))dup++;seen.add(k)}}out.signs={parts:n,dup,tex:!!(MPG.tex.find(t=>t&&t===TXTX["props/mpg/signs.jpg"]||t===TXTX["props/mpg/signs_2k.jpg"])||{}).t}}
+setMap("city");NAV.dest=null;navTo({name:"x",x:MPG.cx,y:MPG.cy});out.nav=NAV.dest?[NAV.dest.name,Math.round((navPoints(me())||[]).reduce((a,p,i,A)=>i?a+Math.hypot(p[0]-A[i-1][0],p[1]-A[i-1][1]):0,0))]:null;navTo(null);
 let t0=performance.now();for(let i=0;i<20000;i++)groundAt(car.px+(i%7)*0.3,car.py+(i%5)*0.3);out.groundUs=+((performance.now()-t0)/20).toFixed(2);
 return JSON.stringify(out,null,1)})()

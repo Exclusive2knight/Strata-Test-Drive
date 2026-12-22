@@ -1,6 +1,8 @@
 """The Michigan Proving Ground package (Ford_MPG.glb + MPG_Wheel_Surfaces.glb + data/) -> streamed tiles: props/mpg/
 
-    python3 tools/import_mpg.py /path/to/MPG
+    python3 tools/import_mpg.py /path/to/MPG [/path/to/MPG_Signs_V2]
+
+With the sign pack, its 123 placed signs replace the ones built into the map (group 15), never both.
 
 site.json   textures, materials, the light version of the whole site (far ground, roads, buildings, per tile), a 10 m height grid, start points, map lines
 surf.json   everything the tyres touch (the package's wheel mesh), loaded once when you arrive
@@ -26,6 +28,33 @@ dem = np.array(Image.open(glob.glob(SRC + "/source/rasters/*DEM*.tif")[0])).asty
 def H(x, z):
     fx = np.clip(x + 2700 - .5, 0, 5398.99); fz = np.clip(z + 1800 - .5, 0, 3598.99); i = fx.astype(int); j = fz.astype(int); a = fx - i; b = fz - j
     return (dem[j, i] * (1 - a) + dem[j, i + 1] * a) * (1 - b) + (dem[j + 1, i] * (1 - a) + dem[j + 1, i + 1] * a) * b
+# ---- the road in from the county (tools/mpg_road.json, game metres): the land by it comes down under the road
+RD = np.array([q[1:] for q in json.load(open("tools/mpg_road.json")) if q[0] == 2 and q[2] > -3420]); RD = np.stack([RD[:, 0] - 7900, RD[:, 2] - 45, -1500 - RD[:, 1]], 1)
+def rdlow(x, y, z):
+    """height y at x,z, lowered beside the road; and the distance to it"""
+    x = np.asarray(x, float); d = np.full(x.shape, 1e9); h = np.zeros(x.shape); m = (np.abs(x - RD[:, 0].mean()) < 110) & (np.asarray(z) > RD[:, 2].min() - 100)
+    if m.any():
+        D = np.hypot(x[m][:, None] - RD[None, :, 0], np.asarray(z)[m][:, None] - RD[None, :, 2]); k = D.argmin(1); d[m] = D.min(1); h[m] = RD[k, 1]
+    t = np.clip((d - 35) / 55, 0, 1); t = t * t * (3 - 2 * t); t = np.where(np.asarray(z) < RD[:, 2].min() + 25, np.maximum(t, np.clip((RD[:, 2].min() + 25 - np.asarray(z)) / 25, 0, 1)), t); return (h - .8) * (1 - t) + y * t, d
+# ---- pads and roads the land was never brought up to (up to 8 m of air under a few of them): fill under them, sloping off at 1 in 2.5, never over a lower road
+from scipy.ndimage import distance_transform_edt as edt
+def raster(names):
+    R = np.full(dem.shape, 1e9)
+    for n in W.J["nodes"]:
+        if "mesh" not in n or not names(n["name"]): continue
+        for p in W.J["meshes"][n["mesh"]]["primitives"]:
+            P = W.acc(p["attributes"]["POSITION"]).astype(float); T = P[W.acc(p["indices"]).reshape(-1, 3).astype(int)]
+            for t in T:
+                i0, i1 = int(t[:, 0].min() + 2700), int(t[:, 0].max() + 2700); j0, j1 = int(t[:, 2].min() + 1800), int(t[:, 2].max() + 1800); X, Z = np.meshgrid(np.arange(i0, i1 + 1) - 2699.5, np.arange(j0, j1 + 1) - 1799.5); a, b, c = t; d = (b[2] - c[2]) * (a[0] - c[0]) + (c[0] - b[0]) * (a[2] - c[2])
+                if abs(d) < 1e-9: continue
+                u = ((b[2] - c[2]) * (X - c[0]) + (c[0] - b[0]) * (Z - c[2])) / d; v = ((c[2] - a[2]) * (X - c[0]) + (a[0] - c[0]) * (Z - c[2])) / d; ok = (u > -.02) & (v > -.02) & (u + v < 1.02); S = R[j0:j1 + 1, i0:i1 + 1]; S[ok] = np.minimum(S[ok], (u * a[1] + v * b[1] + (1 - u - v) * c[1])[ok])
+    return R
+dem0 = dem.copy(); RA = raster(lambda n: True); RF = raster(lambda n: n[:2] in ("05", "06", "07", "08") and "underpass" not in n)
+gap = (RF < 1e8) & (RF <= RA + .01) & (RF - dem > .6); d, ix = edt(~gap, return_indices=True); up = np.where(d < 25, RF[ix[0], ix[1]] - .3 - d * .4, -1e9); new = np.maximum(dem, up)
+d, ix = edt(RA > 1e8, return_indices=True); new = np.where(new > dem, np.maximum(dem, np.minimum(new, RA[ix[0], ix[1]] - .3 + np.maximum(0, d - 1.5) * .5)), new); dem = new; RAISE = dem - dem0; print("filled under", int(gap.sum()), "m2, up to", round(float(RAISE.max()), 1), "m")
+def lift_land(P):
+    i = np.clip((P[:, 0] + 2700).astype(int), 0, 5399); j = np.clip((P[:, 2] + 1800).astype(int), 0, 3599); return P[:, 1] + RAISE[j, i]
+_x, _z = np.meshgrid(np.arange(5400) - 2699.5, np.arange(3300, 3600) - 1799.5); dem[3300:] = rdlow(_x, dem[3300:], _z)[0]
 air = Image.open(glob.glob(SRC + "/source/rasters/*Aerial*.tif")[0]).convert("RGB").resize((450, 300), Image.BOX)   # 12 m a pixel
 lum = np.asarray(air).astype(float)[:, :, 1]
 def cover(x, z):
@@ -127,20 +156,25 @@ def boxes(P, I):
         yield c[0], c[1], hu, hv, float(np.arctan2(u[1], u[0])), y0, y1
 def solid(x, z, hu, hv, a, y0, y1):
     ti, tj = tid(np.array([[x, 0, z]])); T = tiles[(ti[0], tj[0])]["bx"]; T.append([round(float(v), 2) for v in (x, z, hu, hv, a, y0, y1)])
+SIGNS = sys.argv[2] if len(sys.argv) > 2 else None
 nt = 0; build = []
 for n in J["nodes"]:
     if "mesh" not in n: continue
     nm = n["name"]; grp = nm[:2]
-    if nm.endswith("Landscape / Edge"): continue
+    if nm.endswith("Landscape / Edge") or SIGNS and grp == "15": continue
     for p in J["meshes"][n["mesh"]]["primitives"]:
         at = p["attributes"]; P = G.acc(at["POSITION"]).astype(float); N = G.acc(at["NORMAL"]).astype(float); I = G.acc(p["indices"]).reshape(-1, 3).astype(int); UV = G.acc(at["TEXCOORD_0"]).astype(float) if "TEXCOORD_0" in at else None
         mn = J["materials"][p["material"]]["name"][4:]; mi = srcmat(p["material"]); C = None; nt += len(I)
         if grp <= "09" and rank(nm, mn) is not None: P, c = dip(P, ORDER[nm] if rank(nm, mn) >= 1 else 0); dips += c
-        if mn in ("spring_2024", "field"): C = gcol(P[:, 0], P[:, 2], mn == "field"); UV = None
+        if mn in ("spring_2024", "field"): P[:, 1] = lift_land(P); P[:, 1] = rdlow(P[:, 0], P[:, 1], P[:, 2])[0]; C = gcol(P[:, 0], P[:, 2], mn == "field"); UV = None
         elif mn == "base": C = G.acc(at["COLOR_0"]).astype(float)[:, :3] * (.72 if grp == "14" else 1)
         elif mats[mi]["t"] < 0: UV = None
+        if grp == "14":   # no trees on the road in
+            c = P[I].mean(1) if mn != "leaf" else np.repeat(P.reshape(-1, 4, 3).mean(1), 2, 0); keep = rdlow(c[:, 0], c[:, 1], c[:, 2])[1] > 15
+            if mn == "leaf": qk = keep[::2]; P = P.reshape(-1, 4, 3)[qk].reshape(-1, 3); N = N.reshape(-1, 4, 3)[qk].reshape(-1, 3); UV = UV.reshape(-1, 4, 2)[qk].reshape(-1, 2); I = (np.arange(len(P) // 4)[:, None, None] * 4 + np.array([[0, 1, 2], [0, 2, 3]])).reshape(-1, 3)
+            else: qk = None; I = I[keep]
         if mn == "leaf":   # crossed cards: tint groups, and one trunk per tree (the first half of the quads are one card of each tree)
-            col = G.acc(at["COLOR_0"]).astype(float)[::4, :3] ; t = col[:, 1] ; b = np.digitize(t, np.quantile(t, [.25, .5, .75])); L = len(P) // 8
+            col = G.acc(at["COLOR_0"]).astype(float)[::4, :3][qk]; t = col[:, 1] ; b = np.digitize(t, np.quantile(t, [.25, .5, .75])); L = len(P) // 8
             for g in range(4):
                 s = b == g; f = col[s].mean(0); m = mat(f"leaf{g}", t=mats[mi]["t"], a=1, r=.9, f=[round(float(v), 3) for v in np.clip(f * 1.25, 0, 1.4)]); put(m, P, N, UV, None, I.reshape(-1, 2, 3)[s].reshape(-1, 3))
             B = P[:L * 4].reshape(-1, 4, 3); c = (B[:, 0] + B[:, 3]) / 2; ti, tj = tid(c)
@@ -158,6 +192,38 @@ for n in J["nodes"]:
                     g = float(H(np.array([x]), np.array([z]))[0])
                     if y1 - y0 < .5 or y0 > g + 1.6 or y1 < g + .35 or hu * hv > 6000 or max(hu, hv) < .03: continue
                     solid(x, z, hu, hv, a, y0 - .5, y1); hu * hv > 40 and build.append((x, z, hu, hv, a, y0, y1))
+# ---- the sign pack: its combined model (all placements baked in), one posted sign at a time so each lands whole in one tile
+if SIGNS:
+    S = GLB(SIGNS + "/layout/MPG_signs_models.glb"); MF = json.load(open(SIGNS + "/manifest.json")); at4 = Image.open(SIGNS + "/layout/atlas.png").convert("RGB")
+    A = np.round(lin(np.asarray(at4).astype(float) / 255) * 255).astype("u1"); Image.fromarray(A).save(OUT + "/signs.jpg", quality=90); Image.fromarray(A).resize((2048, 2048), Image.LANCZOS).save(OUT + "/signs_2k.jpg", quality=90); tex.append({"u": OUT + "/signs.jpg", "lo": OUT + "/signs_2k.jpg", "clamp": True}); st_ = len(tex) - 1; ns = 0; seen = set()
+    # this map's test-lane pad is higher than the one the signs were laid out on: a posted sign whose foot is under a surface (0.3-4 m) comes up onto it, its plaque with it
+    lift = {}
+    for q in MF["instances"]:
+        x, y, z = q["position_m"]; L = [t for t in grid.get((int((x - X0) // GC), int((z - Z0) // GC)), [])]
+        if not MF["designs"][q["asset"]]["post"] or not L: continue
+        A, B, C = RT[L][:, 0], RT[L][:, 1], RT[L][:, 2]; d = (B[:, 2] - C[:, 2]) * (A[:, 0] - C[:, 0]) + (C[:, 0] - B[:, 0]) * (A[:, 2] - C[:, 2]); d = np.where(np.abs(d) < 1e-9, 1e12, d)
+        l1 = ((B[:, 2] - C[:, 2]) * (x - C[:, 0]) + (C[:, 0] - B[:, 0]) * (z - C[:, 2])) / d; l2 = ((C[:, 2] - A[:, 2]) * (x - C[:, 0]) + (A[:, 0] - C[:, 0]) * (z - C[:, 2])) / d; ok = (l1 >= 0) & (l2 >= 0) & (l1 + l2 <= 1) & (np.abs(d) < 1e11)
+        h = (l1 * A[:, 1] + l2 * B[:, 1] + (1 - l1 - l2) * C[:, 1])[ok]; h = h[(h > y + .3) & (h < y + 4)]
+        if len(h): lift[q["id"]] = float(h.max() - y)
+    for q in MF["instances"]:
+        if q.get("attaches_to") in lift: lift[q["id"]] = lift[q["attaches_to"]]
+        q["position_m"][1] += lift.get(q["id"], 0)
+    print("signs lifted onto their pad", len(lift), sorted(set(round(v, 2) for v in lift.values())))
+    for n in S.J["nodes"]:
+        if "mesh" not in n: continue
+        for p in S.J["meshes"][n["mesh"]]["primitives"]:
+            M = S.J["materials"][p["material"]]; pb = M["pbrMetallicRoughness"]; at = p["attributes"]; P = S.acc(at["POSITION"]).astype(float) + [0, lift.get(n["name"].split(" / ")[0], 0), 0]; N = S.acc(at["NORMAL"]).astype(float); I = S.acc(p["indices"]).reshape(-1, 3).astype(int); f = "baseColorTexture" in pb
+            m = mat("signs", t=st_, r=.6, sg=1) if f else mat("sign_" + M["name"][4:], f=[round(float(v), 4) for v in pb["baseColorFactor"][:3]], r=pb["roughnessFactor"], m=pb["metallicFactor"])
+            ti, tj = tid(P.mean(0)[None]); parts.setdefault((ti[0], tj[0], m), []).append((P, N, S.acc(at["TEXCOORD_0"]).astype(float) if f else None, None, I)); nt += len(I); seen.add(n["name"].split(" / ")[0])
+    assert len(seen) == len(MF["instances"]) == 123
+    # solid: each plate and post as a box, the same shapes as the pack's collision models
+    for q in MF["instances"]:
+        D = MF["designs"][q["asset"]]; w, h, a = D["width_m"], D["height_m"], q["yaw_rad"]; x, y, z = q["position_m"]; c, s_ = np.cos(a), np.sin(a); zf = .084 if D["post"] else -.013; y0 = y + (D["bottom_m"] if D["post"] else -h / 2)
+        def sb(lx, lz, hu, hv, a0, a1): ti, tj = tid(np.array([[x, 0, z]])); tiles[(ti[0], tj[0])]["bx"].append([round(float(v), 3) for v in (x + lx * c + lz * s_, z - lx * s_ + lz * c, hu, hv, -a, a0, a1)] + [1])
+        sb(0, zf, w / 2 * (.72 if D["type"] == "warn" else 1), .02, y0 + (h * .14 if D["type"] == "warn" else 0), y0 + h * (.86 if D["type"] == "warn" else 1)); ns += 1
+        if D["post"]:
+            for fr in ([-.33, .33] if w > 1.75 else [0]): sb(fr * w, 0, .038, .042, y - 1.14, y0 + h * .861); ns += 1
+    print("signs", len(seen), "solid parts", ns)
 # ---- write the tiles
 tot = 0
 for (i, j), T in tiles.items():
@@ -171,7 +237,7 @@ for (i, j), T in tiles.items():
                 s = min(4096., 32000 / (float(np.abs(UV).max()) + 1e-6)); e["ts"] = round(s, 3); e["t"] = b64(np.round(UV * s).astype("<i2"))
             if C is not None: e["c"] = b64(np.clip(np.round(C * 255), 0, 255).astype("u1"))
             T["m"].setdefault(str(mi), []).append(e)
-    tr = np.array(T["tr"]).reshape(-1, 4); ox, oz = X0 + (i + .5) * TS, Z0 + (j + .5) * TS
+    tr = np.array(T["tr"]).reshape(-1, 4); tr = tr[rdlow(tr[:, 0], tr[:, 1], tr[:, 2])[1] > 15] if len(tr) else tr; ox, oz = X0 + (i + .5) * TS, Z0 + (j + .5) * TS
     T["tr"] = b64(np.round((tr - [ox, 0, oz, 0]) * [100, 100, 100, 100]).astype("<i2")) if len(tr) else ""
     s = json.dumps(T, separators=(",", ":")); open(f"{OUT}/t_{i}_{j}.json", "w").write(s); tot += len(s)
 # ---- tyre surfaces. kinds: 0 paved road, 1 concrete, 2 gravel / trail, 3 rough, 4 wet
