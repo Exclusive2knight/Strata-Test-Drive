@@ -4113,8 +4113,10 @@ function facNet(){if(!KITW||!KITMAP)return;const used=[];const cityB=(KITMAP.cit
   const segD=(x,y,e)=>{let d=1e9;const P=e.pts0;for(let i=1;i<P.length;i++){const ax=P[i-1][0],ay=P[i-1][1],bx=P[i][0]-ax,by=P[i][1]-ay,L2=bx*bx+by*by||1,t=clamp(((x-ax)*bx+(y-ay)*by)/L2,0,1);d=Math.min(d,Math.hypot(x-ax-bx*t,y-ay-by*t))}return d};
   const hwOfE=f=>f.ow?f.n*LANE/2+(f.side||0)+(f.shL||0)+1:Math.abs(f.m)/2+f.n*LANE+(f.side||0);
   const pick=(D,avoid)=>{mkBB();const C=EDGES.filter(e=>e.kit&&e.type==="fwyc"&&e.name===D.road&&e.n===D.n&&!e.zp&&!e.kspan&&!e.hz&&!e.br&&!e.ov);
-    for(const e of C){const lo=loOf(e.n),tR=lo*LANE-LANE/2-e.side,tL=(lo+e.n-1)*LANE+LANE/2+e.shL,Dx=-tR+D.gap-D.x0,Lr=D.toll?110:Math.max(140,Dx*1.3),span=Math.max(D.z1,-D.z0)+Lr+20;
-      for(let sc=span+20;sc<e.L-span-20;sc+=20){const h0=eAt(e,sc).h;let ok=true;for(let d=-span;d<=span&&ok;d+=20)if(Math.abs(wrapPi(eAt(e,sc+d).h-h0))>(D.tol||0.015))ok=false;if(!ok)continue;
+    for(const e of C){const lo=loOf(e.n),tR=lo*LANE-LANE/2-e.side,tL=(lo+e.n-1)*LANE+LANE/2+e.shL,Dx=-tR+D.gap-D.x0,Lr=D.toll?110:Math.max(160,115+(D.rk||2.2)*(Dx+Math.max(Math.abs(D.entry[0]),Math.abs(D.exit[0])))),span=Math.max(D.z1,-D.z0)+Lr+20,span0=Math.max(D.z1,-D.z0)+30;
+      /* revamp: the ramps follow the freeway (they're laid out along it, see facRamp), so only the stretch beside the site itself has to be straight;
+         a ramp is long enough to swing out to the site gently (about 40 degrees at most, curves of 90 m+) instead of turning off at a right angle */
+      for(let sc=span+20;sc<e.L-span-20;sc+=20){const h0=eAt(e,sc).h;let ok=true;{const c_=eAt(e,sc),r_=[Math.sin(h0),-Math.cos(h0)];for(let d=-span0;d<=span0&&ok;d+=20){const q=eAt(e,sc+d),lt=(q.x-c_.x)*r_[0]+(q.y-c_.y)*r_[1];if(lt>1.5||lt<-30||Math.abs(wrapPi(q.h-h0))>Math.max(D.tol||0.015,0.25))ok=false}}if(!ok)continue;   /* (straight, or curving away from the site: on the outside of a bend the ends are a few metres further off, which the ramps take up) */
         const c0=eAt(e,sc),dir=[Math.cos(h0),Math.sin(h0)],rt=[Math.sin(h0),-Math.cos(h0)],cx=c0.x+rt[0]*Dx,cy=c0.y+rt[1]*Dx,a=h0-Math.PI/2;
         FAC.dbg=FAC.dbg||{};const dbg=k=>{FAC.dbg[k]=(FAC.dbg[k]||0)+1};dbg('straight');if(avoid.some(q=>Math.hypot(q[0]-cx,q[1]-cy)<1800||q[2]!==undefined&&D.opp&&Math.abs(wrapPi(h0-q[2]))<2)){dbg('avoid');continue}
         if(cityB.some(b=>cx>b[0]-400&&cx<b[1]+400&&cy>b[2]-400&&cy<b[3]+400)||aptW(cx,cy)>0||mallW(cx,cy)>0||KITMAP.mtn&&Math.hypot(cx-(KITMAP.mtn.x||0),cy-(KITMAP.mtn.y||0))<1500){dbg('area');continue}
@@ -4124,7 +4126,7 @@ function facNet(){if(!KITW||!KITMAP)return;const used=[];const cityB=(KITMAP.cit
         for(let i=0;i<EDGES.length&&ok;i++){const f=EDGES[i];if(f===e)continue;const b=bb[i];if(b[1]<X0-20||b[0]>X1+20||b[3]<Y0-20||b[2]>Y1+20)continue;for(const p of pts)if(segD(p[0],p[1],f)<hwOfE(f)+6){ok=false;FAC.dbg['hit:'+f.name]=(FAC.dbg['hit:'+f.name]||0)+1;if(!FAC.h1&&f.name==='I-38'){const pp=p;FAC.h1={e:e.i,f:f.i,fa:[f.a.x|0,f.a.y|0],fb:[f.b.x|0,f.b.y|0],ea:[e.a.x|0,e.a.y|0],eb:[e.b.x|0,e.b.y|0],p:[pp[0]|0,pp[1]|0],c:[cx|0,cy|0],sc,d:segD(pp[0],pp[1],f).toFixed(1)}}break}}
         if(!ok)continue;
         /* the ramps' corridor too (between the carriageway and the site, from the diverge to the merge): no other road in it, so a ramp never runs over the freeway's own interchange ramps */
-        if(!D.toll){const cp=[];for(let ds=-D.z1-Lr-30;ds<=-D.z0+Lr+30;ds+=10)for(let lat=-tR+3;lat<=Dx+D.x0+5;lat+=6)cp.push([c0.x+dir[0]*ds+rt[0]*lat,c0.y+dir[1]*ds+rt[1]*lat]);
+        if(!D.toll){const cp=[];for(let ds=-D.z1-Lr-30;ds<=-D.z0+Lr+30;ds+=10)for(let lat=-tR+3;lat<=Dx+D.x0+5;lat+=6){const q=ePt(e,clamp(sc+ds,0,e.L),-lat);cp.push([q[0],q[1]])}
           let cx0=1e9,cx1=-1e9,cy0=1e9,cy1=-1e9;for(const q of cp){cx0=Math.min(cx0,q[0]);cx1=Math.max(cx1,q[0]);cy0=Math.min(cy0,q[1]);cy1=Math.max(cy1,q[1])}
           for(let i=0;i<EDGES.length&&ok;i++){const f=EDGES[i];if(f===e||f.name===e.name&&f.type===e.type)continue;const b=bb[i];if(b[1]<cx0-20||b[0]>cx1+20||b[3]<cy0-20||b[2]>cy1+20)continue;for(const q of cp)if(segD(q[0],q[1],f)<hwOfE(f)+4){ok=false;dbg('ramp:'+f.name);break}}
           if(!ok)continue}
@@ -4139,18 +4141,25 @@ function facNet(){if(!KITW||!KITMAP)return;const used=[];const cityB=(KITMAP.cit
   for(const key of ["rest","weigh","toll"]){let D=FAC_DEF[key];let S=null;
     if(D.toll){const T=facToll(D,avoid);if(!T){console.warn("no spot for the toll booths");continue}avoid.push([T[0].x,T[0].y,0]);
       T.forEach(b=>b.e.tollS=b.s);T.forEach((b,i)=>SITES.push({k:D.k,cx:b.x,cy:b.y,a:b.a,z:null,name:D.name,x0:D.x0,x1:D.x1,z0:D.z0,z1:D.z1,holes:[],fac:i?"toll2":"toll",booth:1}));
-      FAC.list.push({key:"toll",name:D.name,x:T[0].x,y:T[0].y,a:T[0].a,toll:true},{key:"toll2",name:D.name,x:T[1].x,y:T[1].y,a:T[1].a,toll:true});continue}for(const alt of D.toll?[{road:"M-59",n:2},{road:"I-38",n:3}]:[{},{road:"M-59",n:2}]){for(const g of D.toll?[5,8,12]:[80,60,45,32]){S=pick({...D,...alt,gap:g},avoid);if(S)break}if(!S&&!D.toll)for(const tol of [0.035,0.06])for(const g of [80,60,45,30,20]){if(S)break;S=pick({...D,...alt,gap:g,tol},avoid)}if(S)break}if(!S){console.warn("no spot for",key);continue}avoid.push([S.cx,S.cy,S.h0]);if(D.toll)D={...D,name:S.e.name+" Toll Plaza"};else if(S.e.name!==D.road)D={...D,name:D.name.replace(D.road,S.e.name)};
+      FAC.list.push({key:"toll",name:D.name,x:T[0].x,y:T[0].y,a:T[0].a,toll:true},{key:"toll2",name:D.name,x:T[1].x,y:T[1].y,a:T[1].a,toll:true});continue}for(const alt of D.toll?[{road:"M-59",n:2},{road:"I-38",n:3}]:[{},{road:"M-59",n:2}]){for(const rk of D.toll?[0]:[2.2,1.8,1.5]){for(const g of D.toll?[5,8,12]:[25,35,50,70,90]){S=pick({...D,...alt,gap:g,rk},avoid);if(S){D={...D,rk};break}}if(S)break}if(!S&&!D.toll)for(const tol of [0.035,0.06])for(const g of [25,35,50,70]){if(S)break;S=pick({...D,...alt,gap:g,tol},avoid)}if(S)break}if(!S){console.warn("no spot for",key);continue}avoid.push([S.cx,S.cy,S.h0]);if(D.toll)D={...D,name:S.e.name+" Toll Plaza"};else if(S.e.name!==D.road)D={...D,name:D.name.replace(D.road,S.e.name)};
     const {e,sc,dir,rt,cx,cy,a,tR,Lr}=S,W=(X,Z)=>[cx+X*Math.cos(a)+Z*Math.sin(a),cy+X*Math.sin(a)-Z*Math.cos(a)];
     const sEnt=sc-D.entry[1],sExit=sc-D.exit[1],sA=sEnt-Lr,sM=sExit+Lr;   /* along the carriageway: diverge, entry, exit, merge */
+    const ent=W(...D.entry),ext=W(...D.exit),sh=-tR+1.6;
+    /* revamp: the ramps, laid out along the carriageway (they follow its curves): a 90 m speed-change lane onto the shoulder, then a smooth swing
+       (smootherstep, about 2.2 m along for every metre out) to the site, met running straight */
+    const sms=t=>t<=0?0:t>=1?1:t*t*t*(t*(t*6-15)+10),Lg=90,prof=(q,lat1,Lt)=>{const Ls=clamp((D.rk||2.2)*Math.abs(lat1-sh),60,Math.max(60,Lt-Lg-20));return sh*(q<=0?0:q>=Lg?1:(q/Lg)*(q/Lg)*(3-2*q/Lg))+(lat1-sh)*sms((q-Lg)/Ls)};
+    const qi=eProj(e,ent[0],ent[1]),qo=eProj(e,ext[0],ext[1]),Lin2=qi.u-sA,Lout2=sM-qo.u,lin=-qi.t,lout=-qo.t;
+    const lay=(u0,Lt,lat1,back)=>{const out=[],n=Math.max(6,Math.round(Lt/6));for(let k=0;k<=n;k++){const q=Lt*k/n,p=ePt(e,back?u0-q:u0+q,-prof(q,lat1,Lt));out.push([p[0],p[1]])}return out};
+    const pinA=lay(sA,Lin2,lin,false),poutA=lay(sM,Lout2,lout,true).reverse();
     const [eA,eRest]=split(e,sA),[eMid,eB]=split(eRest,sM-sA);
-    const A=eAt(eA,eA.L),M=eAt(eB,0),ent=W(...D.entry),ext=W(...D.exit),sh=-tR+1.6;
+    const A=eAt(eA,eA.L),M=eAt(eB,0);
     /* the ramps: S-curves sampled every 6 m: off the carriageway into the gore over the first 70 m, then a smooth swing out to the site,
        reached running straight; the way back on is the mirror image */
     const ss=t=>t<=0?0:t>=1?1:t*t*(3-2*t),sCurve=(P0,lat1,L,rev)=>{const pts=[];const n=Math.max(4,Math.round(L/6));
       for(let k=0;k<=n;k++){const x=L*k/n,q=rev?L-x:x,y=sh*ss(q/70)+(lat1-sh)*ss((q-70)/Math.max(40,L-120));pts.push([P0[0]+dir[0]*x+rt[0]*(rev?y:y),P0[1]+dir[1]*x+rt[1]*(rev?y:y)])}return pts};
     const Lin=(ent[0]-A.x)*dir[0]+(ent[1]-A.y)*dir[1],latIn=(ent[0]-A.x)*rt[0]+(ent[1]-A.y)*rt[1],Lout=(M.x-ext[0])*dir[0]+(M.y-ext[1])*dir[1],latOut=(ext[0]-M.x)*rt[0]+(ext[1]-M.y)*rt[1];
-    const pin=sCurve([A.x,A.y],latIn,Lin,false);pin[0]=[A.x,A.y];pin[pin.length-1]=ent.slice();
-    const pout=sCurve([ext[0]-rt[0]*latOut,ext[1]-rt[1]*latOut],latOut,Lout,true);pout[0]=ext.slice();pout[pout.length-1]=[M.x,M.y];
+    const pin=D.toll?sCurve([A.x,A.y],latIn,Lin,false):pinA;pin[0]=[A.x,A.y];pin[pin.length-1]=ent.slice();
+    const pout=D.toll?sCurve([ext[0]-rt[0]*latOut,ext[1]-rt[1]*latOut],latOut,Lout,true):poutA;pout[0]=ext.slice();pout[pout.length-1]=[M.x,M.y];
     const N0=N(ent[0],ent[1],{ctrl:"merge",noU:1,fac:key}),N1=N(ext[0],ext[1],{ctrl:"merge",noU:1,fac:key});
     const r2=D.toll?{n:2,m:-2*LANE}:{};E("ramp",D.name+(D.toll?"":" exit"),pin,{lim:D.toll?45:40,fac:key,...r2});
     E("ramp",D.name+(D.toll?"":" entrance"),pout,{lim:D.toll?45:40,fac:key,...r2});
@@ -4932,6 +4941,11 @@ const XSITES=[];   // {kind:"stn"|"lot",x,y,a (along the road),L,D,U,N}
 const XSG={n:-1,g:new Map()};function xsGrid(){if(XSG.n===XSITES.length)return XSG.g;const g=new Map();for(const S of XSITES){const r=Math.hypot(S.L/2,S.D/2)+40,i0=Math.floor((S.x-r)/128),i1=Math.floor((S.x+r)/128),j0=Math.floor((S.y-r)/128),j1=Math.floor((S.y+r)/128);
   for(let i=i0;i<=i1;i++)for(let j=j0;j<=j1;j++){const k=i*100003+j;let L=g.get(k);if(!L)g.set(k,L=[]);L.push(S)}}XSG.g=g;XSG.n=XSITES.length;return g}
 function inExtra(x,y,m){if(m<=40){const L=xsGrid().get(Math.floor(x/128)*100003+Math.floor(y/128));if(!L)return null;for(const S of L){const dx=x-S.x,dy=y-S.y;if(Math.abs(dx*S.U[0]+dy*S.U[1])<S.L/2+m&&Math.abs(dx*S.N[0]+dy*S.N[1])<S.D/2+m)return S}return null}for(const S of XSITES){const dx=x-S.x,dy=y-S.y;if(Math.abs(dx*S.U[0]+dy*S.U[1])<S.L/2+m&&Math.abs(dx*S.N[0]+dy*S.N[1])<S.D/2+m)return S}return null}
+/* revamp: how much the land is flattened to a lot's level here: 1 within 6 m of any lot or site, easing back to the rolling ground 40 m out
+   (the ground mesh's 12 m cells used to rise straight out of a lot's edge, and gentle hills poked up through the backs of the dealers' lots) */
+function siteFlatW(x,y){let w=0;const L=xsGrid().get(Math.floor(x/128)*100003+Math.floor(y/128));if(L)for(const S of L){const dx=x-S.x,dy=y-S.y,a=Math.max(0,Math.abs(dx*S.U[0]+dy*S.U[1])-S.L/2),b=Math.max(0,Math.abs(dx*S.N[0]+dy*S.N[1])-S.D/2),d=Math.hypot(a,b);if(d<40)w=Math.max(w,1-smooth01(6,40,d))}
+  for(const S of SITES){if(S.fac==="toll"||S.fac==="toll2")continue;const [X,Z]=siteXZ(S,x,y),a=Math.max(0,S.x0-X,X-S.x1),b=Math.max(0,S.z0-Z,Z-S.z1),d=Math.hypot(a,b);if(d<40)w=Math.max(w,1-smooth01(6,40,d))}
+  for(const D of (typeof FRT!=="undefined"&&FRT.drv)||[]){const L_=(D.x1-D.x0)*D.ux+(D.y1-D.y0)*D.uy,t=clamp((x-D.x0)*D.ux+(y-D.y0)*D.uy,0,L_),d=Math.max(0,Math.hypot(x-D.x0-D.ux*t,y-D.y0-D.uy*t)-D.w/2);if(d<30)w=Math.max(w,1-smooth01(3,30,d))}return w}
 function xLocal(S,a,b){return [S.x+S.U[0]*a+S.N[0]*b,S.y+S.U[1]*a+S.N[1]*b]}
 function placeExtras(){if(XSITES.some(S=>!S.custom))return;const want=[["stn",40,30],["lot",44,28],["stn",40,30],["lot",44,28],["stn",40,30],["lot",44,28],["lot",44,28],["stn",40,30]];let wi=0,sd=11;const r=()=>(sd=(sd*16807)%2147483647)/2147483647;
   const ok=(S)=>{for(let a=-S.L/2;a<=S.L/2;a+=4)for(let b=-S.D/2;b<=S.D/2+6;b+=4){const [x,y]=xLocal(S,a,b);if(inGarage(x,y))return false;const g=groundAt(x,y);if(b>-S.D/2+1&&g.kind!=="grass")return false;if(roadDist(x,y,3)<1.5)return false;   /* revamp: on a curve the lot's straight front edge can cut into the road */if(Math.abs(g.h)>0.6)return false;
@@ -8054,7 +8068,13 @@ function siteDrives(){FRT.drv=[];const S_=[...FRT.list,FRT.ws,MACH.yard].filter(
       const q=ePt(e,p.u,0),hw=e.kw||hwOf(e);let ok=true;for(let t=hw+2;t<d-10&&ok;t+=4){const x=q[0]+(S.x-q[0])*t/d,y=q[1]+(S.y-q[1])*t/d;if(fwyDist(x,y,30)<6||roadDist(x,y,6)<2||w2WaterD(x,y,20)<4||railD(x,y)<3)ok=false}if(ok)best={e,p,d}}}
     if(!best)continue;const q=ePt(best.e,best.p.u,0),hw=best.e.kw||hwOf(best.e),dx=S.x-q[0],dy=S.y-q[1],L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L;
     const x0=q[0]+ux*(hw-0.6),y0=q[1]+uy*(hw-0.6),tx=Math.abs(ux)>1e-6?(S.L/2)/Math.abs(ux):1e9,ty=Math.abs(uy)>1e-6?(S.D/2)/Math.abs(uy):1e9,tin=Math.min(tx,ty),x1=S.x-ux*(tin-1),y1=S.y-uy*(tin-1);
-    if((x1-x0)*ux+(y1-y0)*uy<1)continue;FRT.drv.push({x0,y0,x1,y1,ux,uy,w:S.kind==="terminal"?12:10,site:S})}}
+    if((x1-x0)*ux+(y1-y0)*uy<1)continue;FRT.drv.push({x0,y0,x1,y1,ux,uy,w:S.kind==="terminal"?12:10,site:S})}
+  /* revamp: the Harbor Crest Hotel and the Exchange Plaza garage stand out in the country in the new world (their downtown isn't there): a
+     two-lane drive along the front of each (where their street used to be: the forecourt, and the garage's ramps), from the nearest street */
+  if(KITW)for(const [k,zc,w] of [["hotel",53,16],["ugarage",64,18]]){const S=SITES.find(q=>q.k===k);if(!S||S.a)continue;const yf=S.cy-zc;let best=null;
+    for(const sd of [1,-1]){const xs=sd>0?S.cx+S.x1:S.cx+S.x0;for(let x=xs;Math.abs(x-xs)<700;x+=sd*2){let hit=null;for(const e of edgesNear(x,yf,30)){if(!/^(road|col|art|res|st|blvd)$/.test(e.type))continue;const p=eProj(e,x,yf);if(p.u<0||p.u>e.L)continue;if(Math.abs(p.t)<(e.kw||hwOf(e))){hit=e;break}}
+        if(hit){const d=Math.abs(x-xs);if(!best||d<best.d)best={d,x,sd};break}if(fwyDist(x,yf,30)<4||w2WaterD(x,yf,20)<4)break}}
+    if(!best)continue;const far=best.sd>0?S.cx+S.x0-4:S.cx+S.x1+4,ux=far>best.x?1:-1;FRT.drv.push({x0:best.x,y0:yf,x1:far,y1:yf,ux,uy:0,w,site:S})}}
 function siteDrvAt(x,y){for(const D of FRT.drv||[]){const L=(D.x1-D.x0)*D.ux+(D.y1-D.y0)*D.uy,t=(x-D.x0)*D.ux+(y-D.y0)*D.uy;if(t<0||t>L)continue;if(Math.abs(-(x-D.x0)*D.uy+(y-D.y0)*D.ux)<D.w/2)return D}return null}
 function streetDist(x,y,m){let d=m;for(const e of edgesNear(x,y,m)){if(!/^(road|col|art|res|st|blvd)$/.test(e.type))continue;const p=eProj(e,x,y);if(p.u<10||p.u>e.L-10)continue;d=Math.min(d,Math.abs(p.t))}return d}
 /* distance to the nearest freeway or ramp (sites need a real street to drive in from, not a freeway shoulder) */
@@ -15343,7 +15363,7 @@ function drawGroundFar(){const G_=SCN.groundFar;if(!G_||!G_.chunks)return;const 
   for(const c of G_.chunks){const d=Math.hypot(c.c[0]-e[0],c.c[1]-e[1],c.c[2]-e[2])-c.r;if(d<near||d>far)continue;let ok=true;if(CULL.pl)for(const p of CULL.pl)if(p[0]*c.c[0]+p[1]*c.c[1]+p[2]*c.c[2]+p[3]<-c.r){ok=false;break}if(ok)draw(c)}}
 function terrainMesh(){CUTO.clear();try{TUN.zrA=null;TUN.g=false;tunGeo()}catch(e){console.error(e);TUN.on=false}const N=W2?800:360,X0=WORLD.x0,X1=WORLD.x1,Y0=WORLD.y0,Y1=WORLD.y1,P=[],Nn=[],I=[];const NY=Math.round(N*(Y1-Y0)/(X1-X0));
   const onPad=(x,y)=>Math.abs(x-PAD.cx)<PAD.rad+8&&Math.abs(y-PAD.cy)<PAD.rad+8&&[[0,0],[7,0],[-7,0],[0,7],[0,-7]].some(([a,b])=>padHit(x+a,y+b));
-  const H2=(x,y)=>{{const tz=tunH(x,y);if(tz!==null)return tz-0.08}if(inApt(x,y,-6)){const X=x-APT.cx,Z=APT.cy-y;if(Math.abs(X-APT.TX)<APT.TH&&APT.TZ.some(z=>Math.abs(Z-z)<APT.TW+14))return APT.z+aptDz(X)-0.6;return APT.z-1.2}   /* the tunnel trench: the land under it is sunk to the road (the airport's own ground hides it outside the walls) */if(inCity(x,y)||inTC(x,y,4)||inExtra(x,y,6)||onPad(x,y))return -0.14;const d=dfAt(x,y);let z=Math.max(d<45?hillZ(x,y)+riverCut(x,y):terrainH(x,y,d),embZ(x,y));z=Math.min(z,cutZ(x,y));if(KITW){const wd=w2WaterD(x,y,40);if(wd<16){const bed=RIVER.water-2.4;if(z>bed)z=bed+(z-bed)*smooth01(-3,16,wd)}}   /* revamp: the river and lakes are dug down to a proper bed however high the land round them is (hills used to poke up through the water, and boats ran aground) */if(d<40)z=w2Blend(x,y,z);return z-0.08};
+  const H2=(x,y)=>{{const tz=tunH(x,y);if(tz!==null)return tz-0.08}if(inApt(x,y,-6)){const X=x-APT.cx,Z=APT.cy-y;if(Math.abs(X-APT.TX)<APT.TH&&APT.TZ.some(z=>Math.abs(Z-z)<APT.TW+14))return APT.z+aptDz(X)-0.6;return APT.z-1.2}   /* the tunnel trench: the land under it is sunk to the road (the airport's own ground hides it outside the walls) */if(inCity(x,y)||inTC(x,y,4)||inExtra(x,y,6)||onPad(x,y))return -0.14;const d=dfAt(x,y);let z=Math.max(d<45?hillZ(x,y)+riverCut(x,y):terrainH(x,y,d),embZ(x,y));z=Math.min(z,cutZ(x,y));if(KITW){const wd=w2WaterD(x,y,40);if(wd<16){const bed=RIVER.water-2.4;if(z>bed)z=bed+(z-bed)*smooth01(-3,16,wd)}}   /* revamp: the river and lakes are dug down to a proper bed however high the land round them is (hills used to poke up through the water, and boats ran aground) */if(d<40)z=w2Blend(x,y,z);{const sw=siteFlatW(x,y);if(sw>0)z=z+(-0.14-z)*sw}return z-0.08};
   const H=W2?H2:(x,y)=>{if(inCity(x,y)||inTC(x,y,4)||inExtra(x,y,6)||onPad(x,y))return -0.14;const d=dfAt(x,y);let z=Math.max(d<45?hillZ(x,y)+riverCut(x,y):terrainH(x,y,d),embZ(x,y));
     for(const n of gAt(GRID.n,x,y)){if(n.pr){const dn=Math.hypot(x-n.x,y-n.y)-n.pr;if(dn<14)z=Math.min(z,n.z-0.25+Math.max(0,dn)*0.12)}}
     if(d<70){let best=1e9,rz=null,zc=1e9;for(const e of edgesNear(x,y,34)){const p=eProj(e,x,y);if(p.u<-6||p.u>e.L+6)continue;const dd=Math.abs(p.t)-e.W-auxW(e,p.u,p.t),zz=e.hz?ez(e,clamp(p.u,0,e.L)):0;
@@ -15357,7 +15377,7 @@ function terrainMesh(){CUTO.clear();try{TUN.zrA=null;TUN.g=false;tunGeo()}catch(
       for(const f of [-1,-0.5,0,0.5,1]){const t=f*Math.max(0.5,hw);if(e.m>0&&Math.abs(t)<e.m/2-0.5)continue;const q=ePt(e,u,t);if(terrDrawn(q[0],q[1])<=rz-0.02)continue;
         const fx=(q[0]-X0)/(X1-X0)*N,fy=(q[1]-Y0)/(Y1-Y0)*NY,i=Math.floor(fx),j=Math.floor(fy);if(i<0||j<0||i>=N||j>=NY)continue;
         for(const [di,dj] of [[0,0],[1,0],[0,1],[1,1]]){const k=(j+dj)*(N+1)+i+di;if(TERR.h[k]>rz-0.15){TERR.h[k]=rz-0.15;P[k*3+1]=rz-0.15;fixed++}}}}}if(!fixed)break}
-  for(let j=0;j<NY;j++)for(let i=0;i<N;i++){if(TUN.g&&tunHole(X0+(X1-X0)*i/N,X0+(X1-X0)*(i+1)/N,Y0+(Y1-Y0)*j/NY,Y0+(Y1-Y0)*(j+1)/NY))continue;if(siteHole(X0+(X1-X0)*i/N,X0+(X1-X0)*(i+1)/N,Y0+(Y1-Y0)*j/NY,Y0+(Y1-Y0)*(j+1)/NY))continue;const a=j*(N+1)+i;I.push(a,a+1,a+N+1,a+1,a+N+2,a+N+1)}return meshFrom(P,Nn,I)}
+  for(let j=0;j<NY;j++)for(let i=0;i<N;i++){if(TUN.g&&tunHole(X0+(X1-X0)*i/N,X0+(X1-X0)*(i+1)/N,Y0+(Y1-Y0)*j/NY,Y0+(Y1-Y0)*(j+1)/NY))continue;if(siteHole(X0+(X1-X0)*i/N,X0+(X1-X0)*(i+1)/N,Y0+(Y1-Y0)*j/NY,Y0+(Y1-Y0)*(j+1)/NY))continue;const a=j*(N+1)+i;I.push(a,a+1,a+N+1,a+1,a+N+2,a+N+1)}if(KITW){TERR.P=new Float32Array(P);TERR.Nn=new Float32Array(Nn);TERR.I=I}return meshFrom(P,Nn,I)}
 function bumpMesh(){const B={P:[],N:[],I:[]},H={P:[],N:[],I:[]},BY={P:[],N:[],I:[]},W_={P:[],N:[],I:[]},F_={P:[],N:[],I:[]},Ck={P:[],N:[],I:[]},Gb={P:[],N:[],I:[]},Gr={P:[],N:[],I:[]},Ru={P:[],N:[],I:[]};
   /* a surface patch following u (along) and t (across) with a height function: used for the humps */
   const patch=(M,e,u0,u1,t0,t1,hf,nu,nt)=>{const k0=M.P.length/3;for(let i=0;i<=nu;i++){const u=u0+(u1-u0)*i/nu;for(let j=0;j<=nt;j++){const tt=t0+(t1-t0)*j/nt,q=ePt(e,u,tt),z=(e.hz?ez(e,u):0)+hf(u);M.P.push(q[0],z,-q[1]);M.N.push(0,1,0)}}
@@ -15535,8 +15555,21 @@ function buildWorld(){try{mtnBuild()}catch(e){console.error(e)}try{gridSites()}c
   RKE=null;RKY=0;SCN.roadZ=[["c",mfC(road.c)],["h",mfC(road.h)],["d",mf(road.d)]];SCN.wear=[["c",mf(wear.c)],["h",mf(wear.h)],["d",mf(wear.d)]];SCN.lines=[mf(white)];SCN.ylines=mf(yellow);SCN.kerbs=[mf(kerb)];SCN.walk=mfC(walk);
   SCN.rumble=[mf(rumble)];SCN.bikeL=mf(bikeL);SCN.zebraB=zebra;SCN.stopLB=stopL;SCN.greenB=green;
   SCN.ground=terrainMesh();try{SCN.groundFar=terrainFar()}catch(e){console.error(e)}SCN.bumps=bumpMesh();SCN.tc=tcMesh();if(!W2||W2C.orp){try{orBuild()}catch(e){console.error(e)}setTimeout(()=>{try{SCN.or=orMesh()}catch(e){console.error(e)}},2500)}   // v173: the off-road park mesh builds after the game is up (faster loading)
-  worldScenery();
+  worldScenery();try{terrainPatchLots()}catch(e){console.error(e)}
 }
+/* revamp: the lots placed with the scenery (the dealerships, the fast-food sites) come after the ground mesh is built, so the ground under and round
+   them is flattened to lot level afterwards (just those grid corners) and the mesh re-uploaded from the saved arrays */
+function terrainPatchLots(){const P=TERR.P,Nn=TERR.Nn,I=TERR.I;TERR.P=TERR.Nn=TERR.I=null;if(!KITW||!P||!TERR.h)return;
+  const {N,NY}=TERR,X0=WORLD.x0,X1=WORLD.x1,Y0=WORLD.y0,Y1=WORLD.y1,W=N+1;let n=0;const seen=new Set(),moved=new Set();
+  for(const S of XSITES){const r=Math.hypot(S.L/2,S.D/2)+42,i0=Math.max(0,Math.floor((S.x-r-X0)/(X1-X0)*N)),i1=Math.min(N,Math.ceil((S.x+r-X0)/(X1-X0)*N)),j0=Math.max(0,Math.floor((S.y-r-Y0)/(Y1-Y0)*NY)),j1=Math.min(NY,Math.ceil((S.y+r-Y0)/(Y1-Y0)*NY));
+    for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const k=j*W+i;if(seen.has(k))continue;seen.add(k);const x=X0+(X1-X0)*i/N,y=Y0+(Y1-Y0)*j/NY,w=siteFlatW(x,y);if(w<=0||w2WaterD(x,y,20)<16)continue;
+      const h0=TERR.h0[k],tg=-0.14-0.08*(1-w);let t=h0+(tg-h0)*w;if(t>h0&&roadDist(x,y,8)<=6)t=h0;if(Math.abs(t-h0)<0.01)continue;   /* (never raised next to a road: the freeway's cutting and the road's own margin stay) */
+      const d=TERR.h[k]-h0;TERR.h0[k]=t;TERR.h[k]=t+d;P[k*3+1]=t+d;n++;for(const q of [k,k-1,k+1,k-W,k+W])if(q>=0&&q<TERR.h.length)moved.add(q)}}
+  if(!n)return;
+  /* normals of the corners that moved and their neighbours, from the grid */
+  const dx=(X1-X0)/N,dy=(Y1-Y0)/NY,hh=(i,j)=>TERR.h[clamp(j,0,NY)*W+clamp(i,0,N)];
+  for(const k of moved){const i=k%W,j=(k-i)/W,gx=(hh(i+1,j)-hh(i-1,j))/(2*dx),gy=(hh(i,j+1)-hh(i,j-1))/(2*dy),q=norm([-gx,1,gy]);Nn[k*3]=q[0];Nn[k*3+1]=q[1];Nn[k*3+2]=q[2]}
+  try{slFree(SCN.ground)}catch(e){}SCN.ground=meshFrom(P,Nn,I)}
 // the proving ground: concrete pad, the test sections as real height-mapped surfaces, paint, cones and section boards
 function collAddRaw(o){return collAdd(o)}
 function orColl(o){COLL_KEEP.push(o);collAdd(o)}
@@ -15956,7 +15989,7 @@ function streetWall(e,pickK,ok){const W=hwOf(e),walk=e.T.walk||0,
         w2Put(k,p[0],p[1],a);u+=w+0.2;put=true;break}
       if(!put)u+=2}}}
 
-function lkPut(k,x,y,a,z){const o={k,x,y,a,z:z??hillZ(x,y)};if(KITW&&!/^lk_sky|Bridge/i.test(k)){GREF=o.z;const g=groundAt(x,y);GREF=0;if(g&&g.kind!=="water"&&g.kind!=="road"&&Math.abs(g.h-o.z)>0.4&&Math.abs(g.h-o.z)<8)o.z=g.h}   /* revamp: stand on the ground there (mailboxes by the hill roads were set at the road's height and floated or sank; a gas station sat 3 m into a rise) */if(W2&&inMall(x,y,15))return o;LKP.push(o);LK.used[k]=1;if(k.startsWith("lk_sky"))LK.sky=(LK.sky||0)+1;const w=LK_WALL[k];
+function lkPut(k,x,y,a,z){const o={k,x,y,a,z:z??hillZ(x,y)};if(KITW&&!/^lk_sky|Bridge|^lk_Dealer_/i.test(k)){GREF=o.z;const g=groundAt(x,y);GREF=0;if(g&&g.kind!=="water"&&g.kind!=="road"&&Math.abs(g.h-o.z)>0.4&&Math.abs(g.h-o.z)<8)o.z=g.h}   /* revamp: stand on the ground there (mailboxes by the hill roads were set at the road's height and floated or sank; a gas station sat 3 m into a rise) */if(W2&&inMall(x,y,15))return o;LKP.push(o);LK.used[k]=1;if(k.startsWith("lk_sky"))LK.sky=(LK.sky||0)+1;const w=LK_WALL[k];
   if(w){const c=w2Xf(o,(w[0]+w[1])/2,0,(w[2]+w[3])/2);collAdd({t:"b",x:c[0],y:c[1],h:a+Math.PI/2,hl:(w[1]-w[0])/2,hw:(w[3]-w[2])/2,z0:o.z-0.5,z1:o.z+(LK_H[k]||40),what:/barn/i.test(k)?"a barn":/house|farmhouse|cottage|bungalow|colonial|foursquare|twoflat|capecod|splitlevel|suburban|victorian|tudor|townhomes|ranch|mobilehome/i.test(k)?"a house":/Garage_2Car/.test(k)?"a garage":"a building"})}
   else if(k==="lk_silo")collAdd({t:"c",x:o.x,y:o.y,r:3,what:"a silo"});return o}
 /* a fence from A to B: segments of the kit's length, a post at each end (the segment's local +x runs along the fence) */
@@ -16057,7 +16090,7 @@ function worldScenery(){CUTO.clear();W2P.length=0;LKP.length=0;LK.sky=0;LK.used=
       const okLot=(k,x,y,a)=>{const f=W2_FP[k],o={x,y,a,z:0},P=[];for(const fx of [0,0.25,0.5,0.75,1])for(const fz of [0,0.33,0.66,1])P.push(w2Xf(o,f[0]+(f[1]-f[0])*fx,0,f[2]+(f[3]-f[2])*fz));
         let z0=1e9,z1=-1e9;for(const [cx,cy] of P){if(roadDist(cx,cy,3)<=0.4||riverD(cx,cy)<=RIVER.w/2+4||inExtra(cx,cy,1)||nearBr(cx,cy))return false;const z=hillZ(cx,cy);z0=Math.min(z0,z);z1=Math.max(z1,z)}return z1-z0<2.5};
       const tryPut=(d,e,u,sd)=>{const k="lk_Dealer_"+d.key,f=W2_FP[k],ww=hwOf(e),back=ww+Math.max(4.8,(e.T.walk||0)+1.2)+f[3],p=ePt(e,u,sd*back),rp=ePt(e,u,0),a=Math.atan2(rp[1]-p[1],rp[0]-p[0]);
-        if(!okLot(k,p[0],p[1],a)||!rectFree(k,p[0],p[1],a))return false;const o=w2Put(k,p[0],p[1],a,hillZ(p[0],p[1])+0.06);const hh=ePt(e,u,0)[2],U=[Math.cos(hh),Math.sin(hh)],N=[-Math.sin(hh)*sd,Math.cos(hh)*sd];
+        if(!okLot(k,p[0],p[1],a)||!rectFree(k,p[0],p[1],a))return false;const o=w2Put(k,p[0],p[1],a,hillZ(p[0],p[1])+0.06);   /* (revamp: at the lot's own level: lkPut used to move a dealer to the rolling ground under its middle, up to 0.7 m above or below the lot you drive on) */const hh=ePt(e,u,0)[2],U=[Math.cos(hh),Math.sin(hh)],N=[-Math.sin(hh)*sd,Math.cos(hh)*sd];
         const stalls=d.st.map(([lx,lz,fc])=>{const q=w2Xf(o,lx,0,lz);return {p:[q[0],q[1]],h:a+(fc>0?0:Math.PI),w:2.7,d:6}});
         XSITES.push({kind:"lot",custom:true,dealer:d.key,x:p[0],y:p[1],L:f[1]-f[0],D:f[3]-f[2],U,N,stalls});
         for(const [x0,x1] of d.dr){const c=w2Xf(o,(x0+x1)/2,0,f[3]),ue=eProj(e,c[0],c[1]).u,ap=ePt(e,ue,sd*(ww+(back-f[3]-ww)/2)),z=hillZ(ap[0],ap[1]);if(!kitDrv(e,sd,ue-(Math.abs(x1-x0)+1)/2,ue+(Math.abs(x1-x0)+1)/2,back-f[3]))boxInto(drive,ap[0],z+0.012,-ap[1],Math.abs(x1-x0)+1,0.03,back-f[3]-ww+0.4,hh);
