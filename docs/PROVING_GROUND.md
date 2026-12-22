@@ -1,29 +1,25 @@
-# Replacing the proving ground
+# The proving ground
 
-The owner is modelling a new one from Ford's Michigan Proving Ground (Bruce Township, Macomb County aerial, spring 2024).
+Full-size model of Ford's Michigan Proving Ground, made by the owner (`Ford_MPG_Mission_Strata_1.zip`), 5.4 x 3.6 km, streamed.
 
-## Taking the old one out
-- `TC_OLD` in `src/app_template.html`: set to `false`. Try it first with `?pg=0` in the address (add it after `?world=kit`: `?world=kit&pg=0`).
-- What goes: the 320 x 790 m pad and its test lanes, skidpad, brake strip, off-road lane, signs, driveway, the "Proving ground" start point and map place.
-- What stays: the Kestrel off-road park (`ORP`). The certified truck scale moves to the Strata County Weigh Station.
-- `tools/tests/`: `thill`, `tstab`, `twt`, `twt2`, `twt3`, `twx` drive the old course. Point them at the new one before deleting the old code.
+## Files (`props/mpg/`, all made by `python3 tools/import_mpg.py /path/to/MPG`; never edit by hand)
+- `site.json`: materials, the light version of every tile (30 m ground with woods as a raised canopy, road ribbons, building blocks), 10 m height grid, lakes. `map.json`: road lines for the maps.
+- `surf.json`: every triangle the tyres touch (the package's wheel mesh) with a kind: 0 paved, 1 concrete, 2 gravel / trail, 3 rough, 4 wet pad.
+- `t_<i>_<j>.json`: 12 x 8 tiles of 450 m: full meshes, trees, solid boxes (rails, buildings, sign posts).
+- The zip's aerial photo isn't shipped or copied: its README says to check the imagery terms before redistributing. Only a 12 m woods / grass / bare mask is used to pick the game's own land colours.
+- Where two surfaces overlap at the same height the lesser one is pushed 7 cm under the better one (`dip`), or they show through each other in teeth.
 
-## Size and place (measured off the aerial's 1 km scale bar: 2.64 m per pixel)
-- The property is about 4.9 km east-west by 3.2 km north-south. The high-speed oval is about 3.2 x 1.5 km, the long straight about 4 km.
-- The kit world runs x -3930..4220, y -7470..4060 m. Its largest empty rectangle is about 5.5 x 1.1 km, so the full-size site only fits beside the
-  world (the east side, past x = 4300, where the old one is), with the ground (`WORLD`, `TERR`) extended to cover it.
+## In the game (`MPG`, search for `mpgGround`)
+- Middle of the site at game (7900, -1500), its height 0 at 45 m. Site X = x - cx, Z = cy - y.
+- `mpgGround`: wheel surface (highest one that isn't above you, so the underpass and the oval deck over it both work), then lakes, then the drawn land of a loaded tile, then the 10 m grid. The wheel surfaces are loaded whole, so a tile that is late can't drop the car.
+- `mpgTick`: loads tiles within 460-760 m (by graphics quality), judged from where the car is and where it will be in 6 s; drops them 260 m further out. `mpgWork` uploads 3 ms a frame.
+- `mpgHold`: after a spawn there the car waits behind a loading card until the ground is in.
+- Start points `MPG_ST` (from the package's spawns.json). No speed limits, no traffic, a fence round the edge.
+- `?mpg=0` turns it off. Test: `Q="?world=kit" python3 tools/run.py tools/tests/tmpg.js`.
 
-## The model
-- glTF binary (.glb), metres, +Y up, 1 unit = 1 m, real size, origin at the site's south-west corner at road level; X east, -Z north.
-- Split into tiles or named parts (oval, straightaway, dynamics pad, handling loops, hills, buildings, trees), so they can be drawn and hidden by distance.
-- Name driving surfaces for what they are: `road_`, `pad_`, `gravel_`, `cobble_`, `water_`. Trees as instances of a few trees. No aerial photo as a texture.
-- Banking and hills must be in the mesh: the game drives on the surface it's given (`tools/import_site2.py`, floor layers per cell). At 0.5 m cells the whole
-  property is about 63 million cells, far too many, so only roads and pads should be rasterised and the woods left to the game's own terrain.
+## Not done
+- No road joins it to the county: you get there from a start point or the map. The nearest county road is at (3853, -1263); the site's own south entrance is Fisher Road at site X -473, Z 1614. Navigation refuses routes in or out.
+- No AI traffic or lane data on its roads, so lane keeping and Pilot features have nothing to follow there. The package's centerlines.csv could give both.
 
-## Decided: full size, streamed (22 Dec 2026). Not built yet
-- Full size, beside the world on the east side. Nothing of it loads until the player gets near the gate or picks it as a start point.
-- Cut into 500 m tiles by the importer (about 10 x 7). The modeller doesn't cut tiles: any pieces are fine as long as they all share one origin.
-- Near tiles: full mesh plus drivable surface. Far tiles: one light, low-detail version of the whole site, so the oval is visible from across it.
-- Surface data only for roads and pads. The tiles under and ahead of the car load first; if one isn't ready, the car must never fall through (hold the
-  light version's height until it is).
-- Fast travel there waits behind the loading screen until the first tiles are in. Leaving drops the tiles again (phones).
+## The old course
+Off since `TC_OLD=false`. `?pg=1` brings it back for the old tests (`thill`, `tstab`, `twt`, `twt2`, `twt3`, `twx`: run them with `Q="?world=kit&pg=1"`). The certified scale is at the Strata County Weigh Station.

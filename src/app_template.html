@@ -1632,6 +1632,7 @@ html body #drawer #tabBody .opt.bxsw::before{content:""!important;display:block!
   border-radius:50%!important;background:#fff!important;z-index:1;box-shadow:0 1px 3px rgba(0,0,0,.4);transition:right .2s}
 html body #drawer #tabBody .opt.bxsw.on::after{background:var(--gold)!important}html body #drawer #tabBody .opt.bxsw.on::before{right:16px!important}
 
+#mpgLd{position:fixed;inset:0;z-index:60;background:#0b0e12;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font:600 14px/1.3 system-ui,sans-serif}#mpgLd[hidden]{display:none}#mpgLd b{font-size:24px}#mpgLd i{width:min(320px,70vw);height:5px;border-radius:3px;background:#ffffff22;overflow:hidden}#mpgLd u{display:block;height:100%;background:#fff}#mpgLd small{opacity:.7;font-variant-numeric:tabular-nums}
 </style>
 
 <canvas id="gl"></canvas>
@@ -4851,7 +4852,9 @@ if(KITW&&KITMAP&&KITMAP.tc){const dx=KITMAP.tc.x0-TC.x0,dy=KITMAP.tc.y0-TC.y0;Ob
 /* taking the proving ground out: set TC_OLD to false (or open the game with ?pg=0 to try it). The whole course, its pad, signs, driveway, map entry and
    start point go, the land there is plain ground again, and the certified scale moves to the county weigh station. It stays in until the owner's new
    proving ground (modelled on Ford's Michigan Proving Ground, about 4.9 x 3.2 km) is ready: docs/PROVING_GROUND.md */
-const TC_OLD=true,TC_OFF=!TC_OLD||/[?&]pg=0/.test(location.search),SL_FW=true;let RAIL_M=0;if(TC_OFF){const k=2e5;TC.x0+=k;TC.x1+=k;TC.dw=[TC.dw[0]+k,TC.dw[1]+k,TC.dw[2],TC.dw[3]];for(let i=0;i<TCL.length;i++)TCL[i]+=k;TC_SKID.x+=k}
+/* revamp: the Michigan Proving Ground (mpgGround, mpgDraw below): the middle of the site in game metres, and how high its 0 sits */
+var MPG={on:W2&&KITW&&!/[?&]mpg=0/.test(location.search),cx:7900,cy:-1500,z:45,tiles:new Map(),nBusy:0};
+const TC_OLD=false,TC_OFF=/[?&]pg=1/.test(location.search)?false:!TC_OLD||/[?&]pg=0/.test(location.search),SL_FW=true;let RAIL_M=0;if(TC_OFF){const k=2e5;TC.x0+=k;TC.x1+=k;TC.dw=[TC.dw[0]+k,TC.dw[1]+k,TC.dw[2],TC.dw[3]];for(let i=0;i<TCL.length;i++)TCL[i]+=k;TC_SKID.x+=k}
 const inTC=(x,y,m=0)=>x>TC.x0-m&&x<TC.x1+m&&y>TC.y0-m&&y<TC.y1+m||x>TC.dw[0]-m&&x<TC.dw[1]+m&&y>TC.dw[2]-m&&y<TC.dw[3]+m;
 /* the land round the course is graded flat to the pad, easing back to the hills over 120 m */
 var TC_READY=false;   /* (the land is only graded once the course exists: terrain is asked for earlier, while the world is laid out) */
@@ -5004,7 +5007,7 @@ function retailSites(){if(!XSITES.some(S=>S.garDrv)){   /* the garage driveways 
   // the Fort St garage: a proper concrete driveway from the street, through the kerb, up to the ticket gates
   // the garage driveways: in from Cass Ave (west), out onto Park Ave (east)
   for(const T of RETAIL_STN)XSITES.push({kind:"stn",custom:true,x:T.x,y:T.s*(RB0+15.5),L:40,D:30,U:[1,0],N:[0,T.s],name:T.name})}
-function fluidBaseGroundAt(x,y){if(UCUT&&UCUT.list.length){const g=ucutGround(x,y);if(g)return g}if(SITE_ON){const g=siteGround(x,y);if(g)return g}if(typeof RWX_ON!=="undefined"&&RWX_ON.z){const g=rwXGround(x,y);if(g)return g}if(TUN.on&&TUN.g&&Math.abs(x-TUN.xc)<TUN.Wc+40&&y>=TUN.yc0&&y<=TUN.yc1&&!tunIn(x,y,0.3))return {h:hillZ(x,y),mu:MAP.offMu,kind:"grass"};   /* on the ridge or above the cut walls */
+function fluidBaseGroundAt(x,y){if(MPG.on&&x>5200&&mpgIn(x,y))return mpgGround(x,y);if(UCUT&&UCUT.list.length){const g=ucutGround(x,y);if(g)return g}if(SITE_ON){const g=siteGround(x,y);if(g)return g}if(typeof RWX_ON!=="undefined"&&RWX_ON.z){const g=rwXGround(x,y);if(g)return g}if(TUN.on&&TUN.g&&Math.abs(x-TUN.xc)<TUN.Wc+40&&y>=TUN.yc0&&y<=TUN.yc1&&!tunIn(x,y,0.3))return {h:hillZ(x,y),mu:MAP.offMu,kind:"grass"};   /* on the ridge or above the cut walls */
   if(TUN.on&&tunIn(x,y,0.3)){const g=groundAt0(x,y);if(g.kind==="road")return g;const zr=tunZr(y);return {h:zr,mu:Math.abs(x-TUN.xc)<TUN.tI?0.7:1.0,kind:Math.abs(x-TUN.xc)<TUN.tI?"grass":"pavement"}}if(inTC(x,y))return tcH(x,y);if(ORP.ready&&inOR(x,y))return orH(x,y,groundAt0(x,y));return groundAt0(x,y)}
 function groundAt0(x,y){
   {const S=XSITES.length&&inExtra(x,y,0);if(S)return S.kind==="stn"?G_PAD:G_LOT}
@@ -5143,8 +5146,11 @@ if(KITW&&KITMAP){const keep={};for(const k of ["mcnamara","evans","dingell"])if(
   st_("automile","Auto mile","Every dealership side by side on the country road east of the freeway",kAt(3300,1000,Math.PI/2));
   if(PR){const e=[...edgesNear(TC.dw[0],(TC.dw[2]+TC.dw[3])/2,40)].find(e=>e.kit);st_("proving","Proving ground","Suspension test course"+(e?" off "+e.name:"")+": whoops, cobbles, potholes, single-wheel bumps, articulation, twist ditches, side slope, hill grades from 5% to 60%, skidpad, off-road course",{x:TCL[0],y:TC.y0+30,h:Math.PI/2,free:true})}
   Object.assign(STARTS,keep)}
+/* revamp: the Michigan Proving Ground: east, north from its middle, height, heading */
+const MPG_ST=[["ovalsouth","Banked Oval","Five lanes wide, 32° banking at both ends: run the top lane flat out",-778.7,-62.5,5.09,0.0048,"🏁"],["eastbanking","Oval, east banking","On the way into the banked turn",561.3,73.8,5.41,0.5809,null],["straightwest","Two-Mile Straight","A long straight with a loop at each end: top speed, 0-60, braking",-2239.6,-94.1,5.36,0.0044,"🏎️"],["mountainascent","Mountain grades","The main grade up the hill, then the switchbacks",-1760.7,-226.7,11.42,-0.6019,"⛰️"],["hiddenlake","Hidden Lake circuit","The road round Hidden Lake in the east woods",2242.5,-1327.3,-31.35,-2.0041,null],["operations","Operations, Fisher Rd","The south entrance: garages, offices and the way to everything",-473.2,-1538.6,-5.52,1.5408,"🏢"],["underpass","Oval underpass","Where Fisher Rd goes under the oval",-251.5,-163.5,-3.02,1.5611,null],["infieldhandling","Infield handling","The twisty handling road inside the oval",152.6,1050.0,13.84,0.564,"🏁"],["southwestloop","Southwest loop","Handling loop in the southwest corner",-2199.2,-1139.8,12.24,-0.0023,null],["durability","Durability roads","Rough concrete, Belgian blocks and frame twisters",-2447.7,-129.1,8.33,1.3423,null],["trails","Off-road trails","Dirt trails through the woods",-99.2,-418.3,-9.86,-0.3025,"🌲"],["easttestarea","East test area","The test pads on the east side",241.1,931.2,15.73,-0.3451,null],["roughroad","Rough road","Broken pavement for suspension testing",-2148.6,-382.9,16.01,-0.4062,null],["skidpad","Vehicle dynamics pad","The big open pad: skidpad, wet surface, turn circle",297.9,795.4,15.72,-0.9884,"🛞"]];
+if(MPG.on)for(const [k,nm,ds,x,y,z,h,ic] of MPG_ST)STARTS["mpg_"+k]={name:"Proving ground · "+nm,desc:ds,x:MPG.cx+x,y:MPG.cy+y,z:MPG.z+z,h,free:true};
 const COLL={g:new Map(),gN:new Map(),C:25}, BLD_LIST=[];   // gN: the same grid without trees (used when trees are turned off)
-const COLL_KEEP=[];function collReset(){COLL.g=new Map();COLL.gN=new Map();BLD_LIST.length=0;for(const o of COLL_KEEP)collAdd(o)}
+const COLL_KEEP=[];function collReset(){COLL.g=new Map();COLL.gN=new Map();BLD_LIST.length=0;for(const o of COLL_KEEP)collAdd(o);if(typeof mpgColl==="function")mpgColl()}
 /* v38.1: no tree stands in a road (a few were planted down the middle of roads with no median, or in roundabout rings). Checked where the
    tree is planted, after its random size is drawn, so the rest of the world comes out the same */
 function treeOnRoad(x,y){if(typeof GRID==="undefined"||!GRID.e)return false;for(const e of edgesNear(x,y,30)){const p=eProj(e,x,y);if(!p||p.u<-1||p.u>e.L+1)continue;const at=Math.abs(p.t),m2=(e.m||0)/2;if(at<hwOf(e)+0.4&&!(m2>=1.5&&at<m2-1))return true}return false}
@@ -5310,12 +5316,12 @@ function hlHas(k,f){const T=TRIMS[k]||{};if(T.lights)return T.lights.includes(f)
 function has(f){const T=TRIMS[st.trim];if((f==="matrix"||f==="cornering"||f==="leveling")&&!hlHas(st.trim,f)&&!pkgAdds(f)&&!(T&&!T.real&&FEAT_PKG[f]&&st.pkgs[FEAT_PKG[f]]))return false;if(T&&T.tesla&&TESLA_FSD.includes(f)&&!fsdOwned())return false;if(f==="autopark"&&T&&T.real&&typeof pkSys==="function"&&!pkSys())return false;if(T&&T.real)return !(T.no||[]).includes(f)||pkgAdds(f)||f==="esa"&&pkgAdds("autoEmergencySteer");const p=FEAT_PKG[f];return !p||!!st.pkgs[p]}
 function enforcePkgs(){if(enforcePkgs.k!==st.trim){enforcePkgs.k=st.trim;try{OWN.ct=Math.max(5,(ambF()-32)/1.8);car.hyb.bt=null;SAFE.btSaid=0}catch(e){}st.tcsLv=0;st.tcsOff=false;if(!st.levOff)st.leveling=true;if(has("esa")&&!st.esaOff)st.esa=true}for(const f of (TRIMS[st.trim].no||[]))if(typeof st[f]==="boolean"&&!pkgAdds(f))st[f]=false;for(const f of ["pilot","autoLC","esa","elk","matrix","autoHigh","cornering","leveling"])if(!has(f))st[f]=false;if(!has("tech")&&st.cam>=2)st.cam=0;if(!has("tech")&&st.panel==="chassis")st.panel="sensors"}
 // put the car somewhere: a STARTS-style {x,y,h,k} place (snapped to lane k of the road there), a distance s along the road you are on (lane), or where it is now
-function resetCar(a,lane){car.tip=0;car.tipd=0;car.rolled=false;car.disabled=false;car.sink=null;car.clog=null;sys.aim=null;sys.limitS=null;car.cargo=loadKg();let p;
+function resetCar(a,lane){MPG.hold=null;MPG.drive=false;MPG.spZ=a&&a.z!==undefined?a.z:null;car.tip=0;car.tipd=0;car.rolled=false;car.disabled=false;car.sink=null;car.clog=null;sys.aim=null;sys.limitS=null;car.cargo=loadKg();let p;
   if(a&&typeof a==="object"&&a.free)p=[a.x,a.y,a.h];
   else if(a&&typeof a==="object"){const f=findFrame(a.x,a.y,a.h,null,a.z!==undefined?a.z:"any");/* a start point is found at its own height, not wherever you were (resetting from up on a bridge used to drop you on a random road) */p=fpt(f.e,f.dir,f.s,(a.k??f.lo)*LANE);RF=null}
   else if(typeof a==="number"){const M=me();p=fpt(M.e,M.dir,clamp(a,0,M.L),(lane??M.lo)*LANE)}
   else p=[car.px,car.py,car.psi];
-  Object.assign(car,{px:p[0],py:p[1],psi:p[2],vx:0,vy:0,r:0,ax:0,ay:0,dF:0,dR:0,crashed:0,disabled:false});sys.airbagT=0;if(typeof dmgReset==="function"&&typeof DENTS!=="undefined")dmgReset();else car.dmg={f:0,r:0,l:0,rt:0,wheel:[0,0,0,0],lamp:[1,1,1,1],rad:0};try{if(typeof SAFE==="object"){SAFE.tp=[35,35,35,35];SAFE.leak=[0,0,0,0];SAFE.flatD=[0,0,0,0];SAFE.shred=[0,0,0,0];SAFE.spiked=0}}catch(e){}faultApply();car.muEst=1.15;car.tcsI=[0,0,0,0];car.tcsF=[1,1,1,1];car.w=[0,0,0,0];car.kap=[0,0,0,0];car.cEff=null;car.rough=0;car.hAir=null;car.hFil=null;GREF=a&&a.z!==undefined?a.z:0;car.zInit=groundAt(p[0],p[1]).h;car.zb=car.zInit;car.zw=null;RF=null;RFkey="";const M=me();sys.limit=M.mph;
+  Object.assign(car,{px:p[0],py:p[1],psi:p[2],vx:0,vy:0,r:0,ax:0,ay:0,dF:0,dR:0,crashed:0,disabled:false});sys.airbagT=0;if(typeof dmgReset==="function"&&typeof DENTS!=="undefined")dmgReset();else car.dmg={f:0,r:0,l:0,rt:0,wheel:[0,0,0,0],lamp:[1,1,1,1],rad:0};try{if(typeof SAFE==="object"){SAFE.tp=[35,35,35,35];SAFE.leak=[0,0,0,0];SAFE.flatD=[0,0,0,0];SAFE.shred=[0,0,0,0];SAFE.spiked=0}}catch(e){}faultApply();car.muEst=1.15;car.tcsI=[0,0,0,0];car.tcsF=[1,1,1,1];car.w=[0,0,0,0];car.kap=[0,0,0,0];car.cEff=null;car.rough=0;car.hAir=null;car.hFil=null;GREF=a&&a.z!==undefined?a.z:mpgIn(p[0],p[1])?mpgHG(p[0]-MPG.cx,MPG.cy-p[1])+MPG.z+0.6:0;car.zInit=groundAt(p[0],p[1]).h;car.zb=car.zInit;car.zw=null;RF=null;RFkey="";const M=me();sys.limit=M.mph;
   // big trucks: if the body overlaps a parked car or a post, slide it toward the middle of the road until it's clear
   if(!(a&&a.free)){const hit=()=>parked.some(o=>o.wx!==undefined&&o.kind!=="xing"&&Math.abs((o.wz||0)-(car.zb||0))<1.5&&obbSAT(car.px,car.py,car.psi,BODY_HL+0.2,BODY_HW+0.15,o.wx,o.wy,o.wh,2.35,0.95))||collNear(car.px,car.py).some(o=>o.t==="c"&&Math.hypot(o.x-car.px,o.y-car.py)<o.r+BODY_HW+0.1);
     for(let i=0;i<12&&hit();i++){car.px+=-Math.sin(car.psi)*0.3;car.py+=Math.cos(car.psi)*0.3}RFkey=""}
@@ -10169,6 +10175,7 @@ function navPlaces(){const L=[],add=(name,sub,x,y,h,ic)=>{if(x==null||!isFinite(
   try{if(TOLL.e){const q=fpt(TOLL.e,1,TOLL.s,0);add("Hwy 7 toll plaza","Cash lane and E-ZPass",q[0],q[1],0,"🛣️")}}catch(e){}
   if(STARTS.offroad)add(W2?"Kestrel Off-Road Park":"Westport Off-Road Park","Trails, rock garden, mud bog",STARTS.offroad.x,STARTS.offroad.y,STARTS.offroad.h,"⛰️");
   if(STARTS.proving)add("Proving ground","Test track, hills and skidpad",STARTS.proving.x,STARTS.proving.y,STARTS.proving.h,"🏁");
+  if(MPG.on)for(const q of MPG_ST)if(q[7]){const S=STARTS["mpg_"+q[0]];add(S.name,S.desc,S.x,S.y,S.h,q[7])}
   if(STARTS.suburb)add("Rosedale","Neighborhood",STARTS.suburb.x,STARTS.suburb.y,STARTS.suburb.h,"🏘️");   /* (no Rosedale in the new world) */
   if(W2){for(const k of ["mountain","millbrook","fairhaven","oakridge"])if(STARTS[k])add(STARTS[k].name,STARTS[k].nav||"",STARTS[k].x,STARTS[k].y,STARTS[k].h,STARTS[k].ic||"📍")}
   if(W2)try{w2NavPlaces(add)}catch(e){}
@@ -10198,6 +10205,7 @@ function navBuild(f,opt){let loop;const TF=NAV.tf||null;
   {const n=endNode(f.e,f.dir),L=arrLeg(f.e,f.dir);let best=Infinity;if(L)for(const m of movesFrom(n,L)){const k=skey(m.e,m.dir),c=(dist.get(k)??Infinity)+({S:0,R:6,L:12,U:18}[m.t]);if(k!==tgt&&c<best){best=c;loop=k}}}
   return {next,dist,loop,dest:{e:f.e,dir:f.dir,s:f.s}}}
 function navTo(place){if(!place){NAV.routes=null;NAV.fast=null;if($("navAlt"))$("navAlt").hidden=true;NAV.dest=null;NAV.next=new Map();NAV.loop=undefined;NAV.g=null;NAV.said={};NAV.expect=undefined;$("u2nav")&&($("u2nav").hidden=true);document.body.classList.remove("navon");return}
+  if(mpgIn(place.x,place.y)||mpgIn(car.px,car.py)){toast(mpgIn(place.x,place.y)?"The proving ground isn't joined to the public roads yet. Get there with Settings › Car › Go to":"No route from here: the proving ground isn't joined to the public roads yet");return}
   NAV.place=place;const f=place.fr||(/service plaza/i.test(place.name||"")&&PAD.e?{e:PAD.e,dir:PAD.dir,s:Math.max(5,PAD.s0-25),side:"right"}:null)||navSnap(place)||findFrame(place.x,place.y,place.h,null);NAV.dest={e:f.e,dir:f.dir,s:f.s,name:place.name,side:f.side||null};NAV.name=place.name;NAV.said={};NAV.expect=undefined;
   // fastest route from every road and direction, by Dijkstra over (road, direction) states on the reversed graph:
   // cost = time to drive the next road at its limit + a cost for the turn + a cost for a signal or all-way stop
@@ -14301,6 +14309,7 @@ function assist(dt){
   {const zs=M.e&&M.e.sch&&schoolOn();if(zs){if(!sys.schOn){sys.schOn=true;sys.schPrev=sys.limit;carMsg("🏫 School zone: 20 mph while the lights flash")}sys.limit=20}else if(!zs&&sys.schOn){sys.schOn=false;sys.limit=sys.schPrev||M.e.lim||sys.limit}}
   if(M.e!==sys.limE){sys.limE=M.e;sys.limET=0}else if(sys.limET<99){sys.limET+=dt;if(sys.limET>2){sys.limET=99;if(M.e.lim&&(!sys.limitS||sys.limitS.e!==M.e)&&M.off<M.lEdge+1&&sys.limit!==M.e.lim){sys.limit=M.e.lim}}}
   /* v351: speed assist moves the cruise set speed on every limit change, wherever it comes from (a sign, the map data, a work zone or a school zone) */
+  if(MPG.on&&mpgIn(car.px,car.py))sys.limit=0;   /* no speed limits on the proving ground */
   if(sys.limit&&sys.limit!==sys.isaLim){const prev=sys.isaLim;sys.isaLim=sys.limit;if(prev&&st.isa&&(st.acc||st.pilot)&&!sys.fsdActive){const tg=sys.limit+(st.isaOff||0);st.accSet=tg/2.23694;toast(`Speed limit ${sys.limit} mph · cruise set to ${tg}`);try{bChime("info")}catch(e){}}}
   {const lim=sys.limit?sys.limit/2.23694:99,over=sp>lim+2.2;if(over&&!sys.over)beep(1500,.08,"sine",.15);sys.over=over}
   // ---- auto high beam: high whenever it is dark, you are above ~25 mph and nobody would be dazzled (matrix keeps it on and shades them)
@@ -14756,6 +14765,8 @@ void main(){
     if(uPat<1.2){float dn=n2(vW.xz*0.012)*0.65+n2(vW.xz*0.045)*0.35;   /* revamp: grass isn't one green: drier yellow patches, lusher dark ones, clumps up close */
       base=mix(base,base*vec3(1.28,1.12,0.62),smoothstep(0.58,0.82,dn)*0.5);base=mix(base,base*vec3(0.78,0.95,0.72),smoothstep(0.42,0.18,dn)*0.45);
       float cl=n2(vW.xz*0.9)*n2(vW.xz*3.1);base*=0.92+0.16*cl*(1.0-smoothstep(10.0,60.0,de));
+      if(de<45.0){vec2 g1=vW.xz*mat2(0.8,0.6,-0.6,0.8),g2=vW.xz*mat2(0.5,-0.866,0.866,0.5);float bl=n2(g1*vec2(9.0,34.0))*0.55+n2(g2*vec2(11.0,41.0))*0.45,tf=n2(vW.xz*5.3);   /* blades and tufts close to you, so a lawn or field isn't a smooth green sheet */
+        float fg=1.0-smoothstep(12.0,45.0,de);base*=1.0+((bl-0.5)*0.9+(tf-0.5)*0.4)*fg;}
       float sl=1.0-normalize(vN).y,bn=n2(vW.xz*0.21);   /* revamp: steep banks show earth, the steepest bare rock */
       base=mix(base,vec3(0.4,0.33,0.25)*(0.8+0.4*n),smoothstep(0.05,0.14,sl+bn*0.08-0.04)*(0.35+0.4*bn));base=mix(base,vec3(0.36,0.34,0.31)*(0.75+0.5*n),smoothstep(0.2,0.34,sl+bn*0.06));}
 #endif
@@ -22449,7 +22460,7 @@ function render(dt){
   if(SCN.w2p)w2pDraw(night);if(W2&&LKP.length&&(!SCN.lk||LK.n!==LKP.length))lkLoad();if(SCN.lk)try{lkDraw(night)}catch(e){}
   if(W2)try{aptDraw(night)}catch(e){console.error(e)}
   if(W2)try{mallDraw(night)}catch(e){console.error(e)}
-  if(W2)try{siteDraw(night)}catch(e){console.error(e)}
+  if(W2)try{siteDraw(night)}catch(e){console.error(e)}try{mpgDraw(night)}catch(e){console.error(e)}
   SCN.bld.forEach((m,i)=>{mat([[0.46,0.43,0.38],[0.24,0.27,0.31],[0.58,0.55,0.5],[0.34,0.27,0.22],[0.17,0.2,0.23]][i],null,0.35,40,1,4);draw(m)});
   mat([0.25,0.25,0.26],null,0.2,20);draw(SCN.roofs);mat([0.62,0.55,0.45],null,0.1,10);draw(SCN.house);if(SHELL.mesh){const cf=gl.isEnabled(gl.CULL_FACE);gl.disable(gl.CULL_FACE);mat([1,1,1],null,0.25,24);draw(SHELL.mesh);if(cf)gl.enable(gl.CULL_FACE)}else if(SHELL.sites.length)shellLoad();if(SCN.xm){const X_=SCN.xm;mat([0.9,0.9,0.92],null,0.3,20);draw(X_.canopy);mat([0.55,0.57,0.6],null,0.4,30);draw(X_.pillar);mat([0.15,0.17,0.2],null,0.5,30);draw(X_.pump);mat([0.95,0.95,0.9],[1.6,1.6,1.4],0,1);draw(X_.glow);mat([0.75,0.72,0.66],null,0.1,10);draw(X_.shop);mat([0.2,0.3,0.36],night?[0.9,0.8,0.5]:null,1.2,80);draw(X_.win);mat([0.8,0.12,0.1],null,0.3,20);draw(X_.sign)}if(SCN.sm){const px_=st.walk?st.walk.x:car.px,py_=st.walk?st.walk.y:car.py,nearS=STORES.some(S=>Math.hypot(S.x-px_,S.y-py_)<170);
     gl.enable(gl.POLYGON_OFFSET_FILL);const OFF={asph:[6,6],walk:[6,6],drive:[5,5],tile:[3,3],epoxy:[3,3],grass:[4,4],paint:[-1,-1],blue:[0,0],ev:[0,0]};
@@ -23294,7 +23305,7 @@ function nearestRoadSpot(px,py,psi,zc){let best=null;
   let sAlong=dir>0?best.u:e.L-best.u;const lo0=dir>0?(e.r0||0):(e.r1||0),hi0=e.L-(dir>0?(e.r1||0):(e.r0||0)),lo=Math.min(lo0+4,e.L/2),hi=Math.max(hi0-4,e.L/2),clear=s_=>{const q=fpt(e,dir,s_,laneOff(e,0));return !cars.some(c=>c.wx!==undefined&&Math.hypot(c.wx-q[0],c.wy-q[1])<9)&&!parked.some(o=>o.wx!==undefined&&o.kind!=="xing"&&Math.hypot(o.wx-q[0],o.wy-q[1])<5)};
   for(let k=0;k<24&&!clear(sAlong);k++){const t=sAlong+(k%2?-1:1)*Math.ceil((k+1)/2)*6;if(t>lo&&t<hi){if(clear(t)){sAlong=t;break}}}
   sAlong=clamp(sAlong,lo,hi);const p=fpt(e,dir,sAlong,laneOff(e,0)),u=dir>0?sAlong:e.L-sAlong;return {x:p[0],y:p[1],h:p[2],z:e.hz?ez(e,clamp(u,0,e.L)):0,free:true}}
-function resetNearest(){if(st.walk)return;COP.flat=false;const g=st.gear;try{const here=(inTC(car.px,car.py)||inGarage(car.px,car.py)||W2&&siteIn(car.px,car.py,2))?{free:true,x:car.px,y:car.py,h:car.psi,z:car.zb||0}:null,S=here||nearestRoadSpot(car.px,car.py,car.psi,car.zb||0);if(!S)throw 0;cars=cars.filter(c=>c.kind!=="wreck");resetCar(S);RF=null;RFkey=""}catch(e){resetPos();return}try{dmgReset()}catch(e){}DENTS.list=[];dentsSync();st.gear=g==="R"?"D":g;car.vx=0;toast(inTC(car.px,car.py)||inGarage(car.px,car.py)?"Car fixed up, right here (fuel and charge stay as they were)":"Car fixed up on the nearest road (fuel and charge stay as they were)")}
+function resetNearest(){if(st.walk)return;COP.flat=false;const g=st.gear;try{const here=(inTC(car.px,car.py)||inGarage(car.px,car.py)||mpgIn(car.px,car.py)||W2&&siteIn(car.px,car.py,2))?{free:true,x:car.px,y:car.py,h:car.psi,z:car.zb||0}:null,S=here||nearestRoadSpot(car.px,car.py,car.psi,car.zb||0);if(!S)throw 0;cars=cars.filter(c=>c.kind!=="wreck");resetCar(S);RF=null;RFkey=""}catch(e){resetPos();return}try{dmgReset()}catch(e){}DENTS.list=[];dentsSync();st.gear=g==="R"?"D":g;car.vx=0;toast(inTC(car.px,car.py)||inGarage(car.px,car.py)?"Car fixed up, right here (fuel and charge stay as they were)":"Car fixed up on the nearest road (fuel and charge stay as they were)")}
 function resetPos(){closeDrawer();setMap(st.map||"city");car.vx=0;st.gear="P";toast("Car put back at the start point")}
 TABS.spawn=()=>`<div class="grid2"><button class="opt" data-a="codes"><b>🎁 Redeem a code</b><small>Limited-time codes for money and boosts</small></button><button class="opt" data-a="resetPos"><b>↺ Reset car position</b><small>Back on the road at this start point</small></button><button class="opt" data-a="emvAmb"><b>🚑 Send an ambulance</b><small>Comes up behind you with lights and siren. Pull over!</small></button><button class="opt" data-a="emvFire"><b>🚒 Send a fire truck</b><small>Comes up behind you with lights and siren. Pull over!</small></button><button class="opt" data-a="redoCar"><b>Redo your car</b><small>Back to the builder with everything reset</small></button><button class="opt" data-a="spawnAnother"><b>＋ Spawn another car</b><small>Parks this car here and opens the builder for a new one</small></button>${opt(`data-a="policeOff"`,st.police===false,"🚫 Turn off police","No cops anywhere: no patrol cars, tickets or chases")}${trlCanTow()?`<button class="opt ${TRL.kind==="utility"&&TRL.on?"on":""}" data-a="trl:utility"><b>🔗 Utility trailer</b><small>1,200 lb open trailer</small></button><button class="opt ${TRL.kind==="camper"&&TRL.on?"on":""}" data-a="trl:camper"><b>🏕 Travel camper</b><small>5,000 lb: you will feel it</small></button><button class="opt ${TRL.kind==="boat"&&TRL.on?"on":""}" data-a="trl:boat"><b>🚤 Boat on a trailer</b><small>3,500 lb</small></button><button class="opt ${TRL.kind==="semi"&&TRL.on?"on":""}" data-a="trl:semi"><b>🚛 53-ft semi trailer</b><small>15,000 lb · fifth wheel (heavy-duty pickups)</small></button>${TRL.on?`<button class="opt" data-a="trl:off"><b>Unhitch the trailer</b><small>${TRL.on.name}</small></button>`:""}${TRL.on&&TRL.kind!=="tow"?`<button class="opt" data-sfa="drop"><b>⬇ Drop the trailer here</b><small>Leave it parked, then back up to it to hitch up again</small></button>`:""}${TRL.parked&&!TRL.on&&sfName("hitch")==="Pro Trailer Hitch Assist"?`<button class="opt" data-sfa="autohitch"><b>🔗 Pro Trailer Hitch Assist</b><small>Backs your truck up to the coupler by itself</small></button>`:""}`:""}<button class="opt" data-a="spawnCop"><b>🚓 Spawn a police car</b><small>A patrol car joins traffic just behind you. Speed past it and see what happens</small></button><button class="opt" data-a="spawnChase"><b>🚨 Start a police chase</b><small>Two stars: cruisers come after you right away</small></button><button class="opt" data-a="fleetSwitch"><b>⇄ Switch car (T)</b><small>${st.fleet.length?`${st.fleet.length+1} cars: jump into the next one`:"Spawn another car first"}</small></button></div>`+ALLS().filter(p=>secOf(p)==="spawn").join("").replace("<h3>Go to","<h3>Spawn at")+TABS.traffic();
 function slSet(k,n){const H=car.hyb,T=TRIMS[st.trim];if(k==="fuel")H.fuel=H.tank*n;else if(k==="chg"){if(T.plug)H.pb=n;else H.soc=socRaw(n)}}
@@ -24305,6 +24316,7 @@ function frame(now){if(XR.on&&!XR.inFrame){requestAnimationFrame(frame);return} 
     if(sys.hillDemo){sys.hillT+=dt;if(sys.hillT>6){sys.hillT=0;st.leveling=!st.leveling;toast(st.leveling?"Active levelling ON: beam hugs the ground":"Active levelling OFF: beam fixed to the body")}if(!car.offroad&&Math.abs(car.vx)>3)sys.hillDemo=false}
     if(sys.aim!=null){sys.levT=(sys.levT||0)+dt;if(sys.levT>5){sys.levT=0;st.leveling=!st.leveling;toast(st.leveling?"Levelling ON: beam back down on the road":"Levelling OFF: the loaded car aims the beam high")}
       if(Math.hypot(car.px-sys.aim.x,car.py-sys.aim.y)>40){sys.aim=null;car.cargo=0;st.leveling=true}}acc+=dt;if(acc>0.1)acc=0.1;let h=1/G().hz;if(acc>h*30)h=acc/30;   // at most 30 physics steps a frame: on a slow frame each step gets longer (never past 1/300 s) instead of the car going in slow motion, and no death spiral
+  if(mpgHold())acc=0;
   while(acc>=h){physics(h);acc-=h}if(car.crashed>0)car.crashed-=dt;try{updateAudio()}catch(e){console.error(e)}}
   shopTick();homeTick(dt);if(st.walk){footTick(dt);openHouseTick()}else if(sys.flashT>0)sys.flashT-=dt;gtTick(dt);phTick();revChime(dt);beltTick(dt);econTick(dt);usedTick(dt);testTick(dt);ui2Tick();trainTick(dt);meterTick(dt);brTick(dt);gateTick(dt);w2LifeTick(dt);mpTick(dt);netTick(dt);teslaTrip(dt);launchTick(dt);
   try{hudMapTick(dt)}catch(e){}try{gigTick(dt)}catch(e){}try{copTick(dt)}catch(e){console.error(e)}if(DALE.p.length||DALE.pools.length||DALE.dead>0||DALE.shake>0||DALE.fire)try{daleTick(dt)}catch(e){}try{if(st.started)stkTick(dt)}catch(e){}if(st.started&&st.power===true&&!st.walk&&Math.abs(car.vx)>1)sys.tripT=(sys.tripT||0)+dt;if(sys.roaT>0)sys.roaT-=dt;
@@ -25341,6 +25353,109 @@ function siteLoad(S){if(S.busy||S.m)return;S.busy=true;if(S.z===null){const G0=G
 function siteParked(S){if(S.parked)return;S.parked=true;const L=S.stalls||[];for(const [lv,X,Z,hd] of L){if(Math.random()>0.55)continue;const x=S.cx+X,y=S.cy-Z;GREF=S.z+(lv===2?-7.2:-3.6)+0.5;const g=groundAt(x,y);GREF=car.zb||0;
   parked.push({fixed:true,kind:"parked",wx:x,wy:y,wh:hd+(Math.random()<0.5?Math.PI:0),wz:g.h,wp:0,wr:0,v:0,spin:0,sig:0,head:0,paint:TRAFFIC_PAINTS[Math.floor(Math.random()*TRAFFIC_PAINTS.length)],site:S.k})}}
 function siteTick(){if(!W2)return;for(const S of SITES){if(S.m||S.busy||(S.fail||0)>=3)continue;if(Math.hypot(plX()-S.cx,plY()-S.cy)<1600)siteLoad(S)}}
+/* ---- revamp: the Michigan Proving Ground at full size (props/mpg, made by tools/import_mpg.py): 5.4 x 3.6 km east of the county. Too big to load in
+   one go, so: site.json (the light version of all of it) and surf.json (every surface the tyres touch) load when you arrive, then the full-detail
+   450 m tiles come in round the car, the ones ahead first, and are dropped again behind you */
+function mpgIn(x,y,m=0){return MPG.on&&Math.abs(x-MPG.cx)<2700+m&&Math.abs(y-MPG.cy)<1800+m}
+/* its roads on every map, soon after the game starts (they're one small file) */
+function mpgMap(){if(!MPG.on||MPG.mapOn)return;MPG.mapOn=true;txFetch("props/mpg/map.json").then(L=>{const R=EDGES.find(e=>e.type==="road"&&e.T&&!e.T.kerb)||EDGES[0];
+  for(const [name,w,d,len,q] of L){const pts=[];for(let i=0;i<q.length;i+=2)pts.push([MPG.cx+q[i],MPG.cy-q[i+1]]);const a=pts[0],b=pts[pts.length-1];ROADS2D.push({e:{mpg:1,name,L:len,lim:55,n:1,m:0,type:d?"dirt":"road",T:R.T,a:{x:a[0],y:a[1]},b:{x:b[0],y:b[1]}},pts,w})}FM.B=null}).catch(e=>{MPG.mapOn=false})}
+function mpgHG(X,Z){const g=MPG.hg;if(!g)return 0;const fx=clamp((X+2700)/10,0,539.999),fz=clamp((Z+1800)/10,0,359.999),i=fx|0,j=fz|0,a=fx-i,b=fz-j,q=j*541+i;return ((g[q]*(1-a)+g[q+1]*a)*(1-b)+(g[q+541]*(1-a)+g[q+542]*a)*b)/100}
+/* a pile of triangles with a grid over it: every height at a point. T: 9 floats a triangle */
+function triIndex(x0,z0,x1,z1,C){return {x0,z0,C,w:Math.ceil((x1-x0)/C)+1,h:Math.ceil((z1-z0)/C)+1,T:[],n:0}}
+function triBuild(S,T,K){const n=T.length/9,W=S.w,H=S.h,cnt=new Uint32Array(W*H+1),R=new Int16Array(n*4);
+  for(let t=0;t<n;t++){const q=t*9,ax=Math.min(T[q],T[q+3],T[q+6]),bx=Math.max(T[q],T[q+3],T[q+6]),az=Math.min(T[q+2],T[q+5],T[q+8]),bz=Math.max(T[q+2],T[q+5],T[q+8]);
+    const i0=clamp(Math.floor((ax-S.x0)/S.C),0,W-1),i1=clamp(Math.floor((bx-S.x0)/S.C),0,W-1),j0=clamp(Math.floor((az-S.z0)/S.C),0,H-1),j1=clamp(Math.floor((bz-S.z0)/S.C),0,H-1);R[t*4]=i0;R[t*4+1]=i1;R[t*4+2]=j0;R[t*4+3]=j1;
+    for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++)cnt[j*W+i+1]++}
+  for(let i=0;i<W*H;i++)cnt[i+1]+=cnt[i];const at=cnt.slice(),L=new Uint32Array(cnt[W*H]);
+  for(let t=0;t<n;t++)for(let j=R[t*4+2];j<=R[t*4+3];j++)for(let i=R[t*4];i<=R[t*4+1];i++)L[at[j*W+i]++]=t;
+  S.T=T;S.K=K;S.at=cnt;S.L=L;return S}
+const TRI_HIT={h:0,k:0};
+/* the highest surface that isn't over your head (lim); if they all are, the lowest one goes in .lo */
+function triAt(S,X,Z,lim,ep=1e-4){const i=Math.floor((X-S.x0)/S.C),j=Math.floor((Z-S.z0)/S.C);if(i<0||j<0||i>=S.w||j>=S.h)return null;const T=S.T,c=j*S.w+i;let b=-1e9,k=0;TRI_HIT.lo=1e9;
+  for(let a=S.at[c],e=S.at[c+1];a<e;a++){const q=S.L[a]*9,ax=T[q],az=T[q+2],bx=T[q+3],bz=T[q+5],cx=T[q+6],cz=T[q+8],d=(bz-cz)*(ax-cx)+(cx-bx)*(az-cz);if(d>-1e-9&&d<1e-9)continue;
+    const u=((bz-cz)*(X-cx)+(cx-bx)*(Z-cz))/d;if(u<-ep)continue;const v=((cz-az)*(X-cx)+(ax-cx)*(Z-cz))/d;if(v<-ep||u+v>1+ep)continue;
+    const h=u*T[q+1]+v*T[q+4]+(1-u-v)*T[q+7];if(h<=lim){if(h>b){b=h;k=S.K?S.K[S.L[a]]:0}}else if(h<TRI_HIT.lo)TRI_HIT.lo=h}
+  if(b<-1e8)return null;TRI_HIT.h=b;TRI_HIT.k=k;return TRI_HIT}
+const MPG_K=[["road",1.15],["road",1.1],["dirt",0.76],["road",1.05],["road",0.55]];
+function mpgLake(X,Z){for(const L of MPG.lakes||[]){const b=L.bb;if(X<b[0]||X>b[1]||Z<b[2]||Z>b[3])continue;const p=L.p,n=p.length;let c=false;for(let i=0,j=n-2;i<n;j=i,i+=2)if((p[i+1]>Z)!==(p[j+1]>Z)&&X<(p[j]-p[i])*(Z-p[i+1])/(p[j+1]-p[i+1])+p[i])c=!c;if(c)return L}return null}
+function mpgGround(x,y){const X=x-MPG.cx,Z=MPG.cy-y,z=MPG.z,lim=GREF-z+1.2;
+  if(MPG.surf){let g=triAt(MPG.surf,X,Z,lim);if(!g){const l0=TRI_HIT.lo;g=triAt(MPG.surf,X,Z,lim,0.03);if(!g)TRI_HIT.lo=l0}   /* (a hairline gap between two pieces of road isn't a hole) */if(g){const k=MPG_K[g.k];return {h:g.h+z,mu:k[1],kind:k[0],mpg:g.k}}}
+  const lo=TRI_HIT.lo,t=MPG.tiles.get(clamp(Math.floor((X+2700)/450),0,11)*100+clamp(Math.floor((Z+1800)/450),0,7));
+  {const W=mpgLake(X,Z);if(W)return {h:W.z+z-0.6,mu:0.3,kind:"water"}}
+  if(t&&t.land){const g=triAt(t.land,X,Z,1e9);if(g&&g.h<=lim+3)return {h:g.h+z,mu:MAP.offMu,kind:"grass"}}
+  if(MPG.surf&&lo<1e8&&lo-lim<2){return {h:lo+z,mu:1.1,kind:"road"}}
+  return {h:mpgHG(X,Z)+z,mu:MAP.offMu,kind:"grass"}}
+function mpgCh(e){const p=b64(e.p,Int16Array),n=p.length/3,P=new Float32Array(n*3);for(let v=0;v<n*3;v+=3){P[v]=p[v]/e.k+e.o[0];P[v+1]=p[v+1]/e.ky+e.o[1];P[v+2]=p[v+2]/e.k+e.o[2]}return P}
+function mpgUp(e,ts){const P=mpgCh(e),n=P.length/3,nb=b64(e.n,Int8Array),N=new Float32Array(n*3),I=b64(e.i,Uint16Array),mn=[1e9,1e9,1e9],mx=[-1e9,-1e9,-1e9];let C=null;
+  if(e.t){const t=b64(e.t,Int16Array);C=new Float32Array(n*3);for(let i=0;i<n;i++){C[i*3]=t[i*2]/e.ts;C[i*3+1]=t[i*2+1]/e.ts}C[2]=-1e-6}   /* (never packed to bytes) */
+  else if(e.c){const c=b64(e.c,Uint8Array);C=new Float32Array(n*3);for(let i=0;i<n*3;i++)C[i]=c[i]/255}
+  const loc=ts?P.slice():null;
+  for(let v=0;v<n*3;v+=3){P[v]+=MPG.cx;P[v+1]+=MPG.z;P[v+2]-=MPG.cy;for(let a=0;a<3;a++){N[v+a]=nb[v+a]/127;if(P[v+a]<mn[a])mn[a]=P[v+a];if(P[v+a]>mx[a])mx[a]=P[v+a]}}
+  const m=upload(P,N,I,C);m.c=[0,1,2].map(a=>(mn[a]+mx[a])/2);m.r=Math.hypot(mx[0]-m.c[0],mx[1]-m.c[1],mx[2]-m.c[2]);if(ts)for(let i=0;i<I.length;i++){const v=I[i]*3;ts.push(loc[v],loc[v+1],loc[v+2])}return m}
+function mpgStart(){if(MPG.busy||MPG.site)return;MPG.busy=true;
+  txFetch("props/mpg/site.json").then(d=>{MPG.hg=b64(d.hg,Int16Array);MPG.tex=d.tex.map(t=>txTex(t.u,t.clamp));MPG.mats=d.mats;MPG.lakes=d.lakes.map(([n,z,p])=>{let a=1e9,b=-1e9,c=1e9,e=-1e9;for(let i=0;i<p.length;i+=2){a=Math.min(a,p[i]);b=Math.max(b,p[i]);c=Math.min(c,p[i+1]);e=Math.max(e,p[i+1])}return {z,p,bb:[a,b,c,e]}});MPG.far=new Map();MPG.site=d;
+    for(const k in d.far){const [i,j]=k.split("_").map(Number);MPG.far.set(i*100+j,d.far[k].map(e=>mpgUp(e)))}d.far=null;mpgEdge();
+    return txFetch("props/mpg/surf.json")}).then(L=>{let n=0;for(const e of L)e.I=b64(e.i,Uint16Array),n+=e.I.length;const T=new Float32Array(n*3),K=new Uint8Array(n/3);let q=0,t=0;
+      for(const e of L){const P=mpgCh(e),I=e.I;for(let i=0;i<I.length;i++){const v=I[i]*3;T[q++]=P[v];T[q++]=P[v+1];T[q++]=P[v+2]}K.fill(e.s,t,t+=I.length/3)}
+      MPG.surf=triBuild(triIndex(-2700,-1800,2700,1800,8),T,K);MPG.busy=false})
+  .catch(e=>{MPG.busy=false;MPG.fail=(MPG.fail||0)+1;MPG.retry=performance.now()+4000;MPG.site=null;console.warn("proving ground",e)})}
+/* the land past the fence, so the site doesn't end at a cliff, and the fence itself (solid: there's no road out yet) */
+function mpgEdge(){const P=[],N=[],C=[],I=[],edge=[];for(let X=-2700;X<2700;X+=50)edge.push([X,-1800,0,-1]);for(let Z=-1800;Z<1800;Z+=50)edge.push([2700,Z,1,0]);for(let X=2700;X>-2700;X-=50)edge.push([X,1800,0,1]);for(let Z=1800;Z>-1800;Z-=50)edge.push([-2700,Z,-1,0]);
+  const n=edge.length,R=[0,60,200,600,2200];for(let r=0;r<R.length;r++)for(let q=0;q<n;q++){const [X,Z,a,b]=edge[q],w=a<0||X<-2699?Math.min(R[r],380*r/4):R[r],cr=(X===-2700||X===2700)&&(Z===-1800||Z===1800),ox=cr?Math.sign(X)*(X<0?Math.min(w,380):w):a*w,oz=cr?Math.sign(Z)*R[r]:b*R[r],f=r/4,h=mpgHG(X,Z)*(1-f)+(a<0||X<-2699?-MPG.z:0)*f,s=0.5+0.5*Math.sin(q*1.7+r*2.3);
+      P.push(X+ox+MPG.cx,h+MPG.z+(r?Math.sin(q*0.9+r)*2:-0.3),Z+oz-MPG.cy);N.push(0,1,0);const wd=r>0?0.65:0.2;C.push(lerp(0.125,0.05,wd*s),lerp(0.165,0.08,wd*s),lerp(0.058,0.025,wd*s))}
+  for(let r=0;r<R.length-1;r++)for(let q=0;q<n;q++){const a=r*n+q,b=r*n+(q+1)%n;I.push(a,a+n,b,b,a+n,b+n)}
+  MPG.ring=upload(new Float32Array(P),new Float32Array(N),new Uint16Array(I),new Float32Array(C));
+  const F=[],Fn=[],Fi=[];MPG.fence=[];for(let q=0;q<n;q++){const inn=([X,Z])=>[clamp(X,-2694,2694),clamp(Z,-1794,1794)],A=inn(edge[q]),B=inn(edge[(q+1)%n]),L=Math.hypot(B[0]-A[0],B[1]-A[1]),ns=5;
+    MPG.fence.push({t:"b",x:MPG.cx+(A[0]+B[0])/2,y:MPG.cy-(A[1]+B[1])/2,h:Math.atan2(-(B[1]-A[1]),B[0]-A[0]),hl:L/2+0.1,hw:0.15,z0:-1e3,z1:1e3,what:"the perimeter fence"});
+    for(let s=0;s<ns;s++){const p=[s/ns,(s+1)/ns].map(f=>[A[0]+(B[0]-A[0])*f,A[1]+(B[1]-A[1])*f]),v=F.length/3;for(const [X,Z] of p){const h=mpgHG(X,Z)+MPG.z;F.push(X+MPG.cx,h-0.4,Z-MPG.cy,X+MPG.cx,h+2.4,Z-MPG.cy);Fn.push(0,1,0,0,1,0)}Fi.push(v,v+1,v+2,v+2,v+1,v+3)}}
+  MPG.fenceM=upload(new Float32Array(F),new Float32Array(Fn),new Uint16Array(Fi));for(const o of MPG.fence)collAdd(o)}
+function mpgTile(k){const i=Math.floor(k/100),j=k%100,t={busy:true,k};MPG.tiles.set(k,t);MPG.nBusy++;
+  txFetch("props/mpg/t_"+i+"_"+j+".json").then(d=>{MPG.nBusy--;if(MPG.tiles.get(k)!==t)return;t.d=d;t.q=[];for(const mi in d.m)for(const e of d.m[mi])t.q.push([+mi,e]);
+      t.q.sort((a,b)=>(MPG.mats[b[0]].n==="land")-(MPG.mats[a[0]].n==="land"));t.m={};t.ts=[];t.i=i;t.j=j}).catch(e=>{MPG.nBusy--;MPG.tiles.delete(k);MPG.tRetry=performance.now()+3000;console.warn("tile",k,e)})}
+/* a few milliseconds of a tile at a time, so arriving detail doesn't make the game stutter */
+function mpgWork(ms){const t0=performance.now();for(const t of MPG.tiles.values()){if(!t.q)continue;
+    while(t.q.length){const [mi,e]=t.q.shift(),land=MPG.mats[mi].n==="land";(t.m[mi]=t.m[mi]||[]).push(mpgUp(e,land?t.ts:null));if(performance.now()-t0>ms)return}
+    const ox=-2700+(t.i+0.5)*450,oz=-1800+(t.j+0.5)*450;t.land=triBuild(triIndex(ox-240,oz-240,ox+240,oz+240,8),new Float32Array(t.ts),null);t.ts=null;t.co=[];
+    for(const [X,Z,hu,hv,a,y0,y1] of t.d.bx)t.co.push({t:"b",x:MPG.cx+X,y:MPG.cy-Z,h:-a,hl:hu,hw:hv,z0:y0+MPG.z,z1:y1+MPG.z,what:hu*hv>40?"a building":hv<0.2&&hu>1?"the guard rail":"a trackside post"});
+    const tr=t.d.tr?b64(t.d.tr,Int16Array):[];for(let i=0;i<tr.length;i+=4){const X=tr[i]/100+ox,Z=tr[i+2]/100+oz,Y=tr[i+1]/100;if(triAt(MPG.surf,X,Z,1e9))continue;t.co.push({t:"c",x:MPG.cx+X,y:MPG.cy-Z,r:0.22,z0:Y+MPG.z-1,z1:Y+MPG.z+6,tree:true,what:"a tree"})}
+    for(const o of t.co)collAdd(o);t.d=null;t.q=null;t.busy=false;t.ok=true;if(performance.now()-t0>ms)return}}
+function mpgFree(m){for(const b of [m.p,m.n,m.i,m.cb])if(b)gl.deleteBuffer(b)}
+function mpgDrop(k){const t=MPG.tiles.get(k);MPG.tiles.delete(k);if(!t)return;for(const mi in t.m||{})t.m[mi].forEach(mpgFree);for(const o of t.co||[])collDel(o)}
+function mpgColl(){if(!MPG.on)return;for(const o of MPG.fence||[])collAdd(o);for(const t of MPG.tiles.values())for(const o of t.co||[])collAdd(o)}   /* after collReset */
+function mpgR(){const g=G().ddK||1;return g>=1?760:g>=0.8?620:460}
+function mpgTick(){if(!MPG.on)return;if(!MPG.mapOn&&st.started)mpgMap();const x=plX(),y=plY(),d=Math.max(Math.abs(x-MPG.cx)-2700,Math.abs(y-MPG.cy)-1800);MPG.near=d<900;
+  if(!MPG.near){if(d>2500&&MPG.tiles.size)for(const k of [...MPG.tiles.keys()])mpgDrop(k);return}
+  const now=performance.now();if(!MPG.site){if(!(MPG.retry>now))mpgStart();return}if(!MPG.surf||d>300)return;
+  const X=x-MPG.cx,Z=MPG.cy-y,vx=st.walk?0:car.vx*Math.cos(car.psi),vz=st.walk?0:-car.vx*Math.sin(car.psi),Q=MPG.site.ts,R=mpgR();
+  if(!(MPG.tAt>now)){MPG.tAt=now+250;const want=[];
+    for(let i=0;i<12;i++)for(let j=0;j<8;j++){const cx=-2475+i*Q,cz=-1575+j*Q,dst=(px,pz)=>Math.hypot(Math.max(0,Math.abs(px-cx)-225),Math.max(0,Math.abs(pz-cz)-225)),d0=dst(X,Z),da=dst(X+vx*6,Z+vz*6),s=Math.min(d0,da+60),k=i*100+j;
+      if(s<R){if(!MPG.tiles.has(k))want.push([s,k])}else if(s>R+260&&MPG.tiles.has(k))mpgDrop(k)}
+    if(!(MPG.tRetry>now)){want.sort((a,b)=>a[0]-b[0]);for(const [,k] of want){if(MPG.nBusy>=4)break;mpgTile(k)}}}
+  mpgWork(MPG.hold?40:3)}
+/* you've just been put down here: the car waits (behind the loading card) until the ground under and round it is in */
+function mpgHold(){if(!MPG.on)return false;if(!mpgIn(car.px,car.py)){if(MPG.hold)mpgHoldEnd(false);return false}
+  if(MPG.hold===undefined||MPG.hold===null){if(MPG.surf&&mpgTileOk())return false;if(MPG.surf&&MPG.drive)return false;MPG.hold={t:performance.now()}}
+  if(MPG.surf&&mpgTileOk()){mpgHoldEnd(true);return false}
+  let el=$("mpgLd");if(!el){el=document.createElement("div");el.id="mpgLd";document.body.appendChild(el)}el.hidden=false;
+  const H=MPG.hold,want=mpgNear9(),ok=want.filter(k=>{const t=MPG.tiles.get(k);return t&&t.ok}).length,p=Math.round((MPG.site?25:0)+(MPG.surf?30:0)+45*ok/want.length);const s=(MPG.fail||0)>2?"Can't load it: check your connection":p+"%";if(H.s!==s){H.s=s;el.innerHTML=`<b>Michigan Proving Ground</b><i><u style="width:${p}%"></u></i><small>${s}</small>`}
+  return true}
+function mpgNear9(){const X=clamp(car.px-MPG.cx+2700,0,5399),Z=clamp(MPG.cy-car.py+1800,0,3599),L=[];for(const [a,b] of [[0,0],[130,0],[-130,0],[0,130],[0,-130]]){const i=clamp(Math.floor((X+a)/450),0,11),j=clamp(Math.floor((Z+b)/450),0,7),k=i*100+j;if(!L.includes(k))L.push(k)}return L}
+function mpgTileOk(){return mpgNear9().every(k=>{const t=MPG.tiles.get(k);return t&&t.ok})}
+function mpgHoldEnd(put){MPG.hold=null;MPG.drive=true;const el=$("mpgLd");if(el)el.hidden=true;if(!put)return;GREF=(MPG.spZ??mpgHG(car.px-MPG.cx,MPG.cy-car.py)+MPG.z)+0.6;const h=groundAt(car.px,car.py).h;car.zInit=h;car.zb=h;car.zw=null;GREF=h}
+function mpgDraw(night){if(!MPG.on)return;try{mpgTick()}catch(e){console.error(e)}if(!MPG.site||!MPG.near)return;const cf=gl.isEnabled(gl.CULL_FACE),po=gl.isEnabled(gl.POLYGON_OFFSET_FILL),fd=CULL.fogD||4800,L=[],md=CULL.sec?500:1e9;
+  gl.disable(gl.CULL_FACE);gl.uniformMatrix4fv(U.uM,false,M4.id());gl.activeTexture(gl.TEXTURE0);gl.disable(gl.POLYGON_OFFSET_FILL);
+  mat([1,1,1],null,0.03,8,1,1);if(!CULL.sec&&MPG.ring)draw(MPG.ring);
+  for(const [k,F] of MPG.far){const t=MPG.tiles.get(k);if(t&&t.ok){L.push(t);continue}for(const m of F)if(sphVis(m.c[0],m.c[1],m.c[2],m.r,Math.min(fd,md)))draw(m)}
+  const M=MPG.mats;gl.enable(gl.POLYGON_OFFSET_FILL);
+  for(let mi=0;mi<M.length;mi++){const m=M[mi];let set=false;
+    for(const t of L){const ch=t.m[mi];if(!ch)continue;for(const c of ch){if(!sphVis(c.c[0],c.c[1],c.c[2],c.r,md))continue;
+        if(!set){set=true;const land=m.n==="land",tx=m.t>=0?MPG.tex[m.t]:null;if(m.t>=0&&m.n!=="lake"&&!(tx&&tx.t))break;gl.polygonOffset(land?1.5:0,land?4:0);
+          const sp=m.m>0.5?0.5:0.05+(1-m.r)*0.5,sh=10+(1-m.r)*90;if(U.uWetT)gl.uniform1f(U.uWetT,/^(oval|straight|road|handling|plain|slab|asphalt)$/.test(m.n)?1:0);
+          if(land)mat([1,1,1],null,0.03,8,1,1);else if(m.n==="lake"){if(U.uT)gl.uniform1f(U.uT,(performance.now()/1000)%3600);mat([0.05,0.11,0.13],null,1.4,90,1,st.surface==="snow"?0:11)}else if(tx){gl.bindTexture(gl.TEXTURE_2D,tx.t);mat(m.f,null,m.a?0.02:sp,sh,1,m.a?7:6)}else mat(m.v?[1,1,1]:m.f,night&&m.n==="glass"?[0.5,0.42,0.28]:null,sp,sh)}
+        draw(c)}if(m.t>=0&&m.n!=="lake"&&!(MPG.tex[m.t]&&MPG.tex[m.t].t))break}}
+  gl.polygonOffset(0,0);if(U.uWetT)gl.uniform1f(U.uWetT,0);if(!CULL.sec&&MPG.fenceM){gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);mat([0.2,0.21,0.21],null,0.1,10,0.3);draw(MPG.fenceM);gl.depthMask(true);gl.disable(gl.BLEND)}
+  if(!po)gl.disable(gl.POLYGON_OFFSET_FILL);if(aC>=0){gl.disableVertexAttribArray(aC);gl.vertexAttrib3f(aC,1,1,1);bind.col=false}if(cf)gl.enable(gl.CULL_FACE)}
 function siteDraw(night){siteTick();const cf=gl.isEnabled(gl.CULL_FACE),po=gl.isEnabled(gl.POLYGON_OFFSET_FILL);let any=false;
   for(const S of SITES){if(!S.m)continue;if(!any){any=true;gl.disable(gl.CULL_FACE);gl.uniformMatrix4fv(U.uM,false,M4.id());gl.activeTexture(gl.TEXTURE0);gl.disable(gl.POLYGON_OFFSET_FILL)}
     for(const G_ of S.m){const M=G_.m,tx=M.t>=0?S.tex[M.t]:null;if(M.t>=0&&!(tx&&tx.t))continue;const glass=M.a==="BLEND"&&M.t<0,lit=M.e&&Math.max(...M.e)>0.3;
@@ -25748,6 +25863,7 @@ function pinDrop(x,y){if(!isFinite(x)||!isFinite(y))return;const f=navSnap({x,y,
 function pinAct(a){const p=PIN.p;$("pinPop").hidden=true;if(!p||a==="x"){if(a==="x")PIN.p=null;return}
   if(a==="nav"){navTo(p);toast("Navigating to the dropped pin")}
   else if(a==="uber"){if(!st.walk){toast("Get out of the car first: Uber picks you up on foot");return}UBER.list=[p,...(UBER.list||[]).filter(q=>!q.pin)];ubRequest(0)}
+  else if(a==="go"&&mpgIn(p.x,p.y,-12)){st.walk=null;resetCar({x:p.x,y:p.y,h:car.psi,free:true});car.vx=0;st.gear="P";PIN.p=null;toast("Spawned at the pin")}
   else if(a==="go"){const f=navSnap(p);if(!f||!f.e){toast("No road near the pin");return}const q=fpt(f.e,f.dir,clamp(f.s,3,f.e.L-3),laneOff(f.e,0));st.walk=null;resetCar({x:q[0],y:q[1],h:q[2],free:true});car.vx=0;st.gear="P";PIN.p=null;toast("Spawned at the pin")}}
 /* map screen point -> world (the transform the map was last drawn with) */
 function mapPick(X,x,y){if(!X)return null;const xx=x-X.ox;if(xx<0||xx>X.W||y<X.top||y>X.bot)return null;const f=(X.cy-y)/X.k,l=(X.cx-xx)/X.k;return [X.px+f*X.c-l*X.s,X.py+f*X.s+l*X.c]}
