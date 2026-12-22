@@ -5278,7 +5278,14 @@ function adp(){const k=st.trim;if(ADP.k===k&&ADP.p)return ADP.p;const T=TRIMS[k]
 const ADP={k:null,p:null};const MPH=2.23694;
 function adpIn(r,sp){if(!r)return false;const m=sp*MPH;return m>=r[0]&&m<=r[1]}
 function esaName(){const b=(TRIMS[st.trim].group||"").split(" ")[0];return b==="Toyota"||b==="Lexus"?"Emergency Steering Assist":b==="BMW"?"Evasion aid":b==="Volvo"?"City Safety steering support":b==="Audi"?"Evasive steering assist":"Evasive Steering Assist"}
-function has(f){const T=TRIMS[st.trim];if(T&&T.tesla&&TESLA_FSD.includes(f)&&!fsdOwned())return false;if(f==="autopark"&&T&&T.real&&typeof pkSys==="function"&&!pkSys())return false;if(T&&T.real)return !(T.no||[]).includes(f)||pkgAdds(f)||f==="esa"&&pkgAdds("autoEmergencySteer");const p=FEAT_PKG[f];return !p||!!st.pkgs[p]}
+/* revamp: which headlight hardware a car really has (US cars). Adaptive driving beam (matrix) is rare in the US; swivelling (cornering) beams and
+   automatic levelling come on luxury cars and a few others (Mazda's Adaptive Front-lighting, Subaru's Steering Responsive Headlights). A trim can
+   say so itself (T.lights: ["matrix","cornering","leveling"], or a matrixName); the lighting package still adds them */
+function hlHas(k,f){const T=TRIMS[k]||{};if(T.lights)return T.lights.includes(f);if(f==="matrix"&&T.matrixName)return true;const b=brandOfK(k),y=yrOf(k);
+  const MX=b==="Audi"||b==="Mercedes"||b==="Porsche"||b==="Volvo"||b==="Lucid"||b==="Lexus"&&y>=2022||b==="BMW"&&y>=2025||b==="Tesla"&&y>=2024;
+  const CO=/^(Audi|Mercedes|Porsche|BMW|Lexus|Volvo|Genesis|Cadillac|Lincoln|Infiniti|Land|Range|Lucid|Mazda|Subaru|Acura|Jaguar|Maserati|Bentley)$/.test(b);
+  return f==="matrix"?MX:f==="cornering"?CO:f==="leveling"?CO||MX:true}
+function has(f){const T=TRIMS[st.trim];if((f==="matrix"||f==="cornering"||f==="leveling")&&!hlHas(st.trim,f)&&!pkgAdds(f)&&!(T&&!T.real&&FEAT_PKG[f]&&st.pkgs[FEAT_PKG[f]]))return false;if(T&&T.tesla&&TESLA_FSD.includes(f)&&!fsdOwned())return false;if(f==="autopark"&&T&&T.real&&typeof pkSys==="function"&&!pkSys())return false;if(T&&T.real)return !(T.no||[]).includes(f)||pkgAdds(f)||f==="esa"&&pkgAdds("autoEmergencySteer");const p=FEAT_PKG[f];return !p||!!st.pkgs[p]}
 function enforcePkgs(){if(enforcePkgs.k!==st.trim){enforcePkgs.k=st.trim;try{OWN.ct=Math.max(5,(ambF()-32)/1.8);car.hyb.bt=null;SAFE.btSaid=0}catch(e){}st.tcsLv=0;st.tcsOff=false;if(!st.levOff)st.leveling=true;if(has("esa")&&!st.esaOff)st.esa=true}for(const f of (TRIMS[st.trim].no||[]))if(typeof st[f]==="boolean"&&!pkgAdds(f))st[f]=false;for(const f of ["pilot","autoLC","esa","elk","matrix","autoHigh","cornering","leveling"])if(!has(f))st[f]=false;if(!has("tech")&&st.cam>=2)st.cam=0;if(!has("tech")&&st.panel==="chassis")st.panel="sensors"}
 // put the car somewhere: a STARTS-style {x,y,h,k} place (snapped to lane k of the road there), a distance s along the road you are on (lane), or where it is now
 function resetCar(a,lane){car.tip=0;car.tipd=0;car.rolled=false;car.disabled=false;car.sink=null;car.clog=null;sys.aim=null;sys.limitS=null;car.cargo=loadKg();let p;
@@ -7347,7 +7354,7 @@ function laneIdx(c){return clamp(Math.round(c.offT/LANE)-loOf(c.e.n),0,c.e.n-1+(
 function carPose(c){const pw=c.wh;carPose0(c);if(pw===undefined||c.fixed||c.dyn||c.kind!=="ai"||c.stunned>0||c.slid||c.jn&&c.jn.mv&&c.jn.mv.t==="U"||c.uEnd>0&&(c.uEnd--,true))return;const d=wrapPi(c.wh-pw),ds=c.ppx!==undefined?Math.hypot(c.wx-c.ppx,c.wy-c.ppy):0;c.ppx=c.wx;c.ppy=c.wy;
   /* revamp: the body turns into a new road the way a car does: its heading follows the path over about the car's own wheelbase (eased by the
      distance it has rolled), so the yaw builds up into a turn and unwinds out of it instead of switching at the junction line */
-  if(Math.abs(d)<0.9&&ds<6){const k=Math.min(1,ds/2.4),mx=0.02+Math.abs(c.v||0)*0.006;c.wh=pw+clamp(d*k,-mx,mx)}}
+  if(Math.abs(d)<0.9&&ds<6){const k=Math.min(1,ds/1.6);c.wh=pw+d*k}}   /* (revamp: by distance only: a cap per frame made the lag grow at low frame rates and in tight turns, so cars slid round corners sideways) */
 function carPose0(c){if(c.fixed||c.dyn)return;if(c.jn){const P=c.jn.P,q=pathAt(P,c.jn.d),f=c.jn.ex!==undefined?Math.max(0,1-c.jn.d/10):0;c.wx=q[0]+(f?c.jn.ex*f:0);c.wy=q[1]+(f?c.jn.ey*f:0);c.wh=q[2]+(f?c.jn.eh*f:0);   // into a junction: ease from where the car really is onto the turning path over the first 10 m
 c.wz=P.z0+(P.z1-P.z0)*clamp(c.jn.d/Math.max(P.L,0.1),0,1);c.wp=0}
   else{const q=fpt(c.e,c.dir,c.s,c.off+(c.wob||0));c.wx=q[0];c.wy=q[1];c.wh=q[2]+(c.head||0);if(c.e.hz){const u=c.dir>0?c.s:c.e.L-c.s;c.wz=ez(c.e,u);c.wp=Math.atan((ez(c.e,u+c.dir)-ez(c.e,u-c.dir))/2)}else{c.wz=0;c.wp=0}}}
@@ -7684,7 +7691,7 @@ function jnConflict(c,Pc){const n=c.jn?c.jn.n:c.mvNode;if(!n)return null;const P
 // distance to the merge point along the freeway lane: positive before it, negative after it
 /* v38: every merge (an exit ramp onto a service drive too, not just freeway merges): the car on the through road keeps its place against the merging car */
 function mergeReach(n){if(n.mReach===undefined){let r=0;for(const l of n.legs)if(!l.major)r=Math.max(r,l.r||0);n.mReach=r+25}return n.mReach}   /* revamp: a long merge taper (the cloverleaf's are 150 m) joins the lane well before its node: the cars on the freeway have to see the ones on it that far back */
-function mergeLead(c){let n=null,me=null,lane0=false;
+function mergeLead(c){let n=null,me=null,lane0=false;if(c.v>3)c.mgT0=undefined;
   if(c.jn&&c.jn.n.ctrl==="merge"&&!c.jn.inLeg.major){n=c.jn.n;me=(c.jn.P?c.jn.P.L:0)-c.jn.d;lane0=true}
   else if(!c.jn&&c.mv&&c.mvNode.ctrl==="merge"&&c.mvLeg.major&&(laneIdx(c)===0||c.e.type==="sd")&&c.e.type===c.mv.e.type){n=c.mvNode;me=c.e.L-c.s;lane0=true}
   if(!n||me>Math.max(90,mergeReach(n)))return null;let best=null;
@@ -7692,7 +7699,8 @@ function mergeLead(c){let n=null,me=null,lane0=false;
     if(o.jn&&o.jn.n===n&&o.jn.mv.e===(c.jn?c.jn.mv.e:c.mv.e)&&o.jn.mv.dir===(c.jn?c.jn.mv.dir:c.mv.dir)){d=(o.jn.P?o.jn.P.L:0)-o.jn.d;if((!o.jn.inLeg.major)===!!(c.jn&&!c.jn.inLeg.major))continue}
     else if(c.jn&&!o.jn&&o.mv&&o.mvNode===n&&o.mvLeg.major&&(o.mv.e===c.jn.mv.e||o.mv.e.type==="ramp"&&o.mv.e!==c.jn.mv.e)&&(laneIdx(o)===0||o.e.type==="sd"))d=o.e.L-o.s;   /* revamp: at a weave the car leaving for the exit ramp is in the lane we join too */
     else if(!o.jn&&(laneIdx(o)===0||o.e.type==="sd")&&startNode(o.e,o.dir)===n&&o.e===(c.jn?c.jn.mv.e:c.mv.e))d=-o.s;
-    if(d===null)continue;const sep=me-d,cMin=!!(c.jn&&!c.jn.inLeg.major),oMin=!!(o.jn&&!o.jn.inLeg.major);if(!cMin&&oMin&&(c.e.type==="fwyc"||c.e.type==="xway")&&o.v<Math.max(8,c.v*0.6))continue;   /* revamp: freeway traffic lets in a car that is merging at speed, but doesn't stop for one crawling along the acceleration lane: that one waits for a gap (the whole right lane used to queue behind it) */if(sep>(!cMin&&oMin?1.5:-1)&&sep<60){   /* revamp: dead level, the car joining gives way (each saw the other as the one ahead and both stopped for good) */const g=sep-CARLEN-1.5;if(!best||g<best.gap)best={gap:Math.max(0.3,g),v:o.v,who:o}}}
+    if(d===null)continue;const sep=me-d,cMin=!!(c.jn&&!c.jn.inLeg.major),oMin=!!(o.jn&&!o.jn.inLeg.major);if(!cMin&&oMin&&(c.e.type==="fwyc"||c.e.type==="xway")&&o.v<Math.max(8,c.v*0.6))continue;   /* revamp: freeway traffic lets in a car that is merging at speed, but doesn't stop for one crawling along the acceleration lane: that one waits for a gap (the whole right lane used to queue behind it) */if(cMin&&!oMin&&me<75&&sep<=-1&&sep>-(9+o.v*0.7)&&o.v>c.v-1.5&&!(c.v<0.5&&st.clock-(c.mgT0??=st.clock)>12)){const g=0.3;if(!best||g<best.gap)best={gap:g,v:Math.min(o.v,c.v),who:o};continue}   /* revamp: a freeway car level with or just behind me as the acceleration lane runs out: let it by and slot in behind it (it no longer brakes for a slow merger, so the merger has to give way) */
+    if(sep>(!cMin&&oMin?1.5:-1)&&sep<60){   /* revamp: dead level, the car joining gives way (each saw the other as the one ahead and both stopped for good) */const g=sep-CARLEN-1.5;if(!best||g<best.gap)best={gap:Math.max(0.3,g),v:o.v,who:o}}}
 
   return best}
 function ctrlGap(c,dStop,dt){const dg=c.e?dbGateDs(c.e,c.dir,c.s,c.v):Infinity;const r=ctrlGap0(c,dStop,dt);return Math.min(r,dg)}
@@ -20558,6 +20566,9 @@ const ph2Use=k=>PH2.ok&&!!PH2_APPS[k];
    game.act {a,v}: the same actions the old phone screens used (phAct), or game.form for the ones that take typed values */
 const ph2M2=n=>Math.round(n*100)/100;
 function ph2Gx(k){const d=GT.day||1;try{switch(k){
+  case "music":{const R_=RADIO[au.station||0]||{};   /* revamp: Music plays the car's audio again (the radio stations, through the car when the phone is connected) and has Spotify */
+    return {k,src:SCR.src||"fm",on:!!SCR.radioOn&&SCR.src!=="spotify",st:au.station||0,track:SCR.adBreak?"Ad: "+SCR.adBreak:R_.tracks?R_.tracks[(Math.floor(GT.min/4))%R_.tracks.length]:(R_.name||""),stations:RADIO.map(r=>({n:r.name,g:r.genre||""})),conn:!!st.phoneConn,
+      sp:{on:SCR.src==="spotify"&&!!SPOT.uri,name:SPOT.name||"",track:SPOT.trackName||"",paused:!!SPOT.paused,shown:!!SPOT.shown},lists:(typeof SPOT_LISTS!=="undefined"?SPOT_LISTS:[]).map(([n,id])=>({n,id}))}}
   case "bank":{const C=BANK.card;return {k,cash:ph2M2(ECON.cash),card:{bal:ph2M2(C.bal),limit:C.limit,apr:C.apr,minDue:ph2M2(C.minDue||0),due:C.due,left:ph2M2(Math.max(0,(C.minDue||0)-(C.paidCycle||0)))},score:BANK.score,ontime:BANK.ontime,late:BANK.late,autopay:!!BANK.autopay,
     loans:BANK.loans.map(l=>{const G=l.kind==="lease"?GARAGE.find(g=>g.loanId===l.id):null;return {id:l.id,kind:l.kind,name:l.name,bal:ph2M2(l.bal),pay:ph2M2(l.pay),apr:l.apr,nextDue:l.nextDue,pastDue:ph2M2(l.pastDue||0),buyout:G?leaseBuyCost(G):0}}),
     max:bankMax(),apr:bankAprFor("personal"),pastDue:bankPastDue(),tx:BANK.tx.slice(0,60).map(t=>({desc:t.desc,day:t.day,t:t.t,acct:t.acct||"Checking",amt:ph2M2(t.amt)}))}}
@@ -20681,6 +20692,10 @@ async function ph2Act(action,p,ctx){p=p||{};const w=ph2Win(),cur=w.MissionStrata
     if(p.key==="bluetooth"){phoneConnect(!!p.value);return ok()}break}
   case "weather.applyToGame":case "weather.city":return no("The weather here is the game's live weather in Westport");
   case "game.act":{const a=String(p.a||""),v=p.v==null?"":String(p.v);if(!a)return no("Nothing to do");
+    if(a==="g_spl"){const L=SPOT_LISTS.find(x=>x[1]===v);SCR.src="spotify";radioStop();spotLoad("spotify:playlist:"+v,L&&L[0]);return ok()}
+    if(a==="g_spt"){if(SCR.src!=="spotify"){SCR.src="spotify";radioStop();spotOpen()}else spotToggle();return ok()}
+    if(a==="g_sps"){spotShow(!SPOT.shown);if(!SPOT.ctl&&!SPOT.loading&&!SPOT.failed)spotOpen();return ok()}
+    if(a==="g_rad"){if(SCR.src==="spotify"){try{SPOT.ctl&&SPOT.ctl.pause()}catch(e){}SCR.src="fm"}radioPlay(au.station||0);return ok()}
     if(a==="g_drive"){const G=GARAGE.find(g=>g.gid===v);if(!G)return no("That car isn't in your garage");if(G.gid===st.garageId)return no("You're already driving it");if(!st.walk&&Math.abs(car.vx)>0.5)return no("Stop the car first");
       if(!(await garageLoad(G)))return no("Couldn't load that car");try{garageSpawn(G)}catch(e){}return ok()}
     if(a==="g_sell"){const G=GARAGE.find(g=>g.gid===v);if(!G)return no("That car isn't in your garage");const mi=Math.round((G.odoM||0)/1609.34),val=garageValue(G,mi),L=garageLoan(G),owe=L?Math.ceil(L.bal):0;

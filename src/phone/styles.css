@@ -69,3 +69,9 @@
 #root.no-anim *{animation:none!important;transition:none!important}
 .g-mapctl{position:absolute;right:10px;top:76px;z-index:3;display:flex;flex-direction:column;gap:8px}.g-mc{width:40px;height:40px;min-height:0;padding:0;border-radius:50%;background:var(--bg);color:var(--fg);box-shadow:0 2px 8px #0003;display:grid;place-items:center;font:600 20px/1 system-ui}.g-mc.on{background:var(--accent);color:#fff}.g-saved{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 0 6px}.g-saved>*{flex:none}.g-prow{display:flex;align-items:center}.g-prow>.list-row{flex:1;min-width:0}.g-more{flex:none}
 .g-walls{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.g-wall{aspect-ratio:9/16;border-radius:14px;min-height:0;border:3px solid transparent}.g-wall.selected{border-color:var(--accent)}
+
+/* game edit: Music (car audio + Spotify) */
+.g-np{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:14px 8px 8px}
+.g-np .g-art{width:150px;height:150px;border-radius:18px;display:grid;place-items:center;font-size:56px;color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.25);margin-bottom:6px}
+.g-np b{font-size:17px}.g-ctl{display:flex;gap:8px;margin:6px 0}.g-ctl button{min-width:64px}
+.g-li{display:block;width:100%;text-align:left;margin:4px 0}.g-li.on{font-weight:700}
