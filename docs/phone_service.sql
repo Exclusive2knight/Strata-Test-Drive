@@ -285,3 +285,19 @@ end $$;
 
 grant execute on function public.phone_call_start(text, text, text, boolean), public.phone_call_answer(text, bigint, text),
   public.phone_call_end(text, bigint), public.phone_call_ice(text, bigint, text), public.phone_call_poll(text, bigint) to anon, authenticated;
+
+-- caller ID: the Mission Strata username behind each of these numbers (comma-separated), so texts and calls from other
+-- players show their name instead of just the number. Only numbers that have texted or called you, or that you've texted or called.
+create or replace function public.phone_names(p_token text, p_nums text) returns json
+language plpgsql security definer set search_path = public as $$
+declare me uuid := ph_me(p_token); mine phone_lines;
+begin
+  if me is null then raise exception 'Sign in first'; end if;
+  select * into mine from phone_lines where player = me;
+  if mine is null then return '{}'::json; end if;
+  return coalesce((select json_object_agg(l.number, p.username) from phone_lines l join players p on p.id = l.player
+    where l.number = any (select ph_norm(x) from unnest(string_to_array(left(coalesce(p_nums, ''), 2000), ',')) x limit 40)
+      and (exists (select 1 from phone_texts t where (t.from_num = l.number and t.to_num = mine.number) or (t.to_num = l.number and t.from_num = mine.number))
+        or exists (select 1 from phone_calls c where (c.from_num = l.number and c.to_num = mine.number) or (c.to_num = l.number and c.from_num = mine.number)))), '{}'::json);
+end $$;
+grant execute on function public.phone_names(text, text) to anon, authenticated;
