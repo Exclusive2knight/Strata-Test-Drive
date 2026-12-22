@@ -19,3 +19,11 @@ The owner is modelling a new one from Ford's Michigan Proving Ground (Bruce Town
 - Name driving surfaces for what they are: `road_`, `pad_`, `gravel_`, `cobble_`, `water_`. Trees as instances of a few trees. No aerial photo as a texture.
 - Banking and hills must be in the mesh: the game drives on the surface it's given (`tools/import_site2.py`, floor layers per cell). At 0.5 m cells the whole
   property is about 63 million cells, far too many, so only roads and pads should be rasterised and the woods left to the game's own terrain.
+
+## Decided: full size, streamed (22 Dec 2026). Not built yet
+- Full size, beside the world on the east side. Nothing of it loads until the player gets near the gate or picks it as a start point.
+- Cut into 500 m tiles by the importer (about 10 x 7). The modeller doesn't cut tiles: any pieces are fine as long as they all share one origin.
+- Near tiles: full mesh plus drivable surface. Far tiles: one light, low-detail version of the whole site, so the oval is visible from across it.
+- Surface data only for roads and pads. The tiles under and ahead of the car load first; if one isn't ready, the car must never fall through (hold the
+  light version's height until it is).
+- Fast travel there waits behind the loading screen until the first tiles are in. Leaving drops the tiles again (phones).
