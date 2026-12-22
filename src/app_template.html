@@ -4227,8 +4227,8 @@ const ePick=(ax,ay,bx,by)=>{const f=EDGES.find(e=>Math.hypot(e.a.x-ax,e.a.y-ay)<
 const KIT_XW={x_rural2_4way:[[25.75,0]],x_rural2_T:[[25.75,0]],x_city5_subdivision_entry_T:[[36.9,0],[30.35,1]],x_city5_ramps_diamond_terminal:[[77.85,0],[37.12,0]]};
 function kitXwalk(n,reach){if(!KITMAP||!KITMAP.place)return true;if(n._kp===undefined){let b=null,bd=4;for(const p of KITMAP.place){if(p[0][0]!=="x"||p[0][1]!=="_")continue;const d=Math.hypot(p[1]-n.x,p[2]-n.y);if(d<bd){bd=d;b=p[0]}}n._kp=b}
   const T=KIT_XW[n._kp];if(!T)return true;const q=T.reduce((a,x)=>Math.abs(x[0]-reach)<Math.abs(a[0]-reach)?x:a);return !!q[1]}
-function analyseNet(){
-  for(const n of NODES){
+function analyseNet(NS=NODES,ES=EDGES){
+  for(const n of NS){
     n.legs=n.E.map(({e,end})=>{const kl=e.kmLeg&&e.kmLeg.n===n?Math.min(e.kmLeg.u,e.L):0;   /* a kit merge ramp counts as running alongside (its hidden diagonal onto the centre line doesn't) */return {e,end,h:wrapPi(end===0?eAt(e,kl).h:eAt(e,e.L-kl).h+Math.PI),rank:e.rank??e.T.rank}});
     const deg=n.legs.length;
     if(n.kind!=="xo"){if(deg===2){const tw=Math.abs(wrapPi(n.legs[0].h-n.legs[1].h-Math.PI));n.kind=tw>0.45?"corner":"cont"}else if(deg>2)n.kind="x";else n.kind="end"}
@@ -4237,12 +4237,12 @@ function analyseNet(){
     if(n.kind==="x"&&!n.ctrl){const mr=Math.max(...n.legs.map(l=>l.rank)),maj=n.legs.filter(l=>l.rank===mr);
       n.ctrl=maj.length===2&&Math.abs(wrapPi(maj[0].h-maj[1].h-Math.PI))<0.5&&maj.length<deg?"minor":"allstop"}
     if(n.ctrl==="minor"){const mr=Math.max(...n.legs.map(l=>l.rank));n.legs.forEach(l=>l.major=l.rank===mr)}
-    n.div=n.legs.some(l=>l.major&&l.e.m>0);
+    n.div=n.legs.some(l=>l.major&&l.e.m>0&&!l.e.mpg);
     // signal groups: one axis and the cross axis
     n.legs.forEach(l=>l.grp=Math.abs(Math.sin(l.h-n.legs[0].h))<0.5?0:1)}
   const hwE=(e,end)=>mAt(e,end===0?0:e.L)/2+e.n*LANE+e.side;
   const hw=e=>e.m/2+e.n*LANE+e.side;
-  for(const n of NODES)for(const l of n.legs){let r=0;const hw=e=>hwE(e,e.a===n?0:e.b===n?1:0);
+  for(const n of NS)for(const l of n.legs){let r=0;const hw=e=>hwE(e,e.a===n?0:e.b===n?1:0);
     if(n.kind==="corner"){const o=n.legs.find(q=>q!==l);r=Math.min(hw(o.e)/Math.max(0.3,Math.abs(Math.sin(o.h-l.h))),2*hw(o.e))+1}
     else if(n.kind==="x"){
       if((n.ctrl==="minor"||n.ctrl==="merge")&&l.major)r=0;
@@ -4257,15 +4257,15 @@ function analyseNet(){
        so traffic waits just short of the piece's edge, at the painted line, not out in the crosswalk */
     if(KITW&&n.kind==="x"&&r>0&&l.e.kit&&l.e.pts0&&n.ctrl!=="merge"){const P=l.e.pts0,c=l.end===0?P[1]:P[P.length-2];const reach=c?Math.hypot(c[0]-n.x,c[1]-n.y):0;if(reach>r+1.5&&reach<45&&kitXwalk(n,reach)){l.rp=r;r=Math.max(r+1,reach-9.5)}}   /* (l.rp: the old reach, which still sizes the junction's own clear zone) */   /* a kit intersection: traffic waits at its painted stop line */
     l.r=r;if(l.end===0)l.e.r0=r;else l.e.r1=r}
-  for(const e of EDGES){e.p0=0;e.p1=0}
-  for(const n of NODES){n.pr=0;
+  for(const e of ES){e.p0=0;e.p1=0}
+  for(const n of NS){n.pr=0;
     if(n.kind==="x"&&n.ctrl!=="minor"&&n.ctrl!=="merge"||n.kind==="corner")n.pr=Math.max(...n.legs.map(l=>l.rp??l.r))+1.5;
     if(n.ctrl==="merge"){for(const l of n.legs)if(!l.major){if(l.end===0)l.e.p0=l.r;else l.e.p1=l.r}}
     if(n.kind==="x"&&n.ctrl==="minor"){const mj=n.legs.find(l=>l.major);for(const l of n.legs)if(!l.major){const t=n.div?mAt(mj.e,mj.end===0?0:mj.e.L)/2:0;if(l.end===0)l.e.p0=t;else l.e.p1=t}
       if(!n.div)n.pr=Math.max(...n.legs.filter(l=>!l.major).map(l=>hw(l.e)))+3}
     if(n.kind==="xo"){const l=n.legs[0];n.xo={h:l.h,len:15,w:l.e.m+0.4}}}
   // signal timing: the busier road gets the longer green; Main St and the boulevards run a green wave
-  for(const n of NODES)if(n.ctrl==="signal"){const r0=Math.max(...n.legs.filter(l=>l.grp===0).map(l=>l.rank)),r1=Math.max(...n.legs.filter(l=>l.grp===1).map(l=>l.rank),0);
+  for(const n of NS)if(n.ctrl==="signal"){const r0=Math.max(...n.legs.filter(l=>l.grp===0).map(l=>l.rank)),r1=Math.max(...n.legs.filter(l=>l.grp===1).map(l=>l.rank),0);
     const big=Math.max(r0,r1)>=5;n.cyc={g:[r0>=r1?(big?30:22):(big?18:18),r1>r0?(big?30:22):(big?18:18)],Y:big?4.2:3.6,AR:big?2:1.5};
     if(r0===r1)n.cyc.g=[20,20];
     // protected left turns: where a phase has roads with two or more lanes each way, both directions get a leading green arrow (7 s, then 3 s yellow arrow) before their through green
@@ -4276,7 +4276,7 @@ function analyseNet(){
       if(n.cyc.L[l.grp]&&e.n>=2)l.ltl=true}   // no bay: the left lane on these approaches is a left-turn-only lane
     const C=n.cyc.g[0]+n.cyc.g[1]+2*(n.cyc.Y+n.cyc.AR)+n.cyc.L.reduce((a,v)=>a+(v?v+n.cyc.YL:0),0);n.cyc.C=C;n.cyc.off=((-(n.x+n.y)/(big?17:12))%C+C)%C}
   /* v38: a U-turn bay in the median before each Michigan-left crossover (up to 70 m plus a 20 m taper, ending 40 m from the light behind) */
-  for(const n of NODES)if(n.kind==="xo")for(const l of n.legs){const e=l.e;if(e.type!=="blvd"||e.m<8||e.ow||e.tp)continue;const dir=l.end===1?1:-1,sh=e.L<100,oth=(dir>0?e.a:e.b).legs.find(q=>q.e===e&&q.end===(dir>0?0:1)),back=sh?((oth&&oth.r)||10)+8:40,tap=sh?12:20,len=Math.min(70,e.L-(l.r||0)-tap-back);if(len<(sh?20:35))continue;   /* v38.1: downtown blocks are short: a shorter bay and taper, starting just past the light behind */
+  for(const n of NS)if(n.kind==="xo")for(const l of n.legs){const e=l.e;if(e.type!=="blvd"||e.m<8||e.ow||e.tp)continue;const dir=l.end===1?1:-1,sh=e.L<100,oth=(dir>0?e.a:e.b).legs.find(q=>q.e===e&&q.end===(dir>0?0:1)),back=sh?((oth&&oth.r)||10)+8:40,tap=sh?12:20,len=Math.min(70,e.L-(l.r||0)-tap-back);if(len<(sh?20:35))continue;   /* v38.1: downtown blocks are short: a shorter bay and taper, starting just past the light behind */
     e.bay=e.bay||{};e.bay[dir]=dir>0?{t0:e.L-(l.r||0)-len-tap,f0:e.L-(l.r||0)-len,len,tap}:{t0:(l.r||0)+len+tap,f0:(l.r||0)+len,len,tap};l.bay=true}
 }
 analyseNet();
@@ -5068,7 +5068,7 @@ function mkFrame(e,dir,p){const L=e.L,s=dir>0?p.u:L-p.u,sh=shiftOf(e,p.u),lo=loO
 function findFrame(px,py,psi,prev,zr){if(!isFinite(px)||!isFinite(py)){const e0=prev&&prev.e||EDGES[0],q=eAt(e0,e0.L/2);px=q.x;py=q.y}if(!isFinite(psi))psi=0;   // a broken position (NaN) never crashes the game
   let keep=null,best=null,bs=Infinity;const cand=gAt(GRID.e,px,py),Z=zr??(car.zb||0),anyZ=zr==="any";
   for(const e of cand){const p=eProj(e,px,py),a=Math.abs(p.t),r0=e.r0,r1=e.r1,cs=Math.cos(psi-p.h),al=Math.abs(cs);
-    if(!anyZ&&(e.ov||e.type==="xway")&&p.u>=0&&p.u<=e.L&&Math.abs((e.hz?ez(e,p.u):0)-Z)>3)continue;     // the road above (or below) you on a bridge
+    if(!anyZ&&(e.ov||e.type==="xway"||e.mpg)&&p.u>=0&&p.u<=e.L&&Math.abs((e.hz?ez(e,p.u):0)-Z)>(e.type==="mpgo"?6:3))continue;     // the road above (or below) you on a bridge
     const proper=p.u>=r0&&p.u<=e.L-r1&&a<=e.W+1.5, valid=p.u>=-r0-1&&p.u<=e.L+r1+1&&a<=e.W+3;
     if(prev&&e===prev.e&&valid){keep={e,p,cs,proper,al}}
     if(!proper&&!valid)continue;
@@ -7392,7 +7392,7 @@ const EW=[];{let a=0;for(const e of EDGES){a+=spW(e);EW.push(a)}}
 function laneIdx(c){return clamp(Math.round(c.offT/LANE)-loOf(c.e.n),0,c.e.n-1+(c.inBay?1:0))}
 /* v334: an AI car's heading can't snap: it turns at most a car-like rate per step (no more "drifting" or twitching where a junction path or a lane change
    bends sharply); big changes (a respawn, a spin-out) still apply at once */
-function carPose(c){const pw=c.wh;carPose0(c);if(pw===undefined||c.fixed||c.dyn||c.kind!=="ai"||c.stunned>0||c.slid||c.jn&&c.jn.mv&&c.jn.mv.t==="U"||c.uEnd>0&&(c.uEnd--,true))return;const d=wrapPi(c.wh-pw),ds=c.ppx!==undefined?Math.hypot(c.wx-c.ppx,c.wy-c.ppy):0;c.ppx=c.wx;c.ppy=c.wy;
+function carPose(c){const pw=c.wh;carPose0(c);if(MPG.net&&c.wx>5200&&!c.fixed&&!c.dyn)mpgPose(c);else if(c.mpgT){c.mpgT=c.mpP=c.mpR=undefined;c.wr=0}if(pw===undefined||c.fixed||c.dyn||c.kind!=="ai"||c.stunned>0||c.slid||c.jn&&c.jn.mv&&c.jn.mv.t==="U"||c.uEnd>0&&(c.uEnd--,true))return;const d=wrapPi(c.wh-pw),ds=c.ppx!==undefined?Math.hypot(c.wx-c.ppx,c.wy-c.ppy):0;c.ppx=c.wx;c.ppy=c.wy;
   /* revamp: the body turns into a new road the way a car does: its heading follows the path over about the car's own wheelbase (eased by the
      distance it has rolled), so the yaw builds up into a turn and unwinds out of it instead of switching at the junction line */
   if(Math.abs(d)<0.9&&ds<6){const k=Math.min(1,ds/1.6);c.wh=pw+d*k}}   /* (revamp: by distance only: a cap per frame made the lag grow at low frame rates and in tight turns, so cars slid round corners sideways) */
@@ -7407,7 +7407,7 @@ function splitLane(n,inL,pick,nl,cur){if(n.ctrl!=="merge")return undefined;const
   /* a wide split (three or more lanes into two roads of two or more): the middle lane(s) can go either way, like a real option lane */
   const opt=nl>=3&&pick.e.n>=2,lo=L?(opt?1:nl-1):0,hi=L?nl-1:(opt?nl-2:0);if(cur==null||!isFinite(cur))return L?nl-1:0;return clamp(Math.round(cur),lo,hi)}
 function planMove(c,prefer){const n=endNode(c.e,c.dir),inL=arrLeg(c.e,c.dir);c.mv=null;c.inBay=false;c.stopDone=false;c.stopT=0;c.waitT=0;c.goC=0;c.goYellow=false;c.runRed=undefined;c.needLane=null;if(!inL)return;
-  let ms=movesFrom(n,inL);if(RW.closed.size){const ok=ms.filter(m=>!RW.closed.has(m.e));if(ok.length)ms=ok}if(c.kind==="bike"){const all=ms;ms=ms.filter(m=>m.t!=="U"&&(BIKE_T.has(m.e.type)||m.e.type==="rbt")||m.e.type==="blvd"&&m.t==="S");if(!ms.length)ms=all.filter(m=>!/xway|ramp/.test(m.e.type))}/* cyclists ride round roundabouts and turning circles too, and turn back at a dead end */if(c.semi){const big=ms.filter(m=>SEMI.BIG.test(m.e.type)&&m.t!=="U");if(big.length)ms=big}if(!ms.length)return;let pick=prefer?ms.find(m=>m.t===prefer):null;if(!pick&&c.route){const Q=c.route,nk=c.e===Q.dest.e&&c.dir===Q.dest.dir&&c.s>Q.dest.s+3?Q.loop:Q.next.get(skey(c.e,c.dir));if(nk!=null)pick=ms.find(m=>skey(m.e,m.dir)===nk)||null}
+  let ms=movesFrom(n,inL);if(n.mpg&&c.kind!=="bike"){const ok=ms.filter(m=>!m.e.noAI);if(ok.length)ms=ok}if(RW.closed.size){const ok=ms.filter(m=>!RW.closed.has(m.e));if(ok.length)ms=ok}if(c.kind==="bike"){const all=ms;ms=ms.filter(m=>m.t!=="U"&&(BIKE_T.has(m.e.type)||m.e.type==="rbt")||m.e.type==="blvd"&&m.t==="S");if(!ms.length)ms=all.filter(m=>!/xway|ramp/.test(m.e.type))}/* cyclists ride round roundabouts and turning circles too, and turn back at a dead end */if(c.semi){const big=ms.filter(m=>SEMI.BIG.test(m.e.type)&&m.t!=="U");if(big.length)ms=big}if(!ms.length)return;let pick=prefer?ms.find(m=>m.t===prefer):null;if(!pick&&c.route){const Q=c.route,nk=c.e===Q.dest.e&&c.dir===Q.dest.dir&&c.s>Q.dest.s+3?Q.loop:Q.next.get(skey(c.e,c.dir));if(nk!=null)pick=ms.find(m=>skey(m.e,m.dir)===nk)||null}
   // a roundabout: go round at most a couple of exits, then take one (nobody does laps)
   if(n.rbt){if(!inL.major)c.rbN=0;else{c.rbN=(c.rbN||0)+1;if(!pick&&!c.route&&c.rbN>=3)pick=ms.find(m=>m.t==="R")||null}}
   /* v38: a driver on an unfamiliar route now and then misses the turn: they take another way and their route (a next-step map over every road) gets them back */
@@ -7436,7 +7436,7 @@ function nearEdges(maxD){if(Math.hypot(plX()-NEAR_E.x,plY()-NEAR_E.y)<150&&NEAR_
   for(const e of EDGES){const c=eAt(e,e.L/2);if(Math.hypot(c.x-plX(),c.y-plY())>maxD+e.L/2)continue;a+=spW(e);NEAR_E.E.push(e);NEAR_E.W.push(a)}return NEAR_E}
 function randomSpot(minD,maxD){const NE=W2?nearEdges(maxD):{E:EDGES,W:EW};if(!NE.E.length)return null;
   for(let k=0;k<80;k++){const x=rnd()*NE.W[NE.W.length-1];let a=0,b=NE.W.length-1;while(a<b){const m=(a+b)>>1;if(NE.W[m]<x)a=m+1;else b=m}const e=NE.E[a];
-    if(RW.closed.size&&RW.closed.has(e))continue;const dir=e.ow||rnd()<0.5?1:-1,s0=rStart(e,dir)+4,s1=e.L-rEnd(e,dir)-12;if(s1<=s0)continue;const s=s0+rnd()*(s1-s0),i=Math.floor(rnd()*e.n);
+    if(RW.closed.size&&RW.closed.has(e))continue;if(e.mpg&&(!MPG.spawn||e.noAI))continue;const dir=e.ow||rnd()<0.5?1:-1,s0=rStart(e,dir)+4,s1=e.L-rEnd(e,dir)-12;if(s1<=s0)continue;const s=s0+rnd()*(s1-s0),i=Math.floor(rnd()*e.n);
     const p=fpt(e,dir,s,laneOff(e,i)),d=Math.hypot(p[0]-plX(),p[1]-plY());if(d<minD||d>maxD)continue;if(!freeSpot(e,dir,s,i,30))continue;if(cars.some(o=>o.wx!==undefined&&(o.wx-p[0])**2+(o.wy-p[1])**2<196))continue;   /* v38: nobody (in a junction either) within 14 m */return {e,dir,s,i}}
   return null}
 function spawnTraffic(n){for(let k=0;k<n;k++){const p=poolSpot(60)||randomSpot(45,900);if(p&&!rwShut(p.e,p.dir,p.s,p.i))cars.push(newCar(p.e,p.dir,p.s,p.i))}st.trafficN=cars.filter(c=>c.kind==="ai").length}
@@ -7869,7 +7869,7 @@ function aiR(){const lb=G().label;return lb==="Ultra"||lb==="High"?650:lb==="Med
 function aiSeen(x,y,z){if(!CULL.pl||typeof TM!=="undefined"&&TM.det)return Math.hypot(x-plX(),y-plY())<60;return sphVis(x,(z||0)+1,-y,8,1e9)}
 /* v361: a lane the crossover work zone has closed (no traffic spawns into it) */
 function rwShut(e,dir,s,i){if(RW.wz)for(const W of RW.wz){if(W.e!==e)continue;if(W.t==="flagger"&&s>W.stop[dir]-15&&s<W.end[dir]+5)return true;if((W.t==="trench"||W.t==="bridge"||W.t==="pothole")&&dir===W.dir&&i===0&&s>(W.sw0||W.s0||W.s)-60&&s<(W.sw1||W.s1||W.s)+20)return true;if(W.t==="exitclose")return true}const Z=RW.xz;if(!Z||e!==Z.e)return false;if(dir===Z.dc)return i<e.n-1&&s>=Z.sA&&s<=Z.sEnd;return i>0&&s>=e.L-Z.sEnd-Z.Lm&&s<=e.L-Z.sA}
-function poolSpot(minD,ok){const R=aiR();for(let k=0;k<16;k++){const p=randomSpot(minD??140,R-40);if(!p)continue;if(ok&&!ok(p))continue;if(rwShut(p.e,p.dir,p.s,p.i))continue;{const cap=Math.max(2,Math.floor(/curb/.test(p.e.type)?p.e.L/50:p.e.L*Math.max(1,p.e.n)/(p.e.type==="aw"?45:/^(fwyc|xway)$/.test(p.e.type)?55:28)));let n=0;for(const c of cars)if(c.e===p.e&&c.kind==="ai")n++;if(n>=cap)continue;if(/^(fwyc|xway)$/.test(p.e.type)&&cars.some(c=>c.e===p.e&&c.dir===p.dir&&Math.abs(c.s-p.s)<(laneIdx(c)===p.i?60:14)))continue}   /* no more cars on one road than fit with room between them (the airport curbs fill up fast when it's the only road near you) */const q=fpt(p.e,p.dir,p.s,laneOff(p.e,p.i)),d=Math.hypot(q[0]-plX(),q[1]-plY());
+function poolSpot(minD,ok){const R=aiR();for(let k=0;k<16;k++){MPG.spawn=!ok;const p=randomSpot(minD??140,R-40);MPG.spawn=false;if(!p)continue;if(ok&&!ok(p))continue;if(rwShut(p.e,p.dir,p.s,p.i))continue;{const cap=Math.max(2,Math.floor(/curb/.test(p.e.type)?p.e.L/50:p.e.L*Math.max(1,p.e.n)/(p.e.type==="aw"?45:/^(fwyc|xway)$/.test(p.e.type)?55:28)));let n=0;for(const c of cars)if(c.e===p.e&&c.kind==="ai")n++;if(n>=cap)continue;if(/^(fwyc|xway)$/.test(p.e.type)&&cars.some(c=>c.e===p.e&&c.dir===p.dir&&Math.abs(c.s-p.s)<(laneIdx(c)===p.i?60:14)))continue}   /* no more cars on one road than fit with room between them (the airport curbs fill up fast when it's the only road near you) */const q=fpt(p.e,p.dir,p.s,laneOff(p.e,p.i)),d=Math.hypot(q[0]-plX(),q[1]-plY());
     if(d<R*0.8&&aiSeen(q[0],q[1],p.e.hz?ez(p.e,p.dir>0?p.s:p.e.L-p.s):0))continue;const ah=(q[0]-plX())*Math.cos(car.psi)+(q[1]-plY())*Math.sin(car.psi);if(ah<0&&k<10&&rnd()<0.55)continue;return p}return null}
 function poolKeep(c){return c.tmKeep||c.ub||c.robo||c.emv||c.bus||c.plow||c.transit||c.towing||c.errand||c.pullH||c.pullCop||c.pullTg||(typeof GIG!=="undefined"&&GIG.job&&GIG.job.towCar===c)}
 // AI cars get the same suspension as the cars you drive: the suspension of their own model (passive coils, adaptive, magnetic or air),
@@ -9332,7 +9332,7 @@ function rwInto(ex,ey){for(const z of RW.zones){if((z.x-ex)**2+(z.y-ey)**2>350*3
   const M=me();if(M&&M.e&&RW.closed.has(M.e)&&!RW.warned.has(M.e)){RW.warned.add(M.e);toast("🚧 Road closed ahead · detour: turn round or take the next street")}}
 const EV_MUL={off:0,rare:0.45,normal:1,often:2.2};
 function evStatic(kind,e,dir,s,off,o){const c=Object.assign({kind,e,dir,s,off,offT:off,v:0,v0:0,vf:1,spin:0,sig:0,head:0,jn:null,idle:0,paint:TRAFFIC_PAINTS[Math.floor(rnd()*TRAFFIC_PAINTS.length)]},o||{});carPose(c);cars.push(c);return c}
-function startEvent(type){const M=me();let made=null;if(st.aiWreck===false&&(type==="crash"||type==="aicrash"))return null;
+function startEvent(type){if(MPG.net&&mpgIn(car.px,car.py)&&type!=="deer"&&type!=="hardbrake")return null;const M=me();let made=null;if(st.aiWreck===false&&(type==="crash"||type==="aicrash"))return null;
   const fits=(A,need2)=>A&&A.s>rStart(A.e,A.dir)+20&&A.s<A.e.L-rEnd(A.e,A.dir)-60&&(!need2||A.e.n>=2)&&!(RW.xz&&A.e===RW.xz.e);   /* not on the freeway that has the crossover (it would block the only lane left) */
   if(type==="crash"){const A=aheadOnRoad(M,280+rnd()*260);if(!fits(A,true))return null;const lo=loOf(A.e.n),ln=(lo+(rnd()<0.5?0:1))*LANE;
     const a=evStatic("wreck",A.e,A.dir,A.s,ln,{haz:true,head:0.4}),b=evStatic("wreck",A.e,A.dir,A.s+5.6,ln+0.7,{haz:true,head:-0.6});
@@ -9365,7 +9365,7 @@ function jamMul(c){if(c.sbT>0||c.tStop>0||c.sbHold||c.pullH)return 0.002;   // a
   if(EV.crz&&EV.crz.length&&!c.emv){for(const v of EV.crz){const d=Math.hypot(c.wx-v.x,c.wy-v.y);if(d<220){const fw=c.e.type==="xway";return Math.min(1,(fw?0.38:0.62)+(1-(fw?0.38:0.62))*Math.max(0,d-60)/160)*jamMul0(c)}}}
   return jamMul0(c)*(NX.az.length?nxAIMul(c):1)}
 function jamMul0(c){  if(!JAM.zones.length||c.e.type!=="xway")return 1;for(const z of JAM.zones)if(z.e===c.e&&z.dir===c.dir&&c.s>z.s0-60&&c.s<z.s1){const k=c.s<z.s0?(z.s0-c.s)/60:c.s>z.s1-80?(c.s-(z.s1-80))/80:0;return z.m+(1-z.m)*clamp(k,0,1)}return 1}
-function trafTOD(dt){try{jamTick(TOD.t>0?0:2.5)}catch(e){}TOD.t-=dt;if(TOD.t>0||!st.started||mpGuest())return;TOD.t=2.5;const M_=me(),onFw=M_&&M_.e&&(M_.e.type==="xway"||M_.e.type==="ramp"),want=(typeof tmWant==="function"&&tmWant()!=null?tmWant():Math.round(G().traffic*todMul()*(onFw?1.4:1)*brainTrafMul(onFw)))+(TOD.add||0),ai=cars.filter(c=>c.kind==="ai");   // cars you added stay on top of the normal amount
+function trafTOD(dt){try{jamTick(TOD.t>0?0:2.5)}catch(e){}TOD.t-=dt;if(TOD.t>0||!st.started||mpGuest())return;TOD.t=2.5;const M_=me(),onFw=M_&&M_.e&&(M_.e.type==="xway"||M_.e.type==="ramp");let want=(typeof tmWant==="function"&&tmWant()!=null?tmWant():Math.round(G().traffic*todMul()*(onFw?1.4:1)*brainTrafMul(onFw)))+(TOD.add||0),ai=cars.filter(c=>c.kind==="ai");if(MPG.net&&mpgIn(car.px,car.py))want=Math.min(want,Math.max(3,Math.round(8*Math.min(1,todMul())))+(TOD.add||0));   /* a little traffic on the proving ground: other test cars */   // cars you added stay on top of the normal amount
   if(ai.length<want){for(let k=0;k<Math.min(3,want-ai.length);k++){const p=poolSpot(160);if(p)cars.push(newCar(p.e,p.dir,p.s,p.i))}}
   else if(ai.length>want+2){let n=Math.min(3,ai.length-want);for(const c of ai){if(n<=0)break;const d=Math.hypot(c.wx-car.px,c.wy-car.py),ahead=(c.wx-car.px)*Math.cos(car.psi)+(c.wy-car.py)*Math.sin(car.psi);if(!poolKeep(c)&&!aiSeen(c.wx,c.wy,c.wz)&&(d>300||d>140&&ahead<0)){const k=cars.indexOf(c);if(k>=0){cars.splice(k,1);n--}}}}
   st.trafficN=cars.filter(c=>c.kind==="ai").length}
@@ -10218,7 +10218,7 @@ function navBuild(f,opt){let loop;const TF=NAV.tf||null;
   {const n=endNode(f.e,f.dir),L=arrLeg(f.e,f.dir);let best=Infinity;if(L)for(const m of movesFrom(n,L)){const k=skey(m.e,m.dir),c=(dist.get(k)??Infinity)+({S:0,R:6,L:12,U:18}[m.t]);if(k!==tgt&&c<best){best=c;loop=k}}}
   return {next,dist,loop,dest:{e:f.e,dir:f.dir,s:f.s}}}
 function navTo(place){if(!place){NAV.routes=null;NAV.fast=null;if($("navAlt"))$("navAlt").hidden=true;NAV.dest=null;NAV.next=new Map();NAV.loop=undefined;NAV.g=null;NAV.said={};NAV.expect=undefined;$("u2nav")&&($("u2nav").hidden=true);document.body.classList.remove("navon");return}
-  if(MPG.on&&mpgRdE()&&mpgIn(place.x,place.y)){if(mpgIn(car.px,car.py)){toast("You're on the proving ground: follow its own roads on the map");return}const e=mpgRdE(),q=eAt(e,e.L-25);place=Object.assign({},place,{x:q.x,y:q.y,h:q.h,name:"Proving ground entrance",fr:null});delete place.fr}
+  if(MPG.on&&mpgRdE()&&mpgIn(place.x,place.y)){if(!MPG.net){const e=mpgRdE(),q=eAt(e,e.L-25);place=Object.assign({},place,{x:q.x,y:q.y,h:q.h,name:"Proving ground entrance",fr:null});delete place.fr}}
   NAV.place=place;const f=place.fr||(/service plaza/i.test(place.name||"")&&PAD.e?{e:PAD.e,dir:PAD.dir,s:Math.max(5,PAD.s0-25),side:"right"}:null)||navSnap(place)||findFrame(place.x,place.y,place.h,null);NAV.dest={e:f.e,dir:f.dir,s:f.s,name:place.name,side:f.side||null};NAV.name=place.name;NAV.said={};NAV.expect=undefined;
   // fastest route from every road and direction, by Dijkstra over (road, direction) states on the reversed graph:
   // cost = time to drive the next road at its limit + a cost for the turn + a cost for a signal or all-way stop
@@ -14322,7 +14322,7 @@ function assist(dt){
   {const zs=M.e&&M.e.sch&&schoolOn();if(zs){if(!sys.schOn){sys.schOn=true;sys.schPrev=sys.limit;carMsg("🏫 School zone: 20 mph while the lights flash")}sys.limit=20}else if(!zs&&sys.schOn){sys.schOn=false;sys.limit=sys.schPrev||M.e.lim||sys.limit}}
   if(M.e!==sys.limE){sys.limE=M.e;sys.limET=0}else if(sys.limET<99){sys.limET+=dt;if(sys.limET>2){sys.limET=99;if(M.e.lim&&(!sys.limitS||sys.limitS.e!==M.e)&&M.off<M.lEdge+1&&sys.limit!==M.e.lim){sys.limit=M.e.lim}}}
   /* v351: speed assist moves the cruise set speed on every limit change, wherever it comes from (a sign, the map data, a work zone or a school zone) */
-  if(MPG.on&&mpgIn(car.px,car.py))sys.limit=0;   /* no speed limits on the proving ground */
+  if(MPG.on&&mpgIn(car.px,car.py))sys.limit=mpgLim(M);   /* no speed limits on the proving ground, but for its few signs */
   if(sys.limit&&sys.limit!==sys.isaLim){const prev=sys.isaLim;sys.isaLim=sys.limit;if(prev&&st.isa&&(st.acc||st.pilot)&&!sys.fsdActive){const tg=sys.limit+(st.isaOff||0);st.accSet=tg/2.23694;toast(`Speed limit ${sys.limit} mph · cruise set to ${tg}`);try{bChime("info")}catch(e){}}}
   {const lim=sys.limit?sys.limit/2.23694:99,over=sp>lim+2.2;if(over&&!sys.over)beep(1500,.08,"sine",.15);sys.over=over}
   // ---- auto high beam: high whenever it is dark, you are above ~25 mph and nobody would be dazzled (matrix keeps it on and shades them)
@@ -14445,7 +14445,9 @@ function assist(dt){
       if(sys.stopSign&&!sys.ssGo&&sys.stopSign.d>-1&&sys.stopSign.d-1.2<g2){g2=Math.max(0.05,sys.stopSign.d-1.2);vL=0;if(sp<0.25)sys.accBrk=Math.max(sys.accBrk,0.35)}
       const ss=(st.accClose?2.2:3)+Math.max(0,sp*Tg+sp*(sp-vL)/(2*Math.sqrt(1.6*(st.accClose?3.6:3)))); const vSet=Math.min(st.accSet,curveV(M.s+sp*1.5)); const a=1.6*(1-Math.pow(Math.max(sp,0)/vSet,4)-Math.pow(ss/Math.max(g2,0.1),2));
       const aDes=clamp(a,-6,2.0); sys.accState=lead&&g2<120?"following":"set";
-      if(aDes>=0)sys.accThr=clamp(0.08+aDes*0.18+(st.accSet-sp)*0.02,0,0.8);else sys.accBrk=clamp(-aDes/10,0,0.7);
+      /* the rest of the way to the set speed: without this it settled 10-15 mph under it at highway speed, where the drag used up all the throttle it gave */
+      {const er=vSet-sp,free=sys.accState==="set"&&sp>3;if(sys.accIs!==st.accSet){sys.accIs=st.accSet;sys.accI=Math.min(sys.accI||0,0.25)}sys.accI=clamp((sys.accI||0)+(free?clamp(er,-3,2)*0.035*dt:-0.15*dt),0,0.55);if(er<-0.4)sys.accI=Math.max(0,sys.accI-0.2*dt)}
+      if(aDes>=0||sys.accState==="set"&&vSet-sp>-0.5&&sys.accI>0)sys.accThr=clamp(0.08+Math.max(0,aDes)*0.18+(st.accSet-sp)*0.02+sys.accI,0,0.8);else sys.accBrk=clamp(-aDes/10,0,0.7);
       /* v40 stop & go as each brand does it: Toyota, Hyundai/Kia, Ford, Subaru, Mazda, Volvo move off by themselves if the car ahead goes within about 3 s
          (Stellantis 2 s, Nissan 30 s on newer cars, Mercedes/BMW/Porsche 30 s); stopped longer, it holds until you tap the accelerator (or RES).
          Honda's Low-Speed Follow always waits for you; Tesla, Super Cruise, Rivian and Lucid always go by themselves. */
@@ -14453,7 +14455,7 @@ function assist(dt){
       if(sys.accResHold){if(inp.thr>0.06||inp.thrT>0.06||sys.accRES){sys.accResHold=false;sys.accRES=false;sys.accStopT=0;sys.accResMsg=false}
         else{sys.accThr=0;sys.accBrk=Math.max(sys.accBrk,0.35);sys.accState="stopped";if(lead&&lead.v>1&&gap>4&&!sys.accResMsg){sys.accResMsg=true;tick(1);carMsg("Traffic is moving: tap the accelerator or press RES to go")}}}}
   }
-  if(!st.acc){sys.accResHold=false;sys.accStopT=0}
+  if(!st.acc){sys.accI=0;sys.accResHold=false;sys.accStopT=0}
   if(sys.nagStop){sys.accThr=0;sys.accBrk=Math.max(sys.accBrk,Math.abs(car.vx)>9?0.2:0.26);sys.accState="stopping"}
   if(sys.nagTap>0)sys.accBrk=Math.max(sys.accBrk,0.32);
   if(sys.pdaB&&!st.acc)sys.accBrk=Math.max(sys.accBrk,sys.pdaB);
@@ -16795,7 +16797,7 @@ function spawnParked(){parked=[];const K=PARK;let i=0;
      for(let i=-1;i<=1&&!hitP;i++)for(let j=-1;j<=1&&!hitP;j++){const L=G.get(key(p.wx,p.wy)+i*100003+j);if(L)for(const q of L){if(Math.abs((q.wz||0)-(p.wz||0))>1.2||Math.hypot(q.wx-p.wx,q.wy-p.wy)>6)continue;const H=obbSAT(p.wx,p.wy,p.wh,hl,hw,q.wx,q.wy,q.wh,(q.len||CARLEN)/2-0.12,(q.wid||1.9)/2-0.08);if(H&&H.n){hitP=true;break}}}
      if(hitP){drop++;continue}keep.push(p);const k=key(p.wx,p.wy);let L=G.get(k);if(!L)G.set(k,L=[]);L.push(p)}
    parked=keep;if(drop)console.log("parked overlaps removed:",drop)}}
-buildWorld();spawnParked();
+buildWorld();spawnParked();setTimeout(()=>{try{mpgGraph()}catch(e){console.error("proving ground roads",e)}},0);
 // load the 3D accessories ahead of time, one at a time while nothing else is happening, so fitting a roof rack (or a
 // box, kayak or bikes) never stalls a frame while you drive
 setTimeout(()=>{const L=["Roof_Rack","Roof_Box","Tow_Hitch","Rear_Bike_Rack","Kayak","Bicycle","Window_Deflectors","Hood_Deflector"];let i=0;const step=()=>{if(i>=L.length)return;accGet(L[i++]);(window.requestIdleCallback||setTimeout)(step,{timeout:1500})};step()},6000);
@@ -25468,7 +25470,7 @@ function mpgWork(ms){const t0=performance.now();for(const t of MPG.tiles.values(
     for(const o of t.co)collAdd(o);t.d=null;t.q=null;t.busy=false;t.ok=true;if(performance.now()-t0>ms)return}}
 function mpgFree(m){for(const b of [m.p,m.n,m.i,m.cb])if(b)gl.deleteBuffer(b)}
 function mpgDrop(k){const t=MPG.tiles.get(k);MPG.tiles.delete(k);if(!t)return;for(const mi in t.m||{})t.m[mi].forEach(mpgFree);for(const o of t.co||[])collDel(o)}
-function mpgColl(){if(!MPG.on)return;for(const o of MPG.fence||[])collAdd(o);for(const o of MPG.rtc||[])collAdd(o);for(const t of MPG.tiles.values())for(const o of t.co||[])collAdd(o)}   /* after collReset */
+function mpgColl(){if(!MPG.on)return;for(const o of MPG.fence||[])collAdd(o);for(const o of MPG.rtc||[])collAdd(o);for(const o of MPG.stopC||[])collAdd(o);for(const t of MPG.tiles.values())for(const o of t.co||[])collAdd(o)}   /* after collReset */
 function mpgR(){const g=G().ddK||1;return g>=1?760:g>=0.8?620:460}
 function mpgTick(){if(!MPG.on)return;if(!MPG.mapOn&&st.started)mpgMap();const x=plX(),y=plY(),d=Math.max(Math.abs(x-MPG.cx)-2700,Math.abs(y-MPG.cy)-1800);MPG.near=d<1300;
   if(!MPG.near){if(d>2500&&MPG.tiles.size)for(const k of [...MPG.tiles.keys()])mpgDrop(k);return}
@@ -25501,8 +25503,39 @@ function mpgDraw(night){if(!MPG.on)return;try{mpgTick()}catch(e){console.error(e
           const sp=m.m>0.5?0.5:0.05+(1-m.r)*0.5,sh=10+(1-m.r)*90;if(U.uWetT)gl.uniform1f(U.uWetT,/^(oval|straight|road|handling|plain|slab|asphalt)$/.test(m.n)?1:0);
           if(land)mat([1,1,1],null,0.03,8,1,1);else if(m.n==="lake"){if(U.uT)gl.uniform1f(U.uT,(performance.now()/1000)%3600);mat([0.05,0.11,0.13],null,1.4,90,1,st.surface==="snow"?0:11)}else if(tx){gl.bindTexture(gl.TEXTURE_2D,tx.t);if(m.sg)mat(m.f,night&&!st.headless?[0.55,0,0]:[0.04,0,0],0.25,24,1,6);else mat(m.f,null,m.a?0.02:sp,sh,1,m.a?7:6)}else mat(m.v?[1,1,1]:m.f,night&&m.n==="glass"?[0.5,0.42,0.28]:null,sp,sh)}
         draw(c)}if(m.t>=0&&m.n!=="lake"&&!(MPG.tex[m.t]&&MPG.tex[m.t].t))break}}
-  gl.polygonOffset(0,0);if(U.uWetT)gl.uniform1f(U.uWetT,0);if(!CULL.sec&&MPG.fenceM){gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);mat([0.2,0.21,0.21],null,0.1,10,0.45);draw(MPG.fenceM);gl.depthMask(true);gl.disable(gl.BLEND)}
+  gl.polygonOffset(0,0);if(U.uWetT)gl.uniform1f(U.uWetT,0);if(MPG.surf&&MPG.tiles.size)mpgStops();if(Array.isArray(MPG.stopM)){mat([1,1,1],null,0.3,30,1,0);draw(MPG.stopM[0]);gl.bindTexture(gl.TEXTURE_2D,MPG.stopT);mat([1,1,1],night?[0.55,0,0]:[0.04,0,0],0.25,24,1,6);draw(MPG.stopM[1])}
+  if(!CULL.sec&&MPG.fenceM){gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);mat([0.2,0.21,0.21],null,0.1,10,0.45);draw(MPG.fenceM);gl.depthMask(true);gl.disable(gl.BLEND)}
   if(!po)gl.disable(gl.POLYGON_OFFSET_FILL);if(aC>=0){gl.disableVertexAttribArray(aC);gl.vertexAttrib3f(aC,1,1,1);bind.col=false}if(cf)gl.enable(gl.CULL_FACE)}
+/* the proving ground's own roads as lanes the game can use (src/mpg_net.json, made by tools/mpg_net.py from the package's centre lines): lane keeping,
+   hands-free, navigation, stop signs and traffic all read EDGES. Added after the county is built, so nothing in the county's scenery, signs or parking changes */
+const MPG_NET=/*MPG_NET*/null;
+Object.assign(RT,{mpgo:{n:5,m:-5*LANE,shR:0.2,shL:0.2,lim:75,z:"h",rank:9,col:"h",edgeL:true,label:"Banked oval",ow:true,site:true},mpgs:{n:1,m:2,shR:0.5,lim:60,z:"h",rank:8,col:"h",edgeL:true,cl:"dy",label:"Straight",site:true},
+  mpgr:{n:1,m:0,shR:0.3,lim:35,z:"r",rank:3,col:"h",edgeL:true,cl:"dy",label:"Test road",site:true},mpgd:{n:1,m:0,shR:0.3,lim:30,z:"r",rank:1,col:"d",dirt:true,label:"Gravel test road",site:true}});
+function mpgGraph(){if(!MPG.on||!MPG_NET||!mpgRdE()||/[?&]mpgnet=0/.test(location.search))return;const E0=EDGES.length,ND=MPG_NET.n.map(q=>{const n=N(q[0],q[1],{zs:q[2]});n.ctrl=null;n.mpg=1;return n}),ES=[];
+  for(const [type,name,a,b,lim,m,rank,noAI,p,z] of MPG_NET.e){const pts=[];for(let i=0;i<p.length;i+=2)pts.push([p[i],p[i+1]]);pts[0]=[ND[a].x,ND[a].y];pts[pts.length-1]=[ND[b].x,ND[b].y];
+    const o={site:1,mpg:1,lim,rank,noAI};if(type==="mpgr"||type==="mpgd"||type==="mpgs")o.m=m;const e=E(type,name,pts,o);e.hz=true;e.kitZ=1;e.p0=e.p1=0;const zp=[];for(let u=0;u<=e.L+4;u+=4){const f=Math.min(1,u/e.L)*(z.length-1),i=Math.min(z.length-2,Math.floor(f));zp.push((z[i]+(z[i+1]-z[i])*(f-i))/100)}e.zp=zp;ES.push(e)}
+  const NS=[...new Set([...ND,MPG.rdE.b])];analyseNet(NS,ES);for(const n of NS)n.z=n.zs;
+  for(const e of ES){const r=e.W+6;for(let u=-4;u<=e.L+4;u+=8){const p=eAt(e,u);gAdd(GRID.e,p.x,p.y,r,e)}}
+  EW.length=0;{let a=0;for(const e of EDGES){a+=e.mpg?0:spW(e);EW.push(a)}}NEAR_E.d=0;
+  for(const [x,y,h,mph] of MPG_NET.s){let be=null,bd=14,bp=null;for(const e of ES){const q=eProj(e,x,y);if(q.u>0&&q.u<e.L&&q.d<bd&&Math.abs(Math.cos(q.h-h))>0.7){bd=q.d;be=e;bp=q}}if(be){const dir=Math.cos(bp.h-h)>0?1:-1;SIGNS.push({e:be,dir,s:dir>0?bp.u:be.L-bp.u,mph,mpg:1})}}
+  MPG.net={E:ES,N:NS}}
+/* the limit from the last speed sign you passed on this road; most of the site has none */
+function mpgLim(M){let b=0,bs=-1;for(const g of SIGNS)if(g.mpg&&g.e===M.e&&g.dir===M.dir&&g.s<=M.s&&g.s>bs){bs=g.s;b=g.mph}return b}
+/* a traffic car on the site stands on the real surface: the oval's banking, a crest, a dip */
+function mpgPose(c){const e=c.jn?c.jn.mv.e:c.e;if(!e||!e.mpg&&!(c.jn&&c.e&&c.e.mpg)||!MPG.surf||Math.abs(c.wx-car.px)>420||Math.abs(c.wy-car.py)>420)return;const G=GREF,z=(c.wz||0),up=e.type==="mpgo"||c.e.type==="mpgo"?5.6:0.6,L=1.5,ca=Math.cos(c.wh),sa=Math.sin(c.wh);GREF=z+up;const g=groundAt(c.wx,c.wy).h;
+  if(isFinite(g)&&Math.abs(g-z)<7){GREF=g+0.5;const f=groundAt(c.wx+ca*L,c.wy+sa*L).h,r=groundAt(c.wx-ca*L,c.wy-sa*L).h,l=groundAt(c.wx-sa*0.8,c.wy+ca*0.8).h,q=groundAt(c.wx+sa*0.8,c.wy-ca*0.8).h,k=c.mpgT===undefined?1:0.35;c.mpgT=1;c.wz=g;const wp=clamp(Math.atan((f-r)/(2*L)),-0.5,0.5),wr=clamp(Math.atan((l-q)/1.6),-0.65,0.65)*MPG_ROLL;c.wp=(c.mpP??wp)+(wp-(c.mpP??wp))*k;c.wr=(c.mpR??wr)+(wr-(c.mpR??wr))*k;c.mpP=c.wp;c.mpR=c.wr}GREF=G}
+const MPG_ROLL=-1;
+/* stop signs where a road gives way: the package has none, so these are the game's own */
+function mpgStops(){if(MPG.stopM||!MPG.net||!MPG.site)return;const P=[],N_=[],C=[],I=[],Q=[],Qn=[],Qi=[];MPG.stopC=[];
+  for(const n of MPG.net.N){if(n.kind!=="x"||n.ctrl!=="minor"&&n.ctrl!=="allstop")continue;for(const l of n.legs){if(!l.e.mpg||l.e.ow||n.ctrl==="minor"&&l.major||l.e.L<40)continue;const e=l.e,dir=l.end===1?1:-1,s=e.L-rEnd(e,dir)-0.5,p=fpt(e,dir,s,-(e.W-Math.abs(shiftOf(e)))-1.5);
+      GREF=(n.z||0)+3;const g=groundAt(p[0],p[1]);if(g.mpg!==undefined&&g.kind==="road")continue;const z=g.h,h=p[2],fx=Math.cos(h),fy=Math.sin(h),v=P.length/3,w=0.04;
+      for(const [a,b] of [[-w,-w],[w,-w],[w,w],[-w,w]])for(const zz of [z-0.4,z+2.75]){P.push(p[0]+a,zz,-(p[1]+b));N_.push(a/w*0.7,0,-b/w*0.7);C.push(0.42,0.44,0.45)}for(let k=0;k<4;k++){const a=v+k*2,b=v+((k+1)%4)*2;I.push(a,b,a+1,b,b+1,a+1)}
+      const R=0.38/Math.cos(Math.PI/8),cz=z+2.35,ox=p[0]-fx*0.07,oy=p[1]-fy*0.07,k0=Q.length/3;MPG.stopUV=MPG.stopUV||[];for(let k=0;k<8;k++){const A=Math.PI/8+k*Math.PI/4,r=Math.cos(A)*R,u=Math.sin(A)*R;Q.push(ox+fy*r,cz+u,-(oy-fx*r));Qn.push(-fx,0,fy);MPG.stopUV.push(0.5+r/0.76,0.5-u/0.76,0)}for(let k=1;k<7;k++)Qi.push(k0,k0+k,k0+k+1);
+      const o={t:"c",x:p[0],y:p[1],r:0.06,z0:z-0.5,z1:z+2.8,what:"a stop sign"};MPG.stopC.push(o);collAdd(o)}}
+  GREF=car.zb||0;MPG.stopN=MPG.stopC.length;if(!MPG.stopN){MPG.stopM=1;return}
+  const cv=document.createElement("canvas");cv.width=cv.height=256;const g=cv.getContext("2d"),oct=(r,c)=>{g.fillStyle=c;g.beginPath();for(let i=0;i<8;i++){const a=Math.PI/8+i*Math.PI/4;g.lineTo(128+Math.cos(a)*r,128+Math.sin(a)*r)}g.closePath();g.fill()};g.fillStyle="#fff";g.fillRect(0,0,256,256);oct(128/Math.cos(Math.PI/8)*0.93,"#8d0a10");g.fillStyle="#fff";g.font="800 82px Overpass,Arial Narrow,Arial,sans-serif";g.textAlign="center";g.textBaseline="middle";g.fillText("STOP",128,134,212);
+  const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,cv);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);MPG.stopT=t;
+  MPG.stopUV[2]=-1e-6;MPG.stopM=[upload(new Float32Array(P),new Float32Array(N_),new Uint16Array(I),new Float32Array(C)),upload(new Float32Array(Q),new Float32Array(Qn),new Uint16Array(Qi),new Float32Array(MPG.stopUV))]}
 function siteDraw(night){siteTick();const cf=gl.isEnabled(gl.CULL_FACE),po=gl.isEnabled(gl.POLYGON_OFFSET_FILL);let any=false;
   for(const S of SITES){if(!S.m)continue;if(!any){any=true;gl.disable(gl.CULL_FACE);gl.uniformMatrix4fv(U.uM,false,M4.id());gl.activeTexture(gl.TEXTURE0);gl.disable(gl.POLYGON_OFFSET_FILL)}
     for(const G_ of S.m){const M=G_.m,tx=M.t>=0?S.tex[M.t]:null;if(M.t>=0&&!(tx&&tx.t))continue;const glass=M.a==="BLEND"&&M.t<0,lit=M.e&&Math.max(...M.e)>0.3;
