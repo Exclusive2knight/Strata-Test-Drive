@@ -4848,8 +4848,10 @@ if(W2){const dx=6350,dy=2555;Object.assign(TC,{x0:TC.x0+dx,x1:TC.x1+dx,y0:TC.y0+
 /* revamp: the kit world puts it where the layout says (KITMAP.tc: its south-west corner), the driveway running west along the same line to the county road */
 if(KITW&&KITMAP&&KITMAP.tc){const dx=KITMAP.tc.x0-TC.x0,dy=KITMAP.tc.y0-TC.y0;Object.assign(TC,{x0:TC.x0+dx,x1:TC.x1+dx,y0:TC.y0+dy,y1:TC.y1+dy});for(let i=0;i<TCL.length;i++)TCL[i]+=dx;
   for(const S of TCS){S[1]+=dy;S[2]+=dy}TC_SKID.x+=dx;TC_SKID.y+=dy;const yc=TC.y0+237;let x=TC.x0;while(x>TC.x0-900&&roadDist(x,yc,1)>0.5)x-=0.5;TC.dw=[x-1,TC.x0,yc-8,yc+8]}
-// the proving ground is closed for now (the owner has new plans for it): the whole course is moved far outside the world, so the hills there are plain ground again
-const TC_OFF=false,SL_FW=true;let RAIL_M=0;if(TC_OFF){const k=2e5;TC.x0+=k;TC.x1+=k;TC.dw=[TC.dw[0]+k,TC.dw[1]+k,TC.dw[2],TC.dw[3]];for(let i=0;i<TCL.length;i++)TCL[i]+=k;TC_SKID.x+=k}
+/* taking the proving ground out: set TC_OLD to false (or open the game with ?pg=0 to try it). The whole course, its pad, signs, driveway, map entry and
+   start point go, the land there is plain ground again, and the certified scale moves to the county weigh station. It stays in until the owner's new
+   proving ground (modelled on Ford's Michigan Proving Ground, about 4.9 x 3.2 km) is ready: docs/PROVING_GROUND.md */
+const TC_OLD=true,TC_OFF=!TC_OLD||/[?&]pg=0/.test(location.search),SL_FW=true;let RAIL_M=0;if(TC_OFF){const k=2e5;TC.x0+=k;TC.x1+=k;TC.dw=[TC.dw[0]+k,TC.dw[1]+k,TC.dw[2],TC.dw[3]];for(let i=0;i<TCL.length;i++)TCL[i]+=k;TC_SKID.x+=k}
 const inTC=(x,y,m=0)=>x>TC.x0-m&&x<TC.x1+m&&y>TC.y0-m&&y<TC.y1+m||x>TC.dw[0]-m&&x<TC.dw[1]+m&&y>TC.dw[2]-m&&y<TC.dw[3]+m;
 /* the land round the course is graded flat to the pad, easing back to the hills over 120 m */
 var TC_READY=false;   /* (the land is only graded once the course exists: terrain is asked for earlier, while the world is laid out) */
@@ -15737,7 +15739,7 @@ function orNoTree(x,y){if(!inOR(x,y,4))return false;if(orTrailD(x,y)[0]<10||orBo
 // on the trail: say which obstacle is coming up
 function orTick(){if(st.walk||!ORP.ready||!inOR(car.px,car.py))return;const T=orTrailD(car.px,car.py);if(T[0]>6)return;for(const z of ORP.zones){if(z.seg!==T[2])continue;if(ORP.said!==z.name){ORP.said=z.name;toast(`🪨 ${z.name} · ${z.d}`)}return}}
 
-function tcMesh(){const collAdd=o=>{COLL_KEEP.push(o);collAddRaw(o)};COLL_KEEP.length=0;const M_=()=>({P:[],N:[],I:[]}),out={conc:M_(),sec:M_(),asph:M_(),cob:M_(),grav:M_(),paint:M_(),dark:M_(),board:M_(),post:M_(),rail:M_(),rock:M_(),mud:M_(),snow:M_(),sand:M_()};TC_SIGNS.length=0;
+function tcMesh(){if(TC_OFF){COLL_KEEP.length=0;return null}const collAdd=o=>{COLL_KEEP.push(o);collAddRaw(o)};COLL_KEEP.length=0;const M_=()=>({P:[],N:[],I:[]}),out={conc:M_(),sec:M_(),asph:M_(),cob:M_(),grav:M_(),paint:M_(),dark:M_(),board:M_(),post:M_(),rail:M_(),rock:M_(),mud:M_(),snow:M_(),sand:M_()};TC_SIGNS.length=0;
   const hmap=(B,x0,x1,y0,y1,dx,dy,lift)=>{const nx=Math.max(1,Math.round((x1-x0)/dx)),ny=Math.max(1,Math.round((y1-y0)/dy)),k0=B.P.length/3,H=(x,y)=>tcH(x,y).h+lift;
     for(let j=0;j<=ny;j++)for(let i=0;i<=nx;i++){const x=x0+(x1-x0)*i/nx,y=y0+(y1-y0)*j/ny,h=H(x,y),hx=H(x+0.05,y)-H(x-0.05,y),hy=H(x,y+0.05)-H(x,y-0.05);B.P.push(x,h,-y);B.N.push(...norm([-hx/0.1,1,hy/0.1]))}
     for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const a=k0+j*(nx+1)+i;B.I.push(a,a+1,a+nx+2,a,a+nx+2,a+nx+1)}};
@@ -22414,7 +22416,7 @@ function render(dt){
   gl.uniformMatrix4fv(U.uM,false,M4.id());   /* road-work props above leave their own matrix set: without this the town plate got drawn moved out over the fields (the grey patches) */
   gl.polygonOffset(7,7);mat([0.33,0.33,0.32],null,0.05,10,1,2);draw(SCN.plate);
   if(SCN.tc){const T_=SCN.tc;mat([0.42,0.42,0.4],null,0.05,10,1,2);draw(T_.conc);mat([0.55,0.5,0.43],null,0.08,12,1,2);draw(T_.sec);mat([0.09,0.09,0.095],null,0.2,30,1,2);draw(T_.asph);mat([0.33,0.29,0.25],null,0.1,10,1,2);draw(T_.cob);mat([0.36,0.3,0.22],null,0.05,8,1,1);draw(T_.grav);mat([0.40,0.38,0.35],null,0.1,10,1,2);draw(T_.rock);mat([0.20,0.14,0.09],null,0.25,30,1,1);draw(T_.mud);mat([0.92,0.94,0.97],null,0.2,20,1,2);draw(T_.snow);mat([0.76,0.66,0.47],null,0.03,6,1,1);draw(T_.sand);
-    mat([0.85,0.7,0.1],null,0.2,20);draw(T_.paint);mat([0.95,0.38,0.05],null,0.2,20);draw(T_.dark);mat([0.55,0.55,0.55],null,0.3,20);draw(T_.post);mat([0.1,0.35,0.75],null,0.2,20);draw(T_.board);if(T_.rail){mat([0.62,0.64,0.66],null,0.6,40);draw(T_.rail)}try{orDraw()}catch(e){}tcSignsDraw()}
+    mat([0.85,0.7,0.1],null,0.2,20);draw(T_.paint);mat([0.95,0.38,0.05],null,0.2,20);draw(T_.dark);mat([0.55,0.55,0.55],null,0.3,20);draw(T_.post);mat([0.1,0.35,0.75],null,0.2,20);draw(T_.board);if(T_.rail){mat([0.62,0.64,0.66],null,0.6,40);draw(T_.rail)}tcSignsDraw()}try{orDraw()}catch(e){}
   try{txbDraw()}catch(e){console.error(e)}
   gl.polygonOffset(6,6);if(KITW){mat([0.36,0.36,0.35],null,0.05,10,1,2)}else if(rkTex()){if(!SCN.rk){mat([1,1,1],null,0.05,10,1,10);(KITOLD&&KIT.m||draw(SCN.walk))}mat([0.36,0.36,0.35],null,0.05,10,1,2)}else{mat([0.36,0.36,0.35],null,0.05,10,1,2);(KITOLD&&KIT.m||draw(SCN.walk))}if(KITW){gl.polygonOffset(1,1);draw(SCN.drive);gl.polygonOffset(6,6)}else draw(SCN.drive);mat([0.1,0.102,0.11],null,0.2,30,1,2);draw(SCN.lot);   /* revamp: a driveway lies a few mm over the kit street's own lawn strip and sidewalk: pulled to the front, or it flickered in and out under them as you drove */mat([0.11,0.23,0.07],null,0.02,8,1,1);draw(SCN.green);mat([0.13,0.135,0.14],null,0.2,30,1,2);draw(SCN.pad);if(SCN.parkLane){mat([0.095,0.098,0.105],null,0.25,30,1,2);draw(SCN.parkLane)}
   gl.polygonOffset(4,4);const KD=KITW&&kitDraw();
@@ -23243,7 +23245,7 @@ TABS.load=()=>{const T=TRIMS[st.trim],H=car.hyb,ev=!T.ice&&!T.hybrid,P=wtProf(st
    ${(T.ice||T.hybrid)?`<label class="slRow"><span>⛽ Fuel</span><input type="range" min="1" max="100" step="1" data-sl="fuel" value="${Math.round(fl*100)}"><b id="sl_fuel">${Math.round(fl*100)}%</b></label>`:""}
    ${(ev||T.plug||T.hybrid&&!T.ice)?`<label class="slRow"><span>⚡ ${T.plug?"Battery":"Charge"}</span><input type="range" min="1" max="100" step="1" data-sl="chg" value="${Math.round(lv*100)}"><b id="sl_chg">${Math.round(lv*100)}%</b></label>`:""}
    ${trlCanTow()?`<h3>Trailer</h3><div class="grid2">${o(`data-a="trl:off"`,!TRL.on,"No trailer","")}${["utility","boat","camper"].concat(trlFifth()?["semi"]:[]).map(k=>o(`data-a="trl:${k}"`,TRL.kind===k,TRL_KINDS[k].name,LBF(TRL_KINDS[k].mass)+" lb empty")).join("")}</div>
-     ${TRL.on&&TRL.on.semi?sl("semiLb","Freight in the trailer",Math.round((st.semiLoadKg||0)/LBKG),45000,500,"lb")+`<p class="note">A 53 ft dry van is about 14,500 lb empty. Federal limits: 80,000 lb gross, 34,000 lb on a tandem, 20,000 lb on a single axle; a pickup's own GCWR is far lower. The certified scale in the middle of the proving-ground skidpad weighs every axle.</p>`:""}
+     ${TRL.on&&TRL.on.semi?sl("semiLb","Freight in the trailer",Math.round((st.semiLoadKg||0)/LBKG),45000,500,"lb")+`<p class="note">A 53 ft dry van is about 14,500 lb empty. Federal limits: 80,000 lb gross, 34,000 lb on a tandem, 20,000 lb on a single axle; a pickup's own GCWR is far lower. The certified scale ${TC_OFF?"at the Strata County Weigh Station":"in the middle of the proving-ground skidpad"} weighs every axle.</p>`:""}
      ${TRL.on&&!TRL.on.semi?sl("trlLb","In the trailer",Math.round((st.trlLoadKg||0)/LBKG),6000,100,"lb")+sl("trlTp","Tongue weight",Math.round((TRL.tp||0.12)*100),20,1,"%")+`<p class="note">10-15% of the trailer's weight on the hitch is the usual target. Under about 10% the trailer is prone to sway; too much lifts your front wheels and lightens the steering.</p>`:""}`:""}`}
 TABS.weights=()=>{const P=wtProf(st.trim),T=TRIMS[st.trim],r=WTS[st.trim];if(!P)return `<p class="note">No weight data for this car.</p>`;wtTick();
   const parts=r[16]||[],nm=["Body, frame and the rest","Engine","Transmission / motors","Batteries","Fuel and fluids","Interior","Wheels and tires","Brakes","Suspension and steering"],cl=["#7c8a92","#e05a47","#e8a33d","#3fb37f","#4aa3df","#a77bd6","#555e66","#c4475f","#8fb84a"];
@@ -25475,8 +25477,8 @@ function htPerf(lb){const g=9.81,M=lb*LBKG,Pw=455*745.7*0.85,drv=Math.min(34000,
 /* the certified scale at the proving ground (a flush pit scale, 70 ft deck in three platforms) and the weigh-station hook:
    SCALE.on(fn) gets every ticket; a ticket over a limit is flagged red */
 const SCALE={x:0,y:0,h:Math.PI/2,L:21.3,W:3.4,t:0,last:0,cb:[],on(f){this.cb.push(f)},ticket:null};
-function scaleSet(){SCALE.x=TC_SKID.x;SCALE.y=TC_SKID.y}   // in the middle of the skidpad: flat, paved, easy to drive onto
-function scaleTick(dt){if(!SCALE.x)scaleSet();if(st.walk)return;const dx=car.px-SCALE.x,dy=car.py-SCALE.y,on=Math.abs(dx)<SCALE.W/2&&Math.abs(dy)<SCALE.L/2&&Math.abs(car.vx)<0.25;
+function scaleSet(){const W=TC_OFF&&FRT.ws;if(W){SCALE.x=W.scale.x;SCALE.y=W.scale.y;SCALE.r=7;SCALE.nm=W.name}else{SCALE.x=TC_SKID.x;SCALE.y=TC_SKID.y}}   // in the middle of the skidpad: flat, paved, easy to drive onto
+function scaleTick(dt){if(!SCALE.x)scaleSet();if(st.walk)return;const dx=car.px-SCALE.x,dy=car.py-SCALE.y,on=(SCALE.r?Math.hypot(dx,dy)<SCALE.r:Math.abs(dx)<SCALE.W/2&&Math.abs(dy)<SCALE.L/2)&&Math.abs(car.vx)<0.25;
   if(!on){SCALE.t=0;return}SCALE.t+=dt;if(SCALE.t<1.5||performance.now()-SCALE.last<15000)return;SCALE.last=performance.now();scalePrint()}
 function scaleTicketRig(ax,name){const L=[["Steer axle",ax.steer,HT_LIM.steer],["Drive tandem",ax.drive,HT_LIM.tandem],["Trailer tandem",ax.trailer,HT_LIM.tandem],["Gross",ax.gross,HT_LIM.gross]].map(r=>[r[0],r[1],r[2],r[1]>r[2]*1.0005]);
   return {veh:name||"Tractor-trailer",trailer:"",rows:L,gross:ax.gross,over:L.filter(x=>x[3]).map(x=>x[0]),when:""}}
@@ -25488,7 +25490,7 @@ function scaleTicketData(){const g=9.81,fz=car.fz||[0,0,0,0],P=wtProf(st.trim),T
   return {veh:T.name,trailer:TRL.on?TRL_KINDS[TRL.kind].name:"",rows:L,gross,over:L.filter(x=>x[3]).map(x=>x[0]),when:(()=>{try{return calFmt(st.day??0,true)}catch(e){return new Date().toLocaleDateString("en-US")}})()}}
 function scalePrint(){const t=scaleTicketData();SCALE.ticket=t;for(const f of SCALE.cb)try{f(t)}catch(e){}try{beep(1046,.12,"sine",.15)}catch(e){}
   let el=$("scaleTk");if(!el){el=document.createElement("div");el.id="scaleTk";document.body.appendChild(el);el.addEventListener("click",()=>el.hidden=true)}el.hidden=false;
-  el.innerHTML=`<div class="stk"><b>CERTIFIED SCALE · Strata Proving Ground</b><small>${t.when} · ticket #${1000+Math.floor(Math.random()*8999)}</small><hr><div>${chEsc(t.veh)}${t.trailer?" + "+chEsc(t.trailer):""}</div>`+
+  el.innerHTML=`<div class="stk"><b>CERTIFIED SCALE · ${SCALE.nm||"Strata Proving Ground"}</b><small>${t.when} · ticket #${1000+Math.floor(Math.random()*8999)}</small><hr><div>${chEsc(t.veh)}${t.trailer?" + "+chEsc(t.trailer):""}</div>`+
     t.rows.map(([n,v,m,o])=>`<div class="r${o?" o":""}"><span>${n}</span><b>${Math.round(v/20)*20} lb</b><small>${m?"limit "+Math.round(m).toLocaleString("en-US"):""}</small></div>`).join("")+
     `<hr><div class="${t.over.length?"o":"ok"}">${t.over.length?"OVERWEIGHT: "+t.over.join(", "):"Within limits"}</div><small>Tap to close</small></div>`}
 const semiM=k=>txLoad("semi_"+k,"props/semi/"+k+".json");
