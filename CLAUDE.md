@@ -45,6 +45,7 @@ https://exclusive2knight.github.io/Strata-Test-Drive/
 
 ## Things to know about the code
 
+- The revamp world (kit map) is the live default since v44: `KITW` is true unless `?world=old`. The closed screen is switched by `SHUT` near the end of the template. A `<ul>` directly after the newest `newsVer` header is what the Discord bot posts in #strata-news, so keep the newest notes in one list.
 - World: road graph `EDGES`/`NODES`, `groundAt(x,y)` gives the drivable height (picks the floor nearest `GREF` in multi-level places), `collAdd` registers obstacles (`COLL_KEEP` keeps proving-ground colliders across `collReset`).
 - Garage on Fort St is a 2-bay double-threaded helix: `GAR`, `garZ(bay,n,x)`, `garStalls()`.
 - Car physics: `physics(dt)` — tyres, 4-corner suspension from `TRIMS[k].sus` (derived from `SUSR` by `susDerive`), anti-roll sized from a target roll gradient. Drive modes: `DMODES` → `dmApply()`; EV / battery modes `T.eModes`.

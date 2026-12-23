@@ -1,7 +1,7 @@
 # Mission Strata revamp plan
 
-One big relaunch. All work happens on the `revamp` branch; `main` (the live site, currently on the
-Version 43 "closed until further notice" screen) is untouched until the whole revamp ships as one new version.
+Released as Version 44 (Dec 23, 2026). The notes below are the working plan; "the `revamp` branch" is where it was built
+before it was merged to `main`.
 Each stage below is playable on its own when it lands, so it can be tested on the branch build.
 
 Owner's rules that still apply:
